@@ -13,6 +13,7 @@ import { getJson } from './api';
 import { Question } from './Reading';
 import { navigate, navigateUp } from './route';
 import { SpeakButton, SpeakSlowlyToggle } from './Speak';
+import { useOnComplete } from './useOnComplete';
 
 const done = (e: ListeningSummary) => e.progress.correct === e.questionCount;
 
@@ -148,16 +149,20 @@ export function Listening({
   );
 }
 
-function ListeningView({
+export function ListeningView({
   id,
   user,
-  onNext,
+  onNext = null,
   onBack,
+  onComplete,
 }: {
   id: string;
   user: AuthUser;
-  onNext: (() => void) | null;
-  onBack: () => void;
+  onNext?: (() => void) | null;
+  /** Without it (in a session) there's no back link. */
+  onBack?: () => void;
+  /** Called when every question has been answered. */
+  onComplete?: () => void;
 }) {
   const [data, setData] = useState<ListeningResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -169,21 +174,29 @@ function ListeningView({
       .catch((err: unknown) => setError(String(err)));
   }, [id]);
 
+  // The transcript would give the answers away, so it waits until every
+  // question has been answered at least once.
+  const answeredAll = data
+    ? data.exercise.questions.every((q) =>
+        data.progress.some((p) => p.questionId === q.id),
+      )
+    : null;
+  useOnComplete(answeredAll, onComplete);
+
   if (error) return <p className="error">{error}</p>;
   if (!data) return <p className="status">Loading exercise…</p>;
   const { exercise } = data;
-  // The transcript would give the answers away, so it waits until every
-  // question has been answered at least once.
-  const answeredAll = exercise.questions.every((q) =>
-    data.progress.some((p) => p.questionId === q.id),
-  );
 
   return (
     <article className="passage listening">
       <p className="session-bar">
-        <button type="button" className="link" onClick={onBack}>
-          ← Listening
-        </button>
+        {onBack ? (
+          <button type="button" className="link" onClick={onBack}>
+            ← Listening
+          </button>
+        ) : (
+          <span>Listening</span>
+        )}
         <span>HSK {HSK_LEVEL_LABELS[exercise.level]}</span>
       </p>
       <p className="speak-bar listen-bar">

@@ -10,6 +10,7 @@ import {
   HSK_LEVELS,
   isHanziToken,
   paragraphs,
+  translationCount,
   passageCompletion,
   passageFamiliarity,
   pendingAddedWords,
@@ -43,6 +44,7 @@ import type { LocalStore } from './local/store';
 import { navigate, navigateUp } from './route';
 import { SpeakButton, SpeakSlowlyToggle } from './Speak';
 import { TranslationExercises } from './Translation';
+import { useOnComplete } from './useOnComplete';
 
 // Passages opened on this device. Only recommendations use it, so it isn't
 // synced; it goes with the local database on sign-out.
@@ -228,19 +230,24 @@ export function PassageView({
   onUserChange,
   onBack,
   backLabel = 'Passages',
+  onComplete,
 }: {
   id: string;
   user: AuthUser;
   summaries: ReadonlyMap<string, CardSummary>;
   onUserChange: (user: AuthUser) => void;
-  onBack: () => void;
-  /** Where the back link goes. */
+  /** Where the back link goes; without it (in a session) there's no link. */
+  onBack?: () => void;
   backLabel?: string;
+  /** Called when every question is answered and every paragraph translated. */
+  onComplete?: () => void;
 }) {
   const { store } = useLocalData();
   const [data, setData] = useState<PassageResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [english, setEnglish] = useState(false);
+  // Paragraphs with a graded translation; null until known.
+  const [translated, setTranslated] = useState<number | null>(null);
   // The tapped token, by paragraph and position.
   const [selected, setSelected] = useState<{
     text: string;
@@ -256,6 +263,15 @@ export function PassageView({
       .catch((err: unknown) => setError(String(err)));
   }, [id, store]);
 
+  const finished = !data
+    ? null
+    : translated === null && translationCount(data.passage) > 0
+      ? null
+      : data.passage.questions.every((q) =>
+          data.progress.some((p) => p.questionId === q.id),
+        ) && (translated ?? 0) >= translationCount(data.passage);
+  useOnComplete(finished, onComplete);
+
   if (error) return <p className="error">{error}</p>;
   if (!data) return <p className="status">Loading passage…</p>;
   const { passage, grammarPoints, words } = data;
@@ -263,9 +279,13 @@ export function PassageView({
   return (
     <article className="passage">
       <p className="session-bar">
-        <button type="button" className="link" onClick={onBack}>
-          ← {backLabel}
-        </button>
+        {onBack ? (
+          <button type="button" className="link" onClick={onBack}>
+            ← {backLabel}
+          </button>
+        ) : (
+          <span>Reading</span>
+        )}
         <span>HSK {HSK_LEVEL_LABELS[passage.level]}</span>
       </p>
       <h2 lang="zh-Hans">{passage.title}</h2>
@@ -412,6 +432,7 @@ export function PassageView({
         passage={passage}
         words={words}
         onUserChange={onUserChange}
+        onTranslated={setTranslated}
       />
     </article>
   );

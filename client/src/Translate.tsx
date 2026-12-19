@@ -14,6 +14,7 @@ import { getJson, postJson } from './api';
 import { useStudyData } from './local/LocalData';
 import { navigate, navigateUp } from './route';
 import { GradingView, Highlighted } from './Translation';
+import { useOnComplete } from './useOnComplete';
 
 const done = (e: TranslateSummary) => e.progress.gradings > 0;
 
@@ -150,18 +151,22 @@ export function Translate({
   );
 }
 
-function TranslateView({
+export function TranslateView({
   id,
   user,
   onUserChange,
-  onNext,
+  onNext = null,
   onBack,
+  onComplete,
 }: {
   id: string;
   user: AuthUser;
   onUserChange: (user: AuthUser) => void;
-  onNext: (() => void) | null;
-  onBack: () => void;
+  onNext?: (() => void) | null;
+  /** Without it (in a session) there's no back link. */
+  onBack?: () => void;
+  /** Called when the translation has been graded. */
+  onComplete?: () => void;
 }) {
   const [data, setData] = useState<TranslateResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -181,6 +186,8 @@ function TranslateView({
       })
       .catch((err: unknown) => setError(String(err)));
   }, [id]);
+
+  useOnComplete(data && data.gradings.length > 0, onComplete);
 
   if (error) return <p className="error">{error}</p>;
   if (!data) return <p className="status">Loading exercise…</p>;
@@ -217,9 +224,13 @@ function TranslateView({
   return (
     <article className="passage translate">
       <p className="session-bar">
-        <button type="button" className="link" onClick={onBack}>
-          ← Translate
-        </button>
+        {onBack ? (
+          <button type="button" className="link" onClick={onBack}>
+            ← Translate
+          </button>
+        ) : (
+          <span>Translate</span>
+        )}
         <span>HSK {HSK_LEVEL_LABELS[exercise.level]}</span>
       </p>
       <h2>{exercise.topic}</h2>

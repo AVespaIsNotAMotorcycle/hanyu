@@ -6,6 +6,7 @@ import {
   MAX_TRANSLATION_LENGTH,
   overallScore,
   paragraphs,
+  translationCount,
   type AuthUser,
   type GradeTranslationResponse,
   type GradingLimits,
@@ -27,10 +28,13 @@ export function TranslationExercises({
   passage,
   words,
   onUserChange,
+  onTranslated,
 }: {
   passage: Passage;
   words: WordNote[];
   onUserChange: (user: AuthUser) => void;
+  /** Told how many paragraphs have a graded translation, once loaded and after each grading. */
+  onTranslated?: (count: number) => void;
 }) {
   const [gradings, setGradings] = useState<TranslationGrading[] | null>(null);
   const [limits, setLimits] = useState<GradingLimits | null>(null);
@@ -46,6 +50,14 @@ export function TranslationExercises({
       })
       .catch((err: unknown) => setError(String(err)));
   }, [passage._id]);
+
+  useEffect(() => {
+    if (!gradings) return;
+    const total = translationCount(passage);
+    onTranslated?.(
+      new Set(gradings.map((g) => g.paragraph).filter((n) => n < total)).size,
+    );
+  }, [gradings, passage, onTranslated]);
 
   if (!passage.translation?.length) return null;
   if (error)
