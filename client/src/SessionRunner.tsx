@@ -280,7 +280,7 @@ export function SessionRunner({
               setDone((n) => n + 1);
             }}
           />
-          <p className="exercise-actions">
+          <p className="session-skip">
             <button
               type="button"
               className={exerciseDone ? 'primary' : 'link'}
