@@ -26,6 +26,7 @@ npm run typecheck   # tsc across workspaces
 npm run build       # shared → server → client
 npm run format      # prettier
 npm run db:seed     # load data/seed into MongoDB
+npm run db:pull-prod # copy prod user data into local MongoDB (needs PROD_MONGODB_URI)
 npm run data:fetch && npm run data:build   # rebuild data/seed from sources
 ```
 
@@ -40,8 +41,10 @@ Before finishing a change, run `npm run typecheck` and `npm test`. Database inte
 - Express 5 catch-all routes use `'/{*splat}'`, and async handlers can throw (errors reach the error handler).
 - Add a supertest test in `server/test/` for each new route, using `createApp()`. Protected routes need a session and therefore a database: sign up with `request.agent(app)` first, as `server/test/auth.test.ts` does.
 - Prettier with single quotes. Don't reformat `ROADMAP.md` unless asked.
+- Commit in small, frequent steps straight to `main`; this is a personal project, so no feature branches or PRs unless asked. Each commit is one logical change that typechecks and passes tests.
 - Mongoose `bulkWrite` with `ordered: false` silently skips invalid documents; pass `throwOnValidationError: true`.
 - Local MongoDB is pinned to `mongo:8.2` because the current `mongo:8` image refuses to start on Linux 6.19+.
+- Never inspect any `.env` file other than `.env.example` (no reading, `cat`, `grep`, or printing its values): they hold secrets. Treat the variables in `.env.example` as the source of truth for what exists.
 
 ## Rules From the Roadmap
 
@@ -57,7 +60,7 @@ Before finishing a change, run `npm run typecheck` and `npm test`. Database inte
 - Exam readiness (`buildReadiness` in `shared/src/readiness.ts`) is derived too: 60% vocabulary (recall of the level's latest answers across all its cards, pinyin and handwriting, unstarted ones counting as zero) and 20% each reading and listening (first tries at exercises finished at that level in the last week, `FIRST_TRY_TARGET` earning full credit and none earning zero).
 - Daily reminders are web push (`web-push`, VAPID keys in env vars; off without them). Each device subscribes for itself in Settings (`pushsubscriptions`, with its own time and time zone). The server checks every minute (`server/src/reminders.ts`, started from `index.ts`, so tests call `sendReminders` directly) and skips anyone who has practiced that study day. `isPushEndpoint` allows only the browsers' push services: the server POSTs to that URL, so never loosen it to arbitrary hosts. Signing out removes the device's subscription. `client/public/push-sw.js` is imported into the generated service worker.
 - Leeches (`isLeech`): a card that has lapsed `LEECH_LAPSES` times, until it's answered Good/Easy `LEECH_CLEAR_STREAK` times in a row. Derived from logs like the schedule; never stored.
-- Decks are HSK levels. New cards come from the user's enabled levels (`settings.levels`), most frequent first (`levelOrder`), after any added words (below), up to `settings.dailyNewCards` per study day; disabling a level never removes started cards from review. Due cards and new cards are studied separately (`StudyMode` `review` and `new`), so new words never wait behind a review backlog. A study day starts at 4 a.m. in the time zone the client sends as `?tz=`. Only `ACTIVE_CARD_KINDS` (pinyin, for now) are queued.
+- Decks are HSK levels. New cards come from the user's enabled levels (`settings.levels`), most frequent first (`levelOrder`), after any added words (below), up to `settings.dailyNewCards` per study day; disabling a level never removes started cards from review. The `StudyMode`s are `regular` (new cards first, then due ones, so new words never wait behind a review backlog), `review` (due only), `new` (new only), and `flagged` (leeches). A study day starts at 4 a.m. in the time zone the client sends as `?tz=`. Only `ACTIVE_CARD_KINDS` (pinyin, for now) are queued.
 - LLM calls go through the Express API only; keys live in env vars, never in the client bundle. The web app's only LLM call is translation grading (`gradeTranslation` in `shared/src/grading.ts`, Sonnet 5.5, run by `createGrader` in `server/src/grading.ts`), in two directions: Chinese → English for passage paragraphs (`POST /api/translations`) and English → Chinese for Translate exercises (`POST /api/translate/:id/gradings`), each with its own prompt. Both together are limited to `GRADING_DAILY_LIMIT` per user per 24 hours and `GRADING_MONTHLY_BUDGET_USD` per month across users, and every grading (including failures) is logged in `translationgradings` (with its `direction`) before and after the call. Words the grader lists as mistranslated (from the source going into English, from the reference going into Chinese) go into `settings.addedWords`.
 - Changing `GRADER_MODEL` or `GRADER_PROMPT_VERSION` (bump it for any prompt or schema change) means running `npm run grader:eval`; `data/test/grader.test.ts` fails until results exist for the version. The English → Chinese prompt has its own `EN_ZH_GRADER_PROMPT_VERSION` and eval set (`grader:learner-set`/`grader:eval -- --direction en-zh`, built from `data/translate`, no MQM calibration); the schema is shared, so a schema change bumps both. The MQM calibration data (`mqm-ted-zhen`, TED text under CC BY-NC-ND) stays in `data/raw`: never commit its text, only IDs and numbers.
 - Never generate passages at request time. Content generation runs as offline scripts or one-off dynos.
