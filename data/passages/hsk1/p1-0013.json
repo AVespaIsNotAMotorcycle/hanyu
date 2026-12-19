@@ -1,0 +1,127 @@
+{
+  "_id": "p1-0013",
+  "level": 1,
+  "format": "chunk",
+  "title": "我同学的家",
+  "titleEnglish": "My classmate's home",
+  "text": "小明是我的同学。今天我去他家玩儿。他妈妈做的饭很好吃。我吃了很多米饭，也喝了牛奶。我很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-024",
+      "example": "我的同学"
+    },
+    {
+      "grammarId": "g1-024",
+      "example": "妈妈做的饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁做的饭？",
+      "promptEnglish": "Who made the meal?",
+      "options": [
+        "小明的妈妈",
+        "我的妈妈",
+        "小明",
+        "我"
+      ],
+      "answer": 0,
+      "explanation": "The text says '他妈妈做的饭很好吃'. '他' is 小明, so 小明's mother made the meal."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他妈妈做的饭很＿＿。",
+      "answer": "好吃",
+      "alsoAccepted": [],
+      "hint": "tasty, delicious"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "是",
+      "我",
+      "的",
+      "同学",
+      "。",
+      "今天",
+      "我",
+      "去",
+      "他",
+      "家",
+      "玩儿",
+      "。",
+      "他",
+      "妈妈",
+      "做",
+      "的",
+      "饭",
+      "很",
+      "好吃",
+      "。",
+      "我",
+      "吃",
+      "了",
+      "很",
+      "多",
+      "米饭",
+      "，",
+      "也",
+      "喝",
+      "了",
+      "牛奶",
+      "。",
+      "我",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is my classmate. Today I went to his house to hang out. The food his mom made was delicious. I ate a lot of rice and also drank some milk. I was very happy."
+  ],
+  "verification": {
+    "tokens": 41,
+    "atOrBelowLevel": 40,
+    "share": 0.975609756097561,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:46:37.572Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小明的妈妈",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "好吃",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:46:36.059Z",
+    "attempts": 1,
+    "costUsd": 0.0171
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "_id": "p1-0012",
+  "level": 1,
+  "format": "chunk",
+  "title": "在超市",
+  "titleEnglish": "At the Supermarket",
+  "text": "今天我和妈妈去超市。我们买了苹果和牛奶，还买了面包。妈妈说：“晚上我做饭，你喝牛奶吧。”我很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-023",
+      "example": "苹果和牛奶"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们买了什么？",
+      "promptEnglish": "What did they buy?",
+      "options": [
+        "苹果、牛奶和面包",
+        "茶和水",
+        "米饭和鸡蛋",
+        "衣服和书"
+      ],
+      "answer": 0,
+      "explanation": "The text says '我们买了苹果和牛奶，还买了面包', so they bought apples, milk and bread."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天我和妈妈去＿＿。",
+      "answer": "超市",
+      "alsoAccepted": [
+        "商店"
+      ],
+      "hint": "supermarket"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "妈妈",
+      "去",
+      "超市",
+      "。",
+      "我们",
+      "买",
+      "了",
+      "苹果",
+      "和",
+      "牛奶",
+      "，",
+      "还",
+      "买",
+      "了",
+      "面包",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "晚上",
+      "我",
+      "做饭",
+      "，",
+      "你",
+      "喝",
+      "牛奶",
+      "吧",
+      "。",
+      "”",
+      "我",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today my mom and I went to the supermarket. We bought apples and milk, and we also bought bread. Mom said, \"I'll cook tonight, and you can drink some milk.\" I was very happy."
+  ],
+  "verification": {
+    "tokens": 44,
+    "atOrBelowLevel": 44,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:46:23.963Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "苹果、牛奶和面包",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "超市",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:46:20.862Z",
+    "attempts": 1,
+    "costUsd": 0.0231
+  }
+}

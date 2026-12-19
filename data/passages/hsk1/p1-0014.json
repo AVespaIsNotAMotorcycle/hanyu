@@ -1,0 +1,123 @@
+{
+  "_id": "p1-0014",
+  "level": 1,
+  "format": "chunk",
+  "title": "和妈妈去超市",
+  "titleEnglish": "Going to the Supermarket with Mom",
+  "text": "今天是星期日，我和妈妈去了超市。我买了五个苹果和一些牛奶。妈妈买了一件新衣服。我们都很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-025",
+      "example": "我买了五个苹果和一些牛奶"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈买了什么？",
+      "promptEnglish": "What did Mom buy?",
+      "options": [
+        "苹果",
+        "牛奶",
+        "新衣服",
+        "面包"
+      ],
+      "answer": 2,
+      "explanation": "The passage says 妈妈买了一件新衣服 (Mom bought a new piece of clothing). The apples and milk were bought by the speaker."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我买了五个＿＿和一些牛奶。",
+      "answer": "苹果",
+      "alsoAccepted": [
+        "水果"
+      ],
+      "hint": "apple"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期日",
+      "，",
+      "我",
+      "和",
+      "妈妈",
+      "去",
+      "了",
+      "超市",
+      "。",
+      "我",
+      "买",
+      "了",
+      "五",
+      "个",
+      "苹果",
+      "和",
+      "一些",
+      "牛奶",
+      "。",
+      "妈妈",
+      "买",
+      "了",
+      "一",
+      "件",
+      "新",
+      "衣服",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday. My mom and I went to the supermarket. I bought five apples and some milk. Mom bought a new piece of clothing. We were both very happy."
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:46:49.209Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "新衣服",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "苹果",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 妈妈买了一件新衣服 at a supermarket (超市). This is slightly unusual, since many supermarkets do not sell clothes, but it is not a contradiction and does not confuse learners."
+      }
+    ],
+    "costUsd": 0.004
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:46:47.186Z",
+    "attempts": 1,
+    "costUsd": 0.0152
+  }
+}
