@@ -59,7 +59,8 @@ A reply is rejected if it isn't mostly English or skips a form the point lists, 
 ```sh
 npm run passages:coverage                       # passages, checks, reviews, and grammar coverage per level
 npm run passages:coverage -- --level 1          # every level-1 grammar point and its count
-npm run passages:generate -- --level 1 --count 5 --max-cost 5
+npm run passages:generate -- --level 1 --count 5 --max-cost 5   # chunks (the default)
+npm run passages:generate -- --level 1 --format passage --count 2  # whole passages
 npm run passages:generate -- --level 1 --grammar g1-008,g1-020
 npm run passages:generate -- --level 1 --dry-run   # print the prompts; no API call
 npm run passages:check                          # segment, and run missing answer-key checks (--max-cost 1)
@@ -68,7 +69,9 @@ npm run passages:review -- --sample 3           # spot-check a random sample by 
 npm run db:seed                                 # load data/passages into MongoDB
 ```
 
-Generation and checking need `ANTHROPIC_API_KEY` in `.env`. Each passage:
+**Formats.** `--format chunk` (the default) writes what practice sessions use: one short paragraph (about half a passage's length, `CHUNK_LENGTHS`), one grammar point, and two questions (one multiple-choice, one cloze), stored with `format: 'chunk'`. `--format passage` writes the longer kind (several paragraphs, six questions, two grammar points), which the library still lists. Files without a `format` are passages. Sessions use a level's chunks once it has any (`sessionPassages`), and its whole passages until then. Never delete old passages to replace them: the activity history counts their questions and translations, so removing one erases that reading credit from streaks.
+
+Generation and checking need `ANTHROPIC_API_KEY` in `.env`. Each passage or chunk:
 
 1. **Targets grammar points.** By default, the two least-covered points at the level (`--grammar` picks them). Coverage counts the points each stored passage quotes.
 2. **Is written with the level's vocabulary.** The system prompt holds the rules and every HSK word at or below the level (prompt-cached per level). The model answers through structured outputs (a JSON schema), so the reply has a fixed shape.
@@ -83,7 +86,7 @@ Generation and checking need `ANTHROPIC_API_KEY` in `.env`. Each passage:
 
 **Spot-checks by hand.** The automated checks come first; `passages:review` then shows a random sample of passages that passed them and haven't been reviewed (text, key, the checker's answers and issues) and asks to approve (recorded in the file's `review`, with an optional note), delete, or skip. `passages:coverage` shows how many passages at each level have been reviewed.
 
-Costs come from the API's reported usage at Sonnet 5.5 prices (`PRICING` in `src/passages/llm.ts`). A run stops before any call that could pass `--max-cost` (default $5 for generation, $1 for checks). Answer-key checks cost under a cent each. Bump `PROMPT_VERSION` when the generation prompt or schema changes, and `CHECK_PROMPT_VERSION` when the check's does.
+Costs come from the API's reported usage at Sonnet 5.5 prices (`PRICING` in `src/passages/llm.ts`). A run stops before any call that could pass `--max-cost` (default $5 for generation, $1 for checks). Answer-key checks cost under a cent each. Bump `PROMPT_VERSION` when the generation prompt or schema changes (version 2 added chunks), and `CHECK_PROMPT_VERSION` when the check's does.
 
 ## Listening Exercises
 

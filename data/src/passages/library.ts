@@ -62,6 +62,8 @@ function canonical(passage: Passage): Passage {
   return {
     _id: passage._id,
     level: passage.level,
+    // Files from before chunks have none, and stay as they are.
+    ...(passage.format ? { format: passage.format } : {}),
     title: passage.title,
     titleEnglish: passage.titleEnglish,
     text: passage.text,

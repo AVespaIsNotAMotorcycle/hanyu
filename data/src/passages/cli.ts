@@ -1,7 +1,8 @@
 // Passage generation, checking, review, and coverage CLI.
 //
 //   npm run passages:generate -- --level 1 [--count 5] [--max-cost 5]
-//                                [--grammar g1-008,g1-020] [--dry-run]
+//                                [--grammar g1-008,g1-020] [--format chunk|passage]
+//                                [--dry-run]
 //   npm run passages:check [-- --level 1] [--force] [--max-cost 1]
 //   npm run passages:translate [-- --level 1] [--force] [--max-cost 1]
 //   npm run passages:review [-- --level 1] [--sample 3]
@@ -13,11 +14,17 @@
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import Anthropic from '@anthropic-ai/sdk';
-import { HSK_LEVELS, isHskLevel, type HskLevel } from '@hanyu/shared';
+import {
+  HSK_LEVELS,
+  isHskLevel,
+  type HskLevel,
+  type PassageFormat,
+} from '@hanyu/shared';
 import { createSegmenter } from '../segmenter.js';
 import { checkAnswerKey, needsCheck } from './answerKey.js';
 import { loadSeedContent } from './content.js';
 import {
+  FORMATS,
   generatePassage,
   MODEL,
   systemPrompt,
@@ -37,8 +44,6 @@ import {
 import { formatForReview } from './review.js';
 import { translatePassage } from './translate.js';
 
-const TARGETS_PER_PASSAGE = 2;
-
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
@@ -46,6 +51,7 @@ const { positionals, values } = parseArgs({
     count: { type: 'string', default: '1' },
     'max-cost': { type: 'string' },
     grammar: { type: 'string' },
+    format: { type: 'string', default: 'chunk' },
     'dry-run': { type: 'boolean', default: false },
     force: { type: 'boolean', default: false },
     sample: { type: 'string', default: '3' },
@@ -109,6 +115,11 @@ if (command === 'coverage') {
   const level = levelArg(true)!;
   const count = Number(values.count);
   const cap = costCap(5);
+  const format = values.format as PassageFormat;
+  if (!(format in FORMATS)) {
+    console.error('--format must be chunk or passage');
+    process.exit(1);
+  }
   if (!(count >= 1)) {
     console.error('--count must be at least 1');
     process.exit(1);
@@ -126,13 +137,13 @@ if (command === 'coverage') {
     chosen
       ? content.grammar.filter((g) => chosen.includes(g._id))
       : grammarCoverage(content.grammar, passages, level)
-          .slice(0, TARGETS_PER_PASSAGE)
+          .slice(0, FORMATS[format].targets)
           .map((c) => c.point);
 
   if (values['dry-run']) {
-    console.log(systemPrompt(level, content)[0]!.text);
+    console.log(systemPrompt(level, content, format)[0]!.text);
     console.log('\n---\n');
-    console.log(userPrompt(level, pickTargets()));
+    console.log(userPrompt(level, pickTargets(), format));
     process.exit(0);
   }
   const llm = anthropic();
@@ -153,6 +164,7 @@ if (command === 'coverage') {
       segmenter,
       llm,
       budgetUsd: cap - spent,
+      format,
     });
     spent += result.costUsd;
     if (result.passage) {

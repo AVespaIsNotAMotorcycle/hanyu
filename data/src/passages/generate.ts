@@ -10,8 +10,10 @@ import {
   CLOZE_BLANK,
   MIN_LEVEL_SHARE,
   type GrammarPoint,
+  paragraphs,
   type HskLevel,
   type Passage,
+  type PassageFormat,
   type PassageQuestion,
 } from '@hanyu/shared';
 import type { Segmenter } from '../segmenter.js';
@@ -24,7 +26,7 @@ import { closeObjects, costOf, MODEL, type Llm } from './llm.js';
 export { costOf, MODEL, PRICING, type Llm } from './llm.js';
 
 /** Bump when the prompt or schema changes; stored with each passage. */
-export const PROMPT_VERSION = '1';
+export const PROMPT_VERSION = '2';
 
 /** Target length in characters, by level. */
 export const LENGTHS: Record<HskLevel, [number, number]> = {
@@ -36,113 +38,145 @@ export const LENGTHS: Record<HskLevel, [number, number]> = {
   6: [450, 750],
   7: [550, 900],
 };
-const CHOICE_QUESTIONS = 3;
-const CLOZE_QUESTIONS = 3;
+/**
+ * A chunk is one short paragraph, small enough to be one step in a practice
+ * session, so it's about half the length of a passage.
+ */
+export const CHUNK_LENGTHS: Record<HskLevel, [number, number]> = {
+  1: [35, 70],
+  2: [50, 100],
+  3: [70, 130],
+  4: [90, 170],
+  5: [120, 220],
+  6: [150, 260],
+  7: [180, 300],
+};
+
+/** What each format asks for. */
+export const FORMATS: Record<
+  PassageFormat,
+  {
+    lengths: Record<HskLevel, [number, number]>;
+    choice: number;
+    cloze: number;
+    /** Grammar points to exercise by default. */
+    targets: number;
+  }
+> = {
+  passage: { lengths: LENGTHS, choice: 3, cloze: 3, targets: 2 },
+  chunk: { lengths: CHUNK_LENGTHS, choice: 1, cloze: 1, targets: 1 },
+};
 const MAX_NAMES = 3;
 
 /**
  * The reply's JSON schema, enforced with structured outputs
  * (output_config.format). Sonnet 5.5 doesn't accept a forced tool_choice.
  */
-const SCHEMA = closeObjects({
-  type: 'object',
-  required: [
-    'title',
-    'titleEnglish',
-    'text',
-    'names',
-    'grammar',
-    'choiceQuestions',
-    'clozeQuestions',
-  ],
-  properties: {
-    title: { type: 'string', description: 'Chinese title, at the level' },
-    titleEnglish: { type: 'string' },
-    text: {
-      type: 'string',
-      description:
-        'The passage in simplified Chinese. Separate paragraphs with a blank line.',
-    },
-    names: {
-      type: 'array',
-      items: { type: 'string' },
-      description: `Personal names used (at most ${MAX_NAMES}), e.g. 小明. They are the only words allowed outside the list.`,
-    },
-    grammar: {
-      type: 'array',
-      description:
-        'Every target grammar point, with a span quoted exactly from the text that uses it.',
-      items: {
-        type: 'object',
-        required: ['grammarId', 'example'],
-        properties: {
-          grammarId: { type: 'string' },
-          example: { type: 'string' },
-        },
+const schemaFor = (format: PassageFormat) => {
+  const { choice, cloze } = FORMATS[format];
+  return closeObjects({
+    type: 'object',
+    required: [
+      'title',
+      'titleEnglish',
+      'text',
+      'names',
+      'grammar',
+      'choiceQuestions',
+      'clozeQuestions',
+    ],
+    properties: {
+      title: { type: 'string', description: 'Chinese title, at the level' },
+      titleEnglish: { type: 'string' },
+      text: {
+        type: 'string',
+        description:
+          format === 'chunk'
+            ? 'The text in simplified Chinese: one paragraph, with no blank lines.'
+            : 'The passage in simplified Chinese. Separate paragraphs with a blank line.',
       },
-    },
-    choiceQuestions: {
-      type: 'array',
-      description: `${CHOICE_QUESTIONS} comprehension questions about the passage.`,
-      items: {
-        type: 'object',
-        required: [
-          'prompt',
-          'promptEnglish',
-          'options',
-          'answer',
-          'explanation',
-        ],
-        properties: {
-          prompt: { type: 'string', description: 'In Chinese, at the level' },
-          promptEnglish: { type: 'string' },
-          options: {
-            type: 'array',
-            items: { type: 'string' },
-            description: 'Exactly 4 distinct options in Chinese, at the level',
-          },
-          answer: {
-            type: 'integer',
-            description: 'Index (0–3) of the one correct option',
-          },
-          explanation: {
-            type: 'string',
-            description:
-              'In English: why the answer is right, citing the passage',
+      names: {
+        type: 'array',
+        items: { type: 'string' },
+        description: `Personal names used (at most ${MAX_NAMES}), e.g. 小明. They are the only words allowed outside the list.`,
+      },
+      grammar: {
+        type: 'array',
+        description:
+          'Every target grammar point, with a span quoted exactly from the text that uses it.',
+        items: {
+          type: 'object',
+          required: ['grammarId', 'example'],
+          properties: {
+            grammarId: { type: 'string' },
+            example: { type: 'string' },
           },
         },
       },
-    },
-    clozeQuestions: {
-      type: 'array',
-      description: `${CLOZE_QUESTIONS} fill-in-the-blank questions.`,
-      items: {
-        type: 'object',
-        required: ['sentence', 'answer', 'alsoAccepted', 'hint'],
-        properties: {
-          sentence: {
-            type: 'string',
-            description: `A sentence copied exactly from the passage with one word replaced by ${CLOZE_BLANK}`,
+      choiceQuestions: {
+        type: 'array',
+        description: `${choice} comprehension ${choice === 1 ? 'question' : 'questions'} about the text.`,
+        items: {
+          type: 'object',
+          required: [
+            'prompt',
+            'promptEnglish',
+            'options',
+            'answer',
+            'explanation',
+          ],
+          properties: {
+            prompt: { type: 'string', description: 'In Chinese, at the level' },
+            promptEnglish: { type: 'string' },
+            options: {
+              type: 'array',
+              items: { type: 'string' },
+              description:
+                'Exactly 4 distinct options in Chinese, at the level',
+            },
+            answer: {
+              type: 'integer',
+              description: 'Index (0–3) of the one correct option',
+            },
+            explanation: {
+              type: 'string',
+              description:
+                'In English: why the answer is right, citing the passage',
+            },
           },
-          answer: {
-            type: 'string',
-            description: 'The removed word, from the vocabulary list',
-          },
-          alsoAccepted: {
-            type: 'array',
-            items: { type: 'string' },
-            description:
-              'Other list words that fit the blank equally well (often empty)',
-          },
-          hint: {
-            type: 'string',
-            description: 'A short English gloss of the missing word',
+        },
+      },
+      clozeQuestions: {
+        type: 'array',
+        description: `${cloze} fill-in-the-blank ${cloze === 1 ? 'question' : 'questions'}.`,
+        items: {
+          type: 'object',
+          required: ['sentence', 'answer', 'alsoAccepted', 'hint'],
+          properties: {
+            sentence: {
+              type: 'string',
+              description: `A sentence copied exactly from the text with one word replaced by ${CLOZE_BLANK}`,
+            },
+            answer: {
+              type: 'string',
+              description: 'The removed word, from the vocabulary list',
+            },
+            alsoAccepted: {
+              type: 'array',
+              items: { type: 'string' },
+              description:
+                'Other list words that fit the blank equally well (often empty)',
+            },
+            hint: {
+              type: 'string',
+              description: 'A short English gloss of the missing word',
+            },
           },
         },
       },
     },
-  },
-});
+  });
+};
 
 interface Draft {
   title: string;
@@ -169,8 +203,9 @@ interface Draft {
 export function systemPrompt(
   level: HskLevel,
   content: SeedContent,
+  format: PassageFormat = 'passage',
 ): Anthropic.Messages.TextBlockParam[] {
-  const [min, max] = LENGTHS[level];
+  const [min, max] = FORMATS[format].lengths[level];
   const vocabulary = [
     ...new Set(
       content.words.filter((w) => w.level <= level).map((w) => w.simplified),
@@ -179,15 +214,19 @@ export function systemPrompt(
   return [
     {
       type: 'text',
-      text: `You write graded reading passages for adult learners of Mandarin Chinese at HSK 3.0 level ${level === 7 ? '7–9' : level}.
+      text: `You write graded reading ${format === 'chunk' ? 'chunks' : 'passages'} for adult learners of Mandarin Chinese at HSK 3.0 level ${level === 7 ? '7–9' : level}.
 
 Rules:
-- Write in simplified Chinese, ${min}–${max} characters, as a coherent short story, diary entry, dialogue, or message about everyday life. Make it natural and a little interesting, not a word list.
+${
+  format === 'chunk'
+    ? `- Write in simplified Chinese, ${min}–${max} characters, as ONE paragraph (no blank lines): a complete little moment, such as a short message, a diary line, or a few lines of dialogue about everyday life. It must make sense on its own, with no earlier context. Make it natural and a little interesting, not a word list.`
+    : `- Write in simplified Chinese, ${min}–${max} characters, as a coherent short story, diary entry, dialogue, or message about everyday life. Make it natural and a little interesting, not a word list.`
+}
 - Use only words from the vocabulary list below (all are at or below this level). The only exceptions are up to ${MAX_NAMES} personal names, which you must declare in "names". Numbers written with listed characters are fine.
 - Prefer short sentences and common patterns. Do not use idioms or literary forms unless they are in the list.
 - Use every target grammar point at least once, clearly, and quote the exact span that shows it.
-- Questions must be answerable from the passage alone. Write question prompts and options at the same level, using the same vocabulary.
-- Cloze questions: copy a sentence from the passage exactly, replace one meaningful word (not a name, not a particle) with ${CLOZE_BLANK}, and give that word as the answer. Choose words the passage's context makes recoverable.
+- Questions must be answerable from the text alone. Write question prompts and options at the same level, using the same vocabulary.
+- Cloze questions: copy a sentence from the text exactly, replace one meaningful word (not a name, not a particle) with ${CLOZE_BLANK}, and give that word as the answer. Choose words the text's context makes recoverable.
 - Reply with one JSON object in the required format.
 
 Vocabulary list:
@@ -197,12 +236,16 @@ ${vocabulary}`,
   ];
 }
 
-export function userPrompt(level: HskLevel, targets: readonly GrammarPoint[]) {
+export function userPrompt(
+  level: HskLevel,
+  targets: readonly GrammarPoint[],
+  format: PassageFormat = 'passage',
+) {
   const lines = targets.map(
     (g) =>
       `- ${g._id}: ${[g.category, g.name, g.item].filter(Boolean).join(' / ')}${g.content ? ` — ${g.content}` : ''}`,
   );
-  return `Write one HSK ${level === 7 ? '7–9' : level} passage that exercises these grammar points from the syllabus:
+  return `Write one HSK ${level === 7 ? '7–9' : level} ${format === 'chunk' ? 'chunk' : 'passage'} that exercises ${targets.length === 1 ? 'this grammar point' : 'these grammar points'} from the syllabus:
 ${lines.join('\n')}`;
 }
 
@@ -219,11 +262,13 @@ export function draftProblems(
     targets,
     content,
     segmenter,
+    format = 'passage',
   }: {
     level: HskLevel;
     targets: readonly GrammarPoint[];
     content: SeedContent;
     segmenter: Segmenter;
+    format?: PassageFormat;
   },
 ): { problems: string[]; check: ReturnType<typeof checkLevel> | null } {
   const problems: string[] = [];
@@ -231,10 +276,14 @@ export function draftProblems(
   if (!text) return { problems: ['The text is empty.'], check: null };
   const flat = strip(text);
 
-  const [min, max] = LENGTHS[level];
+  const { lengths, choice: choiceCount, cloze: clozeCount } = FORMATS[format];
+  const [min, max] = lengths[level];
   const length = [...flat].length;
   if (length < min * 0.7 || length > max * 1.3) {
     problems.push(`The text is ${length} characters; aim for ${min}–${max}.`);
+  }
+  if (format === 'chunk' && paragraphs(text).length !== 1) {
+    problems.push('Write one paragraph, with no blank lines.');
   }
 
   const atLevel = (text: string) =>
@@ -278,9 +327,9 @@ export function draftProblems(
   }
 
   const choice = draft.choiceQuestions ?? [];
-  if (choice.length !== CHOICE_QUESTIONS) {
+  if (choice.length !== choiceCount) {
     problems.push(
-      `Write exactly ${CHOICE_QUESTIONS} multiple-choice questions.`,
+      `Write exactly ${choiceCount} multiple-choice ${choiceCount === 1 ? 'question' : 'questions'}.`,
     );
   }
   choice.forEach((q, i) => {
@@ -297,8 +346,10 @@ export function draftProblems(
   });
 
   const cloze = draft.clozeQuestions ?? [];
-  if (cloze.length !== CLOZE_QUESTIONS) {
-    problems.push(`Write exactly ${CLOZE_QUESTIONS} cloze questions.`);
+  if (cloze.length !== clozeCount) {
+    problems.push(
+      `Write exactly ${clozeCount} cloze ${clozeCount === 1 ? 'question' : 'questions'}.`,
+    );
   }
   cloze.forEach((q, i) => {
     const n = i + 1;
@@ -363,6 +414,7 @@ export async function generatePassage({
   budgetUsd,
   maxAttempts = 3,
   now = () => new Date(),
+  format = 'passage',
 }: {
   id: string;
   level: HskLevel;
@@ -374,9 +426,11 @@ export async function generatePassage({
   budgetUsd: number;
   maxAttempts?: number;
   now?: () => Date;
+  /** Chunks are the short, one-paragraph texts practice sessions use. */
+  format?: PassageFormat;
 }): Promise<GenerateResult> {
   const messages: Anthropic.Messages.MessageParam[] = [
-    { role: 'user', content: userPrompt(level, targets) },
+    { role: 'user', content: userPrompt(level, targets, format) },
   ];
   let costUsd = 0;
   let lastCost = 0;
@@ -396,8 +450,10 @@ export async function generatePassage({
     const response = await llm.create({
       model: MODEL,
       max_tokens: 8000,
-      system: systemPrompt(level, content),
-      output_config: { format: { type: 'json_schema', schema: SCHEMA } },
+      system: systemPrompt(level, content, format),
+      output_config: {
+        format: { type: 'json_schema', schema: schemaFor(format) },
+      },
       messages,
     });
     lastCost = costOf(response.usage);
@@ -417,12 +473,19 @@ export async function generatePassage({
       ];
       continue;
     }
-    const result = draftProblems(draft, { level, targets, content, segmenter });
+    const result = draftProblems(draft, {
+      level,
+      targets,
+      content,
+      segmenter,
+      format,
+    });
     problems = result.problems;
     if (problems.length === 0 && result.check) {
       const passage = toPassage(draft, {
         id,
         level,
+        format,
         check: result.check,
         tokens: tokenize(draft.text, {
           segmenter,
@@ -487,12 +550,14 @@ function toPassage(
   {
     id,
     level,
+    format,
     check,
     tokens,
     generation,
   }: {
     id: string;
     level: HskLevel;
+    format: PassageFormat;
     check: Passage['verification'];
     tokens: Passage['tokens'];
     generation: Passage['generation'];
@@ -520,6 +585,7 @@ function toPassage(
   return {
     _id: id,
     level,
+    format,
     title: draft.title,
     titleEnglish: draft.titleEnglish,
     text: draft.text.trim(),

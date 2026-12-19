@@ -8,6 +8,7 @@ import { loadSeedContent } from '../src/passages/content.js';
 import {
   costOf,
   draftProblems,
+  FORMATS,
   generatePassage,
   MODEL,
   PROMPT_VERSION,
@@ -600,5 +601,93 @@ describe('translatePassage', () => {
       translation: null,
       problem: 'Expected 2 translated paragraphs, got 1',
     });
+  });
+});
+
+describe('chunks', () => {
+  const chunkTargets = targets.filter((g) => g._id === 'g1-001');
+  const goodChunk = () => ({
+    title: '商店',
+    titleEnglish: 'The shop',
+    text: '小明是大学生。今天是星期六，他第一天去商店。他买了一本书，很高兴。',
+    names: ['小明'],
+    grammar: [{ grammarId: 'g1-001', example: '第一天' }],
+    choiceQuestions: [
+      {
+        prompt: '小明去哪儿？',
+        promptEnglish: 'Where does Xiaoming go?',
+        options: ['商店', '学校', '医院', '饭店'],
+        answer: 0,
+        explanation: 'He goes to the shop.',
+      },
+    ],
+    clozeQuestions: [
+      {
+        sentence: '他买了一本＿＿，很高兴。',
+        answer: '书',
+        alsoAccepted: [],
+        hint: 'book',
+      },
+    ],
+  });
+  const problems = (draft: ReturnType<typeof goodChunk>) =>
+    draftProblems(draft, {
+      level: 1,
+      targets: chunkTargets,
+      content,
+      segmenter,
+      format: 'chunk',
+    }).problems;
+
+  it('passes a good chunk: one paragraph, one choice and one cloze question', () => {
+    expect(problems(goodChunk())).toEqual([]);
+  });
+
+  it('asks for one paragraph and one question of each kind', () => {
+    const draft = goodChunk();
+    draft.text = draft.text.replace('。今天', '。\n\n今天');
+    draft.choiceQuestions.push(draft.choiceQuestions[0]!);
+    draft.clozeQuestions.pop();
+    expect(problems(draft)).toEqual([
+      'Write one paragraph, with no blank lines.',
+      'Write exactly 1 multiple-choice question.',
+      'Write exactly 1 cloze question.',
+    ]);
+  });
+
+  it('is generated with the chunk prompt and stored as a chunk', async () => {
+    const check = {
+      choiceAnswers: [{ questionId: 'c1', answer: 0, alsoDefensible: [] }],
+      clozeAnswers: [{ questionId: 'z1', answer: '书', alsoFits: [] }],
+      issues: [],
+    };
+    const { llm, calls } = fakeLlm([goodChunk()], [check]);
+    const { passage } = await generatePassage({
+      id: 'p1-0050',
+      level: 1,
+      targets: chunkTargets,
+      content,
+      segmenter,
+      llm,
+      budgetUsd: 5,
+      format: 'chunk',
+    });
+    expect(passage).toMatchObject({
+      _id: 'p1-0050',
+      format: 'chunk',
+      questions: [{ id: 'c1' }, { id: 'z1' }],
+    });
+    expect(JSON.stringify(calls[0]!.system)).toContain('ONE paragraph');
+    expect(String(calls[0]!.messages[0]!.content)).toContain(
+      'this grammar point',
+    );
+  });
+
+  it('is shorter than a passage at every level', () => {
+    for (const level of [1, 2, 3, 4, 5, 6, 7] as const) {
+      expect(FORMATS.chunk.lengths[level][1]).toBeLessThan(
+        FORMATS.passage.lengths[level][0],
+      );
+    }
   });
 });
