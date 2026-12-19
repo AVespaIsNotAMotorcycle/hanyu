@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   addDays,
   buildQueue,
@@ -42,6 +43,14 @@ function detail({ id, done, count, goal }: ChecklistItem): string {
   return done ? `${count} learned` : `${goal - count} to learn`;
 }
 
+const MODE_HINTS: Record<StudyMode, string> = {
+  regular:
+    'New cards first, then reviews, with reading, listening, and translation mixed in.',
+  review: 'Only the cards that are due, with exercises mixed in.',
+  new: 'Only today’s new cards, with exercises mixed in.',
+  flagged: 'Only the cards you keep missing, with no exercises.',
+};
+
 /** The library pages, for picking an exercise yourself. */
 const LIBRARY: readonly {
   name: 'read' | 'listen' | 'translate';
@@ -75,6 +84,7 @@ export function Practice({
   onOpen: (page: 'read' | 'listen' | 'translate') => void;
 }) {
   const { data, error } = useStudyData(user.settings);
+  const [mode, setMode] = useState<StudyMode>('regular');
   if (error) return <p className="error">{error}</p>;
   if (!data || !activity) return <p className="status">Loading today…</p>;
 
@@ -97,9 +107,10 @@ export function Practice({
   ).length;
 
   const open: Record<ChecklistId, (() => void) | null> = {
-    review: queue.dueCount > 0 ? () => onStudy('review') : null,
-    // Handwriting cards for today's words are new cards too.
-    new: queue.newCount > 0 ? () => onStudy('new') : null,
+    // Review and new words are part of "Start practice"; the mode menu
+    // picks one of them alone.
+    review: null,
+    new: null,
     reading: () => onStudy('regular', 'reading'),
     listening: () => onStudy('regular', 'listening'),
     translate: () => onStudy('regular', 'translate'),
@@ -127,17 +138,33 @@ export function Practice({
             : `${done} of ${items.length} done`}
         </p>
         <progress value={done} max={items.length} aria-label="Today’s goals" />
-        <button
-          type="button"
-          className="primary start-practice"
-          onClick={() => onStudy('regular')}
-        >
-          Start practice
-        </button>
-        <p className="hint">
-          New words first, then reviews, with reading, listening, and
-          translation mixed in. Or work through one part below.
-        </p>
+        <div className="start-practice">
+          <select
+            aria-label="What to practice"
+            value={mode}
+            onChange={(event) => setMode(event.target.value as StudyMode)}
+          >
+            <option value="regular">Everything</option>
+            <option value="review" disabled={queue.dueCount === 0}>
+              Reviews · {queue.dueCount}
+            </option>
+            {/* Handwriting cards for today's words are new cards too. */}
+            <option value="new" disabled={queue.newCount === 0}>
+              New cards · {queue.newCount}
+            </option>
+            <option value="flagged" disabled={flagged === 0}>
+              Flagged cards · {flagged}
+            </option>
+          </select>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => onStudy(mode)}
+          >
+            Start practice
+          </button>
+        </div>
+        <p className="hint">{MODE_HINTS[mode]}</p>
       </header>
       <div className="streak-card">
         <p>
@@ -209,15 +236,6 @@ export function Practice({
           </li>
         ))}
       </ul>
-      {flagged > 0 && (
-        <button
-          type="button"
-          className="flagged-study"
-          onClick={() => onStudy('flagged')}
-        >
-          Study flagged cards · {flagged}
-        </button>
-      )}
       <h3>Library</h3>
       <ul className="checklist library">
         {LIBRARY.map(({ name, label, detail }) => (
