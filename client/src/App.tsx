@@ -12,8 +12,8 @@ import { LocalStore } from './local/store';
 import { Progress } from './Progress';
 import { Reading } from './Reading';
 import { navigate, navigateUp, useRoute, type Route } from './route';
+import { SessionRunner } from './SessionRunner';
 import { Settings } from './Settings';
-import { StudySession } from './StudySession';
 import { SyncIndicator } from './SyncIndicator';
 import { useTheme } from './theme';
 import { Today } from './Today';
@@ -217,9 +217,11 @@ function Home({
       )}
       <main>
         {studying ? (
-          <StudySession
+          <SessionRunner
             user={user}
             mode={studying}
+            activity={activity}
+            onUserChange={onUserChange}
             onExit={() => navigateUp({ name: 'today' })}
           />
         ) : route.name === 'read' ? (

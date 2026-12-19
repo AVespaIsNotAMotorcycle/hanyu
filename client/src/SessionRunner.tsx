@@ -3,6 +3,8 @@ import {
   audioKeys,
   applyReview,
   buildQueue,
+  buildSession,
+  dailyChecklist,
   displayPinyin,
   gradePinyin,
   LEARN_AHEAD_MS,
@@ -19,12 +21,17 @@ import {
   type PinyinGrade,
   type QueueItem,
   type Rating,
+  type SessionInput,
+  type SessionItem,
   type StudyMode,
 } from '@hanyu/shared';
 import { timeZone } from './api';
 import { deviceId } from './device';
+import { ExerciseItem } from './ExerciseItem';
 import { formatInterval } from './format';
 import { HandwritingQuiz } from './HandwritingQuiz';
+import type { Activity } from './local/activity';
+import { loadExercises } from './local/exercises';
 import { useLocalData, useStudyData } from './local/LocalData';
 import { PinyinInput } from './PinyinInput';
 import { SpeakButton } from './Speak';
@@ -45,51 +52,87 @@ const VERDICTS: Record<PinyinGrade['verdict'], string> = {
 };
 
 /**
- * Works through the review queue, built on this device from its logs.
- * (Re)learning cards come back within the session once their step is due,
- * or early if nothing else is left. Reviews are written to IndexedDB first,
- * so they survive going offline or closing the tab, then synced.
+ * Works through a session: SRS cards with reading, listening, and translate
+ * exercises worked in among them (`buildSession`), built on this device from
+ * its logs and the exercise lists. (Re)learning cards come back within the
+ * session once their step is due, or early if nothing else is left. Reviews
+ * are written to IndexedDB first, so they survive going offline or closing
+ * the tab, then synced.
  */
-export function StudySession({
+export function SessionRunner({
   user,
   mode,
+  activity,
+  focus,
+  lead,
+  onUserChange,
   onExit,
 }: {
   user: AuthUser;
   mode: StudyMode;
+  /** The learner's history, for which exercise types today still lacks. */
+  activity: Activity | null;
+  focus?: SessionInput['focus'];
+  lead?: SessionInput['lead'];
+  onUserChange: (user: AuthUser) => void;
   onExit: () => void;
 }) {
   const { store, recorded } = useLocalData();
   const { data, error: loadError } = useStudyData(user.settings);
-  const [queue, setQueue] = useState<QueueItem[] | null>(null);
+  const [queue, setQueue] = useState<SessionItem[] | null>(null);
   // Cards in a learning step, waiting to come back this session.
   const [waiting, setWaiting] = useState<QueueItem[]>([]);
-  const [current, setCurrent] = useState<QueueItem | null>(null);
+  const [current, setCurrent] = useState<SessionItem | null>(null);
   const [answer, setAnswer] = useState('');
   const [answered, setAnswered] = useState<Answered | null>(null);
+  const [exerciseDone, setExerciseDone] = useState(false);
   const [done, setDone] = useState(0);
   // Bumped each time a card is shown, so inputs reset between cards (and
   // not when an answer is recorded).
   const [turn, setTurn] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const shownAt = useRef(Date.now());
+  const started = useRef(false);
 
-  // Build the queue once, from the first snapshot; the session then runs on
-  // its own state, so syncs mid-session don't reshuffle it.
+  // Build the session once, from the first snapshot; it then runs on its own
+  // state, so syncs mid-session don't reshuffle it.
   useEffect(() => {
-    if (!data || queue) return;
-    const now = new Date();
-    const { cards } = buildQueue({
-      ...data,
-      settings: user.settings,
-      now,
-      dayStart: studyDayStart(now, timeZone),
-      mode,
+    // The history loads from this device first, so waiting for it is short.
+    if (!data || !activity || started.current) return;
+    started.current = true;
+    (async () => {
+      const now = new Date();
+      const input = {
+        ...data,
+        settings: user.settings,
+        now,
+        dayStart: studyDayStart(now, timeZone),
+      };
+      const queue = buildQueue({ ...input, mode });
+      // Flagged cards are a drill, so no exercises.
+      const cardsOnly = focus === 'cards' || mode === 'flagged';
+      const exercises = cardsOnly
+        ? []
+        : await loadExercises(user.settings.levels, data.summaries);
+      const items = buildSession({
+        cards: queue.cards,
+        exercises,
+        // What today still lacks, whatever the mode.
+        checklist: dailyChecklist(
+          activity.days.find((d) => d.day === activity.today),
+          mode === 'regular' ? queue : buildQueue(input),
+        ),
+        focus: cardsOnly ? 'cards' : focus,
+        lead,
+      });
+      setCurrent(items[0] ?? null);
+      setQueue(items.slice(1));
+      shownAt.current = Date.now();
+    })().catch((err: unknown) => {
+      started.current = false;
+      setError(String(err));
     });
-    setCurrent(cards[0] ?? null);
-    setQueue(cards.slice(1));
-    shownAt.current = Date.now();
-  }, [data, queue, user.settings, mode]);
+  }, [data, user.settings, mode, activity, focus, lead]);
 
   /** Learning cards that are due first, then the queue, then learning cards early. */
   function advance(nextWaiting: QueueItem[]) {
@@ -98,9 +141,10 @@ export function StudySession({
       (a, b) => a.schedule!.due.getTime() - b.schedule!.due.getTime(),
     );
     const ready = byDue[0] && byDue[0].schedule!.due.getTime() <= now;
-    let next: QueueItem | undefined;
+    let next: SessionItem | undefined;
     if (ready || queue!.length === 0) {
-      next = byDue.shift();
+      const card = byDue.shift();
+      next = card && { kind: 'card', key: card.key, card };
     } else {
       next = queue![0];
       setQueue(queue!.slice(1));
@@ -109,15 +153,18 @@ export function StudySession({
     setCurrent(next ?? null);
     setAnswer('');
     setAnswered(null);
+    setExerciseDone(false);
     setTurn((n) => n + 1);
     shownAt.current = Date.now();
   }
 
+  const card = current?.kind === 'card' ? current.card : null;
+
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!current) return;
+    if (!card) return;
     if (answered) {
-      const next: QueueItem = { ...current, schedule: answered.next };
+      const next: QueueItem = { ...card, schedule: answered.next };
       const learning =
         next.schedule!.phase === 'learning' ||
         next.schedule!.phase === 'relearning';
@@ -126,8 +173,8 @@ export function StudySession({
       advance(learning && soon ? [...waiting, next] : waiting);
       return;
     }
-    if (current.kind !== 'pinyin' || !answer.trim()) return;
-    const { word } = current;
+    if (card.kind !== 'pinyin' || !answer.trim()) return;
+    const { word } = card;
     const grade = gradePinyin(
       answer,
       [word.citationPinyin, ...word.alternatePinyin],
@@ -150,16 +197,16 @@ export function StudySession({
     answerText: string,
     detail: Pick<Answered, 'grade' | 'handwriting'>,
   ) {
-    if (!current) return;
+    if (!card) return;
     const now = new Date();
-    const next = applyReview(current.schedule ?? newCardSchedule(now), {
+    const next = applyReview(card.schedule ?? newCardSchedule(now), {
       rating,
       reviewedAt: now,
     });
     try {
       await store.addLog({
         _id: crypto.randomUUID(),
-        cardKey: current.key,
+        cardKey: card.key,
         rating,
         reviewedAt: now.toISOString(),
         answer: answerText.slice(0, MAX_ANSWER_LENGTH),
@@ -176,7 +223,13 @@ export function StudySession({
   }
 
   if (loadError) return <p className="error">{loadError}</p>;
-  if (!queue) return <p className="status">Loading reviews…</p>;
+  if (!queue) {
+    return error ? (
+      <p className="error">{error}</p>
+    ) : (
+      <p className="status">Loading session…</p>
+    );
+  }
 
   const remaining = queue.length + waiting.length + (current ? 1 : 0);
   return (
@@ -188,7 +241,7 @@ export function StudySession({
         <span>
           {mode === 'flagged' && 'Flagged · '}
           {mode === 'new' && 'New · '}
-          {done} reviewed · {remaining} left
+          {done} done · {remaining} left
         </span>
       </p>
       <progress
@@ -202,11 +255,34 @@ export function StudySession({
           {error}
         </p>
       )}
-      {current ? (
+      {current?.kind === 'exercise' ? (
+        <div className="session-exercise">
+          <ExerciseItem
+            key={current.key}
+            exercise={current.exercise}
+            user={user}
+            summaries={data!.summaries}
+            onUserChange={onUserChange}
+            onComplete={() => {
+              setExerciseDone(true);
+              setDone((n) => n + 1);
+            }}
+          />
+          <p className="exercise-actions">
+            <button
+              type="button"
+              className={exerciseDone ? 'primary' : 'link'}
+              onClick={() => advance(waiting)}
+            >
+              {exerciseDone ? 'Continue' : 'Skip'}
+            </button>
+          </p>
+        </div>
+      ) : card ? (
         <form className="card" onSubmit={(event) => void submit(event)}>
           <span className="badges">
-            {current.schedule === null && <span className="badge">New</span>}
-            {current.leech && (
+            {card.schedule === null && <span className="badge">New</span>}
+            {card.leech && (
               <span
                 className="badge flagged"
                 title="You’ve missed this one often"
@@ -215,33 +291,33 @@ export function StudySession({
               </span>
             )}
           </span>
-          {current.kind === 'handwriting' ? (
+          {card.kind === 'handwriting' ? (
             <>
-              <HandwritingPrompt item={current} revealed={answered !== null} />
+              <HandwritingPrompt item={card} revealed={answered !== null} />
               <HandwritingQuiz
-                key={`${current.key}-${turn}`}
-                character={current.character!}
+                key={`${card.key}-${turn}`}
+                character={card.character!}
                 onDone={(result) => void drawn(result)}
               />
             </>
           ) : (
             <>
               <p className="card-word" lang="zh-Hans">
-                {current.word.simplified}
+                {card.word.simplified}
                 {/* After answering, so it doesn't give the reading away. The
                     device voice may misread homographs; recordings don't. */}
                 {answered && (
                   <SpeakButton
-                    text={current.word.simplified}
-                    clip={audioKeys.word(current.word._id)}
-                    device={current.word.homograph === null}
-                    label={`Listen to ${current.word.simplified}`}
+                    text={card.word.simplified}
+                    clip={audioKeys.word(card.word._id)}
+                    device={card.word.homograph === null}
+                    label={`Listen to ${card.word.simplified}`}
                   />
                 )}
               </p>
-              <p className="hint">{current.word.definitions[0]}</p>
+              <p className="hint">{card.word.definitions[0]}</p>
               <PinyinInput
-                key={`${current.key}-${turn}`}
+                key={`${card.key}-${turn}`}
                 value={answer}
                 onChange={setAnswer}
                 readOnly={answered !== null}
@@ -252,7 +328,7 @@ export function StudySession({
             </>
           )}
           {answered && <Feedback answered={answered} />}
-          {(answered || current.kind === 'pinyin') && (
+          {(answered || card.kind === 'pinyin') && (
             <button type="submit" autoFocus={answered !== null}>
               {answered ? 'Continue' : 'Check'}
             </button>
@@ -263,7 +339,7 @@ export function StudySession({
           <p>
             {done === 0 && mode === 'flagged'
               ? 'No flagged cards right now.'
-              : `Done for now. ${done} reviewed.`}
+              : `Done for now. ${done} done.`}
           </p>
           <button type="button" className="primary" onClick={onExit}>
             Back to today
