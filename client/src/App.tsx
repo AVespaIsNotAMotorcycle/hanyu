@@ -9,6 +9,7 @@ import { useActivity } from './local/activity';
 import { LocalDataProvider, useLocalData } from './local/LocalData';
 import { disableReminders } from './local/push';
 import { LocalStore } from './local/store';
+import { Practice } from './Practice';
 import { Progress } from './Progress';
 import { Reading } from './Reading';
 import { navigate, navigateUp, useRoute, type Route } from './route';
@@ -16,7 +17,6 @@ import { SessionRunner } from './SessionRunner';
 import { Settings } from './Settings';
 import { SyncIndicator } from './SyncIndicator';
 import { useTheme } from './theme';
-import { Today } from './Today';
 import { Translate } from './Translate';
 
 // The last signed-in user, so the app can start without the server (offline).
@@ -40,19 +40,31 @@ function cacheUser(user: AuthUser | null) {
   }
 }
 
+type Section = 'practice' | 'grammar' | 'progress' | 'settings';
+
 // Each section's icon is the character for it.
 const TABS: readonly {
-  id: Exclude<Route['name'], 'study' | 'settings'>;
+  id: Exclude<Section, 'settings'>;
   label: string;
   glyph: string;
 }[] = [
-  { id: 'today', label: 'Today', glyph: '今' },
-  { id: 'read', label: 'Read', glyph: '读' },
-  { id: 'listen', label: 'Listen', glyph: '听' },
-  { id: 'translate', label: 'Translate', glyph: '译' },
+  { id: 'practice', label: 'Practice', glyph: '练' },
   { id: 'grammar', label: 'Grammar', glyph: '语' },
   { id: 'progress', label: 'Progress', glyph: '进' },
 ];
+
+/** The tab a view belongs to: sessions and the exercise library are practice. */
+function sectionOf(route: Route): Section {
+  switch (route.name) {
+    case 'read':
+    case 'listen':
+    case 'translate':
+    case 'study':
+      return 'practice';
+    default:
+      return route.name;
+  }
+}
 
 export function App() {
   // undefined: still checking for an existing session.
@@ -116,11 +128,12 @@ function Home({
 }) {
   const { sync, status } = useLocalData();
   const route = useRoute();
-  const tab = route.name;
-  const studying = route.name === 'study' ? route.mode : null;
+  const tab = sectionOf(route);
+  const study = route.name === 'study' ? route : null;
+  const studying = study?.mode ?? null;
 
   // Refetched on changing view, to pick up what was just done there.
-  const activity = useActivity(`${tab}:${studying}`);
+  const activity = useActivity(`${route.name}:${studying}`);
 
   // The server session ended (expired, or signed out elsewhere). Ask for a
   // sign-in, keeping this device's reviews: the same account picks them up.
@@ -148,7 +161,7 @@ function Home({
       // Offline: the server session expires on its own.
     }
     sync.stop();
-    navigate({ name: 'today' }, { replace: true });
+    navigate({ name: 'practice' }, { replace: true });
     onSignedOut();
     // After the provider unmounts and closes the database.
     setTimeout(() => void LocalStore.destroy(user.id).catch(() => {}), 0);
@@ -216,13 +229,15 @@ function Home({
         </header>
       )}
       <main>
-        {studying ? (
+        {study ? (
           <SessionRunner
+            key={`${study.mode}:${study.lead ?? ''}`}
             user={user}
-            mode={studying}
+            mode={study.mode}
+            lead={study.lead}
             activity={activity}
             onUserChange={onUserChange}
-            onExit={() => navigateUp({ name: 'today' })}
+            onExit={() => navigateUp({ name: 'practice' })}
           />
         ) : route.name === 'read' ? (
           <Reading
@@ -253,10 +268,10 @@ function Home({
             onSignOut={() => void signOut()}
           />
         ) : (
-          <Today
+          <Practice
             user={user}
             activity={activity}
-            onStudy={(mode) => navigate({ name: 'study', mode })}
+            onStudy={(mode, lead) => navigate({ name: 'study', mode, lead })}
             onOpen={(name) => navigate({ name })}
           />
         )}

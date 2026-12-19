@@ -3,7 +3,7 @@ import { parseRoute, routePath, type Route } from './route';
 
 describe('routes', () => {
   const routes: [string, Route][] = [
-    ['/', { name: 'today' }],
+    ['/', { name: 'practice' }],
     ['/read', { name: 'read' }],
     ['/read/p1-0001', { name: 'read', passage: 'p1-0001' }],
     ['/listen', { name: 'listen' }],
@@ -14,6 +14,11 @@ describe('routes', () => {
     ['/grammar/p1-0001', { name: 'grammar', passage: 'p1-0001' }],
     ['/progress', { name: 'progress' }],
     ['/settings', { name: 'settings' }],
+    ['/study/regular', { name: 'study', mode: 'regular' }],
+    [
+      '/study/regular/reading',
+      { name: 'study', mode: 'regular', lead: 'reading' },
+    ],
     ['/study/review', { name: 'study', mode: 'review' }],
     ['/study/new', { name: 'study', mode: 'new' }],
     ['/study/flagged', { name: 'study', mode: 'flagged' }],
@@ -40,8 +45,10 @@ describe('routes', () => {
     '/progress/1',
     '/study',
     '/study/everything',
+    '/study/review/cooking',
+    '/read/p1-0001/extra',
     '/read/%E0%A4%A',
-  ])('shows Today for %s', (path) => {
-    expect(parseRoute(path)).toEqual({ name: 'today' });
+  ])('shows Practice for %s', (path) => {
+    expect(parseRoute(path)).toEqual({ name: 'practice' });
   });
 });

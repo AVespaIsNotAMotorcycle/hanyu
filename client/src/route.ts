@@ -3,17 +3,22 @@
 // phones scroll `main` rather than the document.
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import type { StudyMode } from '@hanyu/shared';
+import {
+  EXERCISE_TYPES,
+  type ExerciseType,
+  type StudyMode,
+} from '@hanyu/shared';
 
 export type Route =
-  | { name: 'today' }
+  | { name: 'practice' }
   | { name: 'read'; passage?: string }
   | { name: 'listen'; exercise?: string }
   | { name: 'translate'; exercise?: string }
   | { name: 'grammar'; passage?: string }
   | { name: 'progress' }
   | { name: 'settings' }
-  | { name: 'study'; mode: StudyMode };
+  /** A session; `lead` is an exercise type to open with. */
+  | { name: 'study'; mode: StudyMode; lead?: ExerciseType };
 
 const STUDY_MODES: readonly StudyMode[] = [
   'regular',
@@ -30,12 +35,14 @@ function decoded(segment: string): string | null {
   }
 }
 
-/** The view for a path; anything unknown is Today. */
+/** The view for a path; anything unknown is Practice. */
 export function parseRoute(pathname: string): Route {
-  const [section, rest, ...extra] = pathname.split('/').filter(Boolean);
-  if (extra.length) return { name: 'today' };
+  const [section, rest, third, ...extra] = pathname.split('/').filter(Boolean);
+  if (extra.length || (third !== undefined && section !== 'study')) {
+    return { name: 'practice' };
+  }
   const id = rest === undefined ? undefined : decoded(rest);
-  if (id === null) return { name: 'today' };
+  if (id === null) return { name: 'practice' };
   switch (section) {
     case 'read':
       return id === undefined
@@ -52,13 +59,16 @@ export function parseRoute(pathname: string): Route {
         : { name: 'grammar', passage: id };
     case 'progress':
     case 'settings':
-      return id === undefined ? { name: section } : { name: 'today' };
+      return id === undefined ? { name: section } : { name: 'practice' };
     case 'study': {
       const mode = STUDY_MODES.find((m) => m === id);
-      return mode ? { name: 'study', mode } : { name: 'today' };
+      if (!mode) return { name: 'practice' };
+      if (third === undefined) return { name: 'study', mode };
+      const lead = EXERCISE_TYPES.find((type) => type === third);
+      return lead ? { name: 'study', mode, lead } : { name: 'practice' };
     }
     default:
-      return { name: 'today' };
+      return { name: 'practice' };
   }
 }
 
@@ -66,7 +76,7 @@ export function routePath(route: Route): string {
   const under = (section: string, id?: string) =>
     id === undefined ? `/${section}` : `/${section}/${encodeURIComponent(id)}`;
   switch (route.name) {
-    case 'today':
+    case 'practice':
       return '/';
     case 'read':
     case 'grammar':
@@ -75,7 +85,9 @@ export function routePath(route: Route): string {
     case 'translate':
       return under(route.name, route.exercise);
     case 'study':
-      return under(route.name, route.mode);
+      return route.lead
+        ? `${under(route.name, route.mode)}/${route.lead}`
+        : under(route.name, route.mode);
     default:
       return `/${route.name}`;
   }
@@ -201,7 +213,7 @@ export function navigateUp(parent: Route) {
 export function useRoute(): Route {
   const pathname = useSyncExternalStore(subscribe, () => location.pathname);
   const route = useMemo(() => parseRoute(pathname), [pathname]);
-  // An unknown address shows Today, so say so.
+  // An unknown address shows Practice, so say so.
   useEffect(() => {
     if (routePath(route) !== pathname) navigate(route, { replace: true });
   }, [route, pathname]);

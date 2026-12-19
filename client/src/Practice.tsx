@@ -7,6 +7,7 @@ import {
   type AuthUser,
   type ChecklistId,
   type ChecklistItem,
+  type ExerciseType,
   type StudyMode,
 } from '@hanyu/shared';
 import { timeZone } from './api';
@@ -41,8 +42,27 @@ function detail({ id, done, count, goal }: ChecklistItem): string {
   return done ? `${count} learned` : `${goal - count} to learn`;
 }
 
-/** What to do today: a checklist, each item leading to the work itself. */
-export function Today({
+/** The library pages, for picking an exercise yourself. */
+const LIBRARY: readonly {
+  name: 'read' | 'listen' | 'translate';
+  label: string;
+  detail: string;
+}[] = [
+  { name: 'read', label: 'Reading passages', detail: 'Pick a passage' },
+  { name: 'listen', label: 'Listening exercises', detail: 'Pick an exercise' },
+  {
+    name: 'translate',
+    label: 'Translation exercises',
+    detail: 'English into Chinese',
+  },
+];
+
+/**
+ * Where practice starts: one session that mixes cards and exercises (new
+ * cards first), today's checklist with each item leading to its work, and
+ * the library for choosing an exercise by hand.
+ */
+export function Practice({
   user,
   activity,
   onStudy,
@@ -50,8 +70,9 @@ export function Today({
 }: {
   user: AuthUser;
   activity: Activity | null;
-  onStudy: (mode: StudyMode) => void;
-  onOpen: (tab: 'read' | 'listen' | 'translate') => void;
+  /** Starts a session; `lead` is an exercise type to open with. */
+  onStudy: (mode: StudyMode, lead?: ExerciseType) => void;
+  onOpen: (page: 'read' | 'listen' | 'translate') => void;
 }) {
   const { data, error } = useStudyData(user.settings);
   if (error) return <p className="error">{error}</p>;
@@ -79,9 +100,9 @@ export function Today({
     review: queue.dueCount > 0 ? () => onStudy('review') : null,
     // Handwriting cards for today's words are new cards too.
     new: queue.newCount > 0 ? () => onStudy('new') : null,
-    reading: () => onOpen('read'),
-    listening: () => onOpen('listen'),
-    translate: () => onOpen('translate'),
+    reading: () => onStudy('regular', 'reading'),
+    listening: () => onStudy('regular', 'listening'),
+    translate: () => onStudy('regular', 'translate'),
   };
   const done = items.filter((item) => item.done).length;
   const active = new Set(activity.days.map((d) => d.day));
@@ -106,6 +127,17 @@ export function Today({
             : `${done} of ${items.length} done`}
         </p>
         <progress value={done} max={items.length} aria-label="Today’s goals" />
+        <button
+          type="button"
+          className="primary start-practice"
+          onClick={() => onStudy('regular')}
+        >
+          Start practice
+        </button>
+        <p className="hint">
+          New words first, then reviews, with reading, listening, and
+          translation mixed in. Or work through one part below.
+        </p>
       </header>
       <div className="streak-card">
         <p>
@@ -186,6 +218,22 @@ export function Today({
           Study flagged cards · {flagged}
         </button>
       )}
+      <h3>Library</h3>
+      <ul className="checklist library">
+        {LIBRARY.map(({ name, label, detail }) => (
+          <li key={name}>
+            <button type="button" onClick={() => onOpen(name)}>
+              <span className="label">
+                {label}
+                <span className="detail">{detail}</span>
+              </span>
+              <span className="chevron" aria-hidden="true">
+                ›
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

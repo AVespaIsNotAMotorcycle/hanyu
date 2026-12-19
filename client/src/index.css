@@ -627,6 +627,15 @@ progress::-moz-progress-bar {
   color: var(--muted);
 }
 
+.start-practice {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.today h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
 .flagged-study {
   width: 100%;
   margin-top: 0.75rem;
