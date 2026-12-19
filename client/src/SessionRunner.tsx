@@ -36,6 +36,9 @@ import { useLocalData, useStudyData } from './local/LocalData';
 import { PinyinInput } from './PinyinInput';
 import { SpeakButton } from './Speak';
 
+/** How long a session waits for the learner's history before starting without it. */
+const ACTIVITY_WAIT_MS = 3000;
+
 interface Answered {
   rating: Rating;
   next: CardSchedule;
@@ -93,12 +96,19 @@ export function SessionRunner({
   const [error, setError] = useState<string | null>(null);
   const shownAt = useRef(Date.now());
   const started = useRef(false);
+  // Don't wait for the history forever: without it, the session just doesn't
+  // know which exercise types today still lacks.
+  const [gaveUpOnActivity, setGaveUpOnActivity] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setGaveUpOnActivity(true), ACTIVITY_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Build the session once, from the first snapshot; it then runs on its own
   // state, so syncs mid-session don't reshuffle it.
   useEffect(() => {
     // The history loads from this device first, so waiting for it is short.
-    if (!data || !activity || started.current) return;
+    if (!data || (!activity && !gaveUpOnActivity) || started.current) return;
     started.current = true;
     (async () => {
       const now = new Date();
@@ -118,10 +128,12 @@ export function SessionRunner({
         cards: queue.cards,
         exercises,
         // What today still lacks, whatever the mode.
-        checklist: dailyChecklist(
-          activity.days.find((d) => d.day === activity.today),
-          mode === 'regular' ? queue : buildQueue(input),
-        ),
+        checklist: activity
+          ? dailyChecklist(
+              activity.days.find((d) => d.day === activity.today),
+              mode === 'regular' ? queue : buildQueue(input),
+            )
+          : undefined,
         focus: cardsOnly ? 'cards' : focus,
         lead,
       });
@@ -132,7 +144,7 @@ export function SessionRunner({
       started.current = false;
       setError(String(err));
     });
-  }, [data, user.settings, mode, activity, focus, lead]);
+  }, [data, user.settings, mode, activity, gaveUpOnActivity, focus, lead]);
 
   /** Learning cards that are due first, then the queue, then learning cards early. */
   function advance(nextWaiting: QueueItem[]) {
@@ -236,7 +248,7 @@ export function SessionRunner({
     <section className="session">
       <p className="session-bar">
         <button type="button" className="link" onClick={onExit}>
-          ← Today
+          ← Practice
         </button>
         <span>
           {mode === 'flagged' && 'Flagged · '}
