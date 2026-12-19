@@ -13,6 +13,7 @@ import {
   MODEL,
   PROMPT_VERSION,
   systemPrompt,
+  userPrompt,
   type Llm,
 } from '../src/passages/generate.js';
 import {
@@ -689,5 +690,14 @@ describe('chunks', () => {
         FORMATS.passage.lengths[level][0],
       );
     }
+  });
+});
+
+describe('userPrompt', () => {
+  it('lists the situations to avoid', () => {
+    const text = userPrompt(1, targets, 'chunk', ['At the Supermarket']);
+    expect(text).toContain('write about something different');
+    expect(text).toContain('- At the Supermarket');
+    expect(userPrompt(1, targets, 'chunk')).not.toContain('different');
   });
 });

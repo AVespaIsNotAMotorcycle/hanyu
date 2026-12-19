@@ -44,6 +44,9 @@ import {
 import { formatForReview } from './review.js';
 import { translatePassage } from './translate.js';
 
+/** How many recent titles go into the prompt. */
+const RECENT_TITLES = 40;
+
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
@@ -140,10 +143,14 @@ if (command === 'coverage') {
           .slice(0, FORMATS[format].targets)
           .map((c) => c.point);
 
+  // What the level's latest texts are about, so each new one differs.
+  const recentTitles = () =>
+    passages.slice(-RECENT_TITLES).map((p) => p.titleEnglish);
+
   if (values['dry-run']) {
     console.log(systemPrompt(level, content, format)[0]!.text);
     console.log('\n---\n');
-    console.log(userPrompt(level, pickTargets(), format));
+    console.log(userPrompt(level, pickTargets(), format, recentTitles()));
     process.exit(0);
   }
   const llm = anthropic();
@@ -165,6 +172,7 @@ if (command === 'coverage') {
       llm,
       budgetUsd: cap - spent,
       format,
+      avoid: recentTitles(),
     });
     spent += result.costUsd;
     if (result.passage) {

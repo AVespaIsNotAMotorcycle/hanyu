@@ -240,13 +240,19 @@ export function userPrompt(
   level: HskLevel,
   targets: readonly GrammarPoint[],
   format: PassageFormat = 'passage',
+  /** Titles of recent texts, so the new one is about something else. */
+  avoid: readonly string[] = [],
 ) {
   const lines = targets.map(
     (g) =>
       `- ${g._id}: ${[g.category, g.name, g.item].filter(Boolean).join(' / ')}${g.content ? ` — ${g.content}` : ''}`,
   );
   return `Write one HSK ${level === 7 ? '7–9' : level} ${format === 'chunk' ? 'chunk' : 'passage'} that exercises ${targets.length === 1 ? 'this grammar point' : 'these grammar points'} from the syllabus:
-${lines.join('\n')}`;
+${lines.join('\n')}${
+    avoid.length
+      ? `\n\nThese situations are already covered, so write about something different:\n${avoid.map((title) => `- ${title}`).join('\n')}`
+      : ''
+  }`;
 }
 
 const strip = (text: string) => text.replace(/\s+/g, '');
@@ -415,6 +421,7 @@ export async function generatePassage({
   maxAttempts = 3,
   now = () => new Date(),
   format = 'passage',
+  avoid = [],
 }: {
   id: string;
   level: HskLevel;
@@ -428,9 +435,11 @@ export async function generatePassage({
   now?: () => Date;
   /** Chunks are the short, one-paragraph texts practice sessions use. */
   format?: PassageFormat;
+  /** Titles of recent texts, so this one is about something else. */
+  avoid?: readonly string[];
 }): Promise<GenerateResult> {
   const messages: Anthropic.Messages.MessageParam[] = [
-    { role: 'user', content: userPrompt(level, targets, format) },
+    { role: 'user', content: userPrompt(level, targets, format, avoid) },
   ];
   let costUsd = 0;
   let lastCost = 0;
