@@ -104,9 +104,9 @@ export interface SessionInput {
 /**
  * Plans a session. Cards keep their order, with an exercise after every
  * `exerciseEvery` of them. Types not yet done today come first, then the rest
- * take turns. Within a type, unfinished exercises go first (the best known
- * vocabulary first, then lower levels); a finished one is only repeated to
- * fill a type that's still missing from today. With no cards due, the session
+ * take turns. Within a type, the exercises with the best known vocabulary
+ * come first, then lower levels. Finished exercises never appear (they stay
+ * in the library); a type with none left is simply skipped. With no cards due, the session
  * is today's missing exercises.
  */
 export function buildSession({
@@ -134,18 +134,16 @@ export function buildSession({
   // Each type's candidates, best first.
   const queues = new Map<ExerciseType, ExerciseCandidate[]>();
   for (const type of usable) {
-    const ofType = exercises
-      .filter((e) => e.type === type)
-      .sort(
-        (a, b) =>
-          Number(a.completed) - Number(b.completed) ||
-          (b.known ?? -1) - (a.known ?? -1) ||
-          a.level - b.level ||
-          a.id.localeCompare(b.id),
-      );
     queues.set(
       type,
-      missing.has(type) ? ofType : ofType.filter((e) => !e.completed),
+      exercises
+        .filter((e) => e.type === type && !e.completed)
+        .sort(
+          (a, b) =>
+            (b.known ?? -1) - (a.known ?? -1) ||
+            a.level - b.level ||
+            a.id.localeCompare(b.id),
+        ),
     );
   }
 

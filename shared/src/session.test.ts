@@ -109,7 +109,7 @@ describe('buildSession', () => {
     expect(shape(session)).toContain('r');
   });
 
-  it('prefers unfinished exercises and the best known vocabulary', () => {
+  it('prefers the best known vocabulary', () => {
     const session = buildSession({
       cards: cards(5),
       exercises: [
@@ -122,18 +122,22 @@ describe('buildSession', () => {
     expect(session.at(-1)).toMatchObject({ exercise: { id: 'r1-2' } });
   });
 
-  it('repeats a finished exercise only for a type missing today', () => {
-    const finished = [exercise('reading', 1, { completed: true })];
+  it('never includes a finished exercise', () => {
+    const finished = [
+      exercise('reading', 1, { completed: true }),
+      exercise('listening', 1, { completed: true }),
+    ];
     expect(
       buildSession({ cards: [], exercises: finished, checklist: todo() }),
-    ).toHaveLength(1);
+    ).toEqual([]);
+    const session = buildSession({
+      cards: cards(5),
+      exercises: [...finished, exercise('reading', 2)],
+      checklist: todo(),
+    });
     expect(
-      buildSession({
-        cards: cards(5),
-        exercises: finished,
-        checklist: todo('reading', 'listening', 'translate'),
-      }),
-    ).toHaveLength(5);
+      session.flatMap((i) => (i.kind === 'exercise' ? [i.exercise.id] : [])),
+    ).toEqual(['r1-2']);
   });
 
   it('caps the exercises in a long session', () => {
