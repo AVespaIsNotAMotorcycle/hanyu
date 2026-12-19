@@ -274,7 +274,8 @@ export function parseSchedule(json: SerializedSchedule): CardSchedule {
 // --- Building the queue and decks -------------------------------------------
 
 /**
- * `regular`: due cards, then today's new cards. `review`: due cards only.
+ * `regular`: today's new cards, then due cards, so new words never wait
+ * behind a review backlog. `review`: due cards only.
  * `new`: today's new cards only, so learning needn't wait for the reviews.
  * `flagged`: leeches only.
  */
@@ -486,7 +487,7 @@ export function buildQueue({
   const fresh = [...newWords, ...newCharacters];
   return {
     cards:
-      mode === 'review' ? due : mode === 'new' ? fresh : [...due, ...fresh],
+      mode === 'review' ? due : mode === 'new' ? fresh : [...fresh, ...due],
     dueCount: due.length,
     newCount: fresh.length,
     newWordCount: newWords.length,

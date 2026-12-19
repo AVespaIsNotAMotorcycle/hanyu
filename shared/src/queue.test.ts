@@ -247,12 +247,12 @@ describe('buildQueue and buildDecks', () => {
       ...overrides,
     });
 
-  it('studies due and new cards separately', () => {
+  it('front-loads new cards in regular mode, and can study each kind alone', () => {
     const logs = [log('w1', new Date(now.getTime() - 40 * DAY))];
     const both = build(logs);
     expect(both.dueCount).toBe(1);
     expect(both.newCount).toBe(2);
-    expect(both.cards.map((c) => c.word._id)).toEqual(['w1', 'w3', 'w2']);
+    expect(both.cards.map((c) => c.word._id)).toEqual(['w3', 'w2', 'w1']);
 
     const review = build(logs, { mode: 'review' });
     expect(review.cards.map((c) => c.word._id)).toEqual(['w1']);
@@ -280,15 +280,15 @@ describe('buildQueue and buildDecks', () => {
     });
   });
 
-  it('puts due cards first and limits new cards per day', () => {
+  it('puts new cards first and limits them per day', () => {
     const queue = build([log('w3', new Date(now.getTime() - MINUTE))], {
       settings: { ...settings, dailyNewCards: 2 },
     });
     expect(
       queue.cards.map((c) => [c.word._id, c.schedule?.phase ?? 'new']),
     ).toEqual([
-      ['w3', 'learning'],
       ['w1', 'new'],
+      ['w3', 'learning'],
     ]);
     expect(queue).toMatchObject({
       dueCount: 1,
@@ -309,9 +309,9 @@ describe('buildQueue and buildDecks', () => {
     expect(
       queue.cards.map((c) => [c.word._id, c.schedule?.phase ?? 'new']),
     ).toEqual([
-      ['w1', 'learning'],
       ['w5', 'new'],
       ['w2', 'new'],
+      ['w1', 'learning'],
     ]);
     expect(queue.newCount).toBe(2);
   });
