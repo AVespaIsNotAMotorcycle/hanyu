@@ -92,6 +92,7 @@ passagesRouter.get('/', async (req, res) => {
       return {
         _id: p._id,
         level: p.level,
+        format: p.format ?? 'passage',
         title: p.title,
         titleEnglish: p.titleEnglish,
         length: [...paragraphs(p.text).join('')].length,

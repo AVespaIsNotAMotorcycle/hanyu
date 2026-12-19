@@ -9,6 +9,7 @@ import {
   passageCompletion,
   passageFamiliarity,
   recommendPassages,
+  sessionPassages,
   type PassageSummary,
 } from './passages.js';
 import { summarizeCards } from './queue.js';
@@ -236,5 +237,30 @@ describe('passageFamiliarity and recommendPassages', () => {
         1,
       ),
     ).toEqual(['p1-0001']);
+  });
+});
+
+describe('sessionPassages', () => {
+  const p = (id: string, level: 1 | 2, format: 'passage' | 'chunk') => ({
+    _id: id,
+    level,
+    format,
+  });
+
+  it('uses chunks where a level has any, and whole passages elsewhere', () => {
+    const all = [
+      p('p1-0001', 1, 'passage'),
+      p('p1-0002', 1, 'chunk'),
+      p('p2-0001', 2, 'passage'),
+    ];
+    expect(sessionPassages(all).map((x) => x._id)).toEqual([
+      'p1-0002',
+      'p2-0001',
+    ]);
+  });
+
+  it('keeps everything until chunks exist', () => {
+    const all = [p('p1-0001', 1, 'passage'), p('p1-0002', 1, 'passage')];
+    expect(sessionPassages(all)).toEqual(all);
   });
 });

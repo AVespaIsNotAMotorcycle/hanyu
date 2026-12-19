@@ -8,6 +8,7 @@ const passageSchema = new Schema(
   {
     _id: { type: String, required: true },
     level: { type: Number, required: true, min: 1, max: 7, index: true },
+    format: { type: String, enum: ['passage', 'chunk'], default: 'passage' },
     title: { type: String, required: true },
     titleEnglish: { type: String, required: true },
     text: { type: String, required: true },

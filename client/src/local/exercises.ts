@@ -1,6 +1,7 @@
 import {
   listeningCandidate,
   readingCandidate,
+  sessionPassages,
   translateCandidate,
   type CardSummary,
   type ExerciseCandidate,
@@ -37,7 +38,7 @@ export async function loadExercises(
     orNull(getJson<TranslateListResponse>('/translate')),
   ]);
   return [
-    ...(passages?.passages ?? []).map((p) => readingCandidate(p, summaries)),
+    ...sessionPassages(passages?.passages ?? []).map((p) => readingCandidate(p, summaries)),
     ...(listening?.exercises ?? []).map(listeningCandidate),
     ...(translate?.exercises ?? []).map(translateCandidate),
   ].filter((exercise) => levels.includes(exercise.level as HskLevel));

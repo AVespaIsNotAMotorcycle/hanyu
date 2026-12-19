@@ -94,10 +94,19 @@ export interface PassageReview {
   note: string;
 }
 
+/**
+ * `passage`: a text of several paragraphs with six questions, read in the
+ * library. `chunk`: one short paragraph with one choice and one cloze
+ * question, small enough to be one step in a practice session.
+ */
+export type PassageFormat = 'passage' | 'chunk';
+
 export interface Passage {
   /** `p1-0001`: level, then a sequence number. */
   _id: string;
   level: HskLevel;
+  /** Missing in files from before chunks: a `passage`. */
+  format?: PassageFormat;
   title: string;
   titleEnglish: string;
   /** Paragraphs separated by blank lines. */
@@ -135,6 +144,7 @@ export interface Passage {
 export interface PassageSummary {
   _id: string;
   level: HskLevel;
+  format: PassageFormat;
   title: string;
   titleEnglish: string;
   /** Characters in the text. */
@@ -152,6 +162,22 @@ export interface PassageSummary {
    * paragraphs with a graded translation.
    */
   progress: { answered: number; correct: number; translated: number };
+}
+
+/**
+ * The passages a practice session can use: chunks, at each level that has
+ * any, and otherwise that level's whole passages. The library lists
+ * everything.
+ */
+export function sessionPassages<
+  T extends Pick<PassageSummary, 'level' | 'format'>,
+>(passages: readonly T[]): T[] {
+  const chunkLevels = new Set(
+    passages.filter((p) => p.format === 'chunk').map((p) => p.level),
+  );
+  return passages.filter(
+    (p) => p.format === 'chunk' || !chunkLevels.has(p.level),
+  );
 }
 
 /** Paragraphs with a translation exercise: those with a reference translation. */
