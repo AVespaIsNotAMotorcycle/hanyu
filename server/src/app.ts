@@ -6,6 +6,7 @@ import { requireAuth } from './auth/requireAuth.js';
 import type { ConversationOptions } from './conversation/limits.js';
 import type { PushOptions } from './reminders.js';
 import { activityRouter } from './routes/activity.js';
+import { allowanceRouter } from './routes/allowance.js';
 import { audioRouter } from './routes/audio.js';
 import { createAuthRouter } from './routes/auth.js';
 import { grammarRouter } from './routes/grammar.js';
@@ -88,6 +89,7 @@ export function createApp({
   api.use('/grammar', grammarRouter);
   api.use('/listening', listeningRouter);
   api.use('/audio', audioRouter);
+  api.use('/allowance', allowanceRouter);
   api.use('/translations', createTranslationsRouter(grading));
   api.use('/translate', createTranslateRouter(grading));
   api.use('/conversations', createConversationsRouter(conversations));
@@ -113,7 +115,10 @@ export function createApp({
     // routes, and malformed or oversized JSON from express.json().
     const status = Number(err?.status);
     if (err?.expose && status >= 400 && status < 500) {
-      res.status(status).json({ error: err.message });
+      res.status(status).json({
+        error: err.message,
+        ...(typeof err.code === 'string' && { code: err.code }),
+      });
       return;
     }
     console.error(err);

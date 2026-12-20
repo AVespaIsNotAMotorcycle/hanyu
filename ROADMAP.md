@@ -185,9 +185,10 @@ Opening the app to everyone, with a paid tier. These come before any app-store s
 - [ ] Password reset and email verification (needs an email provider)
 - [x] Account deletion that removes the user's data, in the app and the API (Apple requires it)
 - [ ] Privacy policy and terms of service, linked from sign-up and Settings (drafted at `/privacy` and `/terms`, in `server/src/legalPages.ts`; fill in the `[NAME]`, `[CONTACT EMAIL]`, `[JURISDICTION]`, `[DATE]`, and `[AMOUNT]` placeholders, write the paid-plans section when billing exists, and have a lawyer read them)
-- [ ] Per-user LLM allowance by plan, with `llmcalls` and `translationgradings` as the ledger, in addition to the global monthly budgets
-- [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)
-- [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web, one entitlement record per user
+- [x] Plans and entitlements checked on the server (`shared/src/plans.ts`, `server/src/plans.ts`). Free: flashcards (pinyin and handwriting) at every level, reading, listening, and Translate exercises up to HSK 2, and a one-time AI trial for verified emails (`AI_FREE_TRIAL_USD`, $0.15, about nine messages). Paid: exercises above HSK 2 and a monthly AI allowance (`AI_PLUS_MONTHLY_USD`, $2; `AI_LIFETIME_MONTHLY_USD`, $1 for lifetime members). Allowances are dollars of actual cost from `llmcalls` and `translationgradings`, on top of the daily limits and global budgets. Off until `PLANS_ENFORCED=true`, so nobody is locked out of what they can't buy yet; `npm run user:plan` sets a plan by hand
+- [ ] Client: lock badges and upgrade prompts on locked exercises, an allowance meter, and handling of 402 `plus-required`
+- [ ] Lifetime plan (non-expiring, with the smaller allowance) and the optional at-cost overage. Design: prepaid credit packs rather than billing after the fact, so nobody gets a surprise bill and iOS works (Apple only allows consumable in-app purchases, not metered billing). A pack is priced at the real cost of what it buys plus the store's fee, so it makes no profit; the price per message is published; it is off by default and each user turns it on (`settings`), and the allowance screen and the terms say upfront that credits exist
+- [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web; webhooks set `user.plan`
 - [x] Credits page (also under Licensing)
 - [x] Security headers (`helmet`, with a CSP that allows only this origin and the theme script by hash) and server error monitoring (Sentry, off without `SENTRY_DSN`, with everything personal stripped)
 - [ ] Client-side error monitoring

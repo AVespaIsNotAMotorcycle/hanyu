@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { assertExerciseAccess } from '../plans.js';
 import {
   isHskLevel,
   overallScore,
@@ -68,6 +69,7 @@ export function createTranslateRouter(options: GradingOptions) {
   });
 
   router.get('/:id', async (req, res) => {
+    assertExerciseAccess(req.user!, req.params.id);
     const exercise = await TranslateExerciseModel.findById(
       req.params.id,
       PROMPT_FIELDS,
@@ -92,6 +94,7 @@ export function createTranslateRouter(options: GradingOptions) {
 
   // Body: GradeTranslateRequest. Replies with GradeTranslationResponse.
   router.post('/:id/gradings', async (req, res) => {
+    assertExerciseAccess(req.user!, req.params.id);
     const text = translationText(req.body?.translation);
     const exercise = await TranslateExerciseModel.findById(req.params.id, {
       english: 1,

@@ -6,6 +6,7 @@ import {
   type Passage,
   type TranslationGradingsResponse,
 } from '@hanyu/shared';
+import { assertExerciseAccess } from '../plans.js';
 import { createGrader, gradingsFor, type GradingOptions } from '../grading.js';
 import { PassageModel } from '../models/index.js';
 
@@ -65,6 +66,7 @@ export function createTranslationsRouter(options: GradingOptions) {
     if (!Number.isInteger(paragraph) || paragraph < 0) {
       throw badRequest('paragraph must be a paragraph index');
     }
+    assertExerciseAccess(req.user!, passageId);
     const text = translationText(translation);
     const passage = await PassageModel.findById(passageId, {
       text: 1,

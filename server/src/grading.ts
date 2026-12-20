@@ -10,6 +10,7 @@ import {
   GRADER_PROMPT_VERSIONS,
   GraderError,
   isHanziToken,
+  PLUS_REQUIRED,
   type GradeTranslationResponse,
   type GradingLimits,
   type GradingResult,
@@ -20,6 +21,7 @@ import {
 } from '@hanyu/shared';
 import type { Types } from 'mongoose';
 import { addWords } from './addedWords.js';
+import { aiAllowance } from './allowance.js';
 import { TranslationGradingModel, WordModel } from './models/index.js';
 import { toAuthUser, type UserDocument } from './models/user.js';
 
@@ -131,7 +133,7 @@ export interface GradeRequest {
 export function createGrader(options: GradingOptions) {
   async function limits(user: UserDocument): Promise<GradingLimits> {
     const now = new Date();
-    const [used, [spent]] = await Promise.all([
+    const [used, [spent], allowance] = await Promise.all([
       TranslationGradingModel.countDocuments({
         userId: user._id,
         createdAt: { $gte: new Date(now.getTime() - DAY_MS) },
@@ -140,6 +142,7 @@ export function createGrader(options: GradingOptions) {
         { $match: { createdAt: { $gte: monthStart(now) } } },
         { $group: { _id: null, total: { $sum: '$costUsd' } } },
       ]),
+      aiAllowance(user, now),
     ]);
     let unavailable: string | null = null;
     if (!options.llm) {
@@ -152,8 +155,16 @@ export function createGrader(options: GradingOptions) {
     ) {
       unavailable =
         'This month’s grading budget is used up. Grading resumes next month.';
+    } else if (allowance.blocked) {
+      unavailable = allowance.blocked;
     }
-    return { used, dailyLimit: options.dailyLimit, unavailable };
+    return {
+      used,
+      dailyLimit: options.dailyLimit,
+      unavailable,
+      ...(unavailable !== null &&
+        unavailable === allowance.blocked && { allowanceBlocked: true }),
+    };
   }
 
   /**
@@ -168,9 +179,18 @@ export function createGrader(options: GradingOptions) {
     if (before.unavailable) {
       res
         .status(
-          !options.llm ? 503 : before.used >= before.dailyLimit ? 429 : 503,
+          before.allowanceBlocked
+            ? 402
+            : !options.llm
+              ? 503
+              : before.used >= before.dailyLimit
+                ? 429
+                : 503,
         )
-        .json({ error: before.unavailable });
+        .json({
+          error: before.unavailable,
+          ...(before.allowanceBlocked && { code: PLUS_REQUIRED }),
+        });
       return;
     }
 

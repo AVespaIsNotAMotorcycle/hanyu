@@ -2,6 +2,7 @@
 
 import type { HskLevel } from './content.js';
 import type { HandwritingSettings } from './handwriting.js';
+import type { UserPlan } from './plans.js';
 
 export const PASSWORD_MIN_LENGTH = 8;
 /** Long passphrases are fine; this only bounds the work done per request. */
@@ -12,6 +13,9 @@ export interface AuthUser {
   id: string;
   email: string;
   displayName: string | null;
+  /** Whether the user has confirmed this address by following the emailed link. */
+  emailVerified: boolean;
+  plan: UserPlan;
   settings: {
     /** New cards introduced per study day, across enabled decks. */
     dailyNewCards: number;
@@ -46,6 +50,24 @@ export interface AuthResponse {
 
 export interface ErrorResponse {
   error: string;
+  /** Set when the client should react to the kind of error, such as `plus-required`. */
+  code?: string;
+}
+
+/** POST /api/auth/forgot-password: always answered the same, whether or not the address has an account. */
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+/** POST /api/auth/reset-password: the emailed token and the new password. */
+export interface ResetPasswordRequest {
+  token: string;
+  password: string;
+}
+
+/** POST /api/auth/verify-email: the emailed token. */
+export interface VerifyEmailRequest {
+  token: string;
 }
 
 /** Loose check: the address is only used to sign in, never mailed (yet). */

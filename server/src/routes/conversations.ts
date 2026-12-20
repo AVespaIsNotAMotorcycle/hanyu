@@ -3,6 +3,7 @@ import {
   encodeStreamEvent,
   MAX_CONVERSATION_TURNS,
   MAX_LEARNER_MESSAGE_LENGTH,
+  PLUS_REQUIRED,
   type ConversationListResponse,
   type ConversationResponse,
   type ConversationScenario,
@@ -395,9 +396,18 @@ export function createConversationsRouter(options: ConversationOptions) {
       // The error handler only passes client errors through, and 503 isn't one.
       res
         .status(
-          !options.llm ? 503 : limits.used >= limits.dailyLimit ? 429 : 503,
+          limits.allowanceBlocked
+            ? 402
+            : !options.llm
+              ? 503
+              : limits.used >= limits.dailyLimit
+                ? 429
+                : 503,
         )
-        .json({ error: limits.unavailable });
+        .json({
+          error: limits.unavailable,
+          ...(limits.allowanceBlocked && { code: PLUS_REQUIRED }),
+        });
       return;
     }
 

@@ -168,6 +168,8 @@ export interface ConversationLimits {
   dailyLimit: number;
   /** Why conversations are unavailable now, or null if they're available. */
   unavailable: string | null;
+  /** Set when the reason is the user's AI allowance (answered with 402). */
+  allowanceBlocked?: boolean;
 }
 
 /** A word, as the lesson report shows it. */

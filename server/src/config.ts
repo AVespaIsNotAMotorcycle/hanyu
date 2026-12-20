@@ -20,6 +20,19 @@ export const config = {
           subject: process.env.VAPID_SUBJECT,
         }
       : null,
+  plans: {
+    /**
+     * Limit free accounts (content above HSK 2, AI after a small trial). Off
+     * until billing exists: nobody should be locked out of what they can't buy.
+     */
+    enforced: process.env.PLANS_ENFORCED === 'true',
+    /** One-time AI spend (dollars of actual cost) a verified free account may use. */
+    freeTrialUsd: Number(process.env.AI_FREE_TRIAL_USD ?? 0.15),
+    /** Monthly AI spend allowance of a subscriber (or a granted account). */
+    plusMonthlyUsd: Number(process.env.AI_PLUS_MONTHLY_USD ?? 2),
+    /** The same for a lifetime member: they paid once, so it's smaller. */
+    lifetimeMonthlyUsd: Number(process.env.AI_LIFETIME_MONTHLY_USD ?? 1),
+  },
   grading: {
     /** Gradings per user in any 24 hours. */
     dailyLimit: Number(process.env.GRADING_DAILY_LIMIT ?? 20),

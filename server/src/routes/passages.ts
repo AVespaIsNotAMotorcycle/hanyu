@@ -19,6 +19,7 @@ import {
   QuestionAnswerModel,
   WordModel,
 } from '../models/index.js';
+import { assertExerciseAccess } from '../plans.js';
 import {
   badRequest,
   questionProgress,
@@ -117,6 +118,7 @@ passagesRouter.get('/', async (req, res) => {
 });
 
 passagesRouter.get('/:id', async (req, res) => {
+  assertExerciseAccess(req.user!, req.params.id);
   const passage = await PassageModel.findById(req.params.id).lean<Passage>();
   if (!passage) {
     res.status(404).json({ error: 'No such passage' });
@@ -145,6 +147,7 @@ passagesRouter.get('/:id', async (req, res) => {
 // Body: RecordAnswerRequest. Records whether an answer was right; questions
 // can be answered any number of times.
 passagesRouter.post('/:id/answers', async (req, res) => {
+  assertExerciseAccess(req.user!, req.params.id);
   const { questionId, method, correct } = req.body ?? {};
   if (typeof questionId !== 'string') {
     throw badRequest('questionId is required');

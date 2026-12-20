@@ -16,6 +16,7 @@ export * from './listening.js';
 export * from './llm.js';
 export * from './pinyin.js';
 export * from './passages.js';
+export * from './plans.js';
 export * from './pinyinAnswer.js';
 export * from './pinyinSuggest.js';
 export * from './push.js';

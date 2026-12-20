@@ -1,5 +1,6 @@
 import { AUDIO_MIME } from '@hanyu/shared';
 import { Router } from 'express';
+import { assertAudioAccess } from '../plans.js';
 import { AudioClipModel } from '../models/index.js';
 
 // Recorded clips (generated offline; see data/README.md). 404 means there's
@@ -7,6 +8,7 @@ import { AudioClipModel } from '../models/index.js';
 export const audioRouter = Router();
 
 audioRouter.get('/:key', async (req, res) => {
+  assertAudioAccess(req.user!, req.params.key);
   const clip = await AudioClipModel.findById(req.params.key, {
     hash: 1,
     data: 1,

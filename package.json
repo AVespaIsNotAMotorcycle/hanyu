@@ -25,6 +25,7 @@
     "db:down": "docker compose down",
     "heroku-postbuild": "npm run build",
     "db:seed": "npm run build -w shared && npm run seed:dev -w server",
+    "user:plan": "npm run build -w shared && npm run user:plan -w server --",
     "db:pull-prod": "npm run pull-prod -w server",
     "data:fetch": "npm run fetch -w data",
     "data:build": "npm run build -w shared && npm run build:seed -w data",

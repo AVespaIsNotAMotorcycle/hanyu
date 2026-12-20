@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { assertExerciseAccess } from '../plans.js';
 import {
   isHskLevel,
   type ListeningExercise,
@@ -50,6 +51,7 @@ listeningRouter.get('/', async (req, res) => {
 });
 
 listeningRouter.get('/:id', async (req, res) => {
+  assertExerciseAccess(req.user!, req.params.id);
   const exercise = await ListeningExerciseModel.findById(
     req.params.id,
   ).lean<ListeningExercise>();
@@ -68,6 +70,7 @@ listeningRouter.get('/:id', async (req, res) => {
 // Body: RecordAnswerRequest (method 'choice'). Records whether an answer was
 // right; questions can be answered any number of times.
 listeningRouter.post('/:id/answers', async (req, res) => {
+  assertExerciseAccess(req.user!, req.params.id);
   const { questionId, method, correct } = req.body ?? {};
   if (typeof questionId !== 'string') {
     throw badRequest('questionId is required');

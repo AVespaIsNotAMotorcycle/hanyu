@@ -6,8 +6,10 @@ import {
   MAX_DAILY_NEW_CARDS,
   type AuthUser,
   type HandwritingSettings,
+  PLAN_KINDS,
   type HskLevel,
 } from '@hanyu/shared';
+import { userPlan } from '../plans.js';
 import {
   model,
   Schema,
@@ -27,6 +29,15 @@ const userSchema = new Schema(
     /** `scrypt$N$r$p$salt$hash`; see auth/password.ts. Never selected by default. */
     passwordHash: { type: String, required: true, select: false },
     displayName: { type: String, trim: true },
+    /** When the learner followed the link emailed to this address; null until then. */
+    emailVerifiedAt: { type: Date, default: null },
+    plan: {
+      kind: { type: String, enum: PLAN_KINDS, default: 'free' },
+      /** When a subscription or grant ends; the billing provider extends it. */
+      expiresAt: { type: Date, default: null },
+      /** Who set it: `manual` for a grant; later `stripe`, `apple`, `google`. */
+      source: { type: String, default: null },
+    },
     settings: {
       dailyNewCards: {
         type: Number,
@@ -69,6 +80,8 @@ export function toAuthUser(user: UserDocument): AuthUser {
     id: user.id as string,
     email: user.email,
     displayName: user.displayName ?? null,
+    emailVerified: !!user.emailVerifiedAt,
+    plan: userPlan(user.plan),
     settings: {
       dailyNewCards: user.settings?.dailyNewCards ?? DEFAULT_DAILY_NEW_CARDS,
       levels: (user.settings?.levels ?? DEFAULT_LEVELS) as HskLevel[],

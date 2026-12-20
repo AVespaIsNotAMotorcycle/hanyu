@@ -345,6 +345,8 @@ export interface GradingLimits {
   dailyLimit: number;
   /** Why grading is unavailable now, or null if it's available. */
   unavailable: string | null;
+  /** Set when the reason is the user's AI allowance (answered with 402). */
+  allowanceBlocked?: boolean;
 }
 
 /** GET /api/translations?passageId=ID: the user's gradings, newest first. */

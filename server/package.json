@@ -12,6 +12,7 @@
     "seed": "node --env-file-if-exists=../.env dist/scripts/seed.js",
     "seed:dev": "tsx --env-file-if-exists=../.env src/scripts/seed.ts",
     "eval:partner": "tsx --env-file-if-exists=../.env src/scripts/evalPartner.ts",
+    "user:plan": "tsx --env-file-if-exists=../.env src/scripts/grantPlan.ts",
     "pull-prod": "tsx --env-file-if-exists=../.env src/scripts/pullProd.ts"
   },
   "dependencies": {

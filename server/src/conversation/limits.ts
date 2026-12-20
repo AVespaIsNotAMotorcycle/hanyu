@@ -8,6 +8,7 @@ import type {
   JsonLlm,
   UsageRow,
 } from '@hanyu/shared';
+import { aiAllowance } from '../allowance.js';
 import { LlmCallModel } from '../models/index.js';
 import type { UserDocument } from '../models/user.js';
 
@@ -50,13 +51,14 @@ export async function conversationLimits(
   user: UserDocument,
   now = new Date(),
 ): Promise<ConversationLimits> {
-  const [used, spent] = await Promise.all([
+  const [used, spent, allowance] = await Promise.all([
     LlmCallModel.countDocuments({
       userId: user._id,
       role: 'partner',
       createdAt: { $gte: new Date(now.getTime() - DAY_MS) },
     }),
     spentThisMonth(now),
+    aiAllowance(user, now),
   ]);
   let unavailable: string | null = null;
   if (!options.llm) {
@@ -66,8 +68,16 @@ export async function conversationLimits(
   } else if (spent + MESSAGE_ESTIMATE_USD > options.monthlyBudgetUsd) {
     unavailable =
       'This month’s conversation budget is used up. Conversations resume next month.';
+  } else if (allowance.blocked) {
+    unavailable = allowance.blocked;
   }
-  return { used, dailyLimit: options.dailyLimit, unavailable };
+  return {
+    used,
+    dailyLimit: options.dailyLimit,
+    unavailable,
+    ...(unavailable !== null &&
+      unavailable === allowance.blocked && { allowanceBlocked: true }),
+  };
 }
 
 /** A user's calls since the start of the month, by role and model. */
