@@ -77,9 +77,7 @@ export async function aiAllowance(
   const trial = !plan.paid;
   const allowanceUsd = trial
     ? config.plans.freeTrialUsd
-    : plan.kind === 'lifetime'
-      ? config.plans.lifetimeMonthlyUsd
-      : config.plans.plusMonthlyUsd;
+    : config.plans.plusMonthlyUsd;
   const spentUsd = await aiSpend(user, trial ? null : monthStart(now));
   const remainingUsd = Math.max(0, allowanceUsd - spentUsd);
 

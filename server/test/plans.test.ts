@@ -42,7 +42,6 @@ describe.skipIf(!uri)('plans', () => {
     config.plans.enforced = true;
     config.plans.freeTrialUsd = 0.15;
     config.plans.plusMonthlyUsd = 2;
-    config.plans.lifetimeMonthlyUsd = 1;
     await Promise.all(
       [UserModel, SessionModel, LlmCallModel, TranslationGradingModel].map(
         (m) => m.deleteMany(),
@@ -200,8 +199,8 @@ describe.skipIf(!uri)('plans', () => {
 
       const allowance = await aiAllowance(user);
 
-      // 0.40 graded plus 0.03 assumed for the pending call, of the lifetime $1.
-      expect(allowance.allowanceUsd).toBe(1);
+      // 0.40 graded plus 0.03 assumed for the pending call, of the same $2 as a subscriber.
+      expect(allowance.allowanceUsd).toBe(2);
       expect(allowance.spentUsd).toBeCloseTo(0.43, 4);
     });
 
