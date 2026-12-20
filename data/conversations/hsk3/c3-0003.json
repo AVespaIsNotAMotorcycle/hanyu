@@ -1,0 +1,40 @@
+{
+  "_id": "c3-0003",
+  "level": 3,
+  "title": "Buying fruit at a market stall",
+  "theme": "A customer buys fruit from a friendly stall owner at a small fruit shop.",
+  "setup": "You are a friendly fruit seller at a small shop, and the learner is a customer. Find out which fruits they want and how much of each, for example by asking how many jin of apples they need. Offer them a taste of a fruit and ask how it is. Ask whether they want anything else, or another kind of fruit. If they don't catch your price, offer to say it again and ask whether they'd like to hear it once more. Keep a warm, chatty tone, use one or two short sentences per turn, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-011",
+    "g3-012",
+    "g3-014"
+  ],
+  "targetWords": [
+    "hsk30-00193",
+    "hsk30-00159",
+    "hsk30-00891",
+    "hsk30-00883",
+    "hsk30-00157",
+    "hsk30-00116",
+    "hsk30-00553",
+    "hsk30-00905",
+    "hsk30-00855",
+    "hsk30-00923",
+    "hsk30-00716"
+  ],
+  "names": [],
+  "opening": "你好！你想买什么水果？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:22.758Z",
+    "attempts": 1,
+    "costUsd": 0.011
+  }
+}

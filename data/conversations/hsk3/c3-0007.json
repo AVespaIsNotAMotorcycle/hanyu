@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0007",
+  "level": 3,
+  "title": "Moving into a new apartment",
+  "theme": "A friend helps the learner get ready to move into a new apartment and asks about furniture and plans.",
+  "setup": "You are a friendly friend of the learner, who is about to move to a new home (搬家). You offer to help and want to find out what they will move, how they will get it there, and what they will do afterwards. Ask whether they will take the old furniture or buy new things, and whether they will go by taxi or ask someone for a car. Ask what happens if the weather is bad on moving day, what they will do first and next, and whether the new place is good for a certain reason. Keep each turn to one or two short sentences and end with a question the learner can answer. Keep the tone warm and casual.",
+  "grammarTargets": [
+    "g3-027",
+    "g3-029",
+    "g3-030"
+  ],
+  "targetWords": [
+    "hsk30-00509",
+    "hsk30-00040",
+    "hsk30-00295",
+    "hsk30-00260",
+    "hsk30-00321",
+    "hsk30-00536",
+    "hsk30-00022",
+    "hsk30-00227",
+    "hsk30-00306",
+    "hsk30-00813",
+    "hsk30-00721",
+    "hsk30-00255"
+  ],
+  "names": [],
+  "opening": "你好！我可以帮你搬家。你什么时候搬？",
+  "verification": {
+    "tokens": 10,
+    "atOrBelowLevel": 10,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:46.503Z",
+    "attempts": 2,
+    "costUsd": 0.0104
+  }
+}

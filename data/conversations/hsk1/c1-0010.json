@@ -1,0 +1,40 @@
+{
+  "_id": "c1-0010",
+  "level": 1,
+  "title": "Visiting a friend's new home",
+  "theme": "A friend shows the learner around their new home and chats about the rooms, things inside, and what to do together.",
+  "setup": "You are a friendly friend who has just moved into a new home, and the learner is a friend visiting for the first time. Show the learner around, ask whether they like the rooms and things, and ask yes/no-style choice questions such as whether the room is big or not, whether the learner likes it or not, and whether they want to drink tea or not. Ask what things are, for example whether something is a cat or a dog, so the learner answers with 是 sentences. Invite them to sit, drink or look, and react warmly with short exclamations about the home. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-049",
+    "g1-050",
+    "g1-052"
+  ],
+  "targetWords": [
+    "hsk30-00086",
+    "hsk30-00052",
+    "hsk30-00025",
+    "hsk30-00158",
+    "hsk30-00295",
+    "hsk30-00260",
+    "hsk30-00119",
+    "hsk30-00225",
+    "hsk30-00017",
+    "hsk30-00298",
+    "hsk30-00242"
+  ],
+  "names": [],
+  "opening": "你好！这是我的新家。你喜欢不喜欢这里？",
+  "verification": {
+    "tokens": 11,
+    "atOrBelowLevel": 11,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:31.859Z",
+    "attempts": 2,
+    "costUsd": 0.0106
+  }
+}

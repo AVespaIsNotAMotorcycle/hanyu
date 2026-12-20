@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0008",
+  "level": 1,
+  "title": "Lunch at a small restaurant",
+  "theme": "A learner eats lunch at a small restaurant and chats with a waiter about the food and the day.",
+  "setup": "You are a friendly waiter at a small Chinese restaurant, and the learner is a customer who has just sat down for lunch. Find out what they want to eat and drink, whether they like it, and whether the food is good or too hot, cold, or expensive. Ask what they usually eat, whether they want rice or noodles, and how the food tastes, so their answers use verbs and descriptive words. Also ask short follow-up questions like 你呢？ or 你们要吃饭吗？ so they respond naturally. Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-026",
+    "g1-042",
+    "g1-043"
+  ],
+  "targetWords": [
+    "hsk30-00051",
+    "hsk30-00016",
+    "hsk30-00125",
+    "hsk30-00127",
+    "hsk30-00090",
+    "hsk30-00008",
+    "hsk30-00077",
+    "hsk30-00021",
+    "hsk30-00072",
+    "hsk30-00065",
+    "hsk30-00157",
+    "hsk30-00192"
+  ],
+  "names": [],
+  "opening": "你好！你想吃什么？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:18.655Z",
+    "attempts": 2,
+    "costUsd": 0.01
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0001",
+  "level": 3,
+  "title": "Planning a holiday trip",
+  "theme": "Two friends plan a trip together for the coming school holiday.",
+  "setup": "You are a friendly classmate and the learner is your friend. You both are about to have a holiday and want to travel together. Find out whether they would rather go to the north or the south, when they get a holiday, and where and when you two should meet before leaving. Also ask what they need to prepare, such as documents, tickets and luggage, and what you should do first. Ask whether they are willing to do certain things, for example get up early or share a room. Keep each turn to one or two short sentences, use simple words, and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-004",
+    "g3-005",
+    "g3-003"
+  ],
+  "targetWords": [
+    "hsk30-00625",
+    "hsk30-00702",
+    "hsk30-00394",
+    "hsk30-00909",
+    "hsk30-00674",
+    "hsk30-00364",
+    "hsk30-00493",
+    "hsk30-00912",
+    "hsk30-00939",
+    "hsk30-00957",
+    "hsk30-00518",
+    "hsk30-00776"
+  ],
+  "names": [],
+  "opening": "你好！我们快要放假了，你想去北方还是南方旅游？",
+  "verification": {
+    "tokens": 12,
+    "atOrBelowLevel": 12,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:10.923Z",
+    "attempts": 1,
+    "costUsd": 0.0217
+  }
+}

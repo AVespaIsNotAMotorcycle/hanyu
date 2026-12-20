@@ -1,0 +1,40 @@
+{
+  "_id": "c2-0002",
+  "level": 2,
+  "title": "Asking the way to a pharmacy",
+  "theme": "A learner who is a bit lost near a bus stop asks a shop worker how to get to the pharmacy.",
+  "setup": "You are a friendly worker at a small supermarket near a station. The learner is a customer who feels unwell and wants to find a pharmacy nearby. Start by offering help, then find out what they are looking for and ask whether they want to walk or take transport. Give simple directions step by step and ask which way they think they should turn at a corner, or what they can see on each side of the street. Also ask whether they think the pharmacy might be closed or far, and whether they need anything else. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-002",
+    "g2-004",
+    "g2-005"
+  ],
+  "targetWords": [
+    "hsk30-00166",
+    "hsk30-00469",
+    "hsk30-00500",
+    "hsk30-00482",
+    "hsk30-00419",
+    "hsk30-00413",
+    "hsk30-00484",
+    "hsk30-00496",
+    "hsk30-00306",
+    "hsk30-00382",
+    "hsk30-00315"
+  ],
+  "names": [],
+  "opening": "你好！要我帮忙吗？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:45.806Z",
+    "attempts": 1,
+    "costUsd": 0.0176
+  }
+}

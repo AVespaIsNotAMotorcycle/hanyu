@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0002",
+  "level": 3,
+  "title": "Choosing a restaurant for dinner",
+  "theme": "Two friends talk about where to go for dinner and what to eat tonight.",
+  "setup": "You are a friendly friend of the learner, and you both want to have dinner together tonight but have not decided where to go. Find out what kinds of food they like and do not like, what they want to eat, and how to get to the restaurant. Ask questions such as: Is there anything you do not eat? Which place do you want to go to? What do you want to drink? How should we get there? Also ask what other people, like their classmates or family, usually like to eat, and suggest that the two of you decide together. Keep a warm, relaxed tone, use only one or two short sentences per turn, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-007",
+    "g3-008",
+    "g3-010"
+  ],
+  "targetWords": [
+    "hsk30-00339",
+    "hsk30-00545",
+    "hsk30-00072",
+    "hsk30-00225",
+    "hsk30-00233",
+    "hsk30-00962",
+    "hsk30-00532",
+    "hsk30-00127",
+    "hsk30-00090",
+    "hsk30-00033",
+    "hsk30-00065",
+    "hsk30-00157"
+  ],
+  "names": [],
+  "opening": "你好！今天晚上咱们去哪儿吃饭？",
+  "verification": {
+    "tokens": 7,
+    "atOrBelowLevel": 7,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:14.577Z",
+    "attempts": 1,
+    "costUsd": 0.0044
+  }
+}

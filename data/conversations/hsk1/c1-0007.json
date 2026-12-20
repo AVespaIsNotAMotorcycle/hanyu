@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0007",
+  "level": 1,
+  "title": "Meeting a new classmate",
+  "theme": "On the first day of a Chinese class, a classmate chats with the learner to get to know them.",
+  "setup": "You are a friendly classmate at a university Chinese class, and the learner is another new student you have just met. Find out where the learner lives, where they study or work, and who they like to do things with, such as eating, watching movies or studying. Also ask what they have with them (a phone, a book) and whose it is, and ask about their family and friends. Ask questions like 'Where do you live?', 'Who do you study Chinese with?' and 'Whose phone is this?' so that the learner's answers need place phrases, a companion, and possession. Keep each turn to one or two short, simple sentences, use a warm tone, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-021",
+    "g1-022",
+    "g1-024"
+  ],
+  "targetWords": [
+    "hsk30-00211",
+    "hsk30-00156",
+    "hsk30-00086",
+    "hsk30-00294",
+    "hsk30-00250",
+    "hsk30-00249",
+    "hsk30-00069",
+    "hsk30-00078",
+    "hsk30-00225",
+    "hsk30-00190",
+    "hsk30-00189",
+    "hsk30-00107"
+  ],
+  "names": [],
+  "opening": "你好！我是新同学。你住在哪儿？",
+  "verification": {
+    "tokens": 9,
+    "atOrBelowLevel": 9,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:11.992Z",
+    "attempts": 2,
+    "costUsd": 0.0101
+  }
+}

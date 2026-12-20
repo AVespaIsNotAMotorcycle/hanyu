@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0003",
+  "level": 1,
+  "title": "At the doctor's office",
+  "theme": "A learner who feels unwell visits a doctor at a hospital and answers questions about their illness and daily life.",
+  "setup": "You are a friendly doctor at a hospital in China. The learner is a patient who has come in because they are not feeling well. Find out what is wrong, how long they have been sick, whether they can go to work or class, and whether they can sleep well. Ask what they can or cannot do now, and what is allowed, such as whether they may drink cold water, go outside, or rest at home. Ask where their things are, for example where they put their phone or bag in the room. Keep each turn to one or two short sentences, use simple words, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-004",
+    "g1-006",
+    "g1-007"
+  ],
+  "targetWords": [
+    "hsk30-00256",
+    "hsk30-00257",
+    "hsk30-00012",
+    "hsk30-00183",
+    "hsk30-00100",
+    "hsk30-00195",
+    "hsk30-00176",
+    "hsk30-00177",
+    "hsk30-00246",
+    "hsk30-00145",
+    "hsk30-00102",
+    "hsk30-00192"
+  ],
+  "names": [],
+  "opening": "你好！请坐。你哪儿不太好？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:14:49.585Z",
+    "attempts": 1,
+    "costUsd": 0.009
+  }
+}

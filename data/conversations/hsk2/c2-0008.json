@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0008",
+  "level": 2,
+  "title": "A new classmate at Chinese class",
+  "theme": "A classmate chats with the learner before class about why they study Chinese and what they do with friends.",
+  "setup": "You are a friendly classmate in an evening Chinese class, and the learner is another student you are meeting before the lesson starts. Find out why they study Chinese, who they study or practice with, what they find fun or tiring, and how well they speak or write. Ask why-questions (for example, why they like it or why they are tired) and questions about who they do things with, so their answers naturally need reasons, contrasts like 'it is fun but tiring', or 'with someone'. Keep each turn to one or two short sentences, stay warm and casual, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-027",
+    "g2-028",
+    "g2-029"
+  ],
+  "targetWords": [
+    "hsk30-00069",
+    "hsk30-00070",
+    "hsk30-00107",
+    "hsk30-00211",
+    "hsk30-00249",
+    "hsk30-00156",
+    "hsk30-00196",
+    "hsk30-00240",
+    "hsk30-00225",
+    "hsk30-00388",
+    "hsk30-00476",
+    "hsk30-00331"
+  ],
+  "names": [],
+  "opening": "你好！你为什么学习汉语？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:47.927Z",
+    "attempts": 2,
+    "costUsd": 0.0441
+  }
+}

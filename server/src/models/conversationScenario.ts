@@ -19,6 +19,13 @@ const conversationScenarioSchema = new Schema(
       share: Number,
       offLevel: [String],
     },
+    generation: {
+      model: String,
+      promptVersion: String,
+      generatedAt: String,
+      attempts: Number,
+      costUsd: Number,
+    },
   },
   { versionKey: false },
 );

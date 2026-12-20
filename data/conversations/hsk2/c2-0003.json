@@ -1,0 +1,40 @@
+{
+  "_id": "c2-0003",
+  "level": 2,
+  "title": "Cooking or eating out",
+  "theme": "Two classmates chat about what they eat each day and whether they cook for themselves.",
+  "setup": "You are a friendly classmate chatting with the learner, another student, during a break. Find out what they eat every day, whether they cook for themselves or eat out, and why they prefer one or the other. Ask 'why' questions about their choices, such as why they like a dish or a restaurant. Ask how a dish or a place compares with what you expected, so they might say it is 'so good' or 'like this'. Keep a warm, casual tone. Keep each turn to one or two short sentences, using simple words, and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-006",
+    "g2-007",
+    "g2-008"
+  ],
+  "targetWords": [
+    "hsk30-00300",
+    "hsk30-00494",
+    "hsk30-00399",
+    "hsk30-00274",
+    "hsk30-00216",
+    "hsk30-00051",
+    "hsk30-00072",
+    "hsk30-00127",
+    "hsk30-00016",
+    "hsk30-00084",
+    "hsk30-00019"
+  ],
+  "names": [],
+  "opening": "你好！你每天自己做饭吗？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:55.141Z",
+    "attempts": 1,
+    "costUsd": 0.012
+  }
+}

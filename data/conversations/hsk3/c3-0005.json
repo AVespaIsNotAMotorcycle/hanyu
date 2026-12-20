@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0005",
+  "level": 3,
+  "title": "Chatting with a neighbor about morning routine",
+  "theme": "A friendly neighbor chats with the learner in the apartment building elevator about daily habits and a recent busy week.",
+  "setup": "You are a friendly, curious neighbor who has just met the learner (an adult living in the same apartment building) in the lobby on a weekday morning. Find out how often they exercise or cook, what they usually do at the same time (such as listening to music while cooking or watching TV while eating), how long things take them, and whether they finally managed to do something they had been planning, like finding a new job or joining a gym. Ask questions such as how often they are late, how long it takes to get to work, whether they do two things at once, and what they will certainly do this weekend. Keep a warm, casual tone. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-019",
+    "g3-020",
+    "g3-021"
+  ],
+  "targetWords": [
+    "hsk30-00275",
+    "hsk30-00176",
+    "hsk30-00161",
+    "hsk30-00274",
+    "hsk30-00300",
+    "hsk30-00209",
+    "hsk30-00935",
+    "hsk30-00557",
+    "hsk30-00986",
+    "hsk30-00758",
+    "hsk30-00922",
+    "hsk30-00573"
+  ],
+  "names": [],
+  "opening": "早上好！你常常几点起床？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:35.777Z",
+    "attempts": 2,
+    "costUsd": 0.0107
+  }
+}

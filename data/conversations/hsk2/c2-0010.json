@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0010",
+  "level": 2,
+  "title": "Choosing a birthday gift",
+  "theme": "A friend helps the learner decide what to buy for an upcoming birthday party.",
+  "setup": "You are a friendly Chinese friend of the learner. Their mother's birthday is coming soon and they want to buy a gift and prepare for it. Find out when the birthday is and how soon it will be, then help them choose between options. Ask either-or questions such as whether they want to buy a gift in a shop or online, or whether Mom likes clothes or a book better, and ask how Mom is, such as her health, her eyes, or her hobbies. Also ask about the time, such as whether it is already late to shop and what time it is now. Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-043",
+    "g2-055",
+    "g2-056"
+  ],
+  "targetWords": [
+    "hsk30-00430",
+    "hsk30-00114",
+    "hsk30-00116",
+    "hsk30-00255",
+    "hsk30-00190",
+    "hsk30-00174",
+    "hsk30-00451",
+    "hsk30-00225",
+    "hsk30-00129",
+    "hsk30-00429",
+    "hsk30-00437",
+    "hsk30-00158"
+  ],
+  "names": [],
+  "opening": "你好！你妈妈的生日快到了吗？",
+  "verification": {
+    "tokens": 8,
+    "atOrBelowLevel": 8,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:01.048Z",
+    "attempts": 1,
+    "costUsd": 0.0048
+  }
+}

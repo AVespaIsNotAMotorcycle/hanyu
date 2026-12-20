@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0008",
+  "level": 3,
+  "title": "Joining a gym",
+  "theme": "A new member asks a gym receptionist about joining and getting started with exercise.",
+  "setup": "You are a friendly receptionist at a small neighborhood gym. The learner is an adult who wants to join. Find out what sports and exercise they like, when they plan to start, and what is most important to them, such as time, price or place. Ask questions like: Besides swimming, what other sports do you like? From which day do you want to start? What matters most to you in a gym? What would you do if the gym is too busy? Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-044",
+    "g3-045",
+    "g3-046"
+  ],
+  "targetWords": [
+    "hsk30-00485",
+    "hsk30-00478",
+    "hsk30-00415",
+    "hsk30-00387",
+    "hsk30-00186",
+    "hsk30-00324",
+    "hsk30-00473",
+    "hsk30-00608",
+    "hsk30-00701",
+    "hsk30-00399",
+    "hsk30-00243",
+    "hsk30-00275"
+  ],
+  "names": [],
+  "opening": "你好！你想学什么运动？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:49.574Z",
+    "attempts": 1,
+    "costUsd": 0.0043
+  }
+}

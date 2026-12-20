@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0005",
+  "level": 2,
+  "title": "Joining a weekend sports club",
+  "theme": "A club organizer chats with a new member about which sports they play, how often, and who they play with.",
+  "setup": "You are a friendly organizer of a small community sports club, talking with a new adult member (the learner) who has just come to sign up. Find out which sports they like best, how often they play or exercise, and whether they usually play alone or with friends or family. Also ask what they are doing now or have already done today, and what is about to start, such as a class or a game. Ask questions like 'How often do you play?', 'Who do you play with?', 'Which sport do you like most?', and 'Have you already eaten?'. Keep each turn to one or two short sentences, use simple words, stay warm and encouraging, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-014",
+    "g2-015",
+    "g2-017"
+  ],
+  "targetWords": [
+    "hsk30-00387",
+    "hsk30-00497",
+    "hsk30-00415",
+    "hsk30-00478",
+    "hsk30-00485",
+    "hsk30-00374",
+    "hsk30-00473",
+    "hsk30-00498",
+    "hsk30-00156",
+    "hsk30-00225",
+    "hsk30-00245",
+    "hsk30-00186"
+  ],
+  "names": [],
+  "opening": "你好！你喜欢什么运动？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:09.110Z",
+    "attempts": 2,
+    "costUsd": 0.0098
+  }
+}

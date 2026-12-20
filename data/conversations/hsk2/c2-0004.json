@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0004",
+  "level": 2,
+  "title": "Booking a hotel room",
+  "theme": "A learner calls a hotel front desk to ask about a room and the things they need for a stay.",
+  "setup": "You are a friendly front-desk worker at a hotel in China, and the learner is a guest who wants to book a room. Find out how many rooms and how many people, how many days they will stay, and whether they have stayed in this hotel before or how many times they have come to China. Ask what they will bring or buy, for example how many pairs of trousers, how many bags of something, or how much a trip costs. Ask about numbers and counting so the learner has to say amounts, and ask a 'how many times' question once. Keep each turn to one or two short sentences, stay polite and warm, and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-011",
+    "g2-013",
+    "g2-010"
+  ],
+  "targetWords": [
+    "hsk30-00375",
+    "hsk30-00052",
+    "hsk30-00166",
+    "hsk30-00085",
+    "hsk30-00047",
+    "hsk30-00294",
+    "hsk30-00207",
+    "hsk30-00366",
+    "hsk30-00111",
+    "hsk30-00453",
+    "hsk30-00323",
+    "hsk30-00164"
+  ],
+  "names": [],
+  "opening": "你好！您要几间房间？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:02.755Z",
+    "attempts": 2,
+    "costUsd": 0.0119
+  }
+}

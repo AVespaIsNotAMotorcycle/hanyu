@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0004",
+  "level": 1,
+  "title": "Buying clothes at a shop",
+  "theme": "A learner shops for clothes in a small clothing store and asks a shop worker about the items and prices.",
+  "setup": "You are a friendly shop worker in a small clothing store. The learner is a customer looking for a piece of clothing, such as a coat or a shirt. Ask what they want to buy, which one they like, and how many they need, and let them ask you about prices. Ask questions such as 'Which one do you like?', 'How many do you want?' and 'Who is it for?' so they must use pointing words, question words and numbers. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-008",
+    "g1-010",
+    "g1-011"
+  ],
+  "targetWords": [
+    "hsk30-00255",
+    "hsk30-00089",
+    "hsk30-00034",
+    "hsk30-00116",
+    "hsk30-00164",
+    "hsk30-00047",
+    "hsk30-00065",
+    "hsk30-00157",
+    "hsk30-00225",
+    "hsk30-00073",
+    "hsk30-00105",
+    "hsk30-00252"
+  ],
+  "names": [],
+  "opening": "你好！你想买什么衣服？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:14:52.647Z",
+    "attempts": 1,
+    "costUsd": 0.004
+  }
+}

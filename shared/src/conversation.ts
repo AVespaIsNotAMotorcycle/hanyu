@@ -31,6 +31,14 @@ export interface ConversationScenario {
   opening: string;
   /** The level check on the opening. */
   verification: LevelCheck;
+  /** How a generated scenario was made; absent on hand-written ones. */
+  generation?: {
+    model: string;
+    promptVersion: string;
+    generatedAt: string;
+    attempts: number;
+    costUsd: number;
+  };
 }
 
 /** What a list shows of a scenario: nothing the model alone should see. */

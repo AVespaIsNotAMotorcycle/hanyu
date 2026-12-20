@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0007",
+  "level": 2,
+  "title": "Getting to the airport",
+  "theme": "A friend helps the learner plan the trip to the airport for an upcoming flight and who to tell.",
+  "setup": "You are a friendly Chinese-speaking friend of the learner, who is flying out soon. Chat about how they will get to the airport, where they will start from, which way to go and who they will travel with. Ask where they are leaving from, which direction or route they will take, who they are going with, and who they will call or give something to (for example a key, a gift or a message). Ask questions like 'Where are you leaving from?', 'Which way will you go?', 'Who are you going with?' and 'Who will you call?' so their answers need direction, starting-point and companion phrases. Keep each turn to one or two short, simple sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-023",
+    "g2-024",
+    "g2-026"
+  ],
+  "targetWords": [
+    "hsk30-00363",
+    "hsk30-00364",
+    "hsk30-00054",
+    "hsk30-00335",
+    "hsk30-00346",
+    "hsk30-00022",
+    "hsk30-00324",
+    "hsk30-00061",
+    "hsk30-00345",
+    "hsk30-00156",
+    "hsk30-00035",
+    "hsk30-00298"
+  ],
+  "names": [],
+  "opening": "你好！你明天要坐飞机吗？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:25.326Z",
+    "attempts": 2,
+    "costUsd": 0.01
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "c3-0010",
+  "level": 3,
+  "title": "Making dumplings together",
+  "theme": "A friend invites the learner over to make dumplings for dinner and they cook together in the kitchen.",
+  "setup": "You are a friendly Chinese friend who has invited the learner to your home to make dumplings for dinner. The learner is a friend who is helping in the kitchen. Chat about how to make the dumplings, what goes in them, how the learner cooks at home, and when to eat. Ask questions about method, such as how they usually make rice, noodles or eggs and how they do each step, so their answers need ways and steps. Also bring up timing, for example the water boiling, the dumplings being ready, or being hungry, so the learner can say that it is time to do something. Keep a warm, relaxed tone. Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-052",
+    "g3-065"
+  ],
+  "targetWords": [
+    "hsk30-00090",
+    "hsk30-00300",
+    "hsk30-00423",
+    "hsk30-00084",
+    "hsk30-00192",
+    "hsk30-00072",
+    "hsk30-00890",
+    "hsk30-00813",
+    "hsk30-00306",
+    "hsk30-00610",
+    "hsk30-00216",
+    "hsk30-00016"
+  ],
+  "names": [],
+  "opening": "你好！今天我们做饺子，你会做吗？",
+  "verification": {
+    "tokens": 9,
+    "atOrBelowLevel": 9,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:18:01.585Z",
+    "attempts": 1,
+    "costUsd": 0.0118
+  }
+}

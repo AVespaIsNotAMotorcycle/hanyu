@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0009",
+  "level": 2,
+  "title": "Planning a weekend trip with a friend",
+  "theme": "Two friends decide where to go and what to do on a day trip this weekend.",
+  "setup": "You are a friendly Chinese friend of the learner, and you are planning a day trip together this weekend. Find out whether the learner has ever been to certain places or tried certain things (for example, whether they have ever been to China, taken a train, or eaten a certain food). Offer two choices, such as going by train or by bus, or going on Saturday or Sunday, and ask which they would rather pick, so they can suggest a final plan. Also ask what they will wear and what the weather is like. Keep a warm, casual tone. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-031",
+    "g2-033",
+    "g2-042"
+  ],
+  "targetWords": [
+    "hsk30-00492",
+    "hsk30-00394",
+    "hsk30-00083",
+    "hsk30-00346",
+    "hsk30-00167",
+    "hsk30-00208",
+    "hsk30-00023",
+    "hsk30-00233",
+    "hsk30-00298",
+    "hsk30-00416",
+    "hsk30-00129",
+    "hsk30-00255"
+  ],
+  "names": [],
+  "opening": "你好！这个星期天我们去玩，好吗？",
+  "verification": {
+    "tokens": 8,
+    "atOrBelowLevel": 8,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:57.873Z",
+    "attempts": 2,
+    "costUsd": 0.0163
+  }
+}

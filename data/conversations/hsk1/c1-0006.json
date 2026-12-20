@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0006",
+  "level": 1,
+  "title": "A phone call with a friend",
+  "theme": "A friend phones the learner on a weekend to ask what they are doing and to make plans.",
+  "setup": "You are a friendly friend of the learner, calling them on the phone on a free day. The learner is your friend who answers the call. Find out what they are doing right now, what else they are doing or want to buy or eat today, and what they do not want or have not done yet, then suggest meeting up. Ask questions such as 'What are you doing now?', 'Are you eating or drinking anything else too?', 'Do you want to come out?' and 'Do you have time today?' so the learner's answers need words like 在, 正在, 还, 也, 不, 没有 and 不要. Keep each turn to one or two short sentences and end with a question the learner can answer. Keep the tone warm and casual.",
+  "grammarTargets": [
+    "g1-017",
+    "g1-019",
+    "g1-020"
+  ],
+  "targetWords": [
+    "hsk30-00218",
+    "hsk30-00286",
+    "hsk30-00156",
+    "hsk30-00094",
+    "hsk30-00232",
+    "hsk30-00021",
+    "hsk30-00077",
+    "hsk30-00233",
+    "hsk30-00167",
+    "hsk30-00186",
+    "hsk30-00038",
+    "hsk30-00217"
+  ],
+  "names": [],
+  "opening": "喂，你好！你现在在做什么？",
+  "verification": {
+    "tokens": 7,
+    "atOrBelowLevel": 7,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:05.212Z",
+    "attempts": 2,
+    "costUsd": 0.01
+  }
+}

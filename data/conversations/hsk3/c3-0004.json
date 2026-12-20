@@ -1,0 +1,39 @@
+{
+  "_id": "c3-0004",
+  "level": 3,
+  "title": "Buying clothes in a shop",
+  "theme": "A customer shops for clothes in a small clothing store and talks with the shop assistant about colors, sizes and prices.",
+  "setup": "You are a friendly shop assistant in a small clothing store. The learner is a customer looking for clothes for themselves. Find out what they want to buy, which color and style they like, and how many things they want in total. Ask which of two items they like better and why, and whether the clothes are too big or small, so they can describe degree (for example, a bit more expensive, especially nice). Ask how many things they will take altogether and whether they are buying only one thing or are coming with a friend. Also ask whether they have just arrived or have been looking for a while. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-016",
+    "g3-017",
+    "g3-018"
+  ],
+  "targetWords": [
+    "hsk30-00255",
+    "hsk30-00089",
+    "hsk30-00383",
+    "hsk30-00158",
+    "hsk30-00157",
+    "hsk30-00065",
+    "hsk30-00466",
+    "hsk30-00923",
+    "hsk30-00833",
+    "hsk30-00668"
+  ],
+  "names": [],
+  "opening": "你好！欢迎！你想买什么衣服？",
+  "verification": {
+    "tokens": 7,
+    "atOrBelowLevel": 7,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:29.737Z",
+    "attempts": 2,
+    "costUsd": 0.0103
+  }
+}

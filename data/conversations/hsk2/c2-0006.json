@@ -1,0 +1,41 @@
+{
+  "_id": "c2-0006",
+  "level": 2,
+  "title": "Seeing the doctor",
+  "theme": "A patient visits a doctor because they feel unwell and talks about when it started and what to do.",
+  "setup": "You are a friendly doctor at a small hospital, and the learner is a patient who feels unwell. Find out what is wrong and ask when it started, for example from what day or time they have felt bad. Ask what they usually do each day, such as eating, drinking, sleeping and working, so you can give simple advice. Give a few short pieces of advice about things they should not do, and ask when they want to come back to see you again. Stay kind and calm. Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g2-018",
+    "g2-019",
+    "g2-021"
+  ],
+  "targetWords": [
+    "hsk30-00256",
+    "hsk30-00257",
+    "hsk30-00183",
+    "hsk30-00445",
+    "hsk30-00440",
+    "hsk30-00468",
+    "hsk30-00436",
+    "hsk30-00246",
+    "hsk30-00195",
+    "hsk30-00077",
+    "hsk30-00192",
+    "hsk30-00297"
+  ],
+  "names": [],
+  "opening": "你好！请坐。你哪里不舒服？",
+  "verification": {
+    "tokens": 7,
+    "atOrBelowLevel": 7,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:16:19.373Z",
+    "attempts": 2,
+    "costUsd": 0.0155
+  }
+}

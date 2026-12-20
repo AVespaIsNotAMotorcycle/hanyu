@@ -1,0 +1,41 @@
+{
+  "_id": "c1-0009",
+  "level": 1,
+  "title": "At the bookstore",
+  "theme": "A learner visits a small bookstore and talks with a shop worker about buying a Chinese book.",
+  "setup": "You are a friendly worker in a small bookstore in China. The learner is a customer who wants to buy a book to study Chinese. Find out what kind of book they want, whether they are a student, and what they think of the prices, and help them choose one. Ask yes/no questions such as whether they want a book, whether they are a student, or whether this one is OK. Also give short statements about prices, such as 'This one is 30 yuan', so the learner can answer with prices, ages or numbers. Keep each turn to one or two short sentences, use only very simple Chinese, and end with a question the learner can answer.",
+  "grammarTargets": [
+    "g1-044",
+    "g1-046",
+    "g1-047"
+  ],
+  "targetWords": [
+    "hsk30-00191",
+    "hsk30-00190",
+    "hsk30-00010",
+    "hsk30-00116",
+    "hsk30-00069",
+    "hsk30-00047",
+    "hsk30-00164",
+    "hsk30-00105",
+    "hsk30-00065",
+    "hsk30-00157",
+    "hsk30-00242",
+    "hsk30-00248"
+  ],
+  "names": [],
+  "opening": "你好！你想买书吗？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:15:25.510Z",
+    "attempts": 1,
+    "costUsd": 0.0089
+  }
+}

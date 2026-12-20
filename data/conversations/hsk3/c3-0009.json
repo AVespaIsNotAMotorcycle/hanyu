@@ -1,0 +1,41 @@
+{
+  "_id": "c3-0009",
+  "level": 3,
+  "title": "Learning to swim",
+  "theme": "A friendly swimming coach talks with an adult beginner at the pool about how their lessons are going.",
+  "setup": "You are a friendly swimming coach at a community pool, and the learner is an adult beginner in your class. Ask how their lessons are going, what they were like at the start, what they find hard or easy, and what they do before and after class. Ask questions such as whether they were afraid of water at first, whether they like the cold water, whether they practice more and get better, and what they do before class and after class. Keep a warm, encouraging tone. Keep each turn to one or two short sentences and always end with a question the learner can answer.",
+  "grammarTargets": [
+    "g3-048",
+    "g3-049",
+    "g3-050"
+  ],
+  "targetWords": [
+    "hsk30-00478",
+    "hsk30-00107",
+    "hsk30-00752",
+    "hsk30-00247",
+    "hsk30-00790",
+    "hsk30-00388",
+    "hsk30-00192",
+    "hsk30-00397",
+    "hsk30-00384",
+    "hsk30-00229",
+    "hsk30-00225",
+    "hsk30-00399"
+  ],
+  "names": [],
+  "opening": "你好！你喜欢游泳吗？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:17:52.647Z",
+    "attempts": 1,
+    "costUsd": 0.0044
+  }
+}

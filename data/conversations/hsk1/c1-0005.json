@@ -1,0 +1,39 @@
+{
+  "_id": "c1-0005",
+  "level": 1,
+  "title": "Shopping at the supermarket",
+  "theme": "A learner buys food and drinks at a supermarket and talks with a shop worker about what they need and how much it costs.",
+  "setup": "You are a friendly worker at a small supermarket, and the learner is a customer buying things for the week. Ask what they want to buy and how many of each thing, such as how many apples, eggs, or buns they need. Ask whether they like all of the fruit you show them, and whether the family eats all of it, so they may need to say that everything is wanted. Also ask how many people are in their family and how much money they have for the shopping. Keep each turn to one or two short sentences and always end with a simple question the learner can answer.",
+  "grammarTargets": [
+    "g1-012",
+    "g1-013",
+    "g1-016"
+  ],
+  "targetWords": [
+    "hsk30-00019",
+    "hsk30-00116",
+    "hsk30-00159",
+    "hsk30-00084",
+    "hsk30-00151",
+    "hsk30-00193",
+    "hsk30-00047",
+    "hsk30-00164",
+    "hsk30-00105",
+    "hsk30-00041"
+  ],
+  "names": [],
+  "opening": "你好！你今天想买什么？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  },
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T02:14:58.781Z",
+    "attempts": 2,
+    "costUsd": 0.009
+  }
+}
