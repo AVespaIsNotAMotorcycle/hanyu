@@ -19,3 +19,4 @@ export {
 export { ConversationModel } from './conversation.js';
 export { ConversationTurnModel } from './conversationTurn.js';
 export { ConversationScenarioModel } from './conversationScenario.js';
+export { LlmCallModel } from './llmCall.js';

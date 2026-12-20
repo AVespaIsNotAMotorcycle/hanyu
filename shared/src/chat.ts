@@ -60,6 +60,8 @@ export interface ChatCall {
   }[];
   tools: ChatTool[];
   messages: ChatMessage[];
+  /** Caches the request up to its last block, so each round reuses the last. */
+  cache_control?: { type: 'ephemeral' };
   thinking?: { type: 'adaptive' };
   output_config?: { effort: 'low' | 'medium' | 'high' };
 }

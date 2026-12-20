@@ -44,6 +44,8 @@ export type ConversationStatus = 'active' | 'finished';
 export interface ConversationSummary {
   _id: string;
   scenarioId: string;
+  /** The scenario's title. */
+  title: string;
   status: ConversationStatus;
   /** Learner messages so far. */
   turns: number;
@@ -119,3 +121,74 @@ export interface ConversationTurn {
 export const MAX_CONVERSATION_TURNS = 20;
 /** Longest learner message, in characters. */
 export const MAX_LEARNER_MESSAGE_LENGTH = 400;
+
+/** How many conversation messages a user has left. */
+export interface ConversationLimits {
+  /** Messages sent in the last 24 hours. */
+  used: number;
+  dailyLimit: number;
+  /** Why conversations are unavailable now, or null if they're available. */
+  unavailable: string | null;
+}
+
+/** GET /api/conversations/scenarios */
+export interface ConversationScenariosResponse {
+  scenarios: ConversationScenarioSummary[];
+}
+
+/** GET /api/conversations */
+export interface ConversationListResponse {
+  conversations: ConversationSummary[];
+}
+
+/** POST /api/conversations (body: { scenarioId }) and GET /api/conversations/:id */
+export interface ConversationResponse {
+  conversation: ConversationSummary;
+  scenario: ConversationScenarioSummary;
+  /** In order, starting with the partner's opening. */
+  turns: ConversationTurn[];
+  limits: ConversationLimits;
+}
+
+/**
+ * What POST /api/conversations/:id/turns (body: { text }) streams, one
+ * `data: <json>` event at a time: the saved message, the reply as it's
+ * written, the tools the partner uses, then the saved reply (or an error).
+ */
+export type ConversationStreamEvent =
+  | { type: 'turn'; turn: ConversationTurn }
+  | { type: 'delta'; text: string }
+  | { type: 'tool'; tool: ToolCallRecord }
+  | { type: 'done'; turn: ConversationTurn; limits: ConversationLimits }
+  | { type: 'error'; error: string };
+
+/** One event on the wire. */
+export function encodeStreamEvent(event: ConversationStreamEvent): string {
+  return `data: ${JSON.stringify(event)}\n\n`;
+}
+
+/**
+ * Parses a server-sent event stream arriving in arbitrary chunks. Comment
+ * lines (the server's keep-alive pings) are ignored.
+ */
+export function createStreamParser(
+  onEvent: (event: ConversationStreamEvent) => void,
+) {
+  let buffer = '';
+  return {
+    push(chunk: string) {
+      buffer += chunk;
+      let end;
+      while ((end = buffer.search(/\r?\n\r?\n/)) >= 0) {
+        const block = buffer.slice(0, end);
+        buffer = buffer.slice(end).replace(/^\r?\n\r?\n/, '');
+        const data = block
+          .split(/\r?\n/)
+          .filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).replace(/^ /, ''))
+          .join('\n');
+        if (data) onEvent(JSON.parse(data) as ConversationStreamEvent);
+      }
+    },
+  };
+}
