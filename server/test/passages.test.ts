@@ -215,6 +215,7 @@ describe.skipIf(!uri)('passages', () => {
       {
         _id: 'p1-0001',
         level: 1,
+        format: 'passage',
         title: '买东西',
         titleEnglish: 'Shopping',
         length: 14,
@@ -245,7 +246,10 @@ describe.skipIf(!uri)('passages', () => {
     ]);
 
     const one = await agent.get('/api/passages/p1-0001');
-    expect(one.body.passage).toEqual(passage('p1-0001'));
+    expect(one.body.passage).toEqual({
+      ...passage('p1-0001'),
+      format: 'passage',
+    });
     expect(one.body.progress).toEqual([]);
     expect(one.body.grammarPoints).toEqual([
       expect.objectContaining({ _id: 'g1-001', title: 'Prefixes' }),
