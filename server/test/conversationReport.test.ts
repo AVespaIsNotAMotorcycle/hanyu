@@ -2,6 +2,7 @@ import type { ConversationScenario, Correction } from '@hanyu/shared';
 import { describe, expect, it } from 'vitest';
 import {
   reportStats,
+  wordRef,
   wordCandidates,
   wordsIn,
   type ReportTurn,
@@ -143,5 +144,20 @@ describe('wordCandidates', () => {
       gloss: 'to go',
       level: 1,
     });
+  });
+});
+
+describe('wordRef', () => {
+  it('glosses a word with its first few senses, however the definitions are split', () => {
+    const [cha] = content.words;
+    expect(
+      wordRef({
+        ...cha,
+        definitions: [
+          'to think; to want to; to miss; to think (about)',
+          'to suppose',
+        ],
+      }).gloss,
+    ).toBe('to think; to want to; to miss');
   });
 });

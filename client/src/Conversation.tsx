@@ -2,14 +2,18 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   MAX_CONVERSATION_TURNS,
   MAX_LEARNER_MESSAGE_LENGTH,
+  type AuthUser,
   type ConversationLimits,
+  type ConversationReport,
   type ConversationResponse,
+  type ConversationStatus,
   type ConversationTurn,
   type Correction,
   type CorrectionStatus,
   type ToolCallRecord,
 } from '@hanyu/shared';
-import { ApiError, deleteJson, getJson } from './api';
+import { ApiError, deleteJson, getJson, postJson } from './api';
+import { Report } from './ConversationReport';
 import { segmentMessage } from './corrections';
 import { streamTurn } from './conversationStream';
 
@@ -128,16 +132,25 @@ function useShowCorrections(): [boolean, (show: boolean) => void] {
 /** One conversation: the messages so far, and a box to write the next. */
 export function Conversation({
   id,
+  user,
+  onUserChange,
   onBack,
   onDeleted,
 }: {
   id: string;
+  user: AuthUser;
+  onUserChange: (user: AuthUser) => void;
   onBack: () => void;
   onDeleted: () => void;
 }) {
   const [data, setData] = useState<ConversationResponse | null>(null);
   const [turns, setTurns] = useState<ConversationTurn[]>([]);
   const [limits, setLimits] = useState<ConversationLimits | null>(null);
+  const [status, setStatus] = useState<ConversationStatus>('active');
+  const [report, setReport] = useState<ConversationReport | null>(null);
+  // Finishing, or writing the report (which takes a few seconds).
+  const [finishing, setFinishing] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [text, setText] = useState('');
   const [showCorrections, setShowCorrections] = useShowCorrections();
@@ -152,6 +165,12 @@ export function Conversation({
         setData(response);
         setTurns(response.turns);
         setLimits(response.limits);
+        setStatus(response.conversation.status);
+        setReport(response.report);
+        // Finished, but the report never arrived (or the reader left first).
+        if (response.conversation.status === 'finished' && !response.report) {
+          void writeReport();
+        }
       })
       .catch((err: unknown) =>
         setLoadError(
@@ -181,6 +200,7 @@ export function Conversation({
   }
   if (!data) return <p className="status">Loading conversation…</p>;
 
+  const finished = status === 'finished';
   const sending = draft !== null;
   const sent = turns.filter((t) => t.role === 'learner').length;
   const full = sent >= MAX_CONVERSATION_TURNS;
@@ -251,6 +271,45 @@ export function Conversation({
     }
   }
 
+  /** Asks for the report; the server writes it once and keeps it. */
+  async function writeReport() {
+    setFinishing(true);
+    setReportError(null);
+    try {
+      const response = await postJson<ConversationResponse>(
+        `/conversations/${encodeURIComponent(id)}/report`,
+      );
+      setReport(response.report);
+    } catch (err) {
+      setReportError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setFinishing(false);
+    }
+  }
+
+  async function finish() {
+    if (
+      !window.confirm(
+        'Finish this conversation? You won’t be able to send more messages, and you’ll get your lesson report.',
+      )
+    ) {
+      return;
+    }
+    setError(null);
+    setFinishing(true);
+    try {
+      await postJson<ConversationResponse>(
+        `/conversations/${encodeURIComponent(id)}/finish`,
+      );
+      setStatus('finished');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setFinishing(false);
+      return;
+    }
+    await writeReport();
+  }
+
   async function remove() {
     if (!window.confirm('Delete this conversation?')) return;
     try {
@@ -274,10 +333,43 @@ export function Conversation({
           ← Conversations
         </button>
         <span>{data.scenario.title}</span>
+        {!finished && sent > 0 ? (
+          <button
+            type="button"
+            className="link"
+            disabled={sending || finishing}
+            onClick={() => void finish()}
+          >
+            Finish
+          </button>
+        ) : null}
         <button type="button" className="link" onClick={() => void remove()}>
           Delete
         </button>
       </p>
+      {finished && (
+        <>
+          {report ? (
+            <Report report={report} user={user} onUserChange={onUserChange} />
+          ) : finishing ? (
+            <p className="status" role="status">
+              Writing your lesson…
+            </p>
+          ) : (
+            <>
+              <p className="error" role="alert">
+                {reportError ?? 'The lesson report isn’t ready.'}
+              </p>
+              <p>
+                <button type="button" onClick={() => void writeReport()}>
+                  Try again
+                </button>
+              </p>
+            </>
+          )}
+          <h2>The conversation</h2>
+        </>
+      )}
       <label className="chat-toggle">
         <input
           type="checkbox"
@@ -312,7 +404,7 @@ export function Conversation({
           {error}
         </p>
       )}
-      {full ? (
+      {finished ? null : full ? (
         <p className="notice">
           That’s {MAX_CONVERSATION_TURNS} messages. Start a new conversation to
           keep practicing.
@@ -355,7 +447,7 @@ export function Conversation({
       )}
       <p className="hint chat-meta">
         {sent} of {MAX_CONVERSATION_TURNS} messages
-        {left !== null && ` · ${left} left in the last 24 hours`}
+        {!finished && left !== null && ` · ${left} left in the last 24 hours`}
       </p>
       <div ref={end} className="chat-end" aria-hidden="true" />
     </section>

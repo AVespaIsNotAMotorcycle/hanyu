@@ -19,9 +19,11 @@ import { navigate, navigateUp } from './route';
 /** Conversations with the AI partner: pick a scenario, or the one being had. */
 export function Converse({
   user,
+  onUserChange,
   conversation,
 }: {
   user: AuthUser;
+  onUserChange: (user: AuthUser) => void;
   /** The conversation being had, from the URL. */
   conversation: string | null;
 }) {
@@ -72,6 +74,8 @@ export function Converse({
       <Conversation
         key={conversation}
         id={conversation}
+        user={user}
+        onUserChange={onUserChange}
         onBack={() => navigateUp({ name: 'converse' })}
         onDeleted={() => navigateUp({ name: 'converse' })}
       />
@@ -87,6 +91,7 @@ export function Converse({
 
   const list = scenarios.filter((s) => s.level === level);
   const unfinished = history.filter((c) => c.status === 'active').slice(0, 5);
+  const finished = history.filter((c) => c.status === 'finished').slice(0, 5);
   return (
     <section className="reading converse">
       <p className="hint">
@@ -111,6 +116,30 @@ export function Converse({
                   <span className="title">{c.title}</span>
                   <span className="hint">
                     {c.turns} of {MAX_CONVERSATION_TURNS} messages ·{' '}
+                    {new Date(c.updatedAt).toLocaleDateString()}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {finished.length > 0 && (
+        <>
+          <h2>Finished</h2>
+          <ul className="passage-list">
+            {finished.map((c) => (
+              <li key={c._id}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate({ name: 'converse', conversation: c._id })
+                  }
+                >
+                  <span className="title">{c.title}</span>
+                  <span className="hint">
+                    {c.turns} messages ·{' '}
                     {new Date(c.updatedAt).toLocaleDateString()}
                   </span>
                 </button>

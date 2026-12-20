@@ -153,7 +153,7 @@ Estimated time: 1–2 weeks
 - [x] Streamed conversation partner (Sonnet 5.5) with tools over the learner's own data: started words, grammar points, recent mistakes, and a level check on its drafts
 - [x] Every conversation call logged (`llmcalls`), with its own daily limit and monthly budget
 - [x] Corrector: a parallel structured call per learner message (Haiku 5.5, chosen over Sonnet on an eval set), with inline corrections
-- [ ] Lesson report at the end of a conversation (grammar used, new words, error patterns), with recommended words added to the SRS
+- [x] Lesson report at the end of a conversation (Sonnet 5.5 analyst: grammar targets used, error patterns, recommended words the learner adds to the SRS, a suggested next scenario; counts from the transcript), behind a Finish action
 - [ ] Generate scenarios offline, with grammar coverage and level checks
 - [ ] Conversation evals for the partner and the report (level compliance, grammar elicitation; the corrector's are done) and a usage view
 - [ ] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages

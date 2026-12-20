@@ -54,7 +54,11 @@ export function wordRef(word: WordNote): WordRef {
     wordId: word._id,
     simplified: word.simplified,
     pinyin: word.pinyin,
-    gloss: word.definitions.slice(0, 2).join('; '),
+    // Definitions are often several senses in one string.
+    gloss: word.definitions
+      .flatMap((d) => d.split(/;\s*/))
+      .slice(0, 3)
+      .join('; '),
     level: word.level,
   };
 }

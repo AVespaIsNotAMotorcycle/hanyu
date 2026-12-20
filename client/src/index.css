@@ -1624,3 +1624,100 @@ button.speak[aria-pressed='true'] {
 .chat-message .chat-check.ok {
   color: var(--good);
 }
+
+/* The lesson report after a finished conversation. */
+.report {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.report > h2 {
+  margin-top: 0;
+}
+
+.report h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.report ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.report-stats div {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--line);
+}
+
+.report-stats dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.report-stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.report-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.report .report-list {
+  padding-left: 0;
+}
+
+.report-list > li {
+  display: grid;
+  gap: 0.125rem;
+  padding-left: 0.625rem;
+  border-left: 3px solid var(--line);
+}
+
+.report-list > li.used-well {
+  border-left-color: var(--good);
+}
+
+.report-list > li.used-with-errors {
+  border-left-color: var(--warn);
+}
+
+.report-list .outcome {
+  margin-left: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.report-list .why {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.report-list .quote {
+  font-size: 0.9375rem;
+}
+
+.report-list > li.report-word {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}

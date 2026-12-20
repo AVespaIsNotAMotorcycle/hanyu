@@ -279,7 +279,11 @@ function Home({
             onUserChange={onUserChange}
           />
         ) : route.name === 'converse' ? (
-          <Converse user={user} conversation={route.conversation ?? null} />
+          <Converse
+            user={user}
+            onUserChange={onUserChange}
+            conversation={route.conversation ?? null}
+          />
         ) : route.name === 'grammar' ? (
           <Grammar
             user={user}
