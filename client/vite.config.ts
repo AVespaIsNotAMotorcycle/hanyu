@@ -50,6 +50,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:5000',
       '/licenses': 'http://localhost:5000',
+      '/page-theme.js': 'http://localhost:5000',
       '/credits': 'http://localhost:5000',
       '/privacy': 'http://localhost:5000',
       '/terms': 'http://localhost:5000',

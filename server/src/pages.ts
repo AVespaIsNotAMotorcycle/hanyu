@@ -4,14 +4,26 @@ import { Router } from 'express';
 // an app store listing, readable without the app. Plain server-rendered HTML
 // (no scripts, so the CSP needs no exceptions), not part of the React app.
 
+// The app's own tokens (client/src/index.css) and its theme rule: the system
+// setting unless this device chose light or dark, which /page-theme.js reads
+// from the same localStorage key the app writes (client/src/theme.ts).
 const STYLE = `
-:root { color-scheme: light dark; --bg: #fdfdfc; --fg: #1d1b19; --muted: #6a645c; --line: #d9d5ce; --link: #1b5e8a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0b0a09; --fg: #ece8e1; --muted: #a39d93; --line: #35312c; --link: #7ab8e0; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, sans-serif; }
+:root { color-scheme: light dark; --bg: #fdfdfc; --ink: #2a2420; --muted: #6e6459; --line: #e5e2db; --accent: #b3261e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bg: #0b0a09; --ink: #efe8dc; --muted: #a99e90; --line: #2d2a26; --accent: #ef7a6a; } }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; --bg: #0b0a09; --ink: #efe8dc; --muted: #a99e90; --line: #2d2a26; --accent: #ef7a6a; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
 main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 h1 { font-size: 1.6rem; margin: 0 0 0.25rem; } h2 { font-size: 1.15rem; margin: 2rem 0 0.25rem; }
-p, li { overflow-wrap: anywhere; } a { color: var(--link); } .muted { color: var(--muted); }
+p, li { overflow-wrap: anywhere; } a { color: var(--accent); } .muted { color: var(--muted); }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; } th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.5rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+`;
+
+// A file rather than an inline script, so the CSP needs no exception for it.
+const THEME_SCRIPT = `try {
+  const theme = localStorage.getItem('hanyu.theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {}
 `;
 
 export function escapeHtml(text: string): string {
@@ -32,6 +44,7 @@ export function renderPage(title: string, body: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)} · 汉语 Hanyu</title>
+<script src="/page-theme.js"></script>
 <style>${STYLE}</style>
 </head>
 <body>
@@ -79,6 +92,9 @@ const CREDITS = `
 
 export function pagesRouter() {
   const router = Router();
+  router.get('/page-theme.js', (_req, res) => {
+    res.type('js').send(THEME_SCRIPT);
+  });
   const pages: Record<string, string> = {
     '/credits': renderPage('Credits and licenses', CREDITS),
   };

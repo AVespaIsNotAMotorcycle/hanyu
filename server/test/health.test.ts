@@ -52,3 +52,16 @@ describe('GET /credits', () => {
     }
   });
 });
+
+describe('public pages and the theme', () => {
+  it("apply the device's chosen theme, the way the app does", async () => {
+    const page = await request(createApp()).get('/credits');
+    const script = await request(createApp()).get('/page-theme.js');
+
+    expect(page.text).toContain('<script src="/page-theme.js"></script>');
+    expect(page.text).toContain(":root[data-theme='dark']");
+    expect(script.status).toBe(200);
+    expect(script.type).toBe('text/javascript');
+    expect(script.text).toContain("localStorage.getItem('hanyu.theme')");
+  });
+});
