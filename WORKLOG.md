@@ -19,3 +19,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | One AI allowance for every paid plan (lifetime now equals Plus); terms draft describes plans, allowance, and optional at-cost credits                                        | 40         | 2       |
 | 2026-12-20 | Plus allowance default $3                                                                                                                                                    | 6          | 1       |
 | 2026-12-20 | HSK 3 content: 100 reading chunks (96/96 grammar points), listening for HSK 2 and 3 (23 each), 10 HSK 3 translate exercises, 537 audio clips (about $3.80 of API and speech) | 1000 files | 120     |
+| 2026-12-20 | MAIL_REPLY_TO, and MAIL_FROM validation (a missing-bracket sender turns email off with an error)                                                                             | 60         | 2       |

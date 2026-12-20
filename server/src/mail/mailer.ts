@@ -17,9 +17,20 @@ export interface MailSettings {
   appUrl: string;
 }
 
+/** `hello@example.com` or `Name <hello@example.com>`: the forms Resend accepts for a sender. */
+export function isValidSender(from: string): boolean {
+  return /^(?:[^<>@]+<[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)$/.test(
+    from.trim(),
+  );
+}
+
 /** Sends through Resend's HTTP API (https://resend.com/docs/api-reference/emails/send-email). */
 export function resendMailer(
-  { apiKey, from }: { apiKey: string; from: string },
+  {
+    apiKey,
+    from,
+    replyTo,
+  }: { apiKey: string; from: string; replyTo?: string | null },
   fetchFn: typeof fetch = fetch,
 ): Mailer {
   return {
@@ -30,7 +41,14 @@ export function resendMailer(
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ from, to: [to], subject, text, html }),
+        body: JSON.stringify({
+          from,
+          to: [to],
+          subject,
+          text,
+          html,
+          ...(replyTo && { reply_to: replyTo }),
+        }),
       });
       if (!res.ok) {
         // The body says why (an unverified domain, a bad key); the address

@@ -3,7 +3,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { anthropicChat } from './conversation/anthropicChat.js';
 import { connectDb } from './db.js';
-import { consoleMailer, resendMailer } from './mail/mailer.js';
+import { consoleMailer, isValidSender, resendMailer } from './mail/mailer.js';
 import { initMonitoring } from './monitoring.js';
 import { createPushOptions, startReminders } from './reminders.js';
 
@@ -26,9 +26,18 @@ if (push) startReminders(push.send);
 else console.warn('VAPID keys are not set: reminders are off.');
 
 // Emails: Resend when configured; printed to the console in development.
+if (config.mailFrom && !isValidSender(config.mailFrom)) {
+  console.error(
+    `MAIL_FROM must look like "Hanyu <hello@example.com>" or "hello@example.com"; got ${JSON.stringify(config.mailFrom)}. Emails are off.`,
+  );
+}
 const mailer =
-  config.resendApiKey && config.mailFrom
-    ? resendMailer({ apiKey: config.resendApiKey, from: config.mailFrom })
+  config.resendApiKey && config.mailFrom && isValidSender(config.mailFrom)
+    ? resendMailer({
+        apiKey: config.resendApiKey,
+        from: config.mailFrom,
+        replyTo: config.mailReplyTo,
+      })
     : config.isProduction
       ? null
       : consoleMailer();

@@ -9,6 +9,8 @@ export const config = {
   resendApiKey: process.env.RESEND_API_KEY ?? null,
   /** The sender, such as `Hanyu <hello@example.com>`, on a domain verified with Resend. */
   mailFrom: process.env.MAIL_FROM ?? null,
+  /** Where replies to our emails go, if the sender address has no inbox of its own. */
+  mailReplyTo: process.env.MAIL_REPLY_TO ?? null,
   /** Where the links in emails point; the Vite dev server by default. */
   appUrl: (process.env.APP_URL ?? 'http://localhost:5173').replace(/\/$/, ''),
   /** Error reporting is off without it. */

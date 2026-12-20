@@ -10,7 +10,12 @@ import {
   vi,
 } from 'vitest';
 import { createApp } from '../src/app.js';
-import { consoleMailer, resendMailer, type Mail } from '../src/mail/mailer.js';
+import {
+  consoleMailer,
+  isValidSender,
+  resendMailer,
+  type Mail,
+} from '../src/mail/mailer.js';
 import {
   AuthTokenModel,
   SessionModel,
@@ -50,6 +55,27 @@ describe('resendMailer', () => {
       text: 'text',
       html: '<p>html</p>',
     });
+  });
+
+  it('sends a reply-to address when given one', async () => {
+    const fetchFn = vi.fn(async () => new Response('{}'));
+
+    await resendMailer(
+      { apiKey: 'k', from: 'f@example.com', replyTo: 'me@example.com' },
+      fetchFn as unknown as typeof fetch,
+    ).send(mail);
+
+    const init = (fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1];
+    expect(JSON.parse(init.body as string).reply_to).toBe('me@example.com');
+  });
+
+  it('accepts a sender as an address or as a name and an address, and nothing else', () => {
+    expect(isValidSender('hello@hanyu.quellen.io')).toBe(true);
+    expect(isValidSender('Hanyu <hello@hanyu.quellen.io>')).toBe(true);
+    // Brackets missing, as when a shell eats them.
+    expect(isValidSender('Hanyu hello@hanyu.quellen.io')).toBe(false);
+    expect(isValidSender('Hanyu <hello@>')).toBe(false);
+    expect(isValidSender('')).toBe(false);
   });
 
   it('fails with Resend’s reason, without the address', async () => {
