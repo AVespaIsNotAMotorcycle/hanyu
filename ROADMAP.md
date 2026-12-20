@@ -155,7 +155,8 @@ Estimated time: 1–2 weeks
 - [x] Corrector: a parallel structured call per learner message (Haiku 5.5, chosen over Sonnet on an eval set), with inline corrections
 - [x] Lesson report at the end of a conversation (Sonnet 5.5 analyst: grammar targets used, error patterns, recommended words the learner adds to the SRS, a suggested next scenario; counts from the transcript), behind a Finish action
 - [x] Generate scenarios offline, with grammar coverage and level checks (30 so far, HSK 1–3: about half the conversational grammar points at each level)
-- [ ] Conversation evals for the partner and the report (level compliance, grammar elicitation; the corrector's are done) and a usage view
+- [x] Conversation evals for the partner (simulated learners: level and vocabulary compliance, format, grammar elicitation) and the report (ten transcripts with known answers); the corrector's were done before
+- [ ] A usage view over `llmcalls`
 - [ ] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages
 
 **Milestone:** free-form Chinese conversation at the learner's own level, with corrections and a lesson afterwards.

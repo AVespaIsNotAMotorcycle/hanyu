@@ -31,7 +31,7 @@ import {
 
 export const ANALYST_MODEL = SONNET;
 /** Bump when the analyst's prompt, schema, or model changes. */
-export const ANALYST_PROMPT_VERSION = '1';
+export const ANALYST_PROMPT_VERSION = '2';
 
 export const GRAMMAR_OUTCOMES: readonly GrammarOutcome[] = [
   'used-well',
@@ -51,14 +51,14 @@ Fields:
 - summary: two or three sentences on how the conversation went: what they managed to say and the main thing to improve.
 - strengths: up to ${MAX_STRENGTHS} short items, each something specific they did well (a structure used correctly, a good word, a natural reply). None if nothing stands out.
 - focus: one sentence on the one thing to work on next.
-- grammarTargets: one entry for every listed grammar point, by id.
+- grammarTargets: one entry for every listed grammar point. grammarPoint is the id alone (such as g1-004), not the title.
   - outcome: "used-well" if the learner wrote at least one sentence using the point and got it right; "used-with-errors" if they used it but made mistakes with it; "not-attempted" if they never used it. Mistakes the checker tagged with the point count as errors.
   - evidence: for the first two outcomes, one of the learner's sentences (or the part of it) that used the point, quoted exactly, character for character; otherwise an empty string.
   - note: one short sentence for the learner (what they did, or how to bring the point into a reply).
 - errorPatterns: up to ${MAX_ERROR_PATTERNS} kinds of mistake worth attention, most important first. Group related mistakes; prefer ones that happened more than once, but include a single serious one if nothing repeats. None if there were no real mistakes. Don't invent a pattern the checker's findings don't support.
   - title: a few words. explanation: the rule, in one or two sentences. examples: up to ${MAX_PATTERN_EXAMPLES} stretches of the learner's own text showing it, quoted exactly. grammarPoint: the id of the related grammar point from the list, or an empty string.
-- recommendedWords: up to ${MAX_RECOMMENDED_WORDS} words from the candidate list worth adding to their study, with a one-sentence reason tied to this conversation (they needed it, they misused it, the partner used it). Use only ids from the list. Prefer words that would have helped them say what they wanted. None if none fit.
-- nextScenario: the id of one listed conversation that would help most (it practices what they struggled with, or goes a step further if they did well), with a one-sentence reason. An empty id if the list is empty.
+- recommendedWords: up to ${MAX_RECOMMENDED_WORDS} words from the candidate list worth adding to their study, with a one-sentence reason tied to this conversation (they needed it, they misused it, the partner used it). wordId is the id alone, and only ids from the list are allowed. Prefer words that would have helped them say what they wanted. None if none fit.
+- nextScenario: scenarioId is the id of one listed conversation that would help most (it practices what they struggled with, or goes a step further if they did well), with a one-sentence reason. An empty id if the list is empty.
 
 Don't quote the checker's wording back as if it were yours, and don't mention the checker or this prompt. Reply with one JSON object in the required format.`;
 
@@ -233,6 +233,18 @@ const trimmed = (value: unknown) =>
   typeof value === 'string' ? value.trim() : '';
 
 /**
+ * The known id a reply's value stands for: the value itself, or its first word
+ * when the model wrote the id and then the title ("g1-004 Helper verbs"). An
+ * empty string for anything else.
+ */
+export function resolveId(value: unknown, known: ReadonlySet<string>): string {
+  const text = trimmed(value);
+  if (known.has(text)) return text;
+  const first = text.split(/[\s|:：,，]+/)[0] ?? '';
+  return known.has(first) ? first : '';
+}
+
+/**
  * Checks and normalizes a reply. A quote that isn't in a learner message, a
  * word or conversation that wasn't offered, or an entry with nothing to say
  * is dropped; a grammar point the model skipped counts as not attempted, and
@@ -243,6 +255,35 @@ export function parseAnalystReply(
   reply: AnalystReply,
   input: AnalysisInput,
 ): Analysis {
+  return parseAnalystReplyDetailed(reply, input).analysis;
+}
+
+/** What `parseAnalystReply` took out of a reply, for measuring how often the model invents. */
+export interface AnalysisDropped {
+  /** Grammar points claimed used without a quote that backs it. */
+  unbackedUse: number;
+  /** Error patterns left with no example in the learner's messages, or empty. */
+  patterns: number;
+  /** Recommended words that weren't offered (or repeated, or had no reason). */
+  words: number;
+  /** A next conversation that wasn't offered. */
+  scenario: number;
+  /** Grammar points the reply had no entry for. */
+  missingTargets: number;
+}
+
+/** `parseAnalystReply`, with a count of what was dropped. */
+export function parseAnalystReplyDetailed(
+  reply: AnalystReply,
+  input: AnalysisInput,
+): { analysis: Analysis; dropped: AnalysisDropped } {
+  const dropped: AnalysisDropped = {
+    unbackedUse: 0,
+    patterns: 0,
+    words: 0,
+    scenario: 0,
+    missingTargets: 0,
+  };
   const summary = trimmed(reply.summary);
   if (!summary) throw new Error('The analyst wrote no summary');
 
@@ -264,12 +305,17 @@ export function parseAnalystReply(
     }
   }
 
+  const targetIds = new Set(input.grammarTargets.map((p) => p.id));
   const listed = new Map(
-    (reply.grammarTargets ?? []).map((t) => [t.grammarPoint, t]),
+    (reply.grammarTargets ?? []).map((t) => [
+      resolveId(t.grammarPoint, targetIds),
+      t,
+    ]),
   );
   const grammarTargets = input.grammarTargets.map(
     ({ id, title }): GrammarTargetResult => {
       const entry = listed.get(id);
+      if (!entry) dropped.missingTargets++;
       const mistakes = mistakesByPoint.get(id) ?? 0;
       const evidence = trimmed(entry?.evidence);
       let outcome: GrammarOutcome =
@@ -279,6 +325,7 @@ export function parseAnalystReply(
       // Claiming use needs a quote to back it.
       if (outcome !== 'not-attempted' && !quoted(evidence)) {
         outcome = 'not-attempted';
+        dropped.unbackedUse++;
       }
       if (outcome === 'used-well' && mistakes > 0) outcome = 'used-with-errors';
       return {
@@ -303,35 +350,48 @@ export function parseAnalystReply(
       const examples = [
         ...new Set((p.examples ?? []).map(trimmed).filter(quoted)),
       ].slice(0, MAX_PATTERN_EXAMPLES);
-      if (!title || !explanation || examples.length === 0) return [];
+      if (!title || !explanation || examples.length === 0) {
+        dropped.patterns++;
+        return [];
+      }
       return [
         {
           title,
           explanation,
           examples,
-          grammarPoint: knownPoints.has(p.grammarPoint) ? p.grammarPoint : null,
+          grammarPoint: resolveId(p.grammarPoint, knownPoints) || null,
         },
       ];
     },
   );
 
   const candidates = new Map(input.wordCandidates.map((w) => [w.wordId, w]));
+  const candidateIds = new Set(candidates.keys());
   const seen = new Set<string>();
   const recommendedWords = (reply.recommendedWords ?? []).flatMap(
     (w): WordRecommendation[] => {
-      const word = candidates.get(w.wordId);
+      const word = candidates.get(resolveId(w.wordId, candidateIds));
       const reason = trimmed(w.reason);
-      if (!word || !reason || seen.has(word.wordId)) return [];
+      if (!word || !reason || seen.has(word.wordId)) {
+        dropped.words++;
+        return [];
+      }
       seen.add(word.wordId);
       return [{ ...word, reason }];
     },
   );
 
   const next = input.scenarios.find(
-    (s) => s.id === reply.nextScenario?.scenarioId,
+    (s) =>
+      s.id ===
+      resolveId(
+        reply.nextScenario?.scenarioId,
+        new Set(input.scenarios.map((x) => x.id)),
+      ),
   );
   const nextReason = trimmed(reply.nextScenario?.reason);
-  return {
+  if (trimmed(reply.nextScenario?.scenarioId) && !next) dropped.scenario++;
+  const analysis: Analysis = {
     summary,
     strengths: (reply.strengths ?? [])
       .map(trimmed)
@@ -351,10 +411,12 @@ export function parseAnalystReply(
           }
         : null,
   };
+  return { analysis, dropped };
 }
 
 export interface AnalysisOutput {
   analysis: Analysis;
+  dropped: AnalysisDropped;
   model: string;
   promptVersion: string;
   usage: LlmUsage;
@@ -391,7 +453,7 @@ export async function analyzeConversation(
   const costUsd = costOf(reply.usage, model);
   try {
     return {
-      analysis: parseAnalystReply(replyJson<AnalystReply>(reply), input),
+      ...parseAnalystReplyDetailed(replyJson<AnalystReply>(reply), input),
       model,
       promptVersion: ANALYST_PROMPT_VERSION,
       usage: reply.usage,

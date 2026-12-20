@@ -45,6 +45,8 @@
     "grader:eval": "npm run build -w shared && npm run grader:eval -w data --",
     "conversations:generate": "npm run build -w shared && npm run conversations:generate -w data --",
     "conversations:coverage": "npm run build -w shared && npm run conversations:coverage -w data --",
+    "conversations:eval-partner": "npm run build -w shared && npm run eval:partner -w server --",
+    "conversations:eval-report": "npm run build -w shared && npm run conversations:eval-report -w data --",
     "conversations:eval-corrector": "npm run build -w shared && npm run conversations:eval-corrector -w data --",
     "grader:consistency": "npm run build -w shared && npm run grader:consistency -w data --",
     "grammar:translate": "npm run build -w shared && npm run grammar:translate -w data --",

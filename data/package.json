@@ -18,6 +18,7 @@
     "grader:eval": "tsx --env-file-if-exists=../.env src/grader/cli.ts eval",
     "conversations:generate": "tsx --env-file-if-exists=../.env src/conversations/scenarios.ts generate",
     "conversations:coverage": "tsx src/conversations/scenarios.ts coverage",
+    "conversations:eval-report": "tsx --env-file-if-exists=../.env src/conversations/reportCli.ts",
     "conversations:eval-corrector": "tsx --env-file-if-exists=../.env src/conversations/cli.ts eval-corrector",
     "grader:consistency": "tsx --env-file-if-exists=../.env src/grader/cli.ts consistency",
     "listening:generate": "tsx --env-file-if-exists=../.env src/listening/cli.ts generate",

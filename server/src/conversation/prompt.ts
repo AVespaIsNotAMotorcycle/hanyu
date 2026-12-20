@@ -3,15 +3,15 @@
 // conversation's turns and cache together; what varies per learner (their
 // vocabulary, their mistakes) arrives through tools instead.
 
-import type {
-  ChatCall,
-  ConversationScenario,
-  GrammarPoint,
+import {
+  PARTNER_PROMPT_VERSION,
+  type ChatCall,
+  type ConversationScenario,
+  type GrammarPoint,
 } from '@hanyu/shared';
 import type { ContentIndex } from './content.js';
 
-/** Bump for any change to the instructions or tools, and re-run the conversation evals. */
-export const PARTNER_PROMPT_VERSION = '1';
+export { PARTNER_PROMPT_VERSION };
 
 const RULES = `You are the conversation partner in a Mandarin practice app. The learner is an adult studying for the HSK exams. You chat with them in Chinese, playing a role in a scenario, so they get to use the Chinese they know in a real exchange. A separate system corrects their mistakes, so you never do.
 

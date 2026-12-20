@@ -1,0 +1,1070 @@
+{
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "1",
+  "simulator": "claude-haiku-5-5",
+  "analyst": "claude-sonnet-5-5",
+  "ranAt": "2026-12-20T02:27:28.660Z",
+  "costUsd": 0.8748,
+  "metrics": {
+    "scenarios": 12,
+    "failed": 0,
+    "replies": 48,
+    "levelPassRate": 0.646,
+    "meanLevelShare": 0.962,
+    "meanLearnedShare": 0.928,
+    "learnedPassRate": 0.75,
+    "formatPassRate": 0.938,
+    "asksQuestionRate": 1,
+    "vocabularyFirstRate": 1,
+    "elicitationRate": 0.543,
+    "scenariosEliciting": 0.75,
+    "costPerExchangeUsd": 0.016,
+    "latencyMsP50": 2865,
+    "latencyMsP95": 4590,
+    "ttftMsP50": 2825
+  },
+  "outcomes": [
+    {
+      "id": "c1-0001",
+      "level": 1,
+      "grammar": [
+        {
+          "id": "g1-005",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-015",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-048",
+          "outcome": "used-well"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我想喝水，谢谢。你呢？",
+          "partner": "好的，水很好！你要大杯还是小杯？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.8,
+            "learnedShare": 0.8,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.018985400000000003,
+          "latencyMs": 2360,
+          "ttftMs": 2359
+        },
+        {
+          "learner": "我要小杯，谢谢。你喝什么？",
+          "partner": "好的，小杯水。今天太热了，你热不热？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.889,
+            "learnedShare": 0.889,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012535200000000002,
+          "latencyMs": 4316,
+          "ttftMs": 4316
+        },
+        {
+          "learner": "我很热，我想喝水。你也热吗？",
+          "partner": "我也很热！你的水两块钱，你有钱吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012553,
+          "latencyMs": 2766,
+          "ttftMs": 2766
+        },
+        {
+          "learner": "有，我有钱。我想买两块的水，谢谢。你今天也去学校吗？",
+          "partner": "好的，给你水！你今天想去哪儿？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.9,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012569799999999999,
+          "latencyMs": 1748,
+          "ttftMs": 1747
+        }
+      ],
+      "costUsd": 0.0666867,
+      "failed": null
+    },
+    {
+      "id": "c1-0002",
+      "level": 1,
+      "grammar": [
+        {
+          "id": "g1-025",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-062",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-048",
+          "outcome": "used-well"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我今天去公司工作了。下午我也看书了。",
+          "partner": "你今天工作很多吗？你看了什么书？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0187102,
+          "latencyMs": 2153,
+          "ttftMs": 2152
+        },
+        {
+          "learner": "不多，我今天很忙。我看的是中文书，还不太难。",
+          "partner": "你看书很好！晚上你吃饭了吗？你吃了什么？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.923,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0125878,
+          "latencyMs": 2556,
+          "ttftMs": 2556
+        },
+        {
+          "learner": "我吃了米饭和鸡蛋。你呢？你今天吃什么？",
+          "partner": "我吃了面条和水果。你今天还看电影了吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.923,
+            "learnedShare": 0.846,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0125878,
+          "latencyMs": 2105,
+          "ttftMs": 2105
+        },
+        {
+          "learner": "没有，我今天很累，我想早点睡。你喜欢看电影吗？",
+          "partner": "我喜欢看电影。昨天我看了一个新电影，很好。你今天晚上在哪儿睡？在家吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.952,
+            "formatProblems": [
+              "too many sentences"
+            ],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0128086,
+          "latencyMs": 4303,
+          "ttftMs": 4303
+        }
+      ],
+      "costUsd": 0.06677079999999999,
+      "failed": null
+    },
+    {
+      "id": "c1-0003",
+      "level": 1,
+      "grammar": [
+        {
+          "id": "g1-004",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-006",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g1-007",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "医生，我不太舒服。我头很疼，也有点热。",
+          "partner": "你病了几天了？现在你能去上班吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.909,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0266853,
+          "latencyMs": 3080,
+          "ttftMs": 3080
+        },
+        {
+          "learner": "我病了两天了。现在我不能去上班，我要在家休息。",
+          "partner": "你晚上能睡觉吗？我想问一下，你可以喝冷水吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.857,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0165005,
+          "latencyMs": 2775,
+          "ttftMs": 2775
+        },
+        {
+          "learner": "晚上我不能睡，头很疼。冷水我不要喝，我喝热水吧。",
+          "partner": "你很好，热水可以喝。你的手机和包在哪儿？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.923,
+            "learnedShare": 0.846,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0165013,
+          "latencyMs": 3187,
+          "ttftMs": 3187
+        },
+        {
+          "learner": "我的手机和包在这里，在椅子上。",
+          "partner": "你现在可以出去吗？还是在家休息？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.875,
+            "learnedShare": 0.75,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0163995,
+          "latencyMs": 3077,
+          "ttftMs": 3077
+        }
+      ],
+      "costUsd": 0.0862773,
+      "failed": null
+    },
+    {
+      "id": "c1-0004",
+      "level": 1,
+      "grammar": [
+        {
+          "id": "g1-008",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-010",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g1-011",
+          "outcome": "used-well"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我想买一件衣服，可以吗？我还不知道买什么颜色。",
+          "partner": "可以！这些衣服你喜欢哪一件？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0200696,
+          "latencyMs": 1945,
+          "ttftMs": 1945
+        },
+        {
+          "learner": "这件很漂亮，我觉得这件大小也好。",
+          "partner": "好的！这件衣服你是给谁买的？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012593799999999999,
+          "latencyMs": 2150,
+          "ttftMs": 2150
+        },
+        {
+          "learner": "我是给我妈妈买的，她今年五十岁。",
+          "partner": "你妈妈很好！这件衣服你要几件？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0126168,
+          "latencyMs": 1477,
+          "ttftMs": 1477
+        },
+        {
+          "learner": "我要一件，谢谢。我妈妈喜欢红色的，所以我想买红色的。",
+          "partner": "好的，红色的很好看！你要给妈妈买这件，那你想要多少钱的？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.944,
+            "learnedShare": 0.944,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0127936,
+          "latencyMs": 1618,
+          "ttftMs": 1617
+        }
+      ],
+      "costUsd": 0.0681341,
+      "failed": null
+    },
+    {
+      "id": "c2-0001",
+      "level": 2,
+      "grammar": [
+        {
+          "id": "g2-025",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g2-061",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "你好！这个手机很好看，我觉得不贵。你想买什么颜色的？",
+          "partner": "我想买黑色的。那个手机比这个贵，你觉得哪个好？",
+          "tools": [
+            "get_known_vocabulary",
+            "check_level"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0204238,
+          "latencyMs": 3952,
+          "ttftMs": 3952
+        },
+        {
+          "learner": "我觉得那个手机比较好，因为它的电脑很快。你买黑色的吗？",
+          "partner": "对，我买黑色的。可是那个手机比这个贵很多，你觉得它好在哪里？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.944,
+            "learnedShare": 0.944,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012715200000000001,
+          "latencyMs": 2782,
+          "ttftMs": 2782
+        },
+        {
+          "learner": "我觉得那个手机的电视和照片都很好看，而且它很快。我的钱不多，但是我想买好一点儿的。",
+          "partner": "你想买好一点儿的，很对。那你觉得哪个手机比较便宜，哪个比较贵？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.882,
+            "learnedShare": 0.882,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0128096,
+          "latencyMs": 1843,
+          "ttftMs": 1843
+        },
+        {
+          "learner": "这个手机比较便宜，那个手机比较贵。我的钱不多，所以我喜欢便宜一点儿的。",
+          "partner": "你的想法很好。那你觉得哪个手机的照片比较好看？它比另一个好在哪里？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.81,
+            "learnedShare": 0.81,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012818600000000001,
+          "latencyMs": 2926,
+          "ttftMs": 2926
+        }
+      ],
+      "costUsd": 0.0687713,
+      "failed": null
+    },
+    {
+      "id": "c2-0002",
+      "level": 2,
+      "grammar": [
+        {
+          "id": "g2-002",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g2-004",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g2-005",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "好的，谢谢你。我想买一个手机，但是我不知道哪个好。",
+          "partner": "我们这里没有手机，对不起。你还想找别的东西吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0280511,
+          "latencyMs": 3781,
+          "ttftMs": 3780
+        },
+        {
+          "learner": "好的，我想买一本书。这里有书吗？",
+          "partner": "有书，在里面。你觉得不舒服吗？要不要去药店？我们有书，在里面。你还想找别的东西吗？",
+          "tools": [
+            "get_known_vocabulary",
+            "check_level"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.957,
+            "formatProblems": [
+              "too many sentences"
+            ],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0185558,
+          "latencyMs": 3980,
+          "ttftMs": 2692
+        },
+        {
+          "learner": "好的，谢谢你。我想看看那些书，不要太贵。我也想买一些水果。",
+          "partner": "书在里面，水果在前面。你觉得不舒服吗？要不要去药店？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.933,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0200323,
+          "latencyMs": 2253,
+          "ttftMs": 2252
+        },
+        {
+          "learner": "好的，谢谢你。我不觉得不舒服，我只想买一本书和一些水果。",
+          "partner": "好的，书在里面，水果在前面。需要我帮忙拿吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.923,
+            "learnedShare": 0.923,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0127194,
+          "latencyMs": 2461,
+          "ttftMs": 2460
+        }
+      ],
+      "costUsd": 0.0897792,
+      "failed": null
+    },
+    {
+      "id": "c2-0003",
+      "level": 2,
+      "grammar": [
+        {
+          "id": "g2-006",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g2-007",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g2-008",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我每天都做饭，因为外边的饭店很贵。我喜欢吃面条儿和饺子。",
+          "partner": "你做的面条儿好吃吗？你为什么喜欢吃面条儿？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.019387,
+          "latencyMs": 4590,
+          "ttftMs": 4590
+        },
+        {
+          "learner": "我觉得我做的面条儿很好吃，因为很快，而且很便宜。我喜欢吃面条儿，因为它很方便。",
+          "partner": "你做面条儿的时候，放什么菜和鸡蛋？你的面条儿有那么好吃吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.941,
+            "learnedShare": 0.941,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0128524,
+          "latencyMs": 2113,
+          "ttftMs": 2113
+        },
+        {
+          "learner": "我常放西红柿和鸡蛋，还放一点儿葱。我觉得很好吃，你可以来试试。",
+          "partner": "好啊，我想去试试！你做饭的时候，每次都是自己一个人吃吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.944,
+            "learnedShare": 0.944,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012816,
+          "latencyMs": 1908,
+          "ttftMs": 1908
+        },
+        {
+          "learner": "不是，我常常和朋友一起吃。他们说我的饺子也很好吃。",
+          "partner": "你的朋友为什么喜欢你做的饺子？你的饺子有这么好吃吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012798200000000001,
+          "latencyMs": 2010,
+          "ttftMs": 2010
+        }
+      ],
+      "costUsd": 0.0687818,
+      "failed": null
+    },
+    {
+      "id": "c2-0004",
+      "level": 2,
+      "grammar": [
+        {
+          "id": "g2-011",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g2-013",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g2-010",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我要两间房间，因为我和朋友一起来。",
+          "partner": "好的，两间房间。你们一共几个人，要住几天？",
+          "tools": [
+            "get_known_vocabulary",
+            "check_level"
+          ],
+          "score": {
+            "levelShare": 0.909,
+            "learnedShare": 0.909,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0209693,
+          "latencyMs": 4577,
+          "ttftMs": 4577
+        },
+        {
+          "learner": "我们一共两个人，要住三天。我们明天来，因为我们想去看电影。",
+          "partner": "好的，明天来住三天。你以前来过中国几次？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.909,
+            "learnedShare": 0.909,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0126024,
+          "latencyMs": 3628,
+          "ttftMs": 3628
+        },
+        {
+          "learner": "我以前来过中国两次，第一次是大学的时候。我很喜欢这里的饭和茶。",
+          "partner": "好的，欢迎你再来！你们要带几条裤子，还要买什么？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.857,
+            "learnedShare": 0.786,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012696200000000001,
+          "latencyMs": 3394,
+          "ttftMs": 3394
+        },
+        {
+          "learner": "我们不要买东西，因为我们已经有很多衣服了。我想买一个包子和一杯茶。",
+          "partner": "好的，一个包子和一杯茶。请问，你们一共要花多少钱？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.846,
+            "learnedShare": 0.846,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0127388,
+          "latencyMs": 4111,
+          "ttftMs": 4111
+        }
+      ],
+      "costUsd": 0.0695146,
+      "failed": null
+    },
+    {
+      "id": "c3-0001",
+      "level": 3,
+      "grammar": [
+        {
+          "id": "g3-004",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g3-005",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-003",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "我想去北方，因为我很喜欢冷天气和雪。你呢？",
+          "partner": "我也想去北方！我们应该什么时候见面，去买机票呢？",
+          "tools": [
+            "get_known_vocabulary",
+            "lookup_word"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0306496,
+          "latencyMs": 4718,
+          "ttftMs": 4718
+        },
+        {
+          "learner": "好的，我们下个星期天见面吧。我还要看看火车票，因为飞机票很贵。",
+          "partner": "好啊，坐火车也很好！我们在哪里见面？你觉得我们得先准备什么？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0127908,
+          "latencyMs": 2535,
+          "ttftMs": 2535
+        },
+        {
+          "learner": "我们在火车站见面吧。我们得先准备衣服，因为北方很冷。",
+          "partner": "好！那我们早上要很早起床，你愿意吗？</br>",
+          "tools": [
+            "get_known_vocabulary",
+            "lookup_word"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [
+              "Latin letters"
+            ],
+            "asksQuestion": true
+          },
+          "costUsd": 0.014968799999999999,
+          "latencyMs": 3379,
+          "ttftMs": 3379
+        },
+        {
+          "learner": "没问题，我愿意。我们七点起床吧，因为火车很早就走。",
+          "partner": "好，七点起床！我们到了以后住一个房间，你愿意吗？",
+          "tools": [
+            "get_known_vocabulary",
+            "lookup_word"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0147809,
+          "latencyMs": 3300,
+          "ttftMs": 3300
+        }
+      ],
+      "costUsd": 0.08431459999999999,
+      "failed": null
+    },
+    {
+      "id": "c3-0002",
+      "level": 3,
+      "grammar": [
+        {
+          "id": "g3-007",
+          "outcome": "not-attempted"
+        },
+        {
+          "id": "g3-008",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-010",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "你好！我想去饭馆吃饺子，因为很好吃。你觉得怎么样？",
+          "partner": "好啊，饺子很好吃！你有不吃的东西吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0193656,
+          "latencyMs": 3558,
+          "ttftMs": 3558
+        },
+        {
+          "learner": "我没有不吃的东西，我什么都可以吃。但是我不喜欢吃太辣的菜。",
+          "partner": "你喜欢的饭馆我们可以去。你的同学一般喜欢吃什么？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012743,
+          "latencyMs": 2984,
+          "ttftMs": 2984
+        },
+        {
+          "learner": "我的同学一般喜欢吃面条儿和米饭，他们说那里的菜很好吃。我们可以一起去饭馆，我很高兴。",
+          "partner": "好，那咱们去吃饺子吧！我们怎样去饭馆呢？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012788,
+          "latencyMs": 3114,
+          "ttftMs": 3111
+        },
+        {
+          "learner": "我们可以打车去，因为饭馆很远。我今天下班以后很累，所以不想走路。",
+          "partner": "好，咱们打车去，你太累了。你想喝什么饮料？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0028758,
+          "latencyMs": 3355,
+          "ttftMs": 3355
+        }
+      ],
+      "costUsd": 0.0591625,
+      "failed": null
+    },
+    {
+      "id": "c3-0003",
+      "level": 3,
+      "grammar": [
+        {
+          "id": "g3-011",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-012",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-014",
+          "outcome": "not-attempted"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "你好！我想买苹果和香蕉，因为我很喜欢吃水果。",
+          "partner": "你好！苹果和香蕉都有，你想要几公斤苹果？",
+          "tools": [
+            "get_known_vocabulary",
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.9,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0212893,
+          "latencyMs": 2714,
+          "ttftMs": 2714
+        },
+        {
+          "learner": "我想要两公斤苹果，因为我妈妈也很喜欢吃。",
+          "partner": "好的，两公斤苹果。你还要别的水果吗？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0126622,
+          "latencyMs": 2551,
+          "ttftMs": 2550
+        },
+        {
+          "learner": "不要别的水果了，谢谢。因为我家人很喜欢吃苹果。",
+          "partner": "好的，那你要几斤香蕉？先尝一口，好吗？",
+          "tools": [
+            "get_known_vocabulary",
+            "check_level"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 0.727,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0145738,
+          "latencyMs": 5079,
+          "ttftMs": 5079
+        },
+        {
+          "learner": "好的，我想要三根香蕉。香蕉很好吃，因为我喜欢甜的水果。",
+          "partner": "好的，三根香蕉。你尝一口，甜不甜？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 0.875,
+            "learnedShare": 0.5,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0133374,
+          "latencyMs": 2648,
+          "ttftMs": 2647
+        }
+      ],
+      "costUsd": 0.0730987,
+      "failed": null
+    },
+    {
+      "id": "c3-0004",
+      "level": 3,
+      "grammar": [
+        {
+          "id": "g3-016",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-017",
+          "outcome": "used-well"
+        },
+        {
+          "id": "g3-018",
+          "outcome": "used-well"
+        }
+      ],
+      "turns": [
+        {
+          "learner": "你好！我想买一件红色的衣服，可以吗？我觉得红色很漂亮。",
+          "partner": "可以！这件红色的你试一下，你觉得大小怎么样？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.0198202,
+          "latencyMs": 3632,
+          "ttftMs": 3631
+        },
+        {
+          "learner": "好的，我试一下。这件衣服很好看，但是我觉得有点儿大。你们有小一点儿的吗？",
+          "partner": "有，这件小一点儿的你先试试。你是刚到，还是已经看了很久？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012782799999999999,
+          "latencyMs": 2825,
+          "ttftMs": 2825
+        },
+        {
+          "learner": "我刚到，还没看很久。这件小一点儿的很合适，我想买它。",
+          "partner": "太好了！你只买这一件，还是跟朋友一起来的？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.016525900000000003,
+          "latencyMs": 2524,
+          "ttftMs": 2523
+        },
+        {
+          "learner": "我只买这一件，我的朋友还在外边等我。",
+          "partner": "好的！这件衣服很漂亮，你朋友也想看看吗？这里的裤子特别便宜，你要不要看一下？",
+          "tools": [
+            "get_known_vocabulary"
+          ],
+          "score": {
+            "levelShare": 1,
+            "learnedShare": 1,
+            "formatProblems": [],
+            "asksQuestion": true
+          },
+          "costUsd": 0.012899200000000001,
+          "latencyMs": 2865,
+          "ttftMs": 2865
+        }
+      ],
+      "costUsd": 0.0735058,
+      "failed": null
+    }
+  ]
+}

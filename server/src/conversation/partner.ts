@@ -7,7 +7,7 @@ import {
   costOf,
   isTextBlock,
   isToolUseBlock,
-  SONNET,
+  PARTNER_MODEL,
   type ChatBlock,
   type ChatLlm,
   type ChatMessage,
@@ -21,8 +21,7 @@ import {
 import { PARTNER_PROMPT_VERSION, partnerSystem } from './prompt.js';
 import { CONVERSATION_TOOLS, runTool, type ToolContext } from './tools.js';
 
-export const PARTNER_MODEL = SONNET;
-export { PARTNER_PROMPT_VERSION };
+export { PARTNER_MODEL, PARTNER_PROMPT_VERSION };
 
 /** Rounds of tool calls before the partner must answer. */
 const MAX_ROUNDS = 6;

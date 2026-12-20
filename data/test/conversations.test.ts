@@ -1,10 +1,14 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
+  ANALYST_MODEL,
+  ANALYST_PROMPT_VERSION,
   checkLevel,
   CORRECTOR_MODEL,
   CORRECTOR_PROMPT_VERSION,
   MIN_LEVEL_SHARE,
+  PARTNER_MODEL,
+  PARTNER_PROMPT_VERSION,
   type ConversationScenario,
   type Correction,
 } from '@hanyu/shared';
@@ -76,6 +80,30 @@ describe('conversation scenarios', () => {
       expect(check.share).toBeGreaterThanOrEqual(MIN_LEVEL_SHARE);
       expect(scenario.verification).toEqual(check);
     });
+  });
+});
+
+describe('partner and report evals', () => {
+  const results = (kind: string, model: string, version: string) =>
+    path.join(
+      dataDir,
+      'conversation-evals',
+      'results',
+      `${kind}-${model}-v${version}.json`,
+    );
+
+  it('have partner results for the current model and prompt version', () => {
+    // Changed the partner's prompt, tools, or model? Run `npm run conversations:eval-partner`.
+    expect(
+      existsSync(results('partner', PARTNER_MODEL, PARTNER_PROMPT_VERSION)),
+    ).toBe(true);
+  });
+
+  it('have report results for the current analyst model and prompt version', () => {
+    // Changed the analyst's prompt or model? Run `npm run conversations:eval-report`.
+    expect(
+      existsSync(results('report', ANALYST_MODEL, ANALYST_PROMPT_VERSION)),
+    ).toBe(true);
   });
 });
 

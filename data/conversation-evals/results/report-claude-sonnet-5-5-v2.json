@@ -1,0 +1,291 @@
+{
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "2",
+  "ranAt": "2026-12-20T02:29:09.531Z",
+  "costUsd": 0.0877,
+  "metrics": {
+    "items": 10,
+    "failed": 0,
+    "grammarExact": 0.938,
+    "grammarUsedRight": 1,
+    "patternRecall": 1,
+    "noPatternsHeld": 0.8,
+    "wordRecall": 1,
+    "droppedPerReport": 0,
+    "latencyMsP50": 4391,
+    "costPerReportUsd": 0.008767
+  },
+  "outcomes": [
+    {
+      "id": "all-used-well",
+      "latencyMs": 5025,
+      "grammar": [
+        {
+          "id": "g1-005",
+          "expected": "used-well",
+          "got": "used-well"
+        },
+        {
+          "id": "g1-015",
+          "expected": "used-well",
+          "got": "used-well"
+        }
+      ],
+      "patternsCovered": [],
+      "patternCount": 0,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.00914
+    },
+    {
+      "id": "fragments-only",
+      "latencyMs": 4278,
+      "grammar": [
+        {
+          "id": "g1-005",
+          "expected": "not-attempted",
+          "got": "not-attempted"
+        },
+        {
+          "id": "g1-020",
+          "expected": "not-attempted",
+          "got": "not-attempted"
+        }
+      ],
+      "patternsCovered": [],
+      "patternCount": 0,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.00844
+    },
+    {
+      "id": "used-with-errors",
+      "latencyMs": 4607,
+      "grammar": [
+        {
+          "id": "g1-020",
+          "expected": "used-with-errors",
+          "got": "used-with-errors"
+        },
+        {
+          "id": "g1-005",
+          "expected": "used-well",
+          "got": "used-well"
+        }
+      ],
+      "patternsCovered": [
+        true
+      ],
+      "patternCount": 1,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.009296
+    },
+    {
+      "id": "mixed-targets",
+      "latencyMs": 5531,
+      "grammar": [
+        {
+          "id": "g1-004",
+          "expected": "used-well",
+          "got": "used-well"
+        },
+        {
+          "id": "g1-006",
+          "expected": "used-with-errors",
+          "got": "used-with-errors"
+        },
+        {
+          "id": "g1-021",
+          "expected": "not-attempted",
+          "got": "not-attempted"
+        }
+      ],
+      "patternsCovered": [
+        true
+      ],
+      "patternCount": 1,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.010116
+    },
+    {
+      "id": "repeated-word-order",
+      "latencyMs": 4222,
+      "grammar": [
+        {
+          "id": "g1-021",
+          "expected": "not-attempted",
+          "got": "not-attempted"
+        }
+      ],
+      "patternsCovered": [
+        true,
+        true
+      ],
+      "patternCount": 1,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.008588
+    },
+    {
+      "id": "unchecked-messages",
+      "latencyMs": 4288,
+      "grammar": [
+        {
+          "id": "g1-005",
+          "expected": "used-well",
+          "got": "used-with-errors"
+        }
+      ],
+      "patternsCovered": [],
+      "patternCount": 1,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.008554
+    },
+    {
+      "id": "level-2-clean",
+      "latencyMs": 4391,
+      "grammar": [
+        {
+          "id": "g2-031",
+          "expected": "used-well",
+          "got": "used-well"
+        },
+        {
+          "id": "g2-014",
+          "expected": "used-well",
+          "got": "used-well"
+        }
+      ],
+      "patternsCovered": [],
+      "patternCount": 0,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.008616
+    },
+    {
+      "id": "word-choice",
+      "latencyMs": 4308,
+      "grammar": [
+        {
+          "id": "g2-015",
+          "expected": "used-well",
+          "got": "used-well"
+        }
+      ],
+      "patternsCovered": [
+        true
+      ],
+      "patternCount": 1,
+      "recommended": true,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.009238
+    },
+    {
+      "id": "partner-used-it",
+      "latencyMs": 3577,
+      "grammar": [
+        {
+          "id": "g2-015",
+          "expected": "not-attempted",
+          "got": "not-attempted"
+        }
+      ],
+      "patternsCovered": [],
+      "patternCount": 0,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.007346
+    },
+    {
+      "id": "wrong-character",
+      "latencyMs": 4513,
+      "grammar": [
+        {
+          "id": "g1-005",
+          "expected": "used-well",
+          "got": "used-well"
+        }
+      ],
+      "patternsCovered": [
+        true
+      ],
+      "patternCount": 1,
+      "recommended": null,
+      "dropped": {
+        "unbackedUse": 0,
+        "patterns": 0,
+        "words": 0,
+        "scenario": 0,
+        "missingTargets": 0
+      },
+      "failed": null,
+      "costUsd": 0.008336
+    }
+  ]
+}

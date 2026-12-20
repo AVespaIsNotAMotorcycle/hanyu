@@ -6,6 +6,7 @@ import {
   AnalystError,
   analystPrompt,
   parseAnalystReply,
+  parseAnalystReplyDetailed,
   type AnalysisInput,
 } from './analysis.js';
 import type { Correction } from './conversation.js';
@@ -182,6 +183,42 @@ describe('parseAnalystReply', () => {
     });
   });
 
+  it('accepts an id followed by its title, as the model sometimes writes it', () => {
+    const out = parseAnalystReply(
+      reply({
+        grammarTargets: [
+          {
+            grammarPoint: 'g1-030 Also: 也',
+            outcome: 'used-well',
+            evidence: '也喜欢水',
+            note: 'Nice.',
+          },
+        ],
+        errorPatterns: [
+          {
+            title: 'T',
+            explanation: 'x',
+            examples: ['我去学校昨天'],
+            grammarPoint: 'g1-020 Negation',
+          },
+        ],
+        recommendedWords: [{ wordId: 'w1 | 学校 xuéxiào', reason: 'Needed.' }],
+        nextScenario: {
+          scenarioId: 'c1-0002 | HSK 1 | At the market',
+          reason: 'More.',
+        },
+      }),
+      input,
+    );
+    expect(out.grammarTargets[1]).toMatchObject({
+      outcome: 'used-well',
+      evidence: '也喜欢水',
+    });
+    expect(out.errorPatterns[0]!.grammarPoint).toBe('g1-020');
+    expect(out.recommendedWords.map((w) => w.wordId)).toEqual(['w1']);
+    expect(out.nextScenario?.scenarioId).toBe('c1-0002');
+  });
+
   it('doesn’t credit a grammar point without a quote that backs it', () => {
     const out = parseAnalystReply(
       reply({
@@ -314,6 +351,52 @@ describe('parseAnalystReply', () => {
     expect(() => parseAnalystReply(reply({ summary: ' ' }), input)).toThrow(
       /no summary/,
     );
+  });
+});
+
+describe('parseAnalystReplyDetailed', () => {
+  it('counts what it took out of the reply', () => {
+    const { dropped } = parseAnalystReplyDetailed(
+      reply({
+        grammarTargets: [
+          {
+            grammarPoint: 'g1-030',
+            outcome: 'used-well',
+            evidence: '我也喜欢咖啡',
+            note: '',
+          },
+        ],
+        errorPatterns: [
+          {
+            title: 'A',
+            explanation: 'x',
+            examples: ['不在这里'],
+            grammarPoint: '',
+          },
+        ],
+        recommendedWords: [
+          { wordId: 'w-made-up', reason: 'Useful.' },
+          { wordId: 'w1', reason: 'Fine.' },
+        ],
+        nextScenario: { scenarioId: 'c9-9999', reason: 'Fun.' },
+      }),
+      input,
+    );
+    expect(dropped).toEqual({
+      unbackedUse: 1,
+      patterns: 1,
+      words: 1,
+      scenario: 1,
+      // It had entries for g1-030 only; the other two were never mentioned.
+      missingTargets: 2,
+    });
+    expect(parseAnalystReplyDetailed(reply(), input).dropped).toEqual({
+      unbackedUse: 0,
+      patterns: 0,
+      words: 0,
+      scenario: 0,
+      missingTargets: 1,
+    });
   });
 });
 

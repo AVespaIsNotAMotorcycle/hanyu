@@ -6,6 +6,7 @@
 // request time through the Express API.
 
 import type { HskLevel } from './content.js';
+import { SONNET } from './llm.js';
 import type { LevelCheck } from './passages.js';
 
 export interface ConversationScenario {
@@ -46,6 +47,15 @@ export type ConversationScenarioSummary = Pick<
   ConversationScenario,
   '_id' | 'level' | 'title' | 'theme' | 'grammarTargets'
 >;
+
+/** The conversation partner's model. */
+export const PARTNER_MODEL = SONNET;
+/**
+ * Bump for any change to the partner's instructions or tools, then run
+ * `npm run conversations:eval-partner` (a test fails until results exist for
+ * the version).
+ */
+export const PARTNER_PROMPT_VERSION = '1';
 
 export type ConversationStatus = 'active' | 'finished';
 
