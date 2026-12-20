@@ -153,12 +153,15 @@ export interface ConversationResponse {
 /**
  * What POST /api/conversations/:id/turns (body: { text }) streams, one
  * `data: <json>` event at a time: the saved message, the reply as it's
- * written, the tools the partner uses, then the saved reply (or an error).
+ * written, the tools the partner uses, the corrections to the message, then
+ * the saved reply (or an error).
  */
 export type ConversationStreamEvent =
   | { type: 'turn'; turn: ConversationTurn }
   | { type: 'delta'; text: string }
   | { type: 'tool'; tool: ToolCallRecord }
+  /** The corrector's verdict on a learner message; may arrive before or after the reply. */
+  | { type: 'correction'; turnId: string; corrections: Correction[] }
   | { type: 'done'; turn: ConversationTurn; limits: ConversationLimits }
   | { type: 'error'; error: string };
 

@@ -2,13 +2,15 @@
 // monthly spending cap across users. Both are counted from `llmcalls`, which
 // logs each call before it's made.
 
-import type { ChatLlm, ConversationLimits } from '@hanyu/shared';
+import type { ChatLlm, ConversationLimits, JsonLlm } from '@hanyu/shared';
 import { LlmCallModel } from '../models/index.js';
 import type { UserDocument } from '../models/user.js';
 
 export interface ConversationOptions {
   /** The partner's LLM client; null turns conversations off (no API key). */
   llm: ChatLlm | null;
+  /** The corrector's client; without it messages go uncorrected. */
+  corrector?: JsonLlm | null;
   /** Messages per user in any 24 hours. */
   dailyLimit: number;
   /** Spending cap across all users per calendar month (UTC). */

@@ -15,6 +15,7 @@ import {
 } from '@hanyu/shared';
 import { Types } from 'mongoose';
 import { createContentCache } from '../conversation/content.js';
+import { runCorrector } from '../conversation/corrector.js';
 import { loadLearnerState } from '../conversation/learner.js';
 import {
   conversationLimits,
@@ -322,6 +323,31 @@ export function createConversationsRouter(options: ConversationOptions) {
     };
     send({ type: 'turn', turn: toTurn(learnerTurn.toObject()) });
 
+    // Corrected alongside the partner's reply; never fails the exchange.
+    const corrected = options.corrector
+      ? runCorrector({
+          llm: options.corrector,
+          userId: user._id,
+          conversationId: conversation._id,
+          scenario,
+          content: index,
+          message: learnerTurn.text,
+          partnerMessage: previous.at(-1)?.text ?? null,
+        }).then(async (corrections) => {
+          if (!corrections) return;
+          // A no-op if the exchange was dropped meanwhile.
+          await ConversationTurnModel.updateOne(
+            { _id: learnerTurn._id },
+            { corrections },
+          );
+          send({
+            type: 'correction',
+            turnId: String(learnerTurn._id),
+            corrections,
+          });
+        })
+      : null;
+
     let reply: PartnerReply | null = null;
     try {
       reply = await runPartner({
@@ -387,6 +413,8 @@ export function createConversationsRouter(options: ConversationOptions) {
       }
     } finally {
       clearInterval(heartbeat);
+      // The correction may still be on its way; a client that left doesn't wait.
+      if (!controller.signal.aborted) await corrected?.catch(() => {});
       res.end();
     }
   });

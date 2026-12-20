@@ -29,6 +29,9 @@ const app = createApp({
   },
   conversations: {
     llm: anthropic && anthropicChat(anthropic),
+    corrector: anthropic && {
+      create: (params) => anthropic.messages.create(params),
+    },
     ...config.conversation,
   },
   push,

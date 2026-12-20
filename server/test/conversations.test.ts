@@ -6,6 +6,8 @@ import {
   type ConversationScenario,
   type ConversationStreamEvent,
   type GrammarPoint,
+  type JsonCall,
+  type JsonLlm,
   type WordNote,
 } from '@hanyu/shared';
 import mongoose from 'mongoose';
@@ -451,6 +453,151 @@ describe.skipIf(!uri)('conversations', () => {
           (t) => t.text,
         ),
       ).toEqual(['你好！你想喝什么？', '你好', '好的']);
+    });
+  });
+
+  describe('corrections', () => {
+    const calls: JsonCall[] = [];
+    let correctorText: string | Error = JSON.stringify({ corrections: [] });
+    const corrector: JsonLlm = {
+      async create(params) {
+        calls.push(params);
+        if (correctorText instanceof Error) throw correctorText;
+        return {
+          content: [{ type: 'text', text: correctorText }],
+          usage: { input_tokens: 1200, output_tokens: 150 },
+          stop_reason: 'end_turn',
+        };
+      },
+    };
+    const corrected = request.agent(
+      createApp({ conversations: { ...options, corrector } }),
+    );
+    const mistake = {
+      corrections: [
+        {
+          category: 'grammar',
+          severity: 'major',
+          span: '不有',
+          explanation: 'Use 没有 to say you don’t have something.',
+          suggestion: '没有',
+          grammarPoint: 'g1-005',
+        },
+      ],
+    };
+
+    beforeAll(async () => {
+      await corrected
+        .post('/api/auth/sign-up')
+        .send({ email: 'corrected@example.com', password: 'long enough' });
+    });
+    beforeEach(() => {
+      calls.length = 0;
+      correctorText = JSON.stringify({ corrections: [] });
+    });
+
+    it('streams the corrections for the message, saves them, and logs the call', async () => {
+      correctorText = JSON.stringify(mistake);
+      play([{ text: ['好的'] }]);
+      const { conversation } = await start(corrected);
+      const res = await streamTurn(corrected, conversation._id, {
+        text: '我不有钱。',
+      });
+      const events = eventsOf(res.body);
+      expect(events.map((e) => e.type).sort()).toEqual(
+        ['correction', 'delta', 'done', 'turn'].sort(),
+      );
+      const learner = events.find((e) => e.type === 'turn') as Extract<
+        ConversationStreamEvent,
+        { type: 'turn' }
+      >;
+      const correction = events.find((e) => e.type === 'correction') as Extract<
+        ConversationStreamEvent,
+        { type: 'correction' }
+      >;
+      expect(correction.turnId).toBe(learner.turn._id);
+      expect(correction.corrections).toEqual([
+        {
+          ...mistake.corrections[0],
+          start: 1,
+        },
+      ]);
+
+      // The corrector saw the partner's message, the scenario's grammar, and the learner's.
+      const prompt = calls[0]!.messages[0]!.content;
+      expect(prompt).toContain('你好！你想喝什么？');
+      expect(prompt).toContain('g1-005 Helper verbs 想 and 要');
+      expect(prompt).toContain('我不有钱。');
+      expect(calls[0]!.model).toBe('claude-haiku-5-5');
+
+      const read = await corrected.get(
+        `/api/conversations/${conversation._id}`,
+      );
+      expect(read.body.turns[1].corrections).toHaveLength(1);
+      expect(read.body.turns[2].corrections).toEqual([]);
+      const log = await LlmCallModel.findOne({ role: 'corrector' }).lean();
+      expect(log).toMatchObject({
+        status: 'ok',
+        model: 'claude-haiku-5-5',
+        usage: { inputTokens: 1200, outputTokens: 150 },
+      });
+      expect(log!.costUsd).toBeCloseTo(0.000195);
+      // Corrections aren't counted as a message against the daily limit.
+      expect((await corrected.get('/api/conversations/limits')).body.used).toBe(
+        1,
+      );
+    });
+
+    it('sends no correction event for a message with nothing wrong', async () => {
+      play([{ text: ['好的'] }]);
+      const { conversation } = await start(corrected);
+      const res = await streamTurn(corrected, conversation._id, {
+        text: '你好',
+      });
+      const events = eventsOf(res.body);
+      expect(events.find((e) => e.type === 'correction')).toMatchObject({
+        corrections: [],
+      });
+    });
+
+    it('goes on without corrections when the corrector fails', async () => {
+      correctorText = new Error('overloaded');
+      play([{ text: ['好的'] }]);
+      const { conversation } = await start(corrected);
+      const res = await streamTurn(corrected, conversation._id, {
+        text: '你好',
+      });
+      const events = eventsOf(res.body);
+      expect(events.map((e) => e.type)).not.toContain('correction');
+      expect(events.at(-1)).toMatchObject({ type: 'done' });
+      expect(
+        await LlmCallModel.findOne({ role: 'corrector' }).lean(),
+      ).toMatchObject({
+        status: 'failed',
+        error: 'overloaded',
+      });
+    });
+
+    it('drops corrections that don’t quote the message', async () => {
+      correctorText = JSON.stringify({
+        corrections: [{ ...mistake.corrections[0], span: '前天' }],
+      });
+      play([{ text: ['好的'] }]);
+      const { conversation } = await start(corrected);
+      const res = await streamTurn(corrected, conversation._id, {
+        text: '我不有钱。',
+      });
+      expect(
+        eventsOf(res.body).find((e) => e.type === 'correction'),
+      ).toMatchObject({ corrections: [] });
+    });
+
+    it('discards them with the exchange when the reply fails', async () => {
+      correctorText = JSON.stringify(mistake);
+      play([{ error: new Error('boom') }]);
+      const { conversation } = await start(corrected);
+      await streamTurn(corrected, conversation._id, { text: '我不有钱。' });
+      expect(await ConversationTurnModel.countDocuments()).toBe(1);
     });
   });
 
