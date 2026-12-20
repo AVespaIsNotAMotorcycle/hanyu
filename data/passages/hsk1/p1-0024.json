@@ -1,0 +1,118 @@
+{
+  "_id": "p1-0024",
+  "level": 1,
+  "format": "chunk",
+  "title": "下雨天",
+  "titleEnglish": "A Rainy Day",
+  "text": "今天下雨，很冷。我在家里看电视。妹妹在房间里写汉字。妈妈做饭，爸爸喝茶。我们家人都很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-035",
+      "example": "妹妹在房间里写汉字"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁在房间里写汉字？",
+      "promptEnglish": "Who is writing Chinese characters in the room?",
+      "options": [
+        "我",
+        "妹妹",
+        "妈妈",
+        "爸爸"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"妹妹在房间里写汉字\", so the younger sister is writing characters in the room."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "妈妈做饭，爸爸喝＿＿。",
+      "answer": "茶",
+      "alsoAccepted": [
+        "水",
+        "牛奶"
+      ],
+      "hint": "tea"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下雨",
+      "，",
+      "很",
+      "冷",
+      "。",
+      "我",
+      "在",
+      "家",
+      "里",
+      "看",
+      "电视",
+      "。",
+      "妹妹",
+      "在",
+      "房间",
+      "里",
+      "写",
+      "汉字",
+      "。",
+      "妈妈",
+      "做饭",
+      "，",
+      "爸爸",
+      "喝",
+      "茶",
+      "。",
+      "我们",
+      "家人",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "It is raining today, and it's very cold. I'm at home watching TV. My younger sister is in her room writing Chinese characters. Mom is cooking, and Dad is drinking tea. All of us in the family are very happy."
+  ],
+  "verification": {
+    "tokens": 33,
+    "atOrBelowLevel": 33,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:50:16.974Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "妹妹",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "茶",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:50:15.443Z",
+    "attempts": 1,
+    "costUsd": 0.0163
+  }
+}

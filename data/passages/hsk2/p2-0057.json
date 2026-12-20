@@ -1,0 +1,132 @@
+{
+  "_id": "p2-0057",
+  "level": 2,
+  "format": "chunk",
+  "title": "饭馆里的中午",
+  "titleEnglish": "Noon at the Restaurant",
+  "text": "今天中午，我和同学去饭馆吃饭。饭馆里有三十多个人，很热。我们点了两个菜和米饭，花了五十多块，不贵。饭很好吃，我们很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-077",
+      "example": "三十多个人"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "饭馆里有多少人？",
+      "promptEnglish": "How many people are in the restaurant?",
+      "options": [
+        "十多个",
+        "三十多个",
+        "五十多个",
+        "两个"
+      ],
+      "answer": 1,
+      "explanation": "The text says 饭馆里有三十多个人, so there are more than thirty people. 五十多块 is the money they spent, not the number of people."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们点了两个菜和米饭，＿＿了五十多块，不贵。",
+      "answer": "花",
+      "alsoAccepted": [],
+      "hint": "to spend (money)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "中午",
+      "，",
+      "我",
+      "和",
+      "同学",
+      "去",
+      "饭馆",
+      "吃",
+      "饭",
+      "。",
+      "饭馆",
+      "里",
+      "有",
+      "三",
+      "十",
+      "多",
+      "个",
+      "人",
+      "，",
+      "很",
+      "热",
+      "。",
+      "我们",
+      "点",
+      "了",
+      "两",
+      "个",
+      "菜",
+      "和",
+      "米饭",
+      "，",
+      "花",
+      "了",
+      "五",
+      "十",
+      "多",
+      "块",
+      "，",
+      "不",
+      "贵",
+      "。",
+      "饭",
+      "很",
+      "好吃",
+      "，",
+      "我们",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "At noon today, a classmate and I went to a restaurant to eat. There were more than thirty people in the restaurant, and it was hot. We ordered two dishes and some rice, and it cost a little over fifty yuan, which wasn't expensive. The food was delicious, and we were very happy."
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:09:42.721Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三十多个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "花",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:09:40.047Z",
+    "attempts": 1,
+    "costUsd": 0.0183
+  }
+}

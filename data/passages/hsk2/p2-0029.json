@@ -1,0 +1,160 @@
+{
+  "_id": "p2-0029",
+  "level": 2,
+  "format": "chunk",
+  "title": "奶奶家的门口",
+  "titleEnglish": "At Grandma's Door",
+  "text": "小明在门口给奶奶打电话：“奶奶，我到了，你出来吧。”奶奶说：“我在做饭，你进来吧！”小明说：“好，我进去了。”奶奶说：“你过来看，今天有鱼和饺子！”小明很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-049",
+      "example": "你进来吧"
+    },
+    {
+      "grammarId": "g2-049",
+      "example": "我进去了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "奶奶今天做了什么？",
+      "promptEnglish": "What did Grandma make today?",
+      "options": [
+        "鱼和饺子",
+        "面条儿和鸡蛋",
+        "包子和牛奶",
+        "米饭和肉"
+      ],
+      "answer": 0,
+      "explanation": "Grandma says '今天有鱼和饺子', so she made fish and dumplings."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "奶奶说：“我在＿＿，你进来吧！”",
+      "answer": "做饭",
+      "alsoAccepted": [],
+      "hint": "to cook"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "在",
+      "门口",
+      "给",
+      "奶奶",
+      "打电话",
+      "：",
+      "“",
+      "奶奶",
+      "，",
+      "我",
+      "到",
+      "了",
+      "，",
+      "你",
+      "出来",
+      "吧",
+      "。",
+      "”",
+      "奶奶",
+      "说",
+      "：",
+      "“",
+      "我",
+      "在",
+      "做饭",
+      "，",
+      "你",
+      "进来",
+      "吧",
+      "！",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "我",
+      "进去",
+      "了",
+      "。",
+      "”",
+      "奶奶",
+      "说",
+      "：",
+      "“",
+      "你",
+      "过来",
+      "看",
+      "，",
+      "今天",
+      "有",
+      "鱼",
+      "和",
+      "饺子",
+      "！",
+      "”",
+      "小明",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming was at the door, calling his grandmother on the phone. \"Grandma, I'm here. Come out!\" Grandma said, \"I'm cooking. Come on in!\" Xiaoming said, \"OK, I'm coming in.\" Grandma said, \"Come over and see. Today there's fish and dumplings!\" Xiaoming was very happy."
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 55,
+    "share": 0.9821428571428571,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:01:48.485Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "鱼和饺子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "做饭",
+        "agrees": true,
+        "alternatives": [
+          "煮饭",
+          "烧饭"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage has Xiaoming say he is at the door and then \"我进去了\", while Grandma says \"你过来看\" — fine, but \"你出来吧\" vs \"你进来吧\" is a slightly abrupt change; not a real problem. Also, the passage says Grandma is cooking (在做饭) while the question asks 做了什么 (completed), which is a minor tense mismatch."
+      }
+    ],
+    "costUsd": 0.0048
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:01:44.212Z",
+    "attempts": 1,
+    "costUsd": 0.0252
+  }
+}

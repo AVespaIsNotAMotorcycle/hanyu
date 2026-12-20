@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0022",
+  "level": 1,
+  "format": "chunk",
+  "title": "哥哥的电话",
+  "titleEnglish": "My Brother's Phone Call",
+  "text": "我哥哥在中国工作。他很忙，白天在公司工作，晚上给我打电话。今天他对我说：“明年我想回家。”我非常高兴！",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-033",
+      "example": "晚上给我打电话"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "哥哥晚上做什么？",
+      "promptEnglish": "What does the older brother do in the evening?",
+      "options": [
+        "给我打电话",
+        "在公司工作",
+        "看电视",
+        "回家"
+      ],
+      "answer": 0,
+      "explanation": "The text says he works at the company during the day and 晚上给我打电话 (calls me in the evening)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他很＿＿，白天在公司工作，晚上给我打电话。",
+      "answer": "忙",
+      "alsoAccepted": [],
+      "hint": "busy"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "哥哥",
+      "在",
+      "中国",
+      "工作",
+      "。",
+      "他",
+      "很",
+      "忙",
+      "，",
+      "白天",
+      "在",
+      "公司",
+      "工作",
+      "，",
+      "晚上",
+      "给",
+      "我",
+      "打电话",
+      "。",
+      "今天",
+      "他",
+      "对",
+      "我",
+      "说",
+      "：",
+      "“",
+      "明年",
+      "我",
+      "想",
+      "回",
+      "家",
+      "。",
+      "”",
+      "我",
+      "非常",
+      "高兴",
+      "！"
+    ]
+  ],
+  "translation": [
+    "My older brother works in China. He is very busy. During the day he works at his company, and in the evening he calls me. Today he said to me, \"Next year I want to come home.\" I'm very happy!"
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:49:46.865Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "给我打电话",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "忙",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:49:45.412Z",
+    "attempts": 1,
+    "costUsd": 0.0194
+  }
+}

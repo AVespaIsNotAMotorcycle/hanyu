@@ -1,0 +1,141 @@
+{
+  "_id": "p2-0028",
+  "level": 2,
+  "format": "chunk",
+  "title": "我写错了一个字",
+  "titleEnglish": "I Wrote a Character Wrong",
+  "text": "今天上午有汉语课。老师说得很慢，我听懂了。但是有一个汉字，我写错了。下课后，我问老师，老师教我，我就写好了。我真高兴！",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-048",
+      "example": "我听懂了"
+    },
+    {
+      "grammarId": "g2-048",
+      "example": "我写错了"
+    },
+    {
+      "grammarId": "g2-048",
+      "example": "我就写好了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老师说话怎么样？",
+      "promptEnglish": "How does the teacher speak?",
+      "options": [
+        "很慢",
+        "很快",
+        "很贵",
+        "很冷"
+      ],
+      "answer": 0,
+      "explanation": "The text says 老师说得很慢，我听懂了: the teacher speaks slowly, so the narrator understood."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "但是有一个＿＿，我写错了。",
+      "answer": "汉字",
+      "alsoAccepted": [
+        "字"
+      ],
+      "hint": "Chinese character"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "上午",
+      "有",
+      "汉语",
+      "课",
+      "。",
+      "老师",
+      "说",
+      "得",
+      "很",
+      "慢",
+      "，",
+      "我",
+      "听",
+      "懂",
+      "了",
+      "。",
+      "但是",
+      "有",
+      "一",
+      "个",
+      "汉字",
+      "，",
+      "我",
+      "写",
+      "错",
+      "了",
+      "。",
+      "下课",
+      "后",
+      "，",
+      "我",
+      "问",
+      "老师",
+      "，",
+      "老师",
+      "教",
+      "我",
+      "，",
+      "我",
+      "就",
+      "写",
+      "好",
+      "了",
+      "。",
+      "我",
+      "真",
+      "高兴",
+      "！"
+    ]
+  ],
+  "translation": [
+    "This morning there was a Chinese class. The teacher spoke very slowly, and I understood. But there was one character that I wrote wrong. After class, I asked the teacher, and she taught me, and then I wrote it correctly. I'm so happy!"
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:01:28.522Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很慢",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "汉字",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:01:26.783Z",
+    "attempts": 1,
+    "costUsd": 0.0188
+  }
+}

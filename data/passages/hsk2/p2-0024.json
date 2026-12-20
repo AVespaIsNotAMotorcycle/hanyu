@@ -1,0 +1,133 @@
+{
+  "_id": "p2-0024",
+  "level": 2,
+  "format": "chunk",
+  "title": "都十一点了",
+  "titleEnglish": "It's Already Eleven",
+  "text": "妈妈：小明，都十一点了，你怎么还不睡觉？小明：妈妈，这个电影很好看，我想看完。妈妈：明天你要上学，别看了。小明：好，我现在就睡。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-044",
+      "example": "都十一点了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明现在在做什么？",
+      "promptEnglish": "What is Xiaoming doing now?",
+      "options": [
+        "他在看电影",
+        "他在玩电脑",
+        "他在写字",
+        "他在读书"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says '这个电影很好看，我想看完', so he is watching a movie, not sleeping yet."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明天你要＿＿，别看了。",
+      "answer": "上学",
+      "alsoAccepted": [],
+      "hint": "go to school"
+    }
+  ],
+  "tokens": [
+    [
+      "妈妈",
+      "：",
+      "小明",
+      "，",
+      "都",
+      "十",
+      "一",
+      "点",
+      "了",
+      "，",
+      "你",
+      "怎么",
+      "还",
+      "不",
+      "睡觉",
+      "？",
+      "小明",
+      "：",
+      "妈妈",
+      "，",
+      "这个",
+      "电影",
+      "很",
+      "好看",
+      "，",
+      "我",
+      "想",
+      "看",
+      "完",
+      "。",
+      "妈妈",
+      "：",
+      "明天",
+      "你",
+      "要",
+      "上学",
+      "，",
+      "别看",
+      "了",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "，",
+      "我",
+      "现在",
+      "就",
+      "睡",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Mom: Xiaoming, it's already eleven o'clock. Why aren't you asleep yet? Xiaoming: Mom, this movie is really good. I want to finish watching it. Mom: You have school tomorrow. Stop watching. Xiaoming: OK, I'll go to sleep right now."
+  ],
+  "verification": {
+    "tokens": 51,
+    "atOrBelowLevel": 51,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:00:20.321Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他在看电影",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "上学",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:00:15.100Z",
+    "attempts": 2,
+    "costUsd": 0.0286
+  }
+}

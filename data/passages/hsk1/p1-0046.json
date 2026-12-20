@@ -1,0 +1,123 @@
+{
+  "_id": "p1-0046",
+  "level": 1,
+  "format": "chunk",
+  "title": "坐飞机去看哥哥",
+  "titleEnglish": "Taking a Plane to See My Brother",
+  "text": "我哥哥在中国工作。明年我想坐飞机去看他。他说，那里的火车很好玩儿，我们可以坐火车去玩儿。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-057",
+      "example": "坐飞机去看他"
+    },
+    {
+      "grammarId": "g1-057",
+      "example": "坐火车去玩儿"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "明年我想怎么去看哥哥？",
+      "promptEnglish": "Next year, how do I want to go see my brother?",
+      "options": [
+        "坐飞机",
+        "坐火车",
+        "坐出租车",
+        "开车"
+      ],
+      "answer": 0,
+      "explanation": "The text says 明年我想坐飞机去看他, so the speaker wants to go by plane. The train is only mentioned for traveling around once there."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明年我想坐＿＿去看他。",
+      "answer": "飞机",
+      "alsoAccepted": [
+        "火车",
+        "出租车",
+        "车"
+      ],
+      "hint": "airplane"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "哥哥",
+      "在",
+      "中国",
+      "工作",
+      "。",
+      "明年",
+      "我",
+      "想",
+      "坐",
+      "飞机",
+      "去",
+      "看",
+      "他",
+      "。",
+      "他",
+      "说",
+      "，",
+      "那里",
+      "的",
+      "火车",
+      "很",
+      "好玩儿",
+      "，",
+      "我们",
+      "可以",
+      "坐",
+      "火车",
+      "去",
+      "玩儿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My older brother works in China. Next year I want to take a plane to see him. He says the trains there are a lot of fun, so we can go travelling by train."
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 35,
+    "share": 0.9722222222222222,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:55:58.722Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "坐飞机",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "飞机",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:55:55.729Z",
+    "attempts": 1,
+    "costUsd": 0.0194
+  }
+}

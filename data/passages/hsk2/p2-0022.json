@@ -1,0 +1,124 @@
+{
+  "_id": "p2-0022",
+  "level": 2,
+  "format": "chunk",
+  "title": "我们怎么去?",
+  "titleEnglish": "How Should We Go?",
+  "text": "小明：今天下雨，我们怎么去电影院？小红：打车太贵，开车也很慢。我觉得还是坐地铁吧。小明：好，我们六点在电影院见。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-042",
+      "example": "还是坐地铁吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红觉得怎么去电影院好？",
+      "promptEnglish": "How does Xiaohong think they should go to the cinema?",
+      "options": [
+        "打车",
+        "开车",
+        "坐地铁",
+        "走路"
+      ],
+      "answer": 2,
+      "explanation": "Xiaohong says taking a taxi is too expensive and driving is slow, then says '我觉得还是坐地铁吧', so she suggests the subway."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "打车太＿＿，开车也很慢。",
+      "answer": "贵",
+      "alsoAccepted": [],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "今天",
+      "下雨",
+      "，",
+      "我们",
+      "怎么",
+      "去",
+      "电影院",
+      "？",
+      "小红",
+      "：",
+      "打车",
+      "太",
+      "贵",
+      "，",
+      "开车",
+      "也",
+      "很",
+      "慢",
+      "。",
+      "我",
+      "觉得",
+      "还是",
+      "坐",
+      "地铁",
+      "吧",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "，",
+      "我们",
+      "六",
+      "点",
+      "在",
+      "电影院",
+      "见",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: It's raining today. How should we get to the cinema? Xiaohong: Taking a taxi is too expensive, and driving is slow too. I think we should just take the subway. Xiaoming: OK, let's meet at the cinema at six o'clock."
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:59:45.475Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "坐地铁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:59:43.774Z",
+    "attempts": 1,
+    "costUsd": 0.0171
+  }
+}

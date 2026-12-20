@@ -1,0 +1,125 @@
+{
+  "_id": "p1-0028",
+  "level": 1,
+  "format": "chunk",
+  "title": "我的中国朋友",
+  "titleEnglish": "My Chinese Friend",
+  "text": "我有一个中国朋友，他叫小明。他是大学生，他的汉语很好。他喜欢吃妈妈做的饺子。今天他给我两个好吃的包子。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-039",
+      "example": "两个好吃的包子"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天小明给我什么？",
+      "promptEnglish": "What does Xiaoming give me today?",
+      "options": [
+        "两个好吃的包子",
+        "一个中国朋友",
+        "妈妈做的饺子",
+        "两个苹果"
+      ],
+      "answer": 0,
+      "explanation": "The last sentence says '今天他给我两个好吃的包子' (today he gives me two tasty baozi). The dumplings are made by his mom, but they are not what he gives me."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他＿＿吃妈妈做的饺子。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "有",
+      "一",
+      "个",
+      "中国",
+      "朋友",
+      "，",
+      "他",
+      "叫",
+      "小明",
+      "。",
+      "他",
+      "是",
+      "大学生",
+      "，",
+      "他",
+      "的",
+      "汉语",
+      "很",
+      "好",
+      "。",
+      "他",
+      "喜欢",
+      "吃",
+      "妈妈",
+      "做",
+      "的",
+      "饺子",
+      "。",
+      "今天",
+      "他",
+      "给",
+      "我",
+      "两",
+      "个",
+      "好吃",
+      "的",
+      "包子",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I have a Chinese friend named Xiaoming. He is a university student, and his Chinese is very good. He likes to eat the dumplings his mom makes. Today he gave me two tasty baozi."
+  ],
+  "verification": {
+    "tokens": 49,
+    "atOrBelowLevel": 49,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:51:22.105Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个好吃的包子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:51:19.132Z",
+    "attempts": 2,
+    "costUsd": 0.0268
+  }
+}

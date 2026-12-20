@@ -1,0 +1,116 @@
+{
+  "_id": "p1-0020",
+  "level": 1,
+  "format": "chunk",
+  "title": "热天买水",
+  "titleEnglish": "Buying Water on a Hot Day",
+  "text": "今天天气很热。下午我和朋友去商店买水。我觉得这里的水很便宜。朋友说他想喝茶。我们都很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-031",
+      "example": "我觉得这里的水很便宜"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "朋友想喝什么?",
+      "promptEnglish": "What does the friend want to drink?",
+      "options": [
+        "水",
+        "茶",
+        "牛奶",
+        "苹果"
+      ],
+      "answer": 1,
+      "explanation": "The text says '朋友说他想喝茶', so the friend wants to drink tea."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天天气很＿＿。",
+      "answer": "热",
+      "alsoAccepted": [],
+      "hint": "hot"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "天气",
+      "很",
+      "热",
+      "。",
+      "下午",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "商店",
+      "买",
+      "水",
+      "。",
+      "我",
+      "觉得",
+      "这里",
+      "的",
+      "水",
+      "很",
+      "便宜",
+      "。",
+      "朋友",
+      "说",
+      "他",
+      "想",
+      "喝",
+      "茶",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "The weather is very hot today. This afternoon, my friend and I went to a store to buy water. I think the water here is very cheap. My friend said he wanted to drink tea. We were both very happy."
+  ],
+  "verification": {
+    "tokens": 34,
+    "atOrBelowLevel": 34,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:49:17.176Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "茶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "热",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:49:15.522Z",
+    "attempts": 1,
+    "costUsd": 0.0172
+  }
+}

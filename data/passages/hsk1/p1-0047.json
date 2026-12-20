@@ -1,0 +1,127 @@
+{
+  "_id": "p1-0047",
+  "level": 1,
+  "format": "chunk",
+  "title": "一个苹果",
+  "titleEnglish": "An Apple",
+  "text": "今天我很高兴。妈妈给我一个新手机。我没有多少钱，我给妈妈一个苹果。妈妈说：“谢谢，我很喜欢！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-058",
+      "example": "妈妈给我一个新手机"
+    },
+    {
+      "grammarId": "g1-058",
+      "example": "我给妈妈一个苹果"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我给妈妈什么？",
+      "promptEnglish": "What does the speaker give Mom?",
+      "options": [
+        "一个新手机",
+        "一个苹果",
+        "很多钱",
+        "一本书"
+      ],
+      "answer": 1,
+      "explanation": "The text says 我给妈妈一个苹果. Mom gives the speaker the new phone, and the speaker has little money."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我没有多少＿＿，我给妈妈一个苹果。",
+      "answer": "钱",
+      "alsoAccepted": [],
+      "hint": "money"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "很",
+      "高兴",
+      "。",
+      "妈妈",
+      "给",
+      "我",
+      "一",
+      "个",
+      "新",
+      "手机",
+      "。",
+      "我",
+      "没有",
+      "多少",
+      "钱",
+      "，",
+      "我",
+      "给",
+      "妈妈",
+      "一",
+      "个",
+      "苹果",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "谢谢",
+      "，",
+      "我",
+      "很",
+      "喜欢",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "I'm very happy today. Mom gave me a new phone. I don't have much money, so I gave Mom an apple. Mom said, \"Thank you, I like it very much!\""
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:56:18.851Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一个苹果",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "钱",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage's logic is slightly odd: the mother gives the narrator a new phone, then the narrator gives an apple because of having little money. The link is understandable as a small return gift, but the cause-and-effect feels a bit unnatural."
+      }
+    ],
+    "costUsd": 0.004
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:56:13.427Z",
+    "attempts": 1,
+    "costUsd": 0.0226
+  }
+}

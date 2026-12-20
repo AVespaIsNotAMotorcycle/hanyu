@@ -1,0 +1,132 @@
+{
+  "_id": "p1-0061",
+  "level": 1,
+  "format": "chunk",
+  "title": "上课了",
+  "titleEnglish": "Class Begins",
+  "text": "上课了！老师说：“大家好！请坐。现在请读汉字，不要说话。”小明说：“老师，我有问题。”老师说：“好，请问。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-045",
+      "example": "请坐"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明有什么？",
+      "promptEnglish": "What does Xiaoming have?",
+      "options": [
+        "有问题",
+        "有电话",
+        "有书",
+        "有手机"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says to the teacher, “老师，我有问题” (Teacher, I have a question)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "现在请＿＿汉字，不要说话。",
+      "answer": "读",
+      "alsoAccepted": [
+        "写"
+      ],
+      "hint": "to read aloud"
+    }
+  ],
+  "tokens": [
+    [
+      "上课",
+      "了",
+      "！",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "大家",
+      "好",
+      "！",
+      "请",
+      "坐",
+      "。",
+      "现在",
+      "请",
+      "读",
+      "汉字",
+      "，",
+      "不要",
+      "说话",
+      "。",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "老师",
+      "，",
+      "我",
+      "有",
+      "问题",
+      "。",
+      "”",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "请问",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Class has started! The teacher says, \"Hello, everyone! Please sit down. Now please read the Chinese characters. Don't talk.\" Xiaoming says, \"Teacher, I have a question.\" The teacher says, \"OK, go ahead.\""
+  ],
+  "verification": {
+    "tokens": 33,
+    "atOrBelowLevel": 32,
+    "share": 0.9696969696969697,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:11:02.781Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "有问题",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "读",
+        "agrees": true,
+        "alternatives": [
+          "念"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:11:00.995Z",
+    "attempts": 2,
+    "costUsd": 0.0288
+  }
+}

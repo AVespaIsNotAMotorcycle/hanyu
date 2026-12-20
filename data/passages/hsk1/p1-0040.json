@@ -1,0 +1,122 @@
+{
+  "_id": "p1-0040",
+  "level": 1,
+  "format": "chunk",
+  "title": "好吃的饺子",
+  "titleEnglish": "Delicious Dumplings",
+  "text": "小明，你做的饺子真好吃！我太喜欢了！你是在哪儿学的？是妈妈给你的书吗？我也想学做饺子。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-051",
+      "example": "你做的饺子真好吃！"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明做了什么？",
+      "promptEnglish": "What did Xiaoming make?",
+      "options": [
+        "饺子",
+        "面条儿",
+        "米饭",
+        "包子"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"你做的饺子真好吃\", so Xiaoming made dumplings (饺子)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "你是在＿＿学的？",
+      "answer": "哪儿",
+      "alsoAccepted": [
+        "哪里"
+      ],
+      "hint": "where"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "你",
+      "做",
+      "的",
+      "饺子",
+      "真",
+      "好吃",
+      "！",
+      "我",
+      "太",
+      "喜欢",
+      "了",
+      "！",
+      "你",
+      "是",
+      "在",
+      "哪儿",
+      "学",
+      "的",
+      "？",
+      "是",
+      "妈妈",
+      "给",
+      "你",
+      "的",
+      "书",
+      "吗",
+      "？",
+      "我",
+      "也",
+      "想",
+      "学",
+      "做",
+      "饺子",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, the dumplings you made are really delicious! I love them so much! Where did you learn to make them? Was it from a book your mom gave you? I want to learn how to make dumplings too."
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:54:30.273Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "饺子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "哪儿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:54:27.953Z",
+    "attempts": 1,
+    "costUsd": 0.0179
+  }
+}

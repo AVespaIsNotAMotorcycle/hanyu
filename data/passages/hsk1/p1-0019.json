@@ -1,0 +1,118 @@
+{
+  "_id": "p1-0019",
+  "level": 1,
+  "format": "chunk",
+  "title": "在家学汉语",
+  "titleEnglish": "Studying Chinese at Home",
+  "text": "今天下雨，我在家学习。我写汉字，读书，还喝茶。我觉得很好玩儿。朋友打电话来，我们说汉语。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-030",
+      "example": "写汉字"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我在家喝什么？",
+      "promptEnglish": "What does the speaker drink at home?",
+      "options": [
+        "水",
+        "茶",
+        "牛奶",
+        "饭"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"还喝茶\", so the speaker also drinks tea while studying at home."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "朋友打电话来，我们说＿＿。",
+      "answer": "汉语",
+      "alsoAccepted": [
+        "中文"
+      ],
+      "hint": "the Chinese language"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下雨",
+      "，",
+      "我",
+      "在",
+      "家",
+      "学习",
+      "。",
+      "我",
+      "写",
+      "汉字",
+      "，",
+      "读书",
+      "，",
+      "还",
+      "喝",
+      "茶",
+      "。",
+      "我",
+      "觉得",
+      "很",
+      "好玩儿",
+      "。",
+      "朋友",
+      "打电话",
+      "来",
+      "，",
+      "我们",
+      "说",
+      "汉语",
+      "。"
+    ]
+  ],
+  "translation": [
+    "It is raining today, so I am studying at home. I write Chinese characters, read, and drink tea as well. I think it is a lot of fun. A friend calls, and we speak Chinese."
+  ],
+  "verification": {
+    "tokens": 29,
+    "atOrBelowLevel": 29,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:49:02.205Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "茶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "汉语",
+        "agrees": true,
+        "alternatives": [
+          "普通话",
+          "华语"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:48:59.882Z",
+    "attempts": 2,
+    "costUsd": 0.0301
+  }
+}

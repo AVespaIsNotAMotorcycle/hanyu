@@ -1,0 +1,132 @@
+{
+  "_id": "p2-0026",
+  "level": 2,
+  "format": "chunk",
+  "title": "星期天买水果",
+  "titleEnglish": "Buying Fruit on Sunday",
+  "text": "小明是我的新同学。他今年十九岁，大学生。今天星期天，我们去商店买水果。苹果三块一个，很便宜。他买了五个。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-046",
+      "example": "今天星期天"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明买了几个苹果？",
+      "promptEnglish": "How many apples did Xiaoming buy?",
+      "options": [
+        "三个",
+        "五个",
+        "十九个",
+        "一个"
+      ],
+      "answer": 1,
+      "explanation": "The last sentence says 他买了五个, so he bought five apples. Three is the price in kuai, and nineteen is his age."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "苹果三块一个，很＿＿。",
+      "answer": "便宜",
+      "alsoAccepted": [],
+      "hint": "cheap"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "是",
+      "我",
+      "的",
+      "新",
+      "同学",
+      "。",
+      "他",
+      "今年",
+      "十",
+      "九",
+      "岁",
+      "，",
+      "大学生",
+      "。",
+      "今天",
+      "星期天",
+      "，",
+      "我们",
+      "去",
+      "商店",
+      "买",
+      "水果",
+      "。",
+      "苹果",
+      "三",
+      "块",
+      "一",
+      "个",
+      "，",
+      "很",
+      "便宜",
+      "。",
+      "他",
+      "买",
+      "了",
+      "五",
+      "个",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is my new classmate. He is nineteen years old this year and is a university student. Today is Sunday, and we went to the store to buy fruit. Apples were three yuan each, which is very cheap. He bought five."
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:00:55.447Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "五个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "便宜",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The sentence \"他今年十九岁，大学生\" omits the verb 是 (他是大学生). Spoken Chinese sometimes drops it, but it is unnatural for learners at this level."
+      },
+      {
+        "severity": "minor",
+        "description": "Calling 三块 a cheap price for one apple is a subjective judgment, though the passage states it explicitly. Not a problem for answering."
+      }
+    ],
+    "costUsd": 0.0045
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:00:52.482Z",
+    "attempts": 1,
+    "costUsd": 0.0209
+  }
+}

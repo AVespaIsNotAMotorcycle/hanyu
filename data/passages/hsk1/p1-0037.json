@@ -1,0 +1,147 @@
+{
+  "_id": "p1-0037",
+  "level": 1,
+  "format": "chunk",
+  "title": "明年去哪儿",
+  "titleEnglish": "Where to Go Next Year",
+  "text": "小明问：“明年你想去哪儿？”我说：“我想去中国。”小明问：“你怎么去？”我说：“坐飞机去。”小明问：“中国有什么好玩儿的？”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-048",
+      "example": "明年你想去哪儿？"
+    },
+    {
+      "grammarId": "g1-048",
+      "example": "你怎么去？"
+    },
+    {
+      "grammarId": "g1-048",
+      "example": "中国有什么好玩儿的？"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "“我”明年想去哪儿？",
+      "promptEnglish": "Where does “I” want to go next year?",
+      "options": [
+        "中国",
+        "学校",
+        "商店",
+        "医院"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says “我想去中国” (I want to go to China) in answer to Xiaoming's question about where to go next year."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "坐＿＿去。",
+      "answer": "飞机",
+      "alsoAccepted": [],
+      "hint": "airplane"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "问",
+      "：",
+      "“",
+      "明年",
+      "你",
+      "想",
+      "去",
+      "哪儿",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "想",
+      "去",
+      "中国",
+      "。",
+      "”",
+      "小明",
+      "问",
+      "：",
+      "“",
+      "你",
+      "怎么",
+      "去",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "坐",
+      "飞机",
+      "去",
+      "。",
+      "”",
+      "小明",
+      "问",
+      "：",
+      "“",
+      "中国",
+      "有",
+      "什么",
+      "好玩儿",
+      "的",
+      "？",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming asked, \"Where do you want to go next year?\" I said, \"I want to go to China.\" Xiaoming asked, \"How will you get there?\" I said, \"I'll go by plane.\" Xiaoming asked, \"What is there to do for fun in China?\""
+  ],
+  "verification": {
+    "tokens": 38,
+    "atOrBelowLevel": 38,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:53:40.737Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "中国",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "飞机",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage ends abruptly with Xiaoming's question \"中国有什么好玩儿的？\" and no reply, so the dialogue feels unfinished. This does not affect the questions."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:53:38.196Z",
+    "attempts": 2,
+    "costUsd": 0.0344
+  }
+}

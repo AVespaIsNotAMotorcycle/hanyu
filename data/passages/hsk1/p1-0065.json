@@ -1,0 +1,124 @@
+{
+  "_id": "p1-0065",
+  "level": 1,
+  "format": "chunk",
+  "title": "大学的第一天",
+  "titleEnglish": "The First Day of University",
+  "text": "小明：今天是我上大学的第一天。我的第一课是汉语课，老师很好。第二课是电脑课，我不太喜欢。你呢？",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-068",
+      "example": "第一天"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的第二课是什么课？",
+      "promptEnglish": "What is Xiaoming's second class?",
+      "options": [
+        "汉语课",
+        "电脑课",
+        "水果课",
+        "电视课"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"第二课是电脑课\", so the second class is a computer class."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "第二课是电脑课，我不太＿＿。",
+      "answer": "喜欢",
+      "alsoAccepted": [],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "今天",
+      "是",
+      "我",
+      "上",
+      "大学",
+      "的",
+      "第",
+      "一",
+      "天",
+      "。",
+      "我",
+      "的",
+      "第",
+      "一",
+      "课",
+      "是",
+      "汉语",
+      "课",
+      "，",
+      "老师",
+      "很",
+      "好",
+      "。",
+      "第",
+      "二",
+      "课",
+      "是",
+      "电脑",
+      "课",
+      "，",
+      "我",
+      "不",
+      "太",
+      "喜欢",
+      "。",
+      "你",
+      "呢",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Today is my first day of university. My first class is Chinese, and the teacher is very nice. My second class is computer class, which I don't like very much. How about you?"
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:11:59.508Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "电脑课",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:11:57.866Z",
+    "attempts": 1,
+    "costUsd": 0.0184
+  }
+}

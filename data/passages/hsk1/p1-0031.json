@@ -1,0 +1,129 @@
+{
+  "_id": "p1-0031",
+  "level": 1,
+  "format": "chunk",
+  "title": "和爸爸去学校",
+  "titleEnglish": "Going to School with Dad",
+  "text": "今天早上，我起床很早。爸爸开车，我坐在车里。我们去学校。我在学校学习汉语，爸爸去公司工作。晚上我们都回家，妈妈做饭。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-042",
+      "example": "妈妈做饭"
+    },
+    {
+      "grammarId": "g1-042",
+      "example": "我们去学校"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸去哪儿工作？",
+      "promptEnglish": "Where does Dad go to work?",
+      "options": [
+        "学校",
+        "公司",
+        "医院",
+        "饭店"
+      ],
+      "answer": 1,
+      "explanation": "The text says 爸爸去公司工作, so Dad goes to a company (公司) to work."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "爸爸开车，我坐在＿＿里。",
+      "answer": "车",
+      "alsoAccepted": [],
+      "hint": "car"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "起床",
+      "很",
+      "早",
+      "。",
+      "爸爸",
+      "开车",
+      "，",
+      "我",
+      "坐",
+      "在",
+      "车",
+      "里",
+      "。",
+      "我们",
+      "去",
+      "学校",
+      "。",
+      "我",
+      "在",
+      "学校",
+      "学习",
+      "汉语",
+      "，",
+      "爸爸",
+      "去",
+      "公司",
+      "工作",
+      "。",
+      "晚上",
+      "我们",
+      "都",
+      "回",
+      "家",
+      "，",
+      "妈妈",
+      "做饭",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning, I got up very early. Dad drove, and I sat in the car. We went to school. I study Chinese at school, and Dad went to the company to work. In the evening, we both went home, and Mom cooked."
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:52:04.674Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "公司",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "车",
+        "agrees": true,
+        "alternatives": [
+          "汽车"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:52:02.854Z",
+    "attempts": 1,
+    "costUsd": 0.0175
+  }
+}

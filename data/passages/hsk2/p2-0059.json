@@ -1,0 +1,128 @@
+{
+  "_id": "p2-0059",
+  "level": 2,
+  "format": "chunk",
+  "title": "我的小房间",
+  "titleEnglish": "My Little Room",
+  "text": "我的房间不大，但是很舒服。里面有床、桌子、椅子什么的。我喜欢在这里读书、写字、上网什么的。你有时间就来玩儿吧！",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-041",
+      "example": "床、桌子、椅子什么的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我的房间里有什么？",
+      "promptEnglish": "What is in my room?",
+      "options": [
+        "床、桌子、椅子",
+        "电视、电脑、手机",
+        "猫、狗、鸟",
+        "苹果、水果、茶"
+      ],
+      "answer": 0,
+      "explanation": "The text says “里面有床、桌子、椅子什么的”, so the room has a bed, a desk and a chair."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "你有＿＿就来玩儿吧！",
+      "answer": "时间",
+      "alsoAccepted": [],
+      "hint": "time"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "房间",
+      "不",
+      "大",
+      "，",
+      "但是",
+      "很",
+      "舒服",
+      "。",
+      "里面",
+      "有",
+      "床",
+      "、",
+      "桌子",
+      "、",
+      "椅子",
+      "什么",
+      "的",
+      "。",
+      "我",
+      "喜欢",
+      "在",
+      "这里",
+      "读书",
+      "、",
+      "写",
+      "字",
+      "、",
+      "上网",
+      "什么",
+      "的",
+      "。",
+      "你",
+      "有",
+      "时间",
+      "就",
+      "来",
+      "玩儿",
+      "吧",
+      "！"
+    ]
+  ],
+  "translation": [
+    "My room isn't big, but it's very comfortable. It has a bed, a desk, a chair, and so on. I like to read, write, go online, and things like that here. Come over and hang out whenever you have time!"
+  ],
+  "verification": {
+    "tokens": 48,
+    "atOrBelowLevel": 47,
+    "share": 0.9791666666666666,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:12:13.840Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "床、桌子、椅子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "时间",
+        "agrees": true,
+        "alternatives": [
+          "空",
+          "空儿"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:12:12.110Z",
+    "attempts": 1,
+    "costUsd": 0.0259
+  }
+}

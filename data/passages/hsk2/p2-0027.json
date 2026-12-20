@@ -1,0 +1,140 @@
+{
+  "_id": "p2-0027",
+  "level": 2,
+  "format": "chunk",
+  "title": "门口的猫",
+  "titleEnglish": "The Cat at the Door",
+  "text": "今天早上，我在门口看见一只白色的猫。小明说：“这是我昨天看见的猫！”我给它喝了一点儿牛奶。它喝完就跑了。我希望明天还能看见它。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-047",
+      "example": "我昨天看见的猫"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我给猫喝了什么？",
+      "promptEnglish": "What did I give the cat to drink?",
+      "options": [
+        "水",
+        "牛奶",
+        "茶",
+        "咖啡"
+      ],
+      "answer": 1,
+      "explanation": "The text says 我给它喝了一点儿牛奶, so I gave the cat a little milk."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我＿＿明天还能看见它。",
+      "answer": "希望",
+      "alsoAccepted": [
+        "想"
+      ],
+      "hint": "to hope"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "在",
+      "门口",
+      "看见",
+      "一",
+      "只",
+      "白色",
+      "的",
+      "猫",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "这",
+      "是",
+      "我",
+      "昨天",
+      "看见",
+      "的",
+      "猫",
+      "！",
+      "”",
+      "我",
+      "给",
+      "它",
+      "喝",
+      "了",
+      "一点儿",
+      "牛奶",
+      "。",
+      "它",
+      "喝",
+      "完",
+      "就",
+      "跑",
+      "了",
+      "。",
+      "我",
+      "希望",
+      "明天",
+      "还",
+      "能",
+      "看见",
+      "它",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning, I saw a white cat at the door. Xiaoming said, \"This is the cat I saw yesterday!\" I gave it a little milk to drink. As soon as it finished drinking, it ran off. I hope I can see it again tomorrow."
+  ],
+  "verification": {
+    "tokens": 48,
+    "atOrBelowLevel": 47,
+    "share": 0.9791666666666666,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:01:14.390Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "牛奶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "希望",
+        "agrees": true,
+        "alternatives": [
+          "盼望",
+          "期待"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:01:12.404Z",
+    "attempts": 2,
+    "costUsd": 0.0266
+  }
+}

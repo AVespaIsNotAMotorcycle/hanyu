@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0058",
+  "level": 1,
+  "format": "chunk",
+  "title": "星期六看电影",
+  "titleEnglish": "Watching a Movie on Saturday",
+  "text": "小明：今年十月八号是星期六。我和女朋友想去电影院看电影。你也去吧？电影是下午三点。我们在电影院见！",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-069",
+      "example": "今年十月八号是星期六"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们星期几去看电影？",
+      "promptEnglish": "What day of the week are they going to see the movie?",
+      "options": [
+        "星期五",
+        "星期六",
+        "星期日",
+        "星期一"
+      ],
+      "answer": 1,
+      "explanation": "The text says 十月八号是星期六, so the movie day is Saturday (星期六)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我和女朋友想去＿＿看电影。",
+      "answer": "电影院",
+      "alsoAccepted": [],
+      "hint": "cinema / movie theater"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "今年",
+      "十",
+      "月",
+      "八",
+      "号",
+      "是",
+      "星期",
+      "六",
+      "。",
+      "我",
+      "和",
+      "女朋友",
+      "想",
+      "去",
+      "电影院",
+      "看",
+      "电影",
+      "。",
+      "你",
+      "也",
+      "去",
+      "吧",
+      "？",
+      "电影",
+      "是",
+      "下午",
+      "三",
+      "点",
+      "。",
+      "我们",
+      "在",
+      "电影院",
+      "见",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: This year, October 8th is a Saturday. My girlfriend and I want to go to the cinema to see a movie. Why don't you come too? The movie is at three in the afternoon. We'll see you at the cinema!"
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:59:01.371Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "星期六",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "电影院",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:58:59.657Z",
+    "attempts": 1,
+    "costUsd": 0.0185
+  }
+}

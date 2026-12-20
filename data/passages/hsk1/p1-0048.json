@@ -1,0 +1,125 @@
+{
+  "_id": "p1-0048",
+  "level": 1,
+  "format": "chunk",
+  "title": "星期日的中午",
+  "titleEnglish": "Sunday Noon",
+  "text": "今天星期日，我不上班。我起床很晚，没吃早饭。现在十二点了，我很想吃面条儿。外边很热，我不想去饭店。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-059",
+      "example": "外边很热，我不想去饭店"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我现在想做什么？",
+      "promptEnglish": "What does the speaker want to do now?",
+      "options": [
+        "去上班",
+        "吃面条儿",
+        "睡觉",
+        "去超市"
+      ],
+      "answer": 1,
+      "explanation": "The text says '现在十二点了，我很想吃面条儿', so the speaker wants to eat noodles now."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天星期日，我不＿＿。",
+      "answer": "上班",
+      "alsoAccepted": [
+        "上课",
+        "上学"
+      ],
+      "hint": "go to work"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "星期日",
+      "，",
+      "我",
+      "不",
+      "上班",
+      "。",
+      "我",
+      "起床",
+      "很",
+      "晚",
+      "，",
+      "没",
+      "吃",
+      "早饭",
+      "。",
+      "现在",
+      "十",
+      "二",
+      "点",
+      "了",
+      "，",
+      "我",
+      "很",
+      "想",
+      "吃",
+      "面条儿",
+      "。",
+      "外边",
+      "很",
+      "热",
+      "，",
+      "我",
+      "不",
+      "想",
+      "去",
+      "饭店",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and I don't have to work. I got up very late and didn't eat breakfast. It's twelve o'clock now, and I really want some noodles. It's very hot outside, so I don't want to go to a restaurant."
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 38,
+    "share": 0.9743589743589743,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:56:33.520Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "吃面条儿",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "上班",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:56:31.345Z",
+    "attempts": 1,
+    "costUsd": 0.0206
+  }
+}

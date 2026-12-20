@@ -1,0 +1,147 @@
+{
+  "_id": "p2-0062",
+  "level": 2,
+  "format": "chunk",
+  "title": "在医院",
+  "titleEnglish": "At the Hospital",
+  "text": "今天我不舒服，所以去医院看病。医院里人很多，椅子上坐着两个小孩儿，门口站着一个医生。医生穿着白色的衣服，手里拿着一个本子。他问我：“你哪里不舒服？”我说：“我头疼。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-060",
+      "example": "椅子上坐着两个小孩儿"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁手里拿着一个本子？",
+      "promptEnglish": "Who is holding a notebook in his hand?",
+      "options": [
+        "小孩儿",
+        "我",
+        "医生",
+        "朋友"
+      ],
+      "answer": 2,
+      "explanation": "The text says \"医生穿着白色的衣服，手里拿着一个本子\", so the doctor is holding the notebook."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天我不舒服，所以去＿＿看病。",
+      "answer": "医院",
+      "alsoAccepted": [],
+      "hint": "hospital"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "不",
+      "舒服",
+      "，",
+      "所以",
+      "去",
+      "医院",
+      "看病",
+      "。",
+      "医院",
+      "里",
+      "人",
+      "很",
+      "多",
+      "，",
+      "椅子",
+      "上",
+      "坐",
+      "着",
+      "两",
+      "个",
+      "小孩儿",
+      "，",
+      "门口",
+      "站",
+      "着",
+      "一",
+      "个",
+      "医生",
+      "。",
+      "医生",
+      "穿着",
+      "白色",
+      "的",
+      "衣服",
+      "，",
+      "手",
+      "里",
+      "拿",
+      "着",
+      "一",
+      "个",
+      "本子",
+      "。",
+      "他",
+      "问",
+      "我",
+      "：",
+      "“",
+      "你",
+      "哪里",
+      "不",
+      "舒服",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "头",
+      "疼",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today I didn't feel well, so I went to the hospital to see a doctor. There were a lot of people in the hospital. Two children were sitting on the chairs, and a doctor was standing at the door. The doctor was wearing white clothes and holding a notebook in his hand. He asked me, \"What's wrong? Where do you feel unwell?\" I said, \"I have a headache.\""
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:13:05.866Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "医生",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "医院",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:13:03.938Z",
+    "attempts": 1,
+    "costUsd": 0.0235
+  }
+}

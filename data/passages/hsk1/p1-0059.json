@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0059",
+  "level": 1,
+  "format": "chunk",
+  "title": "爸爸的一天",
+  "titleEnglish": "Dad's Day",
+  "text": "我爸爸工作很忙。他早上六点起床，七点半去公司。下午五点十分下班。晚上七点，我们在家吃晚饭。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-070",
+      "example": "五点十分"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸下午几点下班？",
+      "promptEnglish": "What time does Dad finish work in the afternoon?",
+      "options": [
+        "五点十分",
+        "五点半",
+        "六点",
+        "七点半"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"下午五点十分下班\", so Dad finishes work at 5:10 in the afternoon."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "晚上七点，我们在家吃＿＿。",
+      "answer": "晚饭",
+      "alsoAccepted": [
+        "饭"
+      ],
+      "hint": "dinner / supper"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "爸爸",
+      "工作",
+      "很",
+      "忙",
+      "。",
+      "他",
+      "早上",
+      "六",
+      "点",
+      "起床",
+      "，",
+      "七",
+      "点",
+      "半",
+      "去",
+      "公司",
+      "。",
+      "下午",
+      "五",
+      "点",
+      "十分",
+      "下班",
+      "。",
+      "晚上",
+      "七",
+      "点",
+      "，",
+      "我们",
+      "在",
+      "家",
+      "吃",
+      "晚饭",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My dad is very busy with work. He gets up at six in the morning and goes to the office at seven thirty. He finishes work at ten past five in the afternoon. At seven in the evening, we eat dinner at home."
+  ],
+  "verification": {
+    "tokens": 32,
+    "atOrBelowLevel": 32,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:59:14.715Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "五点十分",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "晚饭",
+        "agrees": true,
+        "alternatives": [
+          "晚餐"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:59:13.044Z",
+    "attempts": 1,
+    "costUsd": 0.019
+  }
+}

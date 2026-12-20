@@ -1,0 +1,137 @@
+{
+  "_id": "p2-0046",
+  "level": 2,
+  "format": "chunk",
+  "title": "妈妈让我去超市",
+  "titleEnglish": "Mom Asks Me to Go to the Supermarket",
+  "text": "今天是星期天，妈妈让我去超市买东西。她叫我买牛奶、鸡蛋和面包。弟弟也想去，妈妈说：“好，你们一起去吧。”超市里的苹果很便宜，我们也买了一些。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-066",
+      "example": "妈妈让我去超市买东西"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈叫我买什么？",
+      "promptEnglish": "What does Mom tell me to buy?",
+      "options": [
+        "牛奶、鸡蛋和面包",
+        "苹果和水",
+        "衣服和书",
+        "米饭和肉"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"她叫我买牛奶、鸡蛋和面包\", so Mom asks me to buy milk, eggs and bread."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "超市里的苹果很＿＿，我们也买了一些。",
+      "answer": "便宜",
+      "alsoAccepted": [
+        "好吃",
+        "好看"
+      ],
+      "hint": "cheap"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "妈妈",
+      "让",
+      "我",
+      "去",
+      "超市",
+      "买",
+      "东西",
+      "。",
+      "她",
+      "叫",
+      "我",
+      "买",
+      "牛奶",
+      "、",
+      "鸡蛋",
+      "和",
+      "面包",
+      "。",
+      "弟弟",
+      "也",
+      "想",
+      "去",
+      "，",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "你们",
+      "一起",
+      "去",
+      "吧",
+      "。",
+      "”",
+      "超市",
+      "里",
+      "的",
+      "苹果",
+      "很",
+      "便宜",
+      "，",
+      "我们",
+      "也",
+      "买",
+      "了",
+      "一些",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and Mom asked me to go to the supermarket to buy some things. She told me to buy milk, eggs, and bread. My younger brother wanted to go too, and Mom said, \"OK, go together.\" The apples in the supermarket were very cheap, so we bought some as well."
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 58,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:06:32.845Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "牛奶、鸡蛋和面包",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "便宜",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:06:30.502Z",
+    "attempts": 2,
+    "costUsd": 0.0282
+  }
+}

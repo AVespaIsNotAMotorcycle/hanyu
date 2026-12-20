@@ -1,0 +1,161 @@
+{
+  "_id": "p2-0061",
+  "level": 2,
+  "format": "chunk",
+  "title": "我的儿子很高",
+  "titleEnglish": "My Son Is Tall",
+  "text": "“小明，你儿子今年几岁了？”“他八岁。他的个子很高，已经有我这么高了！”“真的吗？我女儿也八岁，但是她没有那么高。”“你女儿喜欢喝牛奶吗？我儿子每天都喝，还经常跑步。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-059",
+      "example": "已经有我这么高了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的儿子每天做什么？",
+      "promptEnglish": "What does Xiaoming's son do every day?",
+      "options": [
+        "喝牛奶",
+        "游泳",
+        "踢足球",
+        "唱歌"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says, “我儿子每天都喝，还经常跑步”, and the thing he drinks is the milk (牛奶) mentioned just before."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我＿＿也八岁，但是她没有那么高。",
+      "answer": "女儿",
+      "alsoAccepted": [],
+      "hint": "daughter"
+    }
+  ],
+  "tokens": [
+    [
+      "“",
+      "小明",
+      "，",
+      "你",
+      "儿子",
+      "今年",
+      "几",
+      "岁",
+      "了",
+      "？",
+      "”",
+      "“",
+      "他",
+      "八",
+      "岁",
+      "。",
+      "他",
+      "的",
+      "个子",
+      "很",
+      "高",
+      "，",
+      "已经",
+      "有",
+      "我",
+      "这么",
+      "高",
+      "了",
+      "！",
+      "”",
+      "“",
+      "真",
+      "的",
+      "吗",
+      "？",
+      "我",
+      "女儿",
+      "也",
+      "八",
+      "岁",
+      "，",
+      "但是",
+      "她",
+      "没有",
+      "那么",
+      "高",
+      "。",
+      "”",
+      "“",
+      "你",
+      "女儿",
+      "喜欢",
+      "喝",
+      "牛奶",
+      "吗",
+      "？",
+      "我",
+      "儿子",
+      "每",
+      "天",
+      "都",
+      "喝",
+      "，",
+      "还",
+      "经常",
+      "跑步",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "\"Xiaoming, how old is your son this year?\" \"He's eight. He's very tall—he's already as tall as me!\" \"Really? My daughter is also eight, but she isn't that tall.\" \"Does your daughter like drinking milk? My son drinks it every day, and he often goes running, too.\""
+  ],
+  "verification": {
+    "tokens": 53,
+    "atOrBelowLevel": 53,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:12:48.286Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "喝牛奶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "女儿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage has no speaker attribution, and the first line addresses 小明 as the person asked, yet the title and content are slightly ambiguous about who is speaking. A learner may briefly be confused about who owns the son and who owns the daughter."
+      },
+      {
+        "severity": "minor",
+        "description": "The passage says the son drinks milk every day and 'often' runs. Question c1 asks what he does 'every day'; only milk is strictly daily, which works, but running (经常) is similar, so the question depends on distinguishing 每天 from 经常."
+      }
+    ],
+    "costUsd": 0.0051
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:12:44.672Z",
+    "attempts": 1,
+    "costUsd": 0.0261
+  }
+}

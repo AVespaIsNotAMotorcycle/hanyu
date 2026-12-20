@@ -1,0 +1,152 @@
+{
+  "_id": "p1-0036",
+  "level": 1,
+  "format": "chunk",
+  "title": "喝茶吗？",
+  "titleEnglish": "Want some tea?",
+  "text": "小明问小英：“你喜欢喝茶吗？”小英说：“很喜欢。”小明说：“我有中国茶，你想喝一点儿吗？”小英说：“好！这是新茶吗？”小明说：“是，我今天买的。”",
+  "names": [
+    "小明",
+    "小英"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-047",
+      "example": "你喜欢喝茶吗？"
+    },
+    {
+      "grammarId": "g1-047",
+      "example": "这是新茶吗？"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明今天买了什么？",
+      "promptEnglish": "What did Xiaoming buy today?",
+      "options": [
+        "茶",
+        "水",
+        "牛奶",
+        "苹果"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says he has Chinese tea. Xiaoying asks if it is new tea, and he answers '是，我今天买的', so he bought tea today."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "你喜欢＿＿茶吗？",
+      "answer": "喝",
+      "alsoAccepted": [],
+      "hint": "to drink"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "问",
+      "小英",
+      "：",
+      "“",
+      "你",
+      "喜欢",
+      "喝",
+      "茶",
+      "吗",
+      "？",
+      "”",
+      "小英",
+      "说",
+      "：",
+      "“",
+      "很",
+      "喜欢",
+      "。",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "我",
+      "有",
+      "中国",
+      "茶",
+      "，",
+      "你",
+      "想",
+      "喝",
+      "一点儿",
+      "吗",
+      "？",
+      "”",
+      "小英",
+      "说",
+      "：",
+      "“",
+      "好",
+      "！",
+      "这",
+      "是",
+      "新",
+      "茶",
+      "吗",
+      "？",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "是",
+      "，",
+      "我",
+      "今天",
+      "买",
+      "的",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming asked Xiaoying, \"Do you like drinking tea?\" Xiaoying said, \"I like it very much.\" Xiaoming said, \"I have some Chinese tea. Would you like to have a little?\" Xiaoying said, \"Yes, please! Is this new tea?\" Xiaoming said, \"Yes, I bought it today.\""
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 41,
+    "share": 0.9534883720930233,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:53:18.218Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "茶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喝",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:53:16.781Z",
+    "attempts": 1,
+    "costUsd": 0.0226
+  }
+}

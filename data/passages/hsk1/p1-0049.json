@@ -1,0 +1,125 @@
+{
+  "_id": "p1-0049",
+  "level": 1,
+  "format": "chunk",
+  "title": "和姐姐买衣服",
+  "titleEnglish": "Buying Clothes with My Sister",
+  "text": "今天我和姐姐去商店买衣服。这件衣服很漂亮，也很便宜。姐姐买了一件，我也买了一件。我们都很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-060",
+      "example": "这件衣服很漂亮，也很便宜。"
+    },
+    {
+      "grammarId": "g1-060",
+      "example": "姐姐买了一件，我也买了一件。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "这件衣服怎么样？",
+      "promptEnglish": "What is this piece of clothing like?",
+      "options": [
+        "很贵",
+        "很漂亮，也很便宜",
+        "太大了",
+        "不好看"
+      ],
+      "answer": 1,
+      "explanation": "The text says 这件衣服很漂亮，也很便宜: the clothes are pretty and also cheap."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "这件衣服很漂亮，也很＿＿。",
+      "answer": "便宜",
+      "alsoAccepted": [
+        "好看"
+      ],
+      "hint": "cheap"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "姐姐",
+      "去",
+      "商店",
+      "买",
+      "衣服",
+      "。",
+      "这",
+      "件",
+      "衣服",
+      "很",
+      "漂亮",
+      "，",
+      "也",
+      "很",
+      "便宜",
+      "。",
+      "姐姐",
+      "买",
+      "了",
+      "一",
+      "件",
+      "，",
+      "我",
+      "也",
+      "买",
+      "了",
+      "一",
+      "件",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today my older sister and I went to a store to buy clothes. This piece of clothing is very pretty, and it's also very cheap. My sister bought one, and I bought one too. We were both very happy."
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:56:45.177Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很漂亮，也很便宜",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "便宜",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:56:43.840Z",
+    "attempts": 1,
+    "costUsd": 0.0174
+  }
+}

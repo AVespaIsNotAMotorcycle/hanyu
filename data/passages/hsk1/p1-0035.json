@@ -1,0 +1,124 @@
+{
+  "_id": "p1-0035",
+  "level": 1,
+  "format": "chunk",
+  "title": "在书店",
+  "titleEnglish": "At the Bookstore",
+  "text": "今天是星期六。我和朋友去书店。书店里有很多书。我买了两本汉语书，朋友买了一本电影书。我们都很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-046",
+      "example": "书店里有很多书。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "朋友买了什么？",
+      "promptEnglish": "What did the friend buy?",
+      "options": [
+        "两本汉语书",
+        "一本电影书",
+        "一本中文书",
+        "两本电影书"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"朋友买了一本电影书\": the friend bought one movie book. The speaker bought two Chinese books."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "书店里有很多＿＿。",
+      "answer": "书",
+      "alsoAccepted": [],
+      "hint": "book"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期",
+      "六",
+      "。",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "书店",
+      "。",
+      "书店",
+      "里",
+      "有",
+      "很",
+      "多",
+      "书",
+      "。",
+      "我",
+      "买",
+      "了",
+      "两",
+      "本",
+      "汉语",
+      "书",
+      "，",
+      "朋友",
+      "买",
+      "了",
+      "一",
+      "本",
+      "电影",
+      "书",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Saturday. My friend and I went to the bookstore. There were a lot of books in the bookstore. I bought two Chinese books, and my friend bought a book about movies. We were both very happy."
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 43,
+    "share": 0.9555555555555556,
+    "offLevel": [
+      "中",
+      "文"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:53:02.403Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一本电影书",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "书",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:53:00.214Z",
+    "attempts": 1,
+    "costUsd": 0.0169
+  }
+}

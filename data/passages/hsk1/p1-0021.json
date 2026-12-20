@@ -1,0 +1,139 @@
+{
+  "_id": "p1-0021",
+  "level": 1,
+  "format": "chunk",
+  "title": "饭店的早饭",
+  "titleEnglish": "Breakfast at the Restaurant",
+  "text": "今天早上，我和小明在饭店吃早饭。我吃了两个包子和一个鸡蛋。小明吃了三个饺子。我们还要了一些水。都是十二块钱，很便宜！",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-032",
+      "example": "两个包子"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明吃了什么？",
+      "promptEnglish": "What did Xiaoming eat?",
+      "options": [
+        "两个包子",
+        "一个鸡蛋",
+        "三个饺子",
+        "一些水果"
+      ],
+      "answer": 2,
+      "explanation": "The text says \"小明吃了三个饺子\" (Xiaoming ate three dumplings). The speaker ate the buns and the egg."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "都是十二块＿＿，很便宜！",
+      "answer": "钱",
+      "alsoAccepted": [],
+      "hint": "money"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "和",
+      "小明",
+      "在",
+      "饭店",
+      "吃",
+      "早饭",
+      "。",
+      "我",
+      "吃",
+      "了",
+      "两",
+      "个",
+      "包子",
+      "和",
+      "一",
+      "个",
+      "鸡蛋",
+      "。",
+      "小明",
+      "吃",
+      "了",
+      "三",
+      "个",
+      "饺子",
+      "。",
+      "我们",
+      "还",
+      "要",
+      "了",
+      "一些",
+      "水",
+      "。",
+      "都",
+      "是",
+      "十",
+      "二",
+      "块",
+      "钱",
+      "，",
+      "很",
+      "便宜",
+      "！"
+    ]
+  ],
+  "translation": [
+    "This morning, Xiaoming and I had breakfast at a restaurant. I had two baozi and an egg. Xiaoming had three dumplings. We also ordered some water. It was only twelve yuan altogether, which is very cheap!"
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 45,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:49:32.099Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三个饺子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "钱",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The sentence \"都是十二块钱\" is slightly unnatural. \"一共是十二块钱\" or \"一共十二块钱\" would be more idiomatic for a total price. \"都是\" can read as \"everything is 12 yuan each\", which is ambiguous."
+      },
+      {
+        "severity": "minor",
+        "description": "The question z1 blank: \"十二块\" is complete without 钱 in colloquial Chinese, so \"钱\" is the expected answer only because of the hint. This is not a real problem."
+      }
+    ],
+    "costUsd": 0.0049
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:49:28.660Z",
+    "attempts": 1,
+    "costUsd": 0.0198
+  }
+}

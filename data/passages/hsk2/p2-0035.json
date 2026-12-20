@@ -1,0 +1,137 @@
+{
+  "_id": "p2-0035",
+  "level": 2,
+  "format": "chunk",
+  "title": "我的朋友小红",
+  "titleEnglish": "My Friend Xiaohong",
+  "text": "我的朋友小红是大学生。她个子很高，眼睛很大，身体也很好。她爱运动，每天早上跑步。我身体不太好，今天头很疼。小红说：“我们去医院吧。”",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-055",
+      "example": "她个子很高，眼睛很大，身体也很好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天谁头很疼？",
+      "promptEnglish": "Who has a bad headache today?",
+      "options": [
+        "小红",
+        "我",
+        "她们",
+        "医生"
+      ],
+      "answer": 1,
+      "explanation": "The text says '我身体不太好，今天头很疼'. The narrator (我) has the headache, not Xiaohong, who is healthy."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我身体不太好，今天头很＿＿。",
+      "answer": "疼",
+      "alsoAccepted": [],
+      "hint": "hurt, ache"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "朋友",
+      "小红",
+      "是",
+      "大学生",
+      "。",
+      "她",
+      "个子",
+      "很",
+      "高",
+      "，",
+      "眼睛",
+      "很",
+      "大",
+      "，",
+      "身体",
+      "也",
+      "很",
+      "好",
+      "。",
+      "她",
+      "爱",
+      "运动",
+      "，",
+      "每",
+      "天",
+      "早上",
+      "跑步",
+      "。",
+      "我",
+      "身体",
+      "不",
+      "太",
+      "好",
+      "，",
+      "今天",
+      "头",
+      "很",
+      "疼",
+      "。",
+      "小红",
+      "说",
+      "：",
+      "“",
+      "我们",
+      "去",
+      "医院",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "My friend Xiaohong is a university student. She is very tall, has big eyes, and is also in very good health. She loves sports and goes running every morning. I am not in very good health, and today I have a bad headache. Xiaohong said, \"Let's go to the hospital.\""
+  ],
+  "verification": {
+    "tokens": 44,
+    "atOrBelowLevel": 44,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:03:27.807Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "疼",
+        "agrees": true,
+        "alternatives": [
+          "痛"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:03:25.564Z",
+    "attempts": 1,
+    "costUsd": 0.021
+  }
+}

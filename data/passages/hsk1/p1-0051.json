@@ -1,0 +1,122 @@
+{
+  "_id": "p1-0051",
+  "level": 1,
+  "format": "chunk",
+  "title": "星期日",
+  "titleEnglish": "Sunday",
+  "text": "昨天是星期日，我起床很晚。我吃了两个包子，喝了牛奶。下午我给小明打电话，我们去商店买了一些东西。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-062",
+      "example": "我吃了两个包子"
+    },
+    {
+      "grammarId": "g1-062",
+      "example": "买了一些东西"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我昨天吃了几个包子？",
+      "promptEnglish": "How many steamed buns did I eat yesterday?",
+      "options": [
+        "一个",
+        "两个",
+        "三个",
+        "四个"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"我吃了两个包子\", so I ate two buns."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "下午我＿＿小明打电话，我们去商店买了一些东西。",
+      "answer": "给",
+      "alsoAccepted": [],
+      "hint": "to (give); used in \"call someone\""
+    }
+  ],
+  "tokens": [
+    [
+      "昨天",
+      "是",
+      "星期日",
+      "，",
+      "我",
+      "起床",
+      "很",
+      "晚",
+      "。",
+      "我",
+      "吃",
+      "了",
+      "两",
+      "个",
+      "包子",
+      "，",
+      "喝",
+      "了",
+      "牛奶",
+      "。",
+      "下午",
+      "我",
+      "给",
+      "小明",
+      "打电话",
+      "，",
+      "我们",
+      "去",
+      "商店",
+      "买",
+      "了",
+      "一些",
+      "东西",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Yesterday was Sunday, and I got up very late. I ate two baozi and drank some milk. In the afternoon I called Xiaoming, and we went to the store and bought a few things."
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:57:14.437Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "给",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:57:12.108Z",
+    "attempts": 1,
+    "costUsd": 0.0218
+  }
+}

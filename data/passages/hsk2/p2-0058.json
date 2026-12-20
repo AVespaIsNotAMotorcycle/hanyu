@@ -1,0 +1,135 @@
+{
+  "_id": "p2-0058",
+  "level": 2,
+  "format": "chunk",
+  "title": "在机场等朋友",
+  "titleEnglish": "Waiting for a Friend at the Airport",
+  "text": "今天我去机场找朋友。他的飞机晚了，我在机场等了两个多小时。我有点儿累，就在咖啡店买了咖啡，太贵了！但是朋友来了，我很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-078",
+      "example": "两个多小时"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我在机场等了多少个小时？",
+      "promptEnglish": "How many hours did I wait at the airport?",
+      "options": [
+        "一个多小时",
+        "两个多小时",
+        "三个多小时",
+        "四个多小时"
+      ],
+      "answer": 1,
+      "explanation": "The text says 我在机场等了两个多小时, which means a little more than two hours."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他的＿＿晚了，我在机场等了两个多小时。",
+      "answer": "飞机",
+      "alsoAccepted": [],
+      "hint": "airplane"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "去",
+      "机场",
+      "找",
+      "朋友",
+      "。",
+      "他",
+      "的",
+      "飞机",
+      "晚",
+      "了",
+      "，",
+      "我",
+      "在",
+      "机场",
+      "等",
+      "了",
+      "两",
+      "个",
+      "多",
+      "小时",
+      "。",
+      "我",
+      "有点儿",
+      "累",
+      "，",
+      "就",
+      "在",
+      "咖啡",
+      "店",
+      "买",
+      "了",
+      "咖啡",
+      "，",
+      "太",
+      "贵",
+      "了",
+      "！",
+      "但是",
+      "朋友",
+      "来",
+      "了",
+      "，",
+      "我",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I went to the airport to meet a friend. His plane was late, and I waited at the airport for more than two hours. I was a little tired, so I bought a coffee at a coffee shop. It was so expensive! But my friend arrived, and I was very happy."
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 56,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:09:58.781Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个多小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "飞机",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The sentence \"我有点儿累，就在咖啡店买了咖啡，太贵了！\" has a comma splice and an abrupt exclamation; it would read more naturally split into two sentences, e.g. \"……买了咖啡。咖啡太贵了！\"."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:09:56.739Z",
+    "attempts": 1,
+    "costUsd": 0.0225
+  }
+}

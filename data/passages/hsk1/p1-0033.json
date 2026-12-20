@@ -1,0 +1,125 @@
+{
+  "_id": "p1-0033",
+  "level": 1,
+  "format": "chunk",
+  "title": "今天八月六号",
+  "titleEnglish": "Today Is August 6th",
+  "text": "今天八月六号，星期五。我今年二十岁，小明十九岁。他是我的同学。晚上我们去饭店吃饭，七点半。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-044",
+      "example": "我今年二十岁"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明今年多少岁？",
+      "promptEnglish": "How old is Xiaoming this year?",
+      "options": [
+        "十八岁",
+        "十九岁",
+        "二十岁",
+        "二十一岁"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"小明十九岁\", so Xiaoming is nineteen. The speaker is twenty."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "晚上我们去＿＿吃饭，七点半。",
+      "answer": "饭店",
+      "alsoAccepted": [],
+      "hint": "restaurant"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "八",
+      "月",
+      "六",
+      "号",
+      "，",
+      "星期",
+      "五",
+      "。",
+      "我",
+      "今年",
+      "二",
+      "十",
+      "岁",
+      "，",
+      "小明",
+      "十",
+      "九",
+      "岁",
+      "。",
+      "他",
+      "是",
+      "我",
+      "的",
+      "同学",
+      "。",
+      "晚上",
+      "我们",
+      "去",
+      "饭店",
+      "吃",
+      "饭",
+      "，",
+      "七",
+      "点",
+      "半",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Friday, August 6th. I am twenty years old this year, and Xiaoming is nineteen. He is my classmate. This evening we are going to a restaurant to eat, at seven thirty."
+  ],
+  "verification": {
+    "tokens": 28,
+    "atOrBelowLevel": 28,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:52:33.990Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "十九岁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "饭店",
+        "agrees": true,
+        "alternatives": [
+          "餐厅",
+          "饭馆",
+          "餐馆"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:52:32.205Z",
+    "attempts": 1,
+    "costUsd": 0.0178
+  }
+}

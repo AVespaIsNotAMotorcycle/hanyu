@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0062",
+  "level": 1,
+  "format": "chunk",
+  "title": "我很忙",
+  "titleEnglish": "I Am Busy",
+  "text": "今天我有很多工作，没有时间吃午饭。小明有两个面包，他给了我一个。我很高兴，说：“谢谢你！”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-053",
+      "example": "小明有两个面包"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明有什么？",
+      "promptEnglish": "What does Xiaoming have?",
+      "options": [
+        "面包",
+        "水果",
+        "米饭",
+        "鸡蛋"
+      ],
+      "answer": 0,
+      "explanation": "The text says 小明有两个面包 (Xiaoming has two pieces of bread), and he gives one to the speaker."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明有两个面包，他＿＿了我一个。",
+      "answer": "给",
+      "alsoAccepted": [],
+      "hint": "to give"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "有",
+      "很",
+      "多",
+      "工作",
+      "，",
+      "没有",
+      "时间",
+      "吃",
+      "午饭",
+      "。",
+      "小明",
+      "有",
+      "两",
+      "个",
+      "面包",
+      "，",
+      "他",
+      "给",
+      "了",
+      "我",
+      "一",
+      "个",
+      "。",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "说",
+      "：",
+      "“",
+      "谢谢",
+      "你",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today I had a lot of work and no time to eat lunch. Xiaoming had two pieces of bread, and he gave me one. I was very happy and said, \"Thank you!\""
+  ],
+  "verification": {
+    "tokens": 31,
+    "atOrBelowLevel": 31,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:11:15.554Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "面包",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "给",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:11:14.308Z",
+    "attempts": 1,
+    "costUsd": 0.017
+  }
+}

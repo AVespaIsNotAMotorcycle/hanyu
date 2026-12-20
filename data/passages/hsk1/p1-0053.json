@@ -1,0 +1,135 @@
+{
+  "_id": "p1-0053",
+  "level": 1,
+  "format": "chunk",
+  "title": "你在做什么？",
+  "titleEnglish": "What are you doing?",
+  "text": "小明：喂，爸爸，你在做什么？爸爸：我正在公司工作。你呢？小明：我在家看电视。晚上你回家吗？爸爸：回，我六点下班。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-064",
+      "example": "你在做什么"
+    },
+    {
+      "grammarId": "g1-064",
+      "example": "我正在公司工作"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸现在在哪儿？",
+      "promptEnglish": "Where is Dad now?",
+      "options": [
+        "在家",
+        "在公司",
+        "在学校",
+        "在商店"
+      ],
+      "answer": 1,
+      "explanation": "Dad says '我正在公司工作', so he is at the company working right now."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我正在公司＿＿。",
+      "answer": "工作",
+      "alsoAccepted": [],
+      "hint": "to work"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "喂",
+      "，",
+      "爸爸",
+      "，",
+      "你",
+      "在",
+      "做",
+      "什么",
+      "？",
+      "爸爸",
+      "：",
+      "我",
+      "正在",
+      "公司",
+      "工作",
+      "。",
+      "你",
+      "呢",
+      "？",
+      "小明",
+      "：",
+      "我",
+      "在",
+      "家",
+      "看",
+      "电视",
+      "。",
+      "晚上",
+      "你",
+      "回",
+      "家",
+      "吗",
+      "？",
+      "爸爸",
+      "：",
+      "回",
+      "，",
+      "我",
+      "六",
+      "点",
+      "下班",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Hello, Dad, what are you doing? Dad: I'm working at the office right now. What about you? Xiaoming: I'm at home watching TV. Are you coming home this evening? Dad: Yes, I finish work at six."
+  ],
+  "verification": {
+    "tokens": 38,
+    "atOrBelowLevel": 38,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:57:43.755Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在公司",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "工作",
+        "agrees": true,
+        "alternatives": [
+          "上班",
+          "加班"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:57:42.423Z",
+    "attempts": 1,
+    "costUsd": 0.0173
+  }
+}

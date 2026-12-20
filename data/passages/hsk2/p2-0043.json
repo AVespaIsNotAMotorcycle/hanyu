@@ -1,0 +1,142 @@
+{
+  "_id": "p2-0043",
+  "level": 2,
+  "format": "chunk",
+  "title": "两个地方的天气",
+  "titleEnglish": "The Weather in Two Places",
+  "text": "小明：喂，小红，你那儿天气怎么样？小红：很热！去年没有这么热，我不想出门。你那儿呢？小明：我这儿没有你那儿那么热，还下雨了。你可以来我家玩。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-063",
+      "example": "去年没有这么热"
+    },
+    {
+      "grammarId": "g2-063",
+      "example": "我这儿没有你那儿那么热"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明那儿的天气怎么样？",
+      "promptEnglish": "What is the weather like where Xiaoming is?",
+      "options": [
+        "很热，不想出门",
+        "没有小红那儿热，还下雨了",
+        "下雪了，很冷",
+        "和小红那儿一样热"
+      ],
+      "answer": 1,
+      "explanation": "Xiaoming says '我这儿没有你那儿那么热，还下雨了': it is not as hot as where Xiaohong is, and it is raining."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我这儿没有你那儿那么热，还＿＿了。",
+      "answer": "下雨",
+      "alsoAccepted": [],
+      "hint": "to rain"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "喂",
+      "，",
+      "小红",
+      "，",
+      "你",
+      "那儿",
+      "天气",
+      "怎么样",
+      "？",
+      "小红",
+      "：",
+      "很",
+      "热",
+      "！",
+      "去年",
+      "没有",
+      "这么",
+      "热",
+      "，",
+      "我",
+      "不",
+      "想",
+      "出门",
+      "。",
+      "你",
+      "那儿",
+      "呢",
+      "？",
+      "小明",
+      "：",
+      "我",
+      "这儿",
+      "没有",
+      "你",
+      "那儿",
+      "那么",
+      "热",
+      "，",
+      "还",
+      "下雨",
+      "了",
+      "。",
+      "你",
+      "可以",
+      "来",
+      "我",
+      "家",
+      "玩",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Hello, Xiaohong, how's the weather where you are? Xiaohong: It's very hot! It wasn't this hot last year. I don't want to go out. How about where you are? Xiaoming: It's not as hot here as it is where you are, and it's even raining. You can come to my place to hang out."
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 59,
+    "share": 0.9833333333333333,
+    "offLevel": [
+      "样"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:05:44.414Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "没有小红那儿热，还下雨了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "下雨",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:05:42.694Z",
+    "attempts": 1,
+    "costUsd": 0.0234
+  }
+}

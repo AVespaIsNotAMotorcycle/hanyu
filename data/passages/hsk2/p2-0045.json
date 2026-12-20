@@ -1,0 +1,137 @@
+{
+  "_id": "p2-0045",
+  "level": 2,
+  "format": "chunk",
+  "title": "你的汉语真好",
+  "titleEnglish": "Your Chinese Is Really Good",
+  "text": "小明：你的汉语真好！你是在哪儿学的？小红：我是在大学学的。小明：是谁教你的？小红：是我的老师。我是去年开始学的，现在我很喜欢汉字。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-065",
+      "example": "我是在大学学的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红是什么时候开始学汉语的？",
+      "promptEnglish": "When did Xiaohong start learning Chinese?",
+      "options": [
+        "今年",
+        "去年",
+        "明年",
+        "昨天"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says '我是去年开始学的', so she started last year."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "是谁＿＿你的？",
+      "answer": "教",
+      "alsoAccepted": [],
+      "hint": "to teach"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "你",
+      "的",
+      "汉语",
+      "真",
+      "好",
+      "！",
+      "你",
+      "是",
+      "在",
+      "哪儿",
+      "学",
+      "的",
+      "？",
+      "小红",
+      "：",
+      "我",
+      "是",
+      "在",
+      "大学",
+      "学",
+      "的",
+      "。",
+      "小明",
+      "：",
+      "是",
+      "谁",
+      "教",
+      "你",
+      "的",
+      "？",
+      "小红",
+      "：",
+      "是",
+      "我",
+      "的",
+      "老师",
+      "。",
+      "我",
+      "是",
+      "去年",
+      "开始",
+      "学",
+      "的",
+      "，",
+      "现在",
+      "我",
+      "很",
+      "喜欢",
+      "汉字",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Your Chinese is really good! Where did you learn it? Xiaohong: I learned it at university. Xiaoming: Who taught you? Xiaohong: My teacher did. I started learning it last year, and now I really like Chinese characters."
+  ],
+  "verification": {
+    "tokens": 53,
+    "atOrBelowLevel": 53,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:06:16.164Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去年",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "教",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:06:14.520Z",
+    "attempts": 1,
+    "costUsd": 0.0187
+  }
+}

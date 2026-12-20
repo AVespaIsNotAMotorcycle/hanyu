@@ -1,0 +1,137 @@
+{
+  "_id": "p2-0054",
+  "level": 2,
+  "format": "chunk",
+  "title": "你去过中国吗？",
+  "titleEnglish": "Have you been to China?",
+  "text": "小明，你去过中国吗？我去年去过一次。我在中国坐过火车，也吃过饺子。我只学过一点儿汉语，但是认识一些汉字。明年我还想去，你想和我一起去吗？",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-074",
+      "example": "我在中国坐过火车，也吃过饺子"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "说话的人在中国坐过什么？",
+      "promptEnglish": "What has the speaker taken in China?",
+      "options": [
+        "火车",
+        "飞机",
+        "出租车",
+        "地铁"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"我在中国坐过火车\", so the speaker has taken a train in China. The other vehicles are not mentioned."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我只学过一点儿汉语，但是认识一些＿＿。",
+      "answer": "汉字",
+      "alsoAccepted": [],
+      "hint": "Chinese characters"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "你",
+      "去",
+      "过",
+      "中国",
+      "吗",
+      "？",
+      "我",
+      "去年",
+      "去",
+      "过",
+      "一",
+      "次",
+      "。",
+      "我",
+      "在",
+      "中国",
+      "坐",
+      "过",
+      "火车",
+      "，",
+      "也",
+      "吃",
+      "过",
+      "饺子",
+      "。",
+      "我",
+      "只",
+      "学",
+      "过",
+      "一点儿",
+      "汉语",
+      "，",
+      "但是",
+      "认识",
+      "一些",
+      "汉字",
+      "。",
+      "明年",
+      "我",
+      "还",
+      "想",
+      "去",
+      "，",
+      "你",
+      "想",
+      "和",
+      "我",
+      "一起",
+      "去",
+      "吗",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, have you ever been to China? I went once last year. In China I rode a train and also ate jiaozi. I've only studied a little Chinese, but I know some Chinese characters. I want to go again next year. Would you like to go with me?"
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 50,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:08:52.827Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "火车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "汉字",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:08:51.208Z",
+    "attempts": 2,
+    "costUsd": 0.0278
+  }
+}

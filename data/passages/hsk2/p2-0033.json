@@ -1,0 +1,136 @@
+{
+  "_id": "p2-0033",
+  "level": 2,
+  "format": "chunk",
+  "title": "在车站等朋友",
+  "titleEnglish": "Waiting for a Friend at the Station",
+  "text": "今天我在车站等朋友。我等了一个小时，他还没有来。我给他打电话，他说路上车很多，他已经在公交车上坐了四十分钟。我很累，所以在椅子上坐了一会儿。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-053",
+      "example": "我等了一个小时"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我在车站等了多长时间？",
+      "promptEnglish": "How long did I wait at the station?",
+      "options": [
+        "一个小时",
+        "四十分钟",
+        "一会儿",
+        "两个小时"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"我等了一个小时\", so the speaker waited one hour. The forty minutes is how long the friend has been on the bus."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我给他打＿＿，他说路上车很多，他已经在公交车上坐了四十分钟。",
+      "answer": "电话",
+      "alsoAccepted": [],
+      "hint": "telephone (call)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "在",
+      "车站",
+      "等",
+      "朋友",
+      "。",
+      "我",
+      "等",
+      "了",
+      "一",
+      "个",
+      "小时",
+      "，",
+      "他",
+      "还",
+      "没有",
+      "来",
+      "。",
+      "我",
+      "给",
+      "他",
+      "打电话",
+      "，",
+      "他",
+      "说",
+      "路上",
+      "车",
+      "很",
+      "多",
+      "，",
+      "他",
+      "已经",
+      "在",
+      "公交车",
+      "上",
+      "坐",
+      "了",
+      "四",
+      "十分",
+      "钟",
+      "。",
+      "我",
+      "很",
+      "累",
+      "，",
+      "所以",
+      "在",
+      "椅子",
+      "上",
+      "坐",
+      "了",
+      "一会儿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I waited for a friend at the station. I waited for an hour, and he still hadn't come. I called him, and he said there was a lot of traffic on the road and he had already been on the bus for forty minutes. I was tired, so I sat on a chair for a while."
+  ],
+  "verification": {
+    "tokens": 53,
+    "atOrBelowLevel": 53,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:02:55.831Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一个小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "电话",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:02:54.449Z",
+    "attempts": 1,
+    "costUsd": 0.0224
+  }
+}

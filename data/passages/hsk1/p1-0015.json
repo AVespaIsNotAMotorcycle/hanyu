@@ -1,0 +1,132 @@
+{
+  "_id": "p1-0015",
+  "level": 1,
+  "format": "chunk",
+  "title": "做晚饭",
+  "titleEnglish": "Making Dinner",
+  "text": "小明：弟弟，妈妈在哪儿呢？弟弟：她在房间里看电视呢。小明：六点了，我们做饭吧。你会做饭吗？弟弟：会！我想吃面条儿，你呢？",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-026",
+      "example": "我们做饭吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈在做什么？",
+      "promptEnglish": "What is Mom doing?",
+      "options": [
+        "看书",
+        "看电视",
+        "做饭",
+        "睡觉"
+      ],
+      "answer": 1,
+      "explanation": "The younger brother says '她在房间里看电视呢', so Mom is watching TV in her room."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "弟弟，妈妈在＿＿呢？",
+      "answer": "哪儿",
+      "alsoAccepted": [
+        "哪里"
+      ],
+      "hint": "where"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "弟弟",
+      "，",
+      "妈妈",
+      "在",
+      "哪儿",
+      "呢",
+      "？",
+      "弟弟",
+      "：",
+      "她",
+      "在",
+      "房间",
+      "里",
+      "看",
+      "电视",
+      "呢",
+      "。",
+      "小明",
+      "：",
+      "六",
+      "点",
+      "了",
+      "，",
+      "我们",
+      "做饭",
+      "吧",
+      "。",
+      "你",
+      "会",
+      "做饭",
+      "吗",
+      "？",
+      "弟弟",
+      "：",
+      "会",
+      "！",
+      "我",
+      "想",
+      "吃",
+      "面条儿",
+      "，",
+      "你",
+      "呢",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Little brother, where's Mom? Little brother: She's in her room watching TV. Xiaoming: It's six o'clock. Let's make dinner. Can you cook? Little brother: Yes! I want to eat noodles. What about you?"
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:47:57.393Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "看电视",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "哪儿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:47:55.206Z",
+    "attempts": 2,
+    "costUsd": 0.0389
+  }
+}

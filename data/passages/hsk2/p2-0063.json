@@ -1,0 +1,151 @@
+{
+  "_id": "p2-0063",
+  "level": 2,
+  "format": "chunk",
+  "title": "在家吃，还是去饭馆吃",
+  "titleEnglish": "Eat at Home or Go to a Restaurant?",
+  "text": "妈妈问我：“晚上你想吃米饭，还是吃面条儿？”我说：“我想吃饺子。”妈妈说：“好，那我们是在家吃，还是去饭馆吃？”我说：“在家吃吧，我来帮你做饭。”妈妈很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-068",
+      "example": "是在家吃，还是去饭馆吃"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们晚上在哪儿吃饭？",
+      "promptEnglish": "Where will they eat dinner?",
+      "options": [
+        "在家",
+        "在饭馆",
+        "在学校",
+        "在朋友家"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says “在家吃吧，我来帮你做饭”, so they decide to eat at home and the speaker will help cook."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我说：“在家吃吧，我来＿＿你做饭。”",
+      "answer": "帮",
+      "alsoAccepted": [
+        "给"
+      ],
+      "hint": "to help"
+    }
+  ],
+  "tokens": [
+    [
+      "妈妈",
+      "问",
+      "我",
+      "：",
+      "“",
+      "晚上",
+      "你",
+      "想",
+      "吃",
+      "米饭",
+      "，",
+      "还是",
+      "吃",
+      "面条儿",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "想",
+      "吃",
+      "饺子",
+      "。",
+      "”",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "那",
+      "我们",
+      "是",
+      "在",
+      "家",
+      "吃",
+      "，",
+      "还是",
+      "去",
+      "饭馆",
+      "吃",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "在",
+      "家",
+      "吃",
+      "吧",
+      "，",
+      "我",
+      "来",
+      "帮",
+      "你",
+      "做饭",
+      "。",
+      "”",
+      "妈妈",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Mom asked me, \"Tonight, do you want to eat rice or noodles?\" I said, \"I'd like to eat dumplings.\" Mom said, \"OK, then shall we eat at home or go to a restaurant?\" I said, \"Let's eat at home. I'll help you cook.\" Mom was very happy."
+  ],
+  "verification": {
+    "tokens": 52,
+    "atOrBelowLevel": 52,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:13:23.275Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在家",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "帮",
+        "agrees": true,
+        "alternatives": [
+          "帮助"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:13:21.834Z",
+    "attempts": 2,
+    "costUsd": 0.0294
+  }
+}

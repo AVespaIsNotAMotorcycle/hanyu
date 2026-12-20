@@ -1,0 +1,141 @@
+{
+  "_id": "p2-0038",
+  "level": 2,
+  "format": "chunk",
+  "title": "一块新手表",
+  "titleEnglish": "A New Watch",
+  "text": "今天我在商店看见一块手表。它是白色的，很漂亮，也不贵。我的手表是黑色的，有点儿大。我想买这块，但是我没有钱。明天我再来看看吧。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-058",
+      "example": "它是白色的"
+    },
+    {
+      "grammarId": "g2-058",
+      "example": "我的手表是黑色的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我今天为什么没有买手表？",
+      "promptEnglish": "Why didn't I buy the watch today?",
+      "options": [
+        "手表太贵了",
+        "我没有钱",
+        "我不喜欢白色",
+        "我已经有白色的手表了"
+      ],
+      "answer": 1,
+      "explanation": "The text says '我想买这块，但是我没有钱': I want to buy it but have no money. The watch is described as '不贵' (not expensive), so the first option is wrong."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我想买这块，但是我没有＿＿。",
+      "answer": "钱",
+      "alsoAccepted": [],
+      "hint": "money"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "在",
+      "商店",
+      "看见",
+      "一",
+      "块",
+      "手表",
+      "。",
+      "它",
+      "是",
+      "白色",
+      "的",
+      "，",
+      "很",
+      "漂亮",
+      "，",
+      "也",
+      "不",
+      "贵",
+      "。",
+      "我",
+      "的",
+      "手表",
+      "是",
+      "黑色",
+      "的",
+      "，",
+      "有点儿",
+      "大",
+      "。",
+      "我",
+      "想",
+      "买",
+      "这",
+      "块",
+      "，",
+      "但是",
+      "我",
+      "没有",
+      "钱",
+      "。",
+      "明天",
+      "我",
+      "再",
+      "来",
+      "看",
+      "看",
+      "吧",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I saw a watch in a shop. It was white, very pretty, and not expensive. My watch is black and a bit big. I want to buy this one, but I don't have any money. I'll come back and take another look tomorrow."
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 58,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:04:15.118Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我没有钱",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "钱",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says the watch is 不贵 (not expensive) yet the narrator has no money, which is slightly odd, but not a contradiction; option 0 is clearly wrong."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:04:13.251Z",
+    "attempts": 1,
+    "costUsd": 0.0213
+  }
+}

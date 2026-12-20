@@ -1,0 +1,138 @@
+{
+  "_id": "p2-0065",
+  "level": 2,
+  "format": "chunk",
+  "title": "下雨的晚上",
+  "titleEnglish": "A Rainy Evening",
+  "text": "今天晚上我在家。外面下着雨，很冷。妈妈在房间里坐着看书，爸爸在做饭。我的猫睡在椅子上，眼睛还看着我。我想喝茶，但是水还没开。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-073",
+      "example": "妈妈在房间里坐着看书"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈在房间里做什么？",
+      "promptEnglish": "What is Mom doing in the room?",
+      "options": [
+        "做饭",
+        "看书",
+        "睡觉",
+        "喝茶"
+      ],
+      "answer": 1,
+      "explanation": "The text says 妈妈在房间里坐着看书, so Mom is sitting and reading. Dad is the one cooking."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我的猫睡在＿＿上，眼睛还看着我。",
+      "answer": "椅子",
+      "alsoAccepted": [
+        "桌子",
+        "床"
+      ],
+      "hint": "chair"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "晚上",
+      "我",
+      "在",
+      "家",
+      "。",
+      "外面",
+      "下",
+      "着",
+      "雨",
+      "，",
+      "很",
+      "冷",
+      "。",
+      "妈妈",
+      "在",
+      "房间",
+      "里",
+      "坐",
+      "着",
+      "看",
+      "书",
+      "，",
+      "爸爸",
+      "在",
+      "做饭",
+      "。",
+      "我",
+      "的",
+      "猫",
+      "睡",
+      "在",
+      "椅子",
+      "上",
+      "，",
+      "眼睛",
+      "还",
+      "看",
+      "着",
+      "我",
+      "。",
+      "我",
+      "想",
+      "喝",
+      "茶",
+      "，",
+      "但是",
+      "水",
+      "还",
+      "没开",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I'm at home this evening. It's raining outside, and it's cold. Mom is sitting in her room reading, and Dad is cooking. My cat is sleeping on a chair, still watching me with its eyes open. I want to drink some tea, but the water hasn't boiled yet."
+  ],
+  "verification": {
+    "tokens": 46,
+    "atOrBelowLevel": 45,
+    "share": 0.9782608695652174,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:13:54.115Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "看书",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "椅子",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:13:52.663Z",
+    "attempts": 1,
+    "costUsd": 0.0218
+  }
+}

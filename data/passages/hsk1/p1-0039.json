@@ -1,0 +1,127 @@
+{
+  "_id": "p1-0039",
+  "level": 1,
+  "format": "chunk",
+  "title": "今天很冷",
+  "titleEnglish": "It's Cold Today",
+  "text": "今天天气很冷，外边还下雨。妈妈对儿子说：“多穿一件衣服！不要玩手机，现在去上学吧。”儿子说：“好，妈妈再见！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-050",
+      "example": "不要玩手机"
+    },
+    {
+      "grammarId": "g1-050",
+      "example": "多穿一件衣服"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天天气怎么样？",
+      "promptEnglish": "What is the weather like today?",
+      "options": [
+        "很热",
+        "很冷，还下雨",
+        "下雪",
+        "很好"
+      ],
+      "answer": 1,
+      "explanation": "The text says 今天天气很冷，外边还下雨 — it is cold and it is also raining outside."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天天气很＿＿，外边还下雨。",
+      "answer": "冷",
+      "alsoAccepted": [],
+      "hint": "cold"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "天气",
+      "很",
+      "冷",
+      "，",
+      "外边",
+      "还",
+      "下雨",
+      "。",
+      "妈妈",
+      "对",
+      "儿子",
+      "说",
+      "：",
+      "“",
+      "多",
+      "穿",
+      "一",
+      "件",
+      "衣服",
+      "！",
+      "不要",
+      "玩",
+      "手机",
+      "，",
+      "现在",
+      "去",
+      "上学",
+      "吧",
+      "。",
+      "”",
+      "儿子",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "妈妈",
+      "再见",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "The weather is very cold today, and it's raining outside too. Mom says to her son, \"Put on one more layer of clothing! Don't play on your phone. Go to school now.\" The son says, \"Okay, bye, Mom!\""
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:54:15.705Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很冷，还下雨",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "冷",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:54:12.813Z",
+    "attempts": 2,
+    "costUsd": 0.0286
+  }
+}

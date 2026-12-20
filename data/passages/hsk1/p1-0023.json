@@ -1,0 +1,117 @@
+{
+  "_id": "p1-0023",
+  "level": 1,
+  "format": "chunk",
+  "title": "我的手机在哪儿？",
+  "titleEnglish": "Where Is My Phone?",
+  "text": "我的手机在哪儿？桌子上没有，椅子上也没有。弟弟说：“你看，在你的衣服里！”我真高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-034",
+      "example": "桌子上"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "手机在哪儿？",
+      "promptEnglish": "Where is the phone?",
+      "options": [
+        "桌子上",
+        "椅子上",
+        "衣服里",
+        "书里"
+      ],
+      "answer": 2,
+      "explanation": "The phone is not on the table or on the chair. The younger brother says it is in the clothes (在你的衣服里)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我真＿＿。",
+      "answer": "高兴",
+      "alsoAccepted": [],
+      "hint": "happy, glad"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "手机",
+      "在",
+      "哪儿",
+      "？",
+      "桌子",
+      "上",
+      "没有",
+      "，",
+      "椅子",
+      "上",
+      "也",
+      "没有",
+      "。",
+      "弟弟",
+      "说",
+      "：",
+      "“",
+      "你",
+      "看",
+      "，",
+      "在",
+      "你",
+      "的",
+      "衣服",
+      "里",
+      "！",
+      "”",
+      "我",
+      "真",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Where is my phone? It's not on the table, and it's not on the chair either. My younger brother said, \"Look, it's in your clothes!\" I was really happy."
+  ],
+  "verification": {
+    "tokens": 34,
+    "atOrBelowLevel": 34,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:50:05.630Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "衣服里",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "高兴",
+        "agrees": true,
+        "alternatives": [
+          "开心"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:50:03.291Z",
+    "attempts": 2,
+    "costUsd": 0.0264
+  }
+}

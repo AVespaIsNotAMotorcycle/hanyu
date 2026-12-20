@@ -1,0 +1,138 @@
+{
+  "_id": "p2-0060",
+  "level": 2,
+  "format": "chunk",
+  "title": "上课晚了",
+  "titleEnglish": "Late for Class",
+  "text": "小明今天上课晚了。他跑进教室，老师已经在里面了。老师说：“快坐下吧！”小明从书包里拿出书和本子，打开书。他很不好意思，下课后对老师说：“对不起。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-050",
+      "example": "他跑进教室"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么对老师说“对不起”？",
+      "promptEnglish": "Why did Xiaoming say \"sorry\" to the teacher?",
+      "options": [
+        "他上课晚了。",
+        "他没有书。",
+        "他生病了。",
+        "他没有本子。"
+      ],
+      "answer": 0,
+      "explanation": "The text says 小明今天上课晚了 (Xiaoming was late for class), and he felt embarrassed, so after class he apologized to the teacher."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他跑进教室，老师＿＿在里面了。",
+      "answer": "已经",
+      "alsoAccepted": [],
+      "hint": "already"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "上课",
+      "晚",
+      "了",
+      "。",
+      "他",
+      "跑",
+      "进",
+      "教室",
+      "，",
+      "老师",
+      "已经",
+      "在",
+      "里面",
+      "了",
+      "。",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "快",
+      "坐",
+      "下",
+      "吧",
+      "！",
+      "”",
+      "小明",
+      "从",
+      "书包",
+      "里",
+      "拿",
+      "出",
+      "书",
+      "和",
+      "本子",
+      "，",
+      "打开",
+      "书",
+      "。",
+      "他",
+      "很",
+      "不好意思",
+      "，",
+      "下课",
+      "后",
+      "对",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "对不起",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming was late for class today. He ran into the classroom, and the teacher was already inside. The teacher said, \"Sit down quickly!\" Xiaoming took his book and notebook out of his schoolbag and opened the book. He felt very embarrassed, and after class he said to the teacher, \"I'm sorry.\""
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 56,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:12:28.739Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他上课晚了。",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "已经",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:12:26.755Z",
+    "attempts": 1,
+    "costUsd": 0.0196
+  }
+}

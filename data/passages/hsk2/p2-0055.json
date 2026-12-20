@@ -1,0 +1,146 @@
+{
+  "_id": "p2-0055",
+  "level": 2,
+  "format": "chunk",
+  "title": "我第一次做饭",
+  "titleEnglish": "The First Time I Cooked",
+  "text": "今天是我第一次做饭。我做了米饭和两个鸡蛋。第一个鸡蛋很好吃，第二个不太好看。妈妈说：“不错！”我很高兴，明天还要做。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-075",
+      "example": "第一次"
+    },
+    {
+      "grammarId": "g2-075",
+      "example": "第一个鸡蛋"
+    },
+    {
+      "grammarId": "g2-075",
+      "example": "第二个"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "哪个鸡蛋很好吃？",
+      "promptEnglish": "Which egg was very tasty?",
+      "options": [
+        "第一个",
+        "第二个",
+        "两个都好吃",
+        "都不好吃"
+      ],
+      "answer": 0,
+      "explanation": "The text says 第一个鸡蛋很好吃, while the second one was 不太好看 (not very good-looking)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "第一个鸡蛋很＿＿，第二个不太好看。",
+      "answer": "好吃",
+      "alsoAccepted": [
+        "好看",
+        "不错"
+      ],
+      "hint": "tasty"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "我",
+      "第",
+      "一",
+      "次",
+      "做饭",
+      "。",
+      "我",
+      "做",
+      "了",
+      "米饭",
+      "和",
+      "两",
+      "个",
+      "鸡蛋",
+      "。",
+      "第",
+      "一",
+      "个",
+      "鸡蛋",
+      "很",
+      "好吃",
+      "，",
+      "第",
+      "二",
+      "个",
+      "不",
+      "太",
+      "好",
+      "看",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "不错",
+      "！",
+      "”",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "明天",
+      "还",
+      "要",
+      "做",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today was my first time cooking. I made rice and two eggs. The first egg was delicious, and the second one didn't look very good. Mom said, \"Not bad!\" I was very happy, and I'm going to cook again tomorrow."
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:09:12.104Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "第一个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "好吃",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 我做了米饭和两个鸡蛋 (made rice and two eggs), but 做了…两个鸡蛋 is slightly unnatural; 煎了/炒了两个鸡蛋 would be more precise. It does not impede comprehension."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:09:09.929Z",
+    "attempts": 2,
+    "costUsd": 0.0309
+  }
+}

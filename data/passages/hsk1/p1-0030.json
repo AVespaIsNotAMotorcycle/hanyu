@@ -1,0 +1,130 @@
+{
+  "_id": "p1-0030",
+  "level": 1,
+  "format": "chunk",
+  "title": "请您写一下",
+  "titleEnglish": "Please Write It for Me",
+  "text": "小明在上课。他有一个问题，不知道这个汉字怎么写。他问老师：“请您写一下，可以吗？”老师说：“可以，你看一下。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-041",
+      "example": "请您写一下"
+    },
+    {
+      "grammarId": "g1-041",
+      "example": "你看一下"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明有什么问题？",
+      "promptEnglish": "What is Xiaoming's problem?",
+      "options": [
+        "他不知道这个字怎么写",
+        "他不想上课",
+        "他没有书",
+        "他生病了"
+      ],
+      "answer": 0,
+      "explanation": "The text says he has a question and does not know how to write this Chinese character (不知道这个汉字怎么写), so he asks the teacher to write it."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他有一个＿＿，不知道这个汉字怎么写。",
+      "answer": "问题",
+      "alsoAccepted": [],
+      "hint": "question, problem"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "在",
+      "上课",
+      "。",
+      "他",
+      "有",
+      "一",
+      "个",
+      "问题",
+      "，",
+      "不",
+      "知道",
+      "这个",
+      "汉字",
+      "怎么",
+      "写",
+      "。",
+      "他",
+      "问",
+      "老师",
+      "：",
+      "“",
+      "请",
+      "您",
+      "写",
+      "一下",
+      "，",
+      "可以",
+      "吗",
+      "？",
+      "”",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "可以",
+      "，",
+      "你",
+      "看",
+      "一下",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is in class. He has a question: he doesn't know how to write a certain Chinese character. He asks the teacher, \"Could you write it out, please?\" The teacher says, \"Sure, take a look.\""
+  ],
+  "verification": {
+    "tokens": 48,
+    "atOrBelowLevel": 48,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:51:52.100Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他不知道这个字怎么写",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "问题",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:51:50.565Z",
+    "attempts": 1,
+    "costUsd": 0.0204
+  }
+}

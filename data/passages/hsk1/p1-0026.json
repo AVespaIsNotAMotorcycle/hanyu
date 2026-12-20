@@ -1,0 +1,133 @@
+{
+  "_id": "p1-0026",
+  "level": 1,
+  "format": "chunk",
+  "title": "下雪了",
+  "titleEnglish": "It's Snowing",
+  "text": "今天下雪了。天气很冷。我不上班，在家休息。妈妈做饭，我喝热茶。小明说：“外边很漂亮，我们去玩吧！”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-037",
+      "example": "天气很冷"
+    },
+    {
+      "grammarId": "g1-037",
+      "example": "妈妈做饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天天气怎么样？",
+      "promptEnglish": "What is the weather like today?",
+      "options": [
+        "很热",
+        "很冷",
+        "下雨",
+        "有点儿热"
+      ],
+      "answer": 1,
+      "explanation": "The text says 今天下雪了。天气很冷。 so the weather is very cold."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我不上班，在家＿＿。",
+      "answer": "休息",
+      "alsoAccepted": [
+        "工作",
+        "学习",
+        "睡觉"
+      ],
+      "hint": "to rest"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下",
+      "雪",
+      "了",
+      "。",
+      "天气",
+      "很",
+      "冷",
+      "。",
+      "我",
+      "不",
+      "上班",
+      "，",
+      "在",
+      "家",
+      "休息",
+      "。",
+      "妈妈",
+      "做饭",
+      "，",
+      "我",
+      "喝",
+      "热",
+      "茶",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "外边",
+      "很",
+      "漂亮",
+      "，",
+      "我们",
+      "去",
+      "玩",
+      "吧",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "It snowed today. The weather is very cold. I'm not going to work; I'm resting at home. Mom is cooking, and I'm drinking hot tea. Xiaoming says, \"It's very beautiful outside. Let's go play!\""
+  ],
+  "verification": {
+    "tokens": 32,
+    "atOrBelowLevel": 31,
+    "share": 0.96875,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:50:47.451Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很冷",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "休息",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:50:45.889Z",
+    "attempts": 1,
+    "costUsd": 0.0189
+  }
+}

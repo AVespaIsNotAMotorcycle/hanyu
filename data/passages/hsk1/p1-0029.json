@@ -1,0 +1,129 @@
+{
+  "_id": "p1-0029",
+  "level": 1,
+  "format": "chunk",
+  "title": "哥哥明天回家",
+  "titleEnglish": "My Brother Comes Home Tomorrow",
+  "text": "小明的哥哥在中国工作。明天他坐飞机回家。小明非常高兴，今天早上很早起床，在家做饭。他想给哥哥做好吃的菜。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-040",
+      "example": "在家做饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的哥哥在哪儿工作？",
+      "promptEnglish": "Where does Xiaoming's older brother work?",
+      "options": [
+        "中国",
+        "学校",
+        "医院",
+        "家"
+      ],
+      "answer": 0,
+      "explanation": "The first sentence says 小明的哥哥在中国工作, so he works in China."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明天他坐＿＿回家。",
+      "answer": "飞机",
+      "alsoAccepted": [
+        "火车",
+        "出租车"
+      ],
+      "hint": "airplane"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "的",
+      "哥哥",
+      "在",
+      "中国",
+      "工作",
+      "。",
+      "明天",
+      "他",
+      "坐",
+      "飞机",
+      "回",
+      "家",
+      "。",
+      "小明",
+      "非常",
+      "高兴",
+      "，",
+      "今天",
+      "早上",
+      "很",
+      "早",
+      "起床",
+      "，",
+      "在",
+      "家",
+      "做饭",
+      "。",
+      "他",
+      "想",
+      "给",
+      "哥哥",
+      "做",
+      "好吃",
+      "的",
+      "菜",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming's older brother works in China. Tomorrow he is flying home. Xiaoming is very happy. He got up very early this morning and is cooking at home. He wants to make some delicious dishes for his brother."
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:51:37.468Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "中国",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "飞机",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage is slightly illogical in timing: the brother is coming home tomorrow, but Xiao Ming is already cooking today. A learner might find it odd; consider changing to '明天' for cooking or saying he is preparing food today for tomorrow's arrival."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:51:34.785Z",
+    "attempts": 1,
+    "costUsd": 0.0206
+  }
+}

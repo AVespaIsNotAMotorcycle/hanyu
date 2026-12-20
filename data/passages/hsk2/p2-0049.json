@@ -1,0 +1,135 @@
+{
+  "_id": "p2-0049",
+  "level": 2,
+  "format": "chunk",
+  "title": "打篮球",
+  "titleEnglish": "Playing Basketball",
+  "text": "今天下午，我和朋友去打篮球。虽然天气有点儿热，但是我们都很高兴。我跑得不太快，朋友跑得很快。打完球，我们喝了很多水，还吃了一些水果。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-069",
+      "example": "虽然天气有点儿热，但是我们都很高兴"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天天气怎么样？",
+      "promptEnglish": "What was the weather like today?",
+      "options": [
+        "很冷",
+        "有点儿热",
+        "下雨",
+        "下雪"
+      ],
+      "answer": 1,
+      "explanation": "The text says 虽然天气有点儿热, which means the weather was a little hot."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我跑得不太快，朋友跑得很＿＿。",
+      "answer": "快",
+      "alsoAccepted": [
+        "好"
+      ],
+      "hint": "fast"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下午",
+      "，",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "打",
+      "篮球",
+      "。",
+      "虽然",
+      "天气",
+      "有点儿",
+      "热",
+      "，",
+      "但是",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。",
+      "我",
+      "跑",
+      "得",
+      "不",
+      "太",
+      "快",
+      "，",
+      "朋友",
+      "跑",
+      "得",
+      "很",
+      "快",
+      "。",
+      "打",
+      "完",
+      "球",
+      "，",
+      "我们",
+      "喝",
+      "了",
+      "很",
+      "多",
+      "水",
+      "，",
+      "还",
+      "吃",
+      "了",
+      "一些",
+      "水果",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This afternoon, a friend and I went to play basketball. Although the weather was a bit hot, we were both very happy. I don't run very fast, but my friend runs very fast. After we finished playing, we drank a lot of water and also ate some fruit."
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:07:20.872Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "有点儿热",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "快",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:07:19.242Z",
+    "attempts": 1,
+    "costUsd": 0.0208
+  }
+}

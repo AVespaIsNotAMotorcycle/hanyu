@@ -1,0 +1,148 @@
+{
+  "_id": "p2-0044",
+  "level": 2,
+  "format": "chunk",
+  "title": "我和小明",
+  "titleEnglish": "Xiaoming and Me",
+  "text": "小明是我的同学。他唱歌唱得比我好听。但是我写汉字比他写得好，说汉语也说得比他快。今天下课后，我们一起去学校里玩儿。我们都很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-064",
+      "example": "他唱歌唱得比我好听"
+    },
+    {
+      "grammarId": "g2-064",
+      "example": "我写汉字比他写得好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁唱歌唱得好听？",
+      "promptEnglish": "Who sings better?",
+      "options": [
+        "小明",
+        "我",
+        "老师",
+        "我们都好听"
+      ],
+      "answer": 0,
+      "explanation": "The text says 他唱歌唱得比我好听, so Xiaoming sings better than the writer."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天＿＿后，我们一起去学校里玩儿。",
+      "answer": "下课",
+      "alsoAccepted": [],
+      "hint": "class is over"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "是",
+      "我",
+      "的",
+      "同学",
+      "。",
+      "他",
+      "唱",
+      "歌唱",
+      "得",
+      "比",
+      "我",
+      "好听",
+      "。",
+      "但是",
+      "我",
+      "写",
+      "汉字",
+      "比",
+      "他",
+      "写",
+      "得",
+      "好",
+      "，",
+      "说",
+      "汉语",
+      "也",
+      "说",
+      "得",
+      "比",
+      "他",
+      "快",
+      "。",
+      "今天",
+      "下课",
+      "后",
+      "，",
+      "我们",
+      "一起",
+      "去",
+      "学校",
+      "里",
+      "玩儿",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is my classmate. He sings better than I do. But I write Chinese characters better than he does, and I also speak Chinese faster than he does. Today after class, we are going to play at the school together. We are both very happy."
+  ],
+  "verification": {
+    "tokens": 52,
+    "atOrBelowLevel": 51,
+    "share": 0.9807692307692307,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:06:03.260Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小明",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "下课",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says \"说汉语也说得比他快\" (speaks Chinese faster than him). \"快\" is fine for speed, but it is not a quality comparison like \"好\", so it may be slightly unnatural for a learner; this does not affect the questions."
+      },
+      {
+        "severity": "minor",
+        "description": "Question c1 is phrased as \"谁唱歌唱得好听？\", which asks for the best singer without a comparison. The passage only compares the two people, so it is answerable but slightly loose."
+      }
+    ],
+    "costUsd": 0.0049
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:05:59.778Z",
+    "attempts": 1,
+    "costUsd": 0.0249
+  }
+}

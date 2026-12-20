@@ -1,0 +1,142 @@
+{
+  "_id": "p1-0056",
+  "level": 1,
+  "format": "chunk",
+  "title": "在超市买苹果",
+  "titleEnglish": "Buying Apples at the Supermarket",
+  "text": "小明在超市买水果。他问：“苹果多少钱？”“五块五。”“太贵了，那个呢？”“那个四块。”小明买了两个，给了她十块钱。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-067",
+      "example": "五块五"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明买了几个苹果？",
+      "promptEnglish": "How many apples did Xiaoming buy?",
+      "options": [
+        "一个",
+        "两个",
+        "三个",
+        "四个"
+      ],
+      "answer": 1,
+      "explanation": "The text says 小明买了两个, so he bought two apples."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "“太＿＿了，那个呢？”",
+      "answer": "贵",
+      "alsoAccepted": [],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "在",
+      "超市",
+      "买",
+      "水果",
+      "。",
+      "他",
+      "问",
+      "：",
+      "“",
+      "苹果",
+      "多少",
+      "钱",
+      "？",
+      "”",
+      "“",
+      "五",
+      "块",
+      "五",
+      "。",
+      "”",
+      "“",
+      "太",
+      "贵",
+      "了",
+      "，",
+      "那个",
+      "呢",
+      "？",
+      "”",
+      "“",
+      "那个",
+      "四",
+      "块",
+      "。",
+      "”",
+      "小明",
+      "买",
+      "了",
+      "两",
+      "个",
+      "，",
+      "给",
+      "了",
+      "她",
+      "十",
+      "块",
+      "钱",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming was buying fruit at the supermarket. He asked, \"How much are the apples?\" \"Five fifty.\" \"That's too expensive. What about those?\" \"Those are four yuan.\" Xiaoming bought two and gave her ten yuan."
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:58:33.959Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Pronoun mismatch: 小明 is introduced as the buyer and referred to as 他, but the last sentence says 给了她十块钱 (她 = 'her'), which seems to refer to the cashier but is ambiguous/unclear; it should be clarified (e.g., 给了售货员十块钱) or the pronoun corrected."
+      },
+      {
+        "severity": "minor",
+        "description": "The passage does not say clearly whether the two items bought were apples of the 5.5-yuan kind or the 4-yuan kind ('那个'), and the price unit (per jin/per item) is not given; 买了两个 is also a slightly odd measure word for apples sold by weight. The question about the count is still answerable."
+      }
+    ],
+    "costUsd": 0.0055
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:58:30.083Z",
+    "attempts": 2,
+    "costUsd": 0.0271
+  }
+}

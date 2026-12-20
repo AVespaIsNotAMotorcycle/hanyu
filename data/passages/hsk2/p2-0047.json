@@ -1,0 +1,140 @@
+{
+  "_id": "p2-0047",
+  "level": 2,
+  "format": "chunk",
+  "title": "送老师的生日礼物",
+  "titleEnglish": "A Birthday Gift for the Teacher",
+  "text": "明天是老师的生日。我想送给老师一本汉语书。这本书不贵，只有三十块。哥哥说他要送给老师一些红茶。我觉得很好。老师喜欢喝茶，也喜欢看书。我们都希望老师高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-067",
+      "example": "我想送给老师一本汉语书"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我想送给老师什么？",
+      "promptEnglish": "What do I want to give the teacher?",
+      "options": [
+        "一本汉语书",
+        "一些红茶",
+        "一件衣服",
+        "一个苹果"
+      ],
+      "answer": 0,
+      "explanation": "The text says '我想送给老师一本汉语书' (I want to give the teacher a Chinese book). The tea is what my older brother wants to give."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "这本书不＿＿，只有三十块。",
+      "answer": "贵",
+      "alsoAccepted": [],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "明天",
+      "是",
+      "老师",
+      "的",
+      "生日",
+      "。",
+      "我",
+      "想",
+      "送",
+      "给",
+      "老师",
+      "一",
+      "本",
+      "汉语",
+      "书",
+      "。",
+      "这",
+      "本",
+      "书",
+      "不",
+      "贵",
+      "，",
+      "只有",
+      "三",
+      "十",
+      "块",
+      "。",
+      "哥哥",
+      "说",
+      "他",
+      "要",
+      "送",
+      "给",
+      "老师",
+      "一些",
+      "红茶",
+      "。",
+      "我",
+      "觉得",
+      "很",
+      "好",
+      "。",
+      "老师",
+      "喜欢",
+      "喝",
+      "茶",
+      "，",
+      "也",
+      "喜欢",
+      "看",
+      "书",
+      "。",
+      "我们",
+      "都",
+      "希望",
+      "老师",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Tomorrow is our teacher's birthday. I want to give the teacher a Chinese book. The book isn't expensive; it's only thirty yuan. My older brother says he is going to give the teacher some black tea. I think that's a good idea. The teacher likes drinking tea and also likes reading books. We all hope the teacher will be happy."
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 55,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:06:52.737Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一本汉语书",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:06:51.081Z",
+    "attempts": 2,
+    "costUsd": 0.0309
+  }
+}

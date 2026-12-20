@@ -1,0 +1,149 @@
+{
+  "_id": "p2-0032",
+  "level": 2,
+  "format": "chunk",
+  "title": "小明游得很快",
+  "titleEnglish": "Xiaoming Swims Very Fast",
+  "text": "我的同学小明很喜欢游泳。他经常早上去游泳，游得很快。我游得不好，也游得很慢。昨天他教我游泳，他说：“你不要太累，慢一点儿。”我今天觉得身体很舒服，明天还想和他一起去。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-052",
+      "example": "游得很快"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明游泳游得怎么样？",
+      "promptEnglish": "How well does Xiaoming swim?",
+      "options": [
+        "游得很快",
+        "游得很慢",
+        "游得不好",
+        "游得很累"
+      ],
+      "answer": 0,
+      "explanation": "The text says 他经常早上去游泳，游得很快, so Xiaoming swims very fast. The writer is the one who swims slowly and not well."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我游得不好，也游得很＿＿。",
+      "answer": "慢",
+      "alsoAccepted": [],
+      "hint": "slow"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "同学",
+      "小明",
+      "很",
+      "喜欢",
+      "游泳",
+      "。",
+      "他",
+      "经常",
+      "早上",
+      "去",
+      "游泳",
+      "，",
+      "游",
+      "得",
+      "很",
+      "快",
+      "。",
+      "我",
+      "游",
+      "得",
+      "不",
+      "好",
+      "，",
+      "也",
+      "游",
+      "得",
+      "很",
+      "慢",
+      "。",
+      "昨天",
+      "他",
+      "教",
+      "我",
+      "游泳",
+      "，",
+      "他",
+      "说",
+      "：",
+      "“",
+      "你",
+      "不要",
+      "太",
+      "累",
+      "，",
+      "慢",
+      "一点儿",
+      "。",
+      "”",
+      "我",
+      "今天",
+      "觉得",
+      "身体",
+      "很",
+      "舒服",
+      "，",
+      "明天",
+      "还",
+      "想",
+      "和",
+      "他",
+      "一起",
+      "去",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My classmate Xiaoming likes swimming very much. He often goes swimming in the morning, and he swims very fast. I don't swim well, and I swim very slowly. Yesterday he taught me how to swim. He said, \"Don't get too tired. Take it a little slower.\" Today I feel very comfortable, and tomorrow I want to go with him again."
+  ],
+  "verification": {
+    "tokens": 57,
+    "atOrBelowLevel": 57,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:02:39.491Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "游得很快",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "慢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:02:38.057Z",
+    "attempts": 2,
+    "costUsd": 0.0284
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "_id": "p1-0032",
+  "level": 1,
+  "format": "chunk",
+  "title": "小明的新房间",
+  "titleEnglish": "Xiaoming's New Room",
+  "text": "小明的新房间很小，也有点儿冷。桌子很新，椅子也很好看。他很喜欢这个房间。晚上他在房间里看书，觉得很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-043",
+      "example": "桌子很新"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的新房间怎么样？",
+      "promptEnglish": "What is Xiaoming's new room like?",
+      "options": [
+        "很大",
+        "很小",
+        "很热",
+        "很贵"
+      ],
+      "answer": 1,
+      "explanation": "The text begins, '小明的新房间很小', so the room is small."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "晚上他在房间里看书，觉得很＿＿。",
+      "answer": "高兴",
+      "alsoAccepted": [
+        "好"
+      ],
+      "hint": "happy"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "的",
+      "新",
+      "房间",
+      "很",
+      "小",
+      "，",
+      "也",
+      "有点儿",
+      "冷",
+      "。",
+      "桌子",
+      "很",
+      "新",
+      "，",
+      "椅子",
+      "也",
+      "很",
+      "好看",
+      "。",
+      "他",
+      "很",
+      "喜欢",
+      "这个",
+      "房间",
+      "。",
+      "晚上",
+      "他",
+      "在",
+      "房间",
+      "里",
+      "看",
+      "书",
+      "，",
+      "觉得",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming's new room is very small, and it is a little cold. The desk is very new, and the chair looks nice too. He likes this room a lot. In the evening he reads in the room and feels very happy."
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:52:20.022Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很小",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "高兴",
+        "agrees": true,
+        "alternatives": [
+          "开心",
+          "快乐"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:52:17.717Z",
+    "attempts": 1,
+    "costUsd": 0.0199
+  }
+}

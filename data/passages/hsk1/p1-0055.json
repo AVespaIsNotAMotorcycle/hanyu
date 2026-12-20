@@ -1,0 +1,132 @@
+{
+  "_id": "p1-0055",
+  "level": 1,
+  "format": "chunk",
+  "title": "你在哪儿呢？",
+  "titleEnglish": "Where are you?",
+  "text": "喂，小明，你在哪儿呢？我在超市呢，我在买苹果和牛奶。你呢？我在家看电视呢。好，你也买一些面包吧。晚上见！",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-066",
+      "example": "我在家看电视呢"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明在哪儿？",
+      "promptEnglish": "Where is Xiaoming?",
+      "options": [
+        "在家",
+        "在超市",
+        "在学校",
+        "在电影院"
+      ],
+      "answer": 1,
+      "explanation": "Xiaoming is asked where he is and answers '我在超市呢', so he is at the supermarket."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我在超市呢，我在买苹果和＿＿。",
+      "answer": "牛奶",
+      "alsoAccepted": [],
+      "hint": "milk"
+    }
+  ],
+  "tokens": [
+    [
+      "喂",
+      "，",
+      "小明",
+      "，",
+      "你",
+      "在",
+      "哪儿",
+      "呢",
+      "？",
+      "我",
+      "在",
+      "超市",
+      "呢",
+      "，",
+      "我",
+      "在",
+      "买",
+      "苹果",
+      "和",
+      "牛奶",
+      "。",
+      "你",
+      "呢",
+      "？",
+      "我",
+      "在",
+      "家",
+      "看",
+      "电视",
+      "呢",
+      "。",
+      "好",
+      "，",
+      "你",
+      "也",
+      "买",
+      "一些",
+      "面包",
+      "吧",
+      "。",
+      "晚上",
+      "见",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Hello, Xiaoming, where are you? I'm at the supermarket, buying apples and milk. What about you? I'm at home watching TV. OK, buy some bread too. See you tonight!"
+  ],
+  "verification": {
+    "tokens": 41,
+    "atOrBelowLevel": 41,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:58:14.823Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在超市",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "牛奶",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The dialogue has no speaker labels or quotation marks, so a learner must infer who says each line. The opening address to 小明 makes it clear that 小明 is the one in the supermarket, but the turn changes are easy to miss."
+      }
+    ],
+    "costUsd": 0.0071
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:58:10.492Z",
+    "attempts": 1,
+    "costUsd": 0.0271
+  }
+}

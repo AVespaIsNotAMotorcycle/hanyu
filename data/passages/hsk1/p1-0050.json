@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0050",
+  "level": 1,
+  "format": "chunk",
+  "title": "我的姐姐",
+  "titleEnglish": "My Older Sister",
+  "text": "我姐姐在大学工作。她是老师，还是我的好朋友。她会做饭，还会唱歌。今天晚上她给我们做饭，我很高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-061",
+      "example": "她会做饭，还会唱歌"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "姐姐在哪儿工作？",
+      "promptEnglish": "Where does the older sister work?",
+      "options": [
+        "大学",
+        "医院",
+        "公司",
+        "饭店"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"我姐姐在大学工作\", so she works at a university."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天晚上她给我们＿＿，我很高兴。",
+      "answer": "做饭",
+      "alsoAccepted": [],
+      "hint": "to cook a meal"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "姐姐",
+      "在",
+      "大学",
+      "工作",
+      "。",
+      "她",
+      "是",
+      "老师",
+      "，",
+      "还是",
+      "我",
+      "的",
+      "好",
+      "朋友",
+      "。",
+      "她",
+      "会",
+      "做饭",
+      "，",
+      "还",
+      "会",
+      "唱",
+      "歌",
+      "。",
+      "今天",
+      "晚上",
+      "她",
+      "给",
+      "我们",
+      "做饭",
+      "，",
+      "我",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My older sister works at a university. She is a teacher, and she is also my good friend. She can cook, and she can sing too. Tonight she is cooking for us, and I am very happy."
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:56:57.692Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "大学",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "做饭",
+        "agrees": true,
+        "alternatives": [
+          "做菜"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:56:55.926Z",
+    "attempts": 1,
+    "costUsd": 0.0169
+  }
+}

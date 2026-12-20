@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0063",
+  "level": 1,
+  "format": "chunk",
+  "title": "我住在学校里",
+  "titleEnglish": "I Live at School",
+  "text": "我住在学校里。我的房间外边是一个商店，那边是书店。我喜欢去书店看书，也喜欢去商店买水果。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-054",
+      "example": "我的房间外边是一个商店"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我的房间外边是什么？",
+      "promptEnglish": "What is outside my room?",
+      "options": [
+        "一个商店",
+        "书店",
+        "医院",
+        "超市"
+      ],
+      "answer": 0,
+      "explanation": "The text says 我的房间外边是一个商店, so outside the room is a shop. The bookstore is 那边, over there."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我喜欢去书店看书，也喜欢去商店＿＿水果。",
+      "answer": "买",
+      "alsoAccepted": [],
+      "hint": "to buy"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "住",
+      "在",
+      "学校",
+      "里",
+      "。",
+      "我",
+      "的",
+      "房间",
+      "外边",
+      "是",
+      "一",
+      "个",
+      "商店",
+      "，",
+      "那边",
+      "是",
+      "书店",
+      "。",
+      "我",
+      "喜欢",
+      "去",
+      "书店",
+      "看",
+      "书",
+      "，",
+      "也",
+      "喜欢",
+      "去",
+      "商店",
+      "买",
+      "水果",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I live at school. Outside my room there is a shop, and over there is a bookstore. I like going to the bookstore to read, and I also like going to the shop to buy fruit."
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:11:29.922Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一个商店",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "买",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 我的房间外边是一个商店，那边是书店。 The phrase 那边 is a little vague, and 外边 is slightly unnatural for 'next to/outside my room'. 旁边 or 外面 would be more natural, but this does not affect comprehension."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:11:27.043Z",
+    "attempts": 1,
+    "costUsd": 0.0188
+  }
+}

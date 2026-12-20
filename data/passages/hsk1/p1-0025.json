@@ -1,0 +1,140 @@
+{
+  "_id": "p1-0025",
+  "level": 1,
+  "format": "chunk",
+  "title": "我家的人",
+  "titleEnglish": "The People in My Family",
+  "text": "我叫小明，今年十九岁。我哥哥二十四岁，妹妹十岁。今天八号，星期天。我们家五口人，大家都在家。我爸爸做饭，我喝茶。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-036",
+      "example": "我哥哥二十四岁"
+    },
+    {
+      "grammarId": "g1-036",
+      "example": "今天八号"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的妹妹几岁？",
+      "promptEnglish": "How old is Xiaoming's younger sister?",
+      "options": [
+        "九岁",
+        "十岁",
+        "十九岁",
+        "二十四岁"
+      ],
+      "answer": 1,
+      "explanation": "The text says 妹妹十岁, so his younger sister is ten years old. Nineteen is Xiaoming's age and twenty-four is his older brother's."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们家五＿＿人，大家都在家。",
+      "answer": "口",
+      "alsoAccepted": [
+        "个"
+      ],
+      "hint": "measure word for family members"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "叫",
+      "小明",
+      "，",
+      "今年",
+      "十",
+      "九",
+      "岁",
+      "。",
+      "我",
+      "哥哥",
+      "二",
+      "十",
+      "四",
+      "岁",
+      "，",
+      "妹妹",
+      "十",
+      "岁",
+      "。",
+      "今天",
+      "八",
+      "号",
+      "，",
+      "星期天",
+      "。",
+      "我们",
+      "家",
+      "五",
+      "口",
+      "人",
+      "，",
+      "大家",
+      "都",
+      "在",
+      "家",
+      "。",
+      "我",
+      "爸爸",
+      "做饭",
+      "，",
+      "我",
+      "喝",
+      "茶",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My name is Xiaoming, and I am nineteen years old this year. My older brother is twenty-four, and my younger sister is ten. Today is the eighth, Sunday. There are five people in our family, and everyone is at home. My dad is cooking, and I am drinking tea."
+  ],
+  "verification": {
+    "tokens": 33,
+    "atOrBelowLevel": 33,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:50:33.880Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "十岁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "口",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says the family has five people, but only the narrator, older brother, younger sister, and father are mentioned (four), so the fifth person (presumably the mother) is unaccounted for. This is not a contradiction, but it could briefly confuse learners."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:50:31.213Z",
+    "attempts": 1,
+    "costUsd": 0.0216
+  }
+}

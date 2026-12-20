@@ -1,0 +1,139 @@
+{
+  "_id": "p2-0050",
+  "level": 2,
+  "format": "chunk",
+  "title": "我今天不能去上课",
+  "titleEnglish": "I Can't Go to Class Today",
+  "text": "小明，对不起，我今天不能去上课。因为我昨天晚上看电影，睡得很晚，所以今天早上没有起床。现在我有点儿累，头也很疼。你可以告诉老师吗？谢谢你！",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-070",
+      "example": "因为我昨天晚上看电影，睡得很晚，所以今天早上没有起床"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我今天为什么不能去上课？",
+      "promptEnglish": "Why can't I go to class today?",
+      "options": [
+        "我在医院工作",
+        "我昨天睡得很晚，没有起床",
+        "我要去看电影",
+        "老师今天不在"
+      ],
+      "answer": 1,
+      "explanation": "The text says 因为我昨天晚上看电影，睡得很晚，所以今天早上没有起床: I slept late and did not get up."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "现在我有点儿累，头也很＿＿。",
+      "answer": "疼",
+      "alsoAccepted": [],
+      "hint": "to hurt / be painful"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "对不起",
+      "，",
+      "我",
+      "今天",
+      "不",
+      "能",
+      "去",
+      "上课",
+      "。",
+      "因为",
+      "我",
+      "昨天",
+      "晚上",
+      "看",
+      "电影",
+      "，",
+      "睡",
+      "得",
+      "很",
+      "晚",
+      "，",
+      "所以",
+      "今天",
+      "早上",
+      "没有",
+      "起床",
+      "。",
+      "现在",
+      "我",
+      "有点儿",
+      "累",
+      "，",
+      "头",
+      "也",
+      "很",
+      "疼",
+      "。",
+      "你",
+      "可以",
+      "告诉",
+      "老师",
+      "吗",
+      "？",
+      "谢谢",
+      "你",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, I'm sorry, I can't go to class today. I watched a movie last night and went to bed very late, so I didn't get up this morning. Now I'm a little tired, and my head really hurts too. Could you tell the teacher for me? Thank you!"
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 60,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:07:36.664Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我昨天睡得很晚，没有起床",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "疼",
+        "agrees": true,
+        "alternatives": [
+          "痛"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage is slightly illogical: the writer says they could not go to class because they did not get up, yet also says they are tired and have a headache, so the exact reason is a mix of causes. Option 1 matches the stated reason, but the headache could also be a reason. This is not confusing enough to mislead."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:07:34.189Z",
+    "attempts": 1,
+    "costUsd": 0.0213
+  }
+}

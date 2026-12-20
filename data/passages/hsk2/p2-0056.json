@@ -1,0 +1,144 @@
+{
+  "_id": "p2-0056",
+  "level": 2,
+  "format": "chunk",
+  "title": "买东西",
+  "titleEnglish": "Shopping",
+  "text": "今天下午我去商店买东西。我买了几个苹果、几个鸡蛋和一些面包。回家的路上，我看见小明。他说：“你的东西真多！”我说：“明天朋友们要来，我想做饭。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-076",
+      "example": "我买了几个苹果、几个鸡蛋"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么买这么多东西？",
+      "promptEnglish": "Why did I buy so many things?",
+      "options": [
+        "朋友们明天要来",
+        "今天是我的生日",
+        "我想去小明家",
+        "小明要做饭"
+      ],
+      "answer": 0,
+      "explanation": "At the end I tell Xiaoming, \"明天朋友们要来，我想做饭\" (friends are coming tomorrow and I want to cook)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "回家的路上，我＿＿小明。",
+      "answer": "看见",
+      "alsoAccepted": [],
+      "hint": "to see, to catch sight of"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下午",
+      "我",
+      "去",
+      "商店",
+      "买",
+      "东西",
+      "。",
+      "我",
+      "买",
+      "了",
+      "几",
+      "个",
+      "苹果",
+      "、",
+      "几",
+      "个",
+      "鸡蛋",
+      "和",
+      "一些",
+      "面包",
+      "。",
+      "回",
+      "家",
+      "的",
+      "路上",
+      "，",
+      "我",
+      "看见",
+      "小明",
+      "。",
+      "他",
+      "说",
+      "：",
+      "“",
+      "你",
+      "的",
+      "东西",
+      "真",
+      "多",
+      "！",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "明天",
+      "朋友",
+      "们",
+      "要",
+      "来",
+      "，",
+      "我",
+      "想",
+      "做饭",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "This afternoon I went to the store to buy some things. I bought a few apples, a few eggs, and some bread. On the way home, I saw Xiaoming. He said, \"You have so many things!\" I said, \"My friends are coming tomorrow, and I want to cook.\""
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:09:28.368Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "朋友们明天要来",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "看见",
+        "agrees": true,
+        "alternatives": [
+          "遇见",
+          "碰见"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:09:26.786Z",
+    "attempts": 1,
+    "costUsd": 0.0228
+  }
+}

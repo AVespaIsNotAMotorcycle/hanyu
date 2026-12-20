@@ -1,0 +1,147 @@
+{
+  "_id": "p2-0034",
+  "level": 2,
+  "format": "chunk",
+  "title": "我的弟弟",
+  "titleEnglish": "My Younger Brother",
+  "text": "我有一个弟弟，他叫小明。他比我小三岁，但是他比我高一点儿。他今年十四岁，是中学生。他经常打篮球，我喜欢跑步。昨天他回家早了一个小时，因为他想和我一起看电影。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-054",
+      "example": "他比我小三岁"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明比我小几岁？",
+      "promptEnglish": "How many years younger than me is Xiaoming?",
+      "options": [
+        "一岁",
+        "两岁",
+        "三岁",
+        "四岁"
+      ],
+      "answer": 2,
+      "explanation": "The text says 他比我小三岁, so Xiaoming is three years younger than me."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他比我小三岁，但是他比我＿＿一点儿。",
+      "answer": "高",
+      "alsoAccepted": [
+        "大"
+      ],
+      "hint": "tall"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "有",
+      "一",
+      "个",
+      "弟弟",
+      "，",
+      "他",
+      "叫",
+      "小明",
+      "。",
+      "他",
+      "比",
+      "我",
+      "小",
+      "三",
+      "岁",
+      "，",
+      "但是",
+      "他",
+      "比",
+      "我",
+      "高",
+      "一点儿",
+      "。",
+      "他",
+      "今年",
+      "十",
+      "四",
+      "岁",
+      "，",
+      "是",
+      "中学生",
+      "。",
+      "他",
+      "经常",
+      "打",
+      "篮球",
+      "，",
+      "我",
+      "喜欢",
+      "跑步",
+      "。",
+      "昨天",
+      "他",
+      "回",
+      "家",
+      "早",
+      "了",
+      "一",
+      "个",
+      "小时",
+      "，",
+      "因为",
+      "他",
+      "想",
+      "和",
+      "我",
+      "一起",
+      "看",
+      "电影",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I have a younger brother named Xiaoming. He is three years younger than me, but he is a little taller than me. He is fourteen years old this year and is a middle school student. He often plays basketball, and I like running. Yesterday he came home an hour early because he wanted to watch a movie with me."
+  ],
+  "verification": {
+    "tokens": 53,
+    "atOrBelowLevel": 53,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:03:11.216Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三岁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "高",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:03:09.899Z",
+    "attempts": 1,
+    "costUsd": 0.0224
+  }
+}

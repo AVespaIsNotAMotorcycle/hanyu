@@ -1,0 +1,134 @@
+{
+  "_id": "p1-0041",
+  "level": 1,
+  "format": "chunk",
+  "title": "那个人是谁？",
+  "titleEnglish": "Who Is That Person?",
+  "text": "小红问：“那个人是谁？”小明说：“他是我哥哥，他是大学生。那个女士是他的女朋友，她是医生。我们都很喜欢她。”",
+  "names": [
+    "小红",
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-052",
+      "example": "他是我哥哥"
+    },
+    {
+      "grammarId": "g1-052",
+      "example": "她是医生"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "哥哥的女朋友的工作是什么？",
+      "promptEnglish": "What is the work of the older brother's girlfriend?",
+      "options": [
+        "医生",
+        "老师",
+        "大学生",
+        "中学生"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says '那个女士是他的女朋友，她是医生。' So the girlfriend is a doctor."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们都很＿＿她。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "问",
+      "：",
+      "“",
+      "那个",
+      "人",
+      "是",
+      "谁",
+      "？",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "他",
+      "是",
+      "我",
+      "哥哥",
+      "，",
+      "他",
+      "是",
+      "大学生",
+      "。",
+      "那个",
+      "女士",
+      "是",
+      "他",
+      "的",
+      "女朋友",
+      "，",
+      "她",
+      "是",
+      "医生",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "喜欢",
+      "她",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaohong asked, \"Who is that man?\" Xiaoming said, \"He is my older brother. He is a university student. That lady is his girlfriend. She is a doctor. We all like her very much.\""
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 38,
+    "share": 0.9743589743589743,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:54:45.156Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "医生",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:54:43.588Z",
+    "attempts": 1,
+    "costUsd": 0.0195
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "_id": "p1-0060",
+  "level": 1,
+  "format": "chunk",
+  "title": "我家的猫和狗",
+  "titleEnglish": "The Cat and Dog at My Home",
+  "text": "我家有一只猫和一只狗。白天，爸爸和妈妈去上班，我去上学。晚上我们都在家。我喜欢猫和狗，猫和狗也喜欢我。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-028",
+      "example": "爸爸和妈妈"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "白天谁去上班？",
+      "promptEnglish": "Who goes to work in the daytime?",
+      "options": [
+        "我",
+        "爸爸和妈妈",
+        "猫和狗",
+        "我和弟弟"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"白天，爸爸和妈妈去上班\", so dad and mom go to work in the daytime. The speaker goes to school."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "白天，爸爸和妈妈去＿＿，我去上学。",
+      "answer": "上班",
+      "alsoAccepted": [],
+      "hint": "go to work"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "家",
+      "有",
+      "一",
+      "只",
+      "猫",
+      "和",
+      "一",
+      "只",
+      "狗",
+      "。",
+      "白天",
+      "，",
+      "爸爸",
+      "和",
+      "妈妈",
+      "去",
+      "上班",
+      "，",
+      "我",
+      "去",
+      "上学",
+      "。",
+      "晚上",
+      "我们",
+      "都",
+      "在",
+      "家",
+      "。",
+      "我",
+      "喜欢",
+      "猫",
+      "和",
+      "狗",
+      "，",
+      "猫",
+      "和",
+      "狗",
+      "也",
+      "喜欢",
+      "我",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My family has a cat and a dog. During the day, Dad and Mom go to work, and I go to school. In the evening, we are all at home. I like the cat and the dog, and the cat and the dog like me too."
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 45,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:10:43.227Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "爸爸和妈妈",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "上班",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:10:41.489Z",
+    "attempts": 1,
+    "costUsd": 0.0235
+  }
+}

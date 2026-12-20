@@ -1,0 +1,120 @@
+{
+  "_id": "p1-0052",
+  "level": 1,
+  "format": "chunk",
+  "title": "九点了",
+  "titleEnglish": "It's Nine O'Clock",
+  "text": "妈妈：小明，现在九点了，你还在公司吗？小明：我下班了。天晚了，我坐出租车回家。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-063",
+      "example": "我下班了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明怎么回家？",
+      "promptEnglish": "How does Xiaoming go home?",
+      "options": [
+        "坐出租车",
+        "坐火车",
+        "开车",
+        "坐飞机"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says '我坐出租车回家' (I'll take a taxi home), because it has gotten late."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我＿＿了。",
+      "answer": "下班",
+      "alsoAccepted": [],
+      "hint": "to get off work"
+    }
+  ],
+  "tokens": [
+    [
+      "妈妈",
+      "：",
+      "小明",
+      "，",
+      "现在",
+      "九",
+      "点",
+      "了",
+      "，",
+      "你",
+      "还",
+      "在",
+      "公司",
+      "吗",
+      "？",
+      "小明",
+      "：",
+      "我",
+      "下班",
+      "了",
+      "。",
+      "天",
+      "晚",
+      "了",
+      "，",
+      "我",
+      "坐",
+      "出租车",
+      "回",
+      "家",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Mom: Xiaoming, it's nine o'clock now. Are you still at the office? Xiaoming: I've finished work. It's late, so I'm taking a taxi home."
+  ],
+  "verification": {
+    "tokens": 28,
+    "atOrBelowLevel": 28,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:57:31.461Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "坐出租车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "下班",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage's dialogue is slightly unnatural: 妈妈 asks if 小明 is still at the company, and the reply \"我下班了\" is fine, but \"天晚了\" is terse (more natural: 天已经晚了 / 太晚了). Also the passage is formatted as a run-on without line breaks between speakers."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:57:26.457Z",
+    "attempts": 1,
+    "costUsd": 0.0199
+  }
+}

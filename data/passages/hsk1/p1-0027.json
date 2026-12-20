@@ -1,0 +1,128 @@
+{
+  "_id": "p1-0027",
+  "level": 1,
+  "format": "chunk",
+  "title": "好听的歌",
+  "titleEnglish": "A Nice Song",
+  "text": "今天我在家听歌。这个歌很好听，我想唱给朋友听。我给小明打电话，他说：“我也喜欢这个歌，你唱吧！”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-038",
+      "example": "我也喜欢这个歌"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明喜欢什么？",
+      "promptEnglish": "What does Xiaoming like?",
+      "options": [
+        "这个歌",
+        "这个电影",
+        "这个电话",
+        "这个朋友"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says '我也喜欢这个歌', so he likes the song."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我给小明打＿＿，他说：“我也喜欢这个歌，你唱吧！”",
+      "answer": "电话",
+      "alsoAccepted": [],
+      "hint": "phone call"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "在",
+      "家",
+      "听",
+      "歌",
+      "。",
+      "这个",
+      "歌",
+      "很",
+      "好听",
+      "，",
+      "我",
+      "想",
+      "唱",
+      "给",
+      "朋友",
+      "听",
+      "。",
+      "我",
+      "给",
+      "小明",
+      "打电话",
+      "，",
+      "他",
+      "说",
+      "：",
+      "“",
+      "我",
+      "也",
+      "喜欢",
+      "这个",
+      "歌",
+      "，",
+      "你",
+      "唱",
+      "吧",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today I listened to music at home. This song sounds great, and I wanted to sing it for my friend. I called Xiaoming, and he said, \"I like this song too. Go ahead and sing it!\""
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:51:03.643Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "这个歌",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "电话",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage uses 这个歌; the natural measure word for 歌 is 首 (这首歌). 这个歌 is understandable and colloquially used, but it may teach a less standard form."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:51:00.404Z",
+    "attempts": 1,
+    "costUsd": 0.0202
+  }
+}

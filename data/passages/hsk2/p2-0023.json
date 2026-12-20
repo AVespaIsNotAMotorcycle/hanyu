@@ -1,0 +1,131 @@
+{
+  "_id": "p2-0023",
+  "level": 2,
+  "format": "chunk",
+  "title": "火车就要开了",
+  "titleEnglish": "The Train Is About to Leave",
+  "text": "小明在车站给妈妈打电话。“妈妈，火车就要开了。我坐火车回家，下午三点就到了。现在天气很冷，快要下雪了。你在家等我吧。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-043",
+      "example": "火车就要开了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明坐什么回家？",
+      "promptEnglish": "How is Xiaoming going home?",
+      "options": [
+        "火车",
+        "飞机",
+        "地铁",
+        "公交车"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says 火车就要开了 and 我坐火车回家, so he is going home by train."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "现在天气很＿＿，快要下雪了。",
+      "answer": "冷",
+      "alsoAccepted": [],
+      "hint": "cold"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "在",
+      "车站",
+      "给",
+      "妈妈",
+      "打电话",
+      "。",
+      "“",
+      "妈妈",
+      "，",
+      "火车",
+      "就",
+      "要",
+      "开",
+      "了",
+      "。",
+      "我",
+      "坐",
+      "火车",
+      "回",
+      "家",
+      "，",
+      "下午",
+      "三",
+      "点",
+      "就",
+      "到",
+      "了",
+      "。",
+      "现在",
+      "天气",
+      "很",
+      "冷",
+      "，",
+      "快要",
+      "下",
+      "雪",
+      "了",
+      "。",
+      "你",
+      "在",
+      "家",
+      "等",
+      "我",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is calling his mother from the train station. \"Mom, the train is about to leave. I'm taking the train home, and I'll arrive at three o'clock this afternoon. It's very cold now, and it's going to snow soon. Wait for me at home.\""
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:59:59.126Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "火车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "冷",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:59:57.585Z",
+    "attempts": 1,
+    "costUsd": 0.0179
+  }
+}

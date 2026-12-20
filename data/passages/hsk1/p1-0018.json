@@ -1,0 +1,123 @@
+{
+  "_id": "p1-0018",
+  "level": 1,
+  "format": "chunk",
+  "title": "我的新老师",
+  "titleEnglish": "My New Teacher",
+  "text": "今天上午我有汉语课。我的新老师是中国人，她很漂亮。她说：“你们好！我很喜欢好学生。”我觉得她的课很好玩儿。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g1-029",
+      "example": "我的新老师"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "她的课怎么样？",
+      "promptEnglish": "What is her class like?",
+      "options": [
+        "很好玩儿",
+        "很贵",
+        "很冷",
+        "很忙"
+      ],
+      "answer": 0,
+      "explanation": "The last sentence says '我觉得她的课很好玩儿', so the student thinks the class is fun."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我的新老师是＿＿人，她很漂亮。",
+      "answer": "中国",
+      "alsoAccepted": [],
+      "hint": "China"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "上午",
+      "我",
+      "有",
+      "汉语",
+      "课",
+      "。",
+      "我",
+      "的",
+      "新",
+      "老师",
+      "是",
+      "中国",
+      "人",
+      "，",
+      "她",
+      "很",
+      "漂亮",
+      "。",
+      "她",
+      "说",
+      "：",
+      "“",
+      "你们",
+      "好",
+      "！",
+      "我",
+      "很",
+      "喜欢",
+      "好",
+      "学生",
+      "。",
+      "”",
+      "我",
+      "觉得",
+      "她",
+      "的",
+      "课",
+      "很",
+      "好玩儿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning I have a Chinese class. My new teacher is Chinese, and she is very pretty. She says, \"Hello, everyone! I really like good students.\" I think her class is a lot of fun."
+  ],
+  "verification": {
+    "tokens": 41,
+    "atOrBelowLevel": 41,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:48:41.848Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很好玩儿",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "中国",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:48:40.327Z",
+    "attempts": 1,
+    "costUsd": 0.0181
+  }
+}

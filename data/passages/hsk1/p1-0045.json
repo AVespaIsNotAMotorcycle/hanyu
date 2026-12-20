@@ -1,0 +1,132 @@
+{
+  "_id": "p1-0045",
+  "level": 1,
+  "format": "chunk",
+  "title": "我生病了",
+  "titleEnglish": "I'm Sick",
+  "text": "小明，我今天不能上班。我生病了，早上去医院看病。医生说没有大事，我要多喝水，多休息。下午我回家睡觉。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-056",
+      "example": "早上去医院看病"
+    },
+    {
+      "grammarId": "g1-056",
+      "example": "下午我回家睡觉"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "她早上去医院做什么？",
+      "promptEnglish": "What did she go to the hospital to do in the morning?",
+      "options": [
+        "看病",
+        "上班",
+        "买东西",
+        "看电影"
+      ],
+      "answer": 0,
+      "explanation": "The text says 她生病了，早上去医院看病: she went to the hospital to see a doctor."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "下午我回家＿＿。",
+      "answer": "睡觉",
+      "alsoAccepted": [
+        "休息"
+      ],
+      "hint": "to sleep"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "我",
+      "今天",
+      "不",
+      "能",
+      "上班",
+      "。",
+      "我",
+      "生病",
+      "了",
+      "，",
+      "早上",
+      "去",
+      "医院",
+      "看病",
+      "。",
+      "医生",
+      "说",
+      "没有",
+      "大事",
+      "，",
+      "我",
+      "要",
+      "多",
+      "喝",
+      "水",
+      "，",
+      "多",
+      "休息",
+      "。",
+      "下午",
+      "我",
+      "回",
+      "家",
+      "睡觉",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, I can't come to work today. I'm sick, and I went to the hospital this morning to see a doctor. The doctor said it's nothing serious, and I need to drink more water and get more rest. In the afternoon, I'll go home and sleep."
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:55:43.534Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "看病",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "睡觉",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Question c1 uses 她 (she), but the passage never states the writer's gender; the narrator speaks in first person. This is a small mismatch, and the learner can still infer the answer."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:55:41.079Z",
+    "attempts": 1,
+    "costUsd": 0.0194
+  }
+}

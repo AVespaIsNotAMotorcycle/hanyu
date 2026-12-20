@@ -1,0 +1,132 @@
+{
+  "_id": "p1-0044",
+  "level": 1,
+  "format": "chunk",
+  "title": "公司的午饭",
+  "titleEnglish": "Lunch at the Company",
+  "text": "中午我在公司吃饭。桌子上有六个包子和两个鸡蛋。公司里有八个人，包子太少了！小明说：“我去超市买一些吧。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-055",
+      "example": "桌子上有六个包子和两个鸡蛋"
+    },
+    {
+      "grammarId": "g1-055",
+      "example": "公司里有八个人"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "公司里有几个人？",
+      "promptEnglish": "How many people are in the company?",
+      "options": [
+        "六个",
+        "两个",
+        "八个",
+        "十个"
+      ],
+      "answer": 2,
+      "explanation": "The text says \"公司里有八个人\", so there are eight people. Six is the number of baozi and two is the number of eggs."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "公司里有八个＿＿，包子太少了！",
+      "answer": "人",
+      "alsoAccepted": [],
+      "hint": "person / people"
+    }
+  ],
+  "tokens": [
+    [
+      "中午",
+      "我",
+      "在",
+      "公司",
+      "吃",
+      "饭",
+      "。",
+      "桌子",
+      "上",
+      "有",
+      "六",
+      "个",
+      "包子",
+      "和",
+      "两",
+      "个",
+      "鸡蛋",
+      "。",
+      "公司",
+      "里",
+      "有",
+      "八",
+      "个",
+      "人",
+      "，",
+      "包子",
+      "太",
+      "少",
+      "了",
+      "！",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "我",
+      "去",
+      "超市",
+      "买",
+      "一些",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "At noon I ate at the office. On the table there were six steamed buns and two eggs. There were eight people in the company, so the buns were far too few! Xiaoming said, \"I'll go to the supermarket and buy some.\""
+  ],
+  "verification": {
+    "tokens": 38,
+    "atOrBelowLevel": 37,
+    "share": 0.9736842105263158,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:55:29.496Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "八个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "人",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:55:26.619Z",
+    "attempts": 1,
+    "costUsd": 0.0191
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "_id": "p2-0051",
+  "level": 2,
+  "format": "chunk",
+  "title": "一看书就想睡觉",
+  "titleEnglish": "I Fall Asleep As Soon As I Read",
+  "text": "小明很爱看书，但是他一看书就想睡觉。昨天晚上，他只看了十分钟，就睡了。今天早上，妈妈问他：“那本书好看吗？”小明说：“很好看，但是我一看就累。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-071",
+      "example": "他一看书就想睡觉"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明一看书就怎么样？",
+      "promptEnglish": "What happens as soon as Xiaoming reads?",
+      "options": [
+        "想吃饭",
+        "想睡觉",
+        "想打电话",
+        "想去玩"
+      ],
+      "answer": 1,
+      "explanation": "The text says 他一看书就想睡觉: as soon as he reads, he wants to sleep."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明很爱看书，但是他一看书就想＿＿。",
+      "answer": "睡觉",
+      "alsoAccepted": [],
+      "hint": "to sleep"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "很",
+      "爱",
+      "看",
+      "书",
+      "，",
+      "但是",
+      "他",
+      "一",
+      "看",
+      "书",
+      "就",
+      "想",
+      "睡觉",
+      "。",
+      "昨天",
+      "晚上",
+      "，",
+      "他",
+      "只",
+      "看",
+      "了",
+      "十分",
+      "钟",
+      "，",
+      "就",
+      "睡",
+      "了",
+      "。",
+      "今天",
+      "早上",
+      "，",
+      "妈妈",
+      "问",
+      "他",
+      "：",
+      "“",
+      "那",
+      "本",
+      "书",
+      "好看",
+      "吗",
+      "？",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "很",
+      "好看",
+      "，",
+      "但是",
+      "我",
+      "一",
+      "看",
+      "就",
+      "累",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming loves reading, but whenever he reads, he gets sleepy. Last night, he read for only ten minutes before he fell asleep. This morning, his mom asked him, \"Is that book any good?\" Xiaoming said, \"It's very good, but I get tired as soon as I start reading.\""
+  ],
+  "verification": {
+    "tokens": 52,
+    "atOrBelowLevel": 51,
+    "share": 0.9807692307692307,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:07:56.154Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "想睡觉",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "睡觉",
+        "agrees": true,
+        "alternatives": [
+          "睡"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:07:54.117Z",
+    "attempts": 2,
+    "costUsd": 0.0312
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "_id": "p2-0031",
+  "level": 2,
+  "format": "chunk",
+  "title": "小狗拿球",
+  "titleEnglish": "The Dog Gets the Ball",
+  "text": "今天天气很好，我和小明在学校玩球。他的狗在旁边看我们。球飞出去了，狗很快跑过去。一会儿，它拿着球跑回来了。我们都很高兴，也很累，就坐下来休息。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-051",
+      "example": "球飞出去了"
+    },
+    {
+      "grammarId": "g2-051",
+      "example": "狗很快跑过去"
+    },
+    {
+      "grammarId": "g2-051",
+      "example": "它拿着球跑回来了"
+    },
+    {
+      "grammarId": "g2-051",
+      "example": "就坐下来休息"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "球飞出去以后，狗做什么？",
+      "promptEnglish": "After the ball flew out, what did the dog do?",
+      "options": [
+        "它跑过去",
+        "它去睡觉",
+        "它回家了",
+        "它坐下来"
+      ],
+      "answer": 0,
+      "explanation": "The text says '球飞出去了，狗很快跑过去' – the dog quickly ran over to the ball."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们都很高兴，也很＿＿，就坐下来休息。",
+      "answer": "累",
+      "alsoAccepted": [],
+      "hint": "tired"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "我",
+      "和",
+      "小明",
+      "在",
+      "学校",
+      "玩",
+      "球",
+      "。",
+      "他",
+      "的",
+      "狗",
+      "在",
+      "旁边",
+      "看",
+      "我们",
+      "。",
+      "球",
+      "飞",
+      "出去",
+      "了",
+      "，",
+      "狗",
+      "很",
+      "快",
+      "跑",
+      "过去",
+      "。",
+      "一会儿",
+      "，",
+      "它",
+      "拿",
+      "着",
+      "球",
+      "跑",
+      "回来",
+      "了",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "，",
+      "也",
+      "很",
+      "累",
+      "，",
+      "就",
+      "坐",
+      "下",
+      "来",
+      "休息",
+      "。"
+    ]
+  ],
+  "translation": [
+    "The weather was very nice today, and Xiaoming and I played ball at school. His dog watched us from the side. The ball flew out, and the dog quickly ran after it. After a little while, it came running back with the ball. We were both very happy and also very tired, so we sat down to rest."
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 59,
+    "share": 0.9833333333333333,
+    "offLevel": [
+      "以"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:02:21.444Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "它跑过去",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "累",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:02:20.099Z",
+    "attempts": 1,
+    "costUsd": 0.0218
+  }
+}

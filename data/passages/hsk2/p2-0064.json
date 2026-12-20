@@ -1,0 +1,138 @@
+{
+  "_id": "p2-0064",
+  "level": 2,
+  "format": "chunk",
+  "title": "门口的女孩儿",
+  "titleEnglish": "The Girl at the Door",
+  "text": "小明，你看，门口站着一个女孩儿。她穿着红色的衣服，手里拿着一本书。你认识她吗？教室的门开着，她为什么不进来？",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-072",
+      "example": "门口站着一个女孩儿"
+    },
+    {
+      "grammarId": "g2-072",
+      "example": "她穿着红色的衣服"
+    },
+    {
+      "grammarId": "g2-072",
+      "example": "手里拿着一本书"
+    },
+    {
+      "grammarId": "g2-072",
+      "example": "教室的门开着"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "女孩儿在哪儿？",
+      "promptEnglish": "Where is the girl?",
+      "options": [
+        "在家里",
+        "在门口",
+        "在电影院",
+        "在商店"
+      ],
+      "answer": 1,
+      "explanation": "The text says “门口站着一个女孩儿”, so the girl is standing at the door."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "教室的门开着，她为什么不＿＿？",
+      "answer": "进来",
+      "alsoAccepted": [],
+      "hint": "to come in"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "你",
+      "看",
+      "，",
+      "门口",
+      "站",
+      "着",
+      "一",
+      "个",
+      "女孩儿",
+      "。",
+      "她",
+      "穿着",
+      "红色",
+      "的",
+      "衣服",
+      "，",
+      "手",
+      "里",
+      "拿",
+      "着",
+      "一",
+      "本",
+      "书",
+      "。",
+      "你",
+      "认识",
+      "她",
+      "吗",
+      "？",
+      "教室",
+      "的",
+      "门",
+      "开",
+      "着",
+      "，",
+      "她",
+      "为什么",
+      "不",
+      "进来",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, look, there's a girl standing in the doorway. She's wearing red clothes and holding a book in her hand. Do you know her? The classroom door is open, so why doesn't she come in?"
+  ],
+  "verification": {
+    "tokens": 41,
+    "atOrBelowLevel": 41,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:13:38.611Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在门口",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "进来",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:13:36.885Z",
+    "attempts": 1,
+    "costUsd": 0.0213
+  }
+}

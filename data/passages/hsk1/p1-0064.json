@@ -1,0 +1,138 @@
+{
+  "_id": "p1-0064",
+  "level": 1,
+  "format": "chunk",
+  "title": "妈妈在做什么呢？",
+  "titleEnglish": "What Is Mom Doing?",
+  "text": "小明：妈妈，你在做什么呢？妈妈：我正在做晚饭呢。今天我做饺子和鸡蛋。小明：太好了！爸爸呢？妈妈：他在看电视呢。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-065",
+      "example": "我正在做晚饭呢"
+    },
+    {
+      "grammarId": "g1-065",
+      "example": "他在看电视呢"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸现在在做什么？",
+      "promptEnglish": "What is Dad doing now?",
+      "options": [
+        "他在做饭",
+        "他在看电视",
+        "他在吃饺子",
+        "他在睡觉"
+      ],
+      "answer": 1,
+      "explanation": "At the end, Mom says “他在看电视呢”, so Dad is watching TV. Mom is the one cooking dinner."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他在看＿＿呢。",
+      "answer": "电视",
+      "alsoAccepted": [
+        "书",
+        "电影"
+      ],
+      "hint": "TV"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "妈妈",
+      "，",
+      "你",
+      "在",
+      "做",
+      "什么",
+      "呢",
+      "？",
+      "妈妈",
+      "：",
+      "我",
+      "正在",
+      "做",
+      "晚饭",
+      "呢",
+      "。",
+      "今天",
+      "我",
+      "做",
+      "饺子",
+      "和",
+      "鸡蛋",
+      "。",
+      "小明",
+      "：",
+      "太",
+      "好",
+      "了",
+      "！",
+      "爸爸",
+      "呢",
+      "？",
+      "妈妈",
+      "：",
+      "他",
+      "在",
+      "看",
+      "电视",
+      "呢",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Mom, what are you doing? Mom: I'm making dinner. Today I'm making dumplings and eggs. Xiaoming: Great! What about Dad? Mom: He's watching TV."
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 45,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:11:45.963Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他在看电视",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "电视",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "“今天我做饺子和鸡蛋”不太自然：鸡蛋是食材，通常不与饺子并列作为一道菜（更自然的说法是“饺子和炒鸡蛋”或“西红柿炒鸡蛋”）。"
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T00:11:43.540Z",
+    "attempts": 1,
+    "costUsd": 0.0221
+  }
+}

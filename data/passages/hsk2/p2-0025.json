@@ -1,0 +1,138 @@
+{
+  "_id": "p2-0025",
+  "level": 2,
+  "format": "chunk",
+  "title": "找书包",
+  "titleEnglish": "Looking for the School Bag",
+  "text": "小明今天早上起床很晚。他的手机找到了，在椅子下面。衣服已经洗好了，早饭也做好了。但是他的书包还没有找到。妈妈说：“别忙，一会儿再找吧。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-045",
+      "example": "早饭也做好了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的什么还没有找到？",
+      "promptEnglish": "What of Xiaoming's has still not been found?",
+      "options": [
+        "手机",
+        "衣服",
+        "早饭",
+        "书包"
+      ],
+      "answer": 3,
+      "explanation": "The text says '但是他的书包还没有找到' (but his school bag still hasn't been found). The phone was found, the clothes were washed, and breakfast was made."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他的手机找到了，在＿＿下面。",
+      "answer": "椅子",
+      "alsoAccepted": [
+        "桌子"
+      ],
+      "hint": "chair"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "早上",
+      "起床",
+      "很",
+      "晚",
+      "。",
+      "他",
+      "的",
+      "手机",
+      "找",
+      "到",
+      "了",
+      "，",
+      "在",
+      "椅子",
+      "下面",
+      "。",
+      "衣服",
+      "已经",
+      "洗",
+      "好",
+      "了",
+      "，",
+      "早饭",
+      "也",
+      "做",
+      "好",
+      "了",
+      "。",
+      "但是",
+      "他",
+      "的",
+      "书包",
+      "还",
+      "没有",
+      "找",
+      "到",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "别",
+      "忙",
+      "，",
+      "一会儿",
+      "再",
+      "找",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming got up very late this morning. His phone has been found; it was under the chair. His clothes have already been washed, and breakfast has been made too. But his schoolbag still hasn't been found. His mom said, \"Don't rush. Look for it again in a little while.\""
+  ],
+  "verification": {
+    "tokens": 46,
+    "atOrBelowLevel": 46,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:00:38.722Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "书包",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "椅子",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:00:37.123Z",
+    "attempts": 2,
+    "costUsd": 0.0275
+  }
+}

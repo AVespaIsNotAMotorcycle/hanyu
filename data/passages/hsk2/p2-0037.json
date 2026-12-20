@@ -1,0 +1,142 @@
+{
+  "_id": "p2-0037",
+  "level": 2,
+  "format": "chunk",
+  "title": "明天有考试",
+  "titleEnglish": "There Is an Exam Tomorrow",
+  "text": "妈妈：小明，明天有汉语考试。别玩手机了，早一点儿睡觉吧。小明：好，妈妈。我不玩了。妈妈：别忘了拿笔。明天早上我做早饭，你想吃什么？小明：我想吃鸡蛋和面包。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-057",
+      "example": "别玩手机了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈想让小明做什么？",
+      "promptEnglish": "What does Mom want Xiaoming to do?",
+      "options": [
+        "早一点儿睡觉",
+        "看电视",
+        "玩手机",
+        "去买笔"
+      ],
+      "answer": 0,
+      "explanation": "Mom says '别玩手机了，早一点儿睡觉吧' (don't play on your phone, go to sleep earlier), because there is an exam tomorrow."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明，明天有汉语＿＿。",
+      "answer": "考试",
+      "alsoAccepted": [],
+      "hint": "exam"
+    }
+  ],
+  "tokens": [
+    [
+      "妈妈",
+      "：",
+      "小明",
+      "，",
+      "明天",
+      "有",
+      "汉语",
+      "考试",
+      "。",
+      "别",
+      "玩",
+      "手机",
+      "了",
+      "，",
+      "早",
+      "一点儿",
+      "睡觉",
+      "吧",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "，",
+      "妈妈",
+      "。",
+      "我",
+      "不",
+      "玩",
+      "了",
+      "。",
+      "妈妈",
+      "：",
+      "别",
+      "忘",
+      "了",
+      "拿",
+      "笔",
+      "。",
+      "明天",
+      "早上",
+      "我",
+      "做",
+      "早饭",
+      "，",
+      "你",
+      "想",
+      "吃",
+      "什么",
+      "？",
+      "小明",
+      "：",
+      "我",
+      "想",
+      "吃",
+      "鸡蛋",
+      "和",
+      "面包",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Mom: Xiaoming, you have a Chinese exam tomorrow. Stop playing on your phone and go to bed a little earlier. Xiaoming: OK, Mom. I'll stop. Mom: Don't forget to take a pen. I'll make breakfast tomorrow morning. What would you like to eat? Xiaoming: I'd like eggs and bread."
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:03:59.683Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "早一点儿睡觉",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "考试",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:03:57.635Z",
+    "attempts": 1,
+    "costUsd": 0.0194
+  }
+}

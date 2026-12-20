@@ -1,0 +1,154 @@
+{
+  "_id": "p2-0042",
+  "level": 2,
+  "format": "chunk",
+  "title": "在网上买手机",
+  "titleEnglish": "Buying a Phone Online",
+  "text": "我想买新手机。商店的手机三千块，网上的比商店的便宜两百块。但是网上的要等三天，商店的今天就可以拿。小明说：“你再想一下吧。”我说：“我不忙，可以等。”所以我在网上买了。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-062",
+      "example": "网上的比商店的便宜两百块"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么在网上买手机？",
+      "promptEnglish": "Why did I buy the phone online?",
+      "options": [
+        "网上的手机比商店的便宜",
+        "商店的手机太贵了",
+        "小明想在网上买",
+        "我今天很忙"
+      ],
+      "answer": 0,
+      "explanation": "The text says the phone online is 200 yuan cheaper than the one in the shop (网上的比商店的便宜两百块), and I am not busy and can wait three days, so I bought it online."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "但是网上的要＿＿三天，商店的今天就可以拿。",
+      "answer": "等",
+      "alsoAccepted": [],
+      "hint": "to wait"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "想",
+      "买",
+      "新",
+      "手机",
+      "。",
+      "商店",
+      "的",
+      "手机",
+      "三",
+      "千",
+      "块",
+      "，",
+      "网上",
+      "的",
+      "比",
+      "商店",
+      "的",
+      "便宜",
+      "两",
+      "百",
+      "块",
+      "。",
+      "但是",
+      "网上",
+      "的",
+      "要",
+      "等",
+      "三",
+      "天",
+      "，",
+      "商店",
+      "的",
+      "今天",
+      "就",
+      "可以",
+      "拿",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "你",
+      "再",
+      "想",
+      "一下",
+      "吧",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "不",
+      "忙",
+      "，",
+      "可以",
+      "等",
+      "。",
+      "”",
+      "所以",
+      "我",
+      "在",
+      "网上",
+      "买",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I want to buy a new phone. The phone in the store costs 3,000 yuan, and the one online is 200 yuan cheaper than the one in the store. But the online one takes three days of waiting, while the one in the store can be taken today. Xiaoming said, \"Think about it a bit more.\" I said, \"I'm not busy. I can wait.\" So I bought it online."
+  ],
+  "verification": {
+    "tokens": 72,
+    "atOrBelowLevel": 71,
+    "share": 0.9861111111111112,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:05:25.982Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "网上的手机比商店的便宜",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "等",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:05:24.451Z",
+    "attempts": 1,
+    "costUsd": 0.0252
+  }
+}

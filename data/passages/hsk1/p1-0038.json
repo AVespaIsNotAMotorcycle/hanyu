@@ -1,0 +1,141 @@
+{
+  "_id": "p1-0038",
+  "level": 1,
+  "format": "chunk",
+  "title": "你想不想来我家？",
+  "titleEnglish": "Do you want to come to my home?",
+  "text": "小明问我：“明天中午我做饺子，你想不想来我家？”我说：“想，我很喜欢吃饺子。你家有没有水果？”他说：“有，你不要买东西。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g1-049",
+      "example": "你想不想来我家"
+    },
+    {
+      "grammarId": "g1-049",
+      "example": "你家有没有水果"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明明天中午做什么？",
+      "promptEnglish": "What will Xiaoming make tomorrow at noon?",
+      "options": [
+        "做饺子",
+        "做面条儿",
+        "买水果",
+        "做包子"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says '明天中午我做饺子', so he will make dumplings tomorrow at noon."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我很＿＿吃饺子。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "问",
+      "我",
+      "：",
+      "“",
+      "明天",
+      "中午",
+      "我",
+      "做",
+      "饺子",
+      "，",
+      "你",
+      "想",
+      "不",
+      "想",
+      "来",
+      "我",
+      "家",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "想",
+      "，",
+      "我",
+      "很",
+      "喜欢",
+      "吃",
+      "饺子",
+      "。",
+      "你",
+      "家",
+      "有",
+      "没有",
+      "水果",
+      "？",
+      "”",
+      "他",
+      "说",
+      "：",
+      "“",
+      "有",
+      "，",
+      "你",
+      "不要",
+      "买",
+      "东西",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming asked me, \"Tomorrow at noon I'm going to make dumplings. Would you like to come to my place?\" I said, \"Yes, I like eating dumplings a lot. Do you have any fruit at your home?\" He said, \"Yes, we do. You don't need to buy anything.\""
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-19T23:53:56.012Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "做饺子",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-19T23:53:54.479Z",
+    "attempts": 1,
+    "costUsd": 0.0206
+  }
+}

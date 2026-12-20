@@ -1,0 +1,147 @@
+{
+  "_id": "p2-0036",
+  "level": 2,
+  "format": "chunk",
+  "title": "喝茶还是喝咖啡",
+  "titleEnglish": "Tea or Coffee?",
+  "text": "今天天气很热。小明和朋友在咖啡店。小明问：“你喝咖啡还是喝茶？”朋友说：“我想喝奶茶。”小明说：“这里没有奶茶，有红茶和绿茶。”朋友说：“那我喝绿茶吧。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-056",
+      "example": "你喝咖啡还是喝茶"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "朋友喝什么？",
+      "promptEnglish": "What does the friend drink?",
+      "options": [
+        "咖啡",
+        "奶茶",
+        "绿茶",
+        "红茶"
+      ],
+      "answer": 2,
+      "explanation": "The friend first wants milk tea, but Xiaoming says there is none, only black tea and green tea. Then the friend says '那我喝绿茶吧', so the friend drinks green tea."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明＿＿：“你喝咖啡还是喝茶？”",
+      "answer": "问",
+      "alsoAccepted": [
+        "说"
+      ],
+      "hint": "to ask"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "天气",
+      "很",
+      "热",
+      "。",
+      "小明",
+      "和",
+      "朋友",
+      "在",
+      "咖啡",
+      "店",
+      "。",
+      "小明",
+      "问",
+      "：",
+      "“",
+      "你",
+      "喝",
+      "咖啡",
+      "还是",
+      "喝",
+      "茶",
+      "？",
+      "”",
+      "朋友",
+      "说",
+      "：",
+      "“",
+      "我",
+      "想",
+      "喝",
+      "奶茶",
+      "。",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "这里",
+      "没有",
+      "奶茶",
+      "，",
+      "有",
+      "红茶",
+      "和",
+      "绿茶",
+      "。",
+      "”",
+      "朋友",
+      "说",
+      "：",
+      "“",
+      "那",
+      "我",
+      "喝",
+      "绿茶",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "The weather is very hot today. Xiaoming and his friend are in a coffee shop. Xiaoming asks, \"Would you like coffee or tea?\" His friend says, \"I'd like milk tea.\" Xiaoming says, \"They don't have milk tea here. They have black tea and green tea.\" His friend says, \"Then I'll have green tea.\""
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 42,
+    "share": 0.9767441860465116,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T00:03:46.224Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "绿茶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "问",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "2",
+    "generatedAt": "2026-12-20T00:03:44.707Z",
+    "attempts": 2,
+    "costUsd": 0.0317
+  }
+}
