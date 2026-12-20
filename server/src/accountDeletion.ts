@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose';
 import {
+  AuthTokenModel,
   CardModel,
   ConversationModel,
   ConversationTurnModel,
@@ -24,6 +25,7 @@ import {
 export async function deleteAccount(userId: Types.ObjectId) {
   // Sessions first: from here on, the account can't be used.
   await SessionModel.deleteMany({ userId });
+  await AuthTokenModel.deleteMany({ userId });
   await Promise.all([
     CardModel.deleteMany({ userId }),
     ReviewLogModel.deleteMany({ userId }),

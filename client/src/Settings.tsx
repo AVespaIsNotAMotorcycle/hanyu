@@ -11,7 +11,7 @@ import {
   type UpdateSettingsRequest,
 } from '@hanyu/shared';
 import { ConversationUsagePanel } from './ConversationUsagePanel';
-import { putJson } from './api';
+import { postJson, putJson } from './api';
 import { useStudyData } from './local/LocalData';
 import { ReminderSettings } from './ReminderSettings';
 import { SpeechSettings } from './Speak';
@@ -179,6 +179,7 @@ export function Settings({
           <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·{' '}
           <a href="/credits">Credits and licenses</a>
         </p>
+        {!user.emailVerified && <VerifyEmailPrompt />}
         <DeleteAccount onDelete={onDeleteAccount} />
       </fieldset>
     </section>
@@ -244,5 +245,38 @@ function DeleteAccount({
         Cancel
       </button>
     </form>
+  );
+}
+
+/** Shown until the address is confirmed (the AI trial needs it). */
+function VerifyEmailPrompt() {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | string>(
+    'idle',
+  );
+  return (
+    <p className="hint">
+      Your email address isn’t confirmed yet.{' '}
+      {state === 'sent' ? (
+        'Check your inbox for the link.'
+      ) : (
+        <button
+          type="button"
+          disabled={state === 'sending'}
+          onClick={() => {
+            setState('sending');
+            postJson('/auth/verify-email/send').then(
+              () => setState('sent'),
+              (err: unknown) =>
+                setState(err instanceof Error ? err.message : 'Couldn’t send'),
+            );
+          }}
+        >
+          Send confirmation email
+        </button>
+      )}
+      {state !== 'idle' && state !== 'sending' && state !== 'sent' && (
+        <span className="error"> {state}</span>
+      )}
+    </p>
   );
 }

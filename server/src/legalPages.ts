@@ -15,6 +15,7 @@ export const PRIVACY = `
 <li><strong>Your study history:</strong> every card you review (which card, how you rated or were graded, when, how long it took, and what you typed or drew), a random ID for each device you use, and whether you answered each reading or listening question correctly and how (never the answer itself).</li>
 <li><strong>Your writing:</strong> translations you submit for grading, with the feedback you got, and your conversation messages with the AI partner, its replies, our corrections of your messages, and the lesson reports. Conversations are kept until you delete them.</li>
 <li><strong>Reminders:</strong> if you turn on daily reminders, your device's push address and keys, the reminder time, and your time zone.</li>
+<li><strong>Email links:</strong> the one-time links we email you are stored only as hashes, and expire after an hour (password reset) or a day (confirming your address).</li>
 <li><strong>Sessions:</strong> when you sign in we store a hashed session token that expires 30 days after you last use it. Your browser keeps the matching token in one cookie that is necessary for signing in. We use no other cookies.</li>
 <li><strong>Usage records:</strong> for each AI call, the time, which feature it was, how many tokens it used, what it cost, and whether it worked. We use them to enforce daily limits and monthly budgets. They contain no message text.</li>
 <li><strong>Technical logs:</strong> our host keeps ordinary server logs (such as your IP address and the pages requested) for a short time, and we use your IP address in memory to limit repeated failed sign-ins.</li>
@@ -28,6 +29,7 @@ export const PRIVACY = `
 <ul>
 <li><strong>Anthropic</strong> provides the AI models. To grade a translation, we send them the text and your translation. To run a conversation, we send them your messages and the conversation so far, along with details about your learning, such as which words you've started and the mistakes you recently made, so replies fit your level. We do not send your email address or display name. Anthropic processes this to produce a response, under its terms for commercial customers. See <a href="https://www.anthropic.com/privacy">Anthropic's privacy policy</a>.</li>
 <li><strong>Our hosting and database providers</strong> store and serve everything above: Heroku (application hosting) and MongoDB Atlas (database).</li>
+<li><strong>Resend</strong> sends our emails (to confirm your address and to reset your password). It receives your email address and the message.</li>
 <li><strong>Sentry</strong> receives error reports when the server fails. We configure it to leave out request contents, cookies, headers, and account details.</li>
 <li><strong>Browser push services</strong> (run by Google, Apple, Mozilla, or Microsoft, depending on your browser) deliver reminders if you enable them. They see that a reminder was sent to your device, not your study data.</li>
 <li><strong>Payment providers</strong> will handle payment if and when paid plans are offered; this page will be updated then.</li>

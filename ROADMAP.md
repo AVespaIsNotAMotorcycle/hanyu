@@ -182,7 +182,7 @@ HSK does not cover Classical Chinese, so this phase requires its own curriculum.
 
 Opening the app to everyone, with a paid tier. These come before any app-store submission, since the web app needs them too.
 
-- [ ] Password reset and email verification (needs an email provider)
+- [x] Password reset and email verification (Resend: `RESEND_API_KEY`, `MAIL_FROM`, `APP_URL`; hashed single-use link tokens in `authtokens`; resetting signs out every session; the AI trial needs a verified email). Still to do before launch: verify a sending domain in Resend and set the config vars on Heroku
 - [x] Account deletion that removes the user's data, in the app and the API (Apple requires it)
 - [ ] Privacy policy and terms of service, linked from sign-up and Settings (drafted at `/privacy` and `/terms`, in `server/src/legalPages.ts`; fill in the `[NAME]`, `[CONTACT EMAIL]`, `[JURISDICTION]`, `[DATE]`, and `[AMOUNT]` placeholders, write the paid-plans section when billing exists, and have a lawyer read them)
 - [x] Plans and entitlements checked on the server (`shared/src/plans.ts`, `server/src/plans.ts`). Free: flashcards (pinyin and handwriting) at every level, reading, listening, and Translate exercises up to HSK 2, and a one-time AI trial for verified emails (`AI_FREE_TRIAL_USD`, $0.15, about nine messages). Paid: exercises above HSK 2 and a monthly AI allowance (`AI_PLUS_MONTHLY_USD`, $2; `AI_LIFETIME_MONTHLY_USD`, $1 for lifetime members). Allowances are dollars of actual cost from `llmcalls` and `translationgradings`, on top of the daily limits and global budgets. Off until `PLANS_ENFORCED=true`, so nobody is locked out of what they can't buy yet; `npm run user:plan` sets a plan by hand

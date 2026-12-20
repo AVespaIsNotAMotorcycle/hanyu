@@ -137,18 +137,20 @@ Run from the repository root:
 
 Environment variables, read from `.env` locally (see `.env.example`) or Heroku config vars in production:
 
-| Variable                     | Default                           | Purpose                                                                                                 |
-| ---------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                   | `development`                     | `production` serves the client, uses `Secure` cookies, trusts Heroku's proxy                            |
-| `PORT`                       | `5000`                            | API port (Heroku sets this)                                                                             |
-| `MONGODB_URI`                | `mongodb://localhost:27017/hanyu` | MongoDB connection string                                                                               |
-| `MONGODB_TEST_URI`           | (unset)                           | MongoDB server for the database integration tests; they're skipped when unset                           |
-| `SENTRY_DSN`                 | (unset)                           | Report unexpected server errors to Sentry (off without it; bodies, cookies, and headers are never sent) |
-| `ANTHROPIC_API_KEY`          | (unset)                           | Translation grading (off without it) and the offline passage and eval scripts                           |
-| `GRADING_DAILY_LIMIT`        | `20`                              | Gradings per user in any 24 hours                                                                       |
-| `GRADING_MONTHLY_BUDGET_USD` | `10`                              | Grading spend across all users per calendar month (UTC)                                                 |
-| `AZURE_SPEECH_KEY`           | (unset)                           | Recording audio offline (`audio:generate`); not needed on Heroku                                        |
-| `AZURE_SPEECH_REGION`        | (unset)                           | The Azure Speech resource's region, e.g. `eastus`                                                       |
+| Variable                                                                                | Default                                            | Purpose                                                                                                                                      |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                                                              | `development`                                      | `production` serves the client, uses `Secure` cookies, trusts Heroku's proxy                                                                 |
+| `PORT`                                                                                  | `5000`                                             | API port (Heroku sets this)                                                                                                                  |
+| `MONGODB_URI`                                                                           | `mongodb://localhost:27017/hanyu`                  | MongoDB connection string                                                                                                                    |
+| `MONGODB_TEST_URI`                                                                      | (unset)                                            | MongoDB server for the database integration tests; they're skipped when unset                                                                |
+| `RESEND_API_KEY`, `MAIL_FROM`, `APP_URL`                                                | (unset; `APP_URL` defaults to the Vite dev server) | Verification and password-reset emails through Resend. Development prints them to the console instead; production sends none without the key |
+| `PLANS_ENFORCED`, `AI_FREE_TRIAL_USD`, `AI_PLUS_MONTHLY_USD`, `AI_LIFETIME_MONTHLY_USD` | `false`, `0.15`, `2`, `1`                          | Limit free accounts (exercises above HSK 2, AI after a trial) and set the AI allowances, in dollars of actual cost                           |
+| `SENTRY_DSN`                                                                            | (unset)                                            | Report unexpected server errors to Sentry (off without it; bodies, cookies, and headers are never sent)                                      |
+| `ANTHROPIC_API_KEY`                                                                     | (unset)                                            | Translation grading (off without it) and the offline passage and eval scripts                                                                |
+| `GRADING_DAILY_LIMIT`                                                                   | `20`                                               | Gradings per user in any 24 hours                                                                                                            |
+| `GRADING_MONTHLY_BUDGET_USD`                                                            | `10`                                               | Grading spend across all users per calendar month (UTC)                                                                                      |
+| `AZURE_SPEECH_KEY`                                                                      | (unset)                                            | Recording audio offline (`audio:generate`); not needed on Heroku                                                                             |
+| `AZURE_SPEECH_REGION`                                                                   | (unset)                                            | The Azure Speech resource's region, e.g. `eastus`                                                                                            |
 
 ## Authentication
 
@@ -156,13 +158,14 @@ Accounts use an email and password. Passwords are hashed with scrypt (`node:cryp
 
 Every API route requires a session except these:
 
-| Route                     | Purpose                                              |
-| ------------------------- | ---------------------------------------------------- |
-| `POST /api/auth/sign-up`  | `{ email, password, displayName? }` → 201 `{ user }` |
-| `POST /api/auth/sign-in`  | `{ email, password }` → `{ user }`                   |
-| `POST /api/auth/sign-out` | Ends the current session, if any → 204               |
+| Route                                                              | Purpose                                              |
+| ------------------------------------------------------------------ | ---------------------------------------------------- |
+| `POST /api/auth/sign-up`                                           | `{ email, password, displayName? }` → 201 `{ user }` |
+| `POST /api/auth/sign-in`                                           | `{ email, password }` → `{ user }`                   |
+| `POST /api/auth/sign-out`                                          | Ends the current session, if any → 204               |
+| `POST /api/auth/forgot-password`, `reset-password`, `verify-email` | The emailed-link flows                               |
 
-`GET /api/auth/me` returns the signed-in user. `DELETE /api/auth/account` (body `{ password }`) permanently erases the account and its data (`deleteAccount` in `server/src/accountDeletion.ts`; the Settings panel offers it). Only the cost ledgers survive, without text, so the budgets don't shrink. Failed sign-ins (10 per 15 minutes) and failed sign-ups (10 per hour) are rate-limited per IP, in memory, which is enough for one dyno. There is no password reset yet.
+`GET /api/auth/me` returns the signed-in user. `DELETE /api/auth/account` (body `{ password }`) permanently erases the account and its data (`deleteAccount` in `server/src/accountDeletion.ts`; the Settings panel offers it). Only the cost ledgers survive, without text, so the budgets don't shrink. Failed sign-ins (10 per 15 minutes) and failed sign-ups (10 per hour) are rate-limited per IP, in memory, which is enough for one dyno. Password reset and email verification send a single-use link (valid for an hour and 24 hours; only a hash is stored) through Resend; see Configuration.
 
 ## Offline and Installing
 

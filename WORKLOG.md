@@ -14,3 +14,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | Fix: public pages follow the device theme choice, not just the OS (checked in Chromium) | 38 | 3 |
 | 2026-12-20 | Draft privacy policy and terms (placeholders for name, contact, jurisdiction), linked from sign-up and Settings | 112 | 2 |
 | 2026-12-20 | Plans and entitlements: free/paid split by level, per-user AI allowance (trial and monthly) in actual cost, 402 plus-required, plan script; off until PLANS_ENFORCED | 758 | 7 |
+| 2026-12-20 | Password reset and email verification via Resend (mailer interface, hashed link tokens, routes, client pages, tests, checked in a browser) | 1026 | 9 |

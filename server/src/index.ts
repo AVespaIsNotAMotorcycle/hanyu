@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { anthropicChat } from './conversation/anthropicChat.js';
 import { connectDb } from './db.js';
+import { consoleMailer, resendMailer } from './mail/mailer.js';
 import { initMonitoring } from './monitoring.js';
 import { createPushOptions, startReminders } from './reminders.js';
 
@@ -24,7 +25,21 @@ const push = config.vapid && createPushOptions(config.vapid);
 if (push) startReminders(push.send);
 else console.warn('VAPID keys are not set: reminders are off.');
 
+// Emails: Resend when configured; printed to the console in development.
+const mailer =
+  config.resendApiKey && config.mailFrom
+    ? resendMailer({ apiKey: config.resendApiKey, from: config.mailFrom })
+    : config.isProduction
+      ? null
+      : consoleMailer();
+if (!mailer) {
+  console.warn(
+    'RESEND_API_KEY and MAIL_FROM are not set: verification and password reset emails are off.',
+  );
+}
+
 const app = createApp({
+  mail: { mailer, appUrl: config.appUrl },
   serveClient: config.isProduction,
   trustProxy: config.isProduction,
   grading: {

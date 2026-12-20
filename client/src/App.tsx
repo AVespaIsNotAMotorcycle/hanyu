@@ -7,6 +7,8 @@ import type {
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
+import { EmailLinkPage } from './EmailLinkPage';
+import { parseEmailLink } from './emailLinks';
 import { Converse } from './Converse';
 import { Grammar } from './Grammar';
 import { GearIcon, HourglassIcon, ThemeIcon } from './icons';
@@ -139,6 +141,13 @@ export function App() {
         else setError(String(err));
       });
   }, []);
+
+  // Links from emails work signed in or out.
+  const emailLink = parseEmailLink(
+    window.location.pathname,
+    window.location.search,
+  );
+  if (emailLink) return <EmailLinkPage link={emailLink} />;
 
   if (user) {
     return (

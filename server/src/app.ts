@@ -6,6 +6,7 @@ import { requireAuth } from './auth/requireAuth.js';
 import type { ConversationOptions } from './conversation/limits.js';
 import type { PushOptions } from './reminders.js';
 import { activityRouter } from './routes/activity.js';
+import type { MailSettings } from './mail/mailer.js';
 import { allowanceRouter } from './routes/allowance.js';
 import { audioRouter } from './routes/audio.js';
 import { createAuthRouter } from './routes/auth.js';
@@ -47,6 +48,8 @@ export interface AppOptions {
   conversations?: ConversationOptions;
   /** Daily reminders. Off unless given. */
   push?: PushOptions | null;
+  /** Verification and password-reset emails. Off (no mailer) unless given. */
+  mail?: MailSettings;
   /** Send unexpected (5xx) route errors to Sentry; see initMonitoring. */
   reportErrors?: boolean;
 }
@@ -58,6 +61,7 @@ export function createApp({
   conversations = { llm: null, dailyLimit: 15, monthlyBudgetUsd: 15 },
   push = null,
   reportErrors = false,
+  mail = { mailer: null, appUrl: '' },
 }: AppOptions = {}) {
   const app = express();
 
@@ -76,7 +80,7 @@ export function createApp({
   app.use(express.json());
 
   const api = express.Router();
-  api.use('/auth', createAuthRouter());
+  api.use('/auth', createAuthRouter(mail));
   // Everything below requires a signed-in user.
   api.use(requireAuth);
   api.use('/health', healthRouter);
