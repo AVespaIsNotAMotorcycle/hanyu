@@ -5,7 +5,7 @@
 // are generated offline (like passages) and seeded; the turns are written at
 // request time through the Express API.
 
-import type { HskLevel } from './content.js';
+import type { HskLevel, WordNote } from './content.js';
 import { SONNET } from './llm.js';
 import type { LevelCheck } from './passages.js';
 
@@ -126,6 +126,16 @@ export interface TurnUsage {
   ttftMs: number | null;
 }
 
+/** A partner message cut into words, for tap-to-look-up. */
+export interface TurnLookup {
+  /** Joins back into the message; paragraph breaks are `\n` tokens. */
+  tokens: string[];
+  /** The HSK entries for the words in it (homographs included). */
+  words: WordNote[];
+  /** The scenario's names that appear in it (not HSK words). */
+  names: string[];
+}
+
 export interface ConversationTurn {
   _id: string;
   conversationId: string;
@@ -141,6 +151,8 @@ export interface ConversationTurn {
   toolCalls: ToolCallRecord[];
   /** For partner turns. */
   usage: TurnUsage | null;
+  /** For partner turns: the message cut into words, added when it is served. */
+  lookup?: TurnLookup;
   createdAt: string;
 }
 

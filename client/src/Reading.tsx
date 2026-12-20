@@ -442,7 +442,7 @@ export function PassageView({
  * A tapped word: every HSK entry with its form (homographs such as 行 have
  * several), with where it stands in review and an "add to SRS" action.
  */
-function WordLookup({
+export function WordLookup({
   token,
   isName,
   entries,

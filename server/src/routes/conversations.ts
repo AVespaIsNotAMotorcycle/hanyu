@@ -17,6 +17,7 @@ import {
 } from '@hanyu/shared';
 import { Types } from 'mongoose';
 import { createContentCache } from '../conversation/content.js';
+import { lookupFor } from '../conversation/lookup.js';
 import { runCorrector } from '../conversation/corrector.js';
 import { loadLearnerState } from '../conversation/learner.js';
 import {
@@ -104,6 +105,7 @@ function toScenarioSummary(
 }
 
 const SUMMARY_FIELDS = { title: 1, level: 1, theme: 1, grammarTargets: 1 };
+const NAMES_FIELD = { ...SUMMARY_FIELDS, names: 1 };
 
 function parseId(id: string | string[] | undefined): Types.ObjectId {
   if (typeof id !== 'string' || !/^[0-9a-f]{24}$/i.test(id)) {
@@ -133,23 +135,29 @@ export function createConversationsRouter(options: ConversationOptions) {
     conversation: Stored<ConversationDoc>,
     user: Express.Request['user'] & object,
   ): Promise<ConversationResponse> {
-    const [scenario, turns, limits] = await Promise.all([
+    const [scenario, turns, limits, index] = await Promise.all([
       ConversationScenarioModel.findById(
         conversation.scenarioId,
-        SUMMARY_FIELDS,
-      ).lean<ConversationScenarioSummary>(),
+        NAMES_FIELD,
+      ).lean<ConversationScenarioSummary & { names: string[] }>(),
       ConversationTurnModel.find({ conversationId: conversation._id })
         .sort({ index: 1 })
         .lean<
           (ConversationTurnDoc & { _id: Types.ObjectId; createdAt: Date })[]
         >(),
       conversationLimits(options, user),
+      content.get(),
     ]);
     if (!scenario) throw fail(404, 'That conversation’s scenario is gone');
     return {
       conversation: toSummary(conversation, scenario.title),
       scenario: toScenarioSummary(scenario),
-      turns: turns.map(toTurn),
+      turns: turns.map((turn) => ({
+        ...toTurn(turn),
+        ...(turn.role === 'partner' && {
+          lookup: lookupFor(turn.text, scenario, index),
+        }),
+      })),
       limits,
       report: (conversation.report ?? null) as ConversationReport | null,
     };
@@ -516,7 +524,10 @@ export function createConversationsRouter(options: ConversationOptions) {
       await call.save();
       send({
         type: 'done',
-        turn: toTurn(partnerTurn.toObject()),
+        turn: {
+          ...toTurn(partnerTurn.toObject()),
+          lookup: lookupFor(reply.text, scenario, index),
+        },
         limits: await conversationLimits(options, user),
       });
     } catch (error) {

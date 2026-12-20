@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   MAX_CONVERSATION_TURNS,
+  isHanziToken,
   MAX_LEARNER_MESSAGE_LENGTH,
   type AuthUser,
   type ConversationLimits,
   type ConversationReport,
   type ConversationResponse,
   type ConversationStatus,
+  type CardSummary,
   type ConversationTurn,
   type Correction,
   type CorrectionStatus,
   type ToolCallRecord,
+  type TurnLookup,
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson, postJson } from './api';
 import { Report } from './ConversationReport';
+import { useStudyData } from './local/LocalData';
+import { WordLookup } from './Reading';
 import { announceConversationLimits } from './local/conversationLimits';
 import { segmentMessage } from './corrections';
 import { streamTurn } from './conversationStream';
@@ -70,6 +75,7 @@ function Message({
   corrections = [],
   correctionStatus = null,
   pending = false,
+  lookup,
 }: {
   role: 'learner' | 'partner';
   text: string;
@@ -79,21 +85,65 @@ function Message({
   /** For a learner message, whether the check ran; shown only with corrections on. */
   correctionStatus?: CorrectionStatus | null;
   pending?: boolean;
+  /** For a saved partner message: its words, to tap for a look-up. */
+  lookup?: {
+    parts: TurnLookup;
+    user: AuthUser;
+    summaries: ReadonlyMap<string, CardSummary>;
+    onUserChange: (user: AuthUser) => void;
+  };
 }) {
+  const [selected, setSelected] = useState<{ at: number; text: string } | null>(
+    null,
+  );
   return (
     <li className={`chat-message ${role} ${pending ? 'pending' : ''}`}>
       <p lang="zh-Hans">
-        {segmentMessage(text, corrections).map((segment, i) =>
-          segment.correction ? (
-            <mark key={i} className={segment.correction.severity}>
-              {segment.text}
-            </mark>
-          ) : (
-            segment.text
-          ),
-        )}
+        {lookup
+          ? lookup.parts.tokens.map((token, i) =>
+              isHanziToken(token) ? (
+                <button
+                  key={i}
+                  type="button"
+                  className="token"
+                  aria-pressed={selected?.at === i}
+                  onClick={() =>
+                    setSelected(
+                      selected?.at === i ? null : { at: i, text: token },
+                    )
+                  }
+                >
+                  {token}
+                </button>
+              ) : (
+                <span key={i}>{token}</span>
+              ),
+            )
+          : segmentMessage(text, corrections).map((segment, i) =>
+              segment.correction ? (
+                <mark key={i} className={segment.correction.severity}>
+                  {segment.text}
+                </mark>
+              ) : (
+                segment.text
+              ),
+            )}
         {pending && <span className="visually-hidden"> (writing…)</span>}
       </p>
+      {lookup && selected && (
+        <WordLookup
+          key={selected.at}
+          token={selected.text}
+          isName={lookup.parts.names.includes(selected.text)}
+          entries={lookup.parts.words.filter(
+            (w) => w.simplified === selected.text,
+          )}
+          user={lookup.user}
+          summaries={lookup.summaries}
+          onUserChange={lookup.onUserChange}
+          onClose={() => setSelected(null)}
+        />
+      )}
       {corrections.length > 0 ? (
         <Corrections corrections={corrections} />
       ) : correctionStatus === 'checked' ? (
@@ -159,6 +209,7 @@ export function Conversation({
   const [loadError, setLoadError] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
+  const { data: study } = useStudyData(user.settings);
 
   useEffect(() => {
     getJson<ConversationResponse>(`/conversations/${encodeURIComponent(id)}`)
@@ -391,6 +442,16 @@ export function Conversation({
             tools={turn.toolCalls}
             corrections={showCorrections ? turn.corrections : []}
             correctionStatus={showCorrections ? turn.correctionStatus : null}
+            lookup={
+              turn.lookup && study
+                ? {
+                    parts: turn.lookup,
+                    user,
+                    summaries: study.summaries,
+                    onUserChange,
+                  }
+                : undefined
+            }
           />
         ))}
         {draft?.learner && <Message role="learner" text={draft.learner} />}

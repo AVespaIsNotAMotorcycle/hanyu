@@ -312,6 +312,31 @@ describe.skipIf(!uri)('conversations', () => {
       expect(log!.costUsd).toBeGreaterThan(0);
     });
 
+    it('cuts partner messages into words for tap-to-look-up, never learner messages', async () => {
+      play([{ text: ['茶和水。'] }]);
+      const { conversation } = await start();
+      const res = await streamTurn(agent, conversation._id, { text: '茶' });
+      const done = eventsOf(res.body).at(-1) as Extract<
+        ConversationStreamEvent,
+        { type: 'done' }
+      >;
+      expect(done.turn.lookup?.tokens.join('')).toBe('茶和水。');
+      expect(done.turn.lookup?.tokens).toContain('茶');
+      expect(done.turn.lookup?.words.map((w) => w.simplified)).toEqual([
+        '茶',
+        '水',
+      ]);
+
+      const read = await agent.get(`/api/conversations/${conversation._id}`);
+      const [opening, learner, reply] = read.body.turns;
+      expect(opening.lookup.tokens.join('')).toBe(scenario.opening);
+      expect(learner.lookup).toBeUndefined();
+      expect(reply.lookup.words.map((w: WordNote) => w.simplified)).toEqual([
+        '茶',
+        '水',
+      ]);
+    });
+
     it('runs the partner’s tools against the learner’s data and reports them', async () => {
       play([
         { toolUses: [{ name: 'lookup_word', input: { words: ['茶'] } }] },

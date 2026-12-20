@@ -156,8 +156,8 @@ Estimated time: 1–2 weeks
 - [x] Lesson report at the end of a conversation (Sonnet 5.5 analyst: grammar targets used, error patterns, recommended words the learner adds to the SRS, a suggested next scenario; counts from the transcript), behind a Finish action
 - [x] Generate scenarios offline, with grammar coverage and level checks (30 so far, HSK 1–3: about half the conversational grammar points at each level)
 - [x] Conversation evals for the partner (simulated learners: level and vocabulary compliance, format, grammar elicitation) and the report (ten transcripts with known answers); the corrector's were done before
-- [ ] A usage view over `llmcalls`
-- [ ] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages
+- [x] A usage view over `llmcalls` (a Settings panel: messages left, the month's spend against the budget, and calls, cost, time, and cache share per role and model)
+- [x] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages (words and entries cut on the server, since the segmenter lives there)
 
 **Milestone:** free-form Chinese conversation at the learner's own level, with corrections and a lesson afterwards.
 
