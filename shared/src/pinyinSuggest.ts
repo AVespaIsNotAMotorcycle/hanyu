@@ -150,8 +150,10 @@ function isPinyinChar(char: string): boolean {
  */
 export function compositionBefore(
   text: string,
-  caret: number = text.length,
+  requestedCaret: number = text.length,
 ): Composition | null {
+  // A caret left over from longer text (the box was just cleared) is clamped.
+  const caret = Math.min(Math.max(requestedCaret, 0), text.length);
   let from = caret;
   while (from > 0 && isPinyinChar(text[from - 1]!)) from--;
   const words = [...text.slice(from, caret).matchAll(/[^\s'’]+/g)].map((m) => ({

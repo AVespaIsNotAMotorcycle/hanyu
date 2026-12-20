@@ -287,6 +287,7 @@ export function Conversation({
     abort.current = controller;
     setError(null);
     setText('');
+    setCaret(0);
     setDraft({ learner: message, reply: '', tools: [] });
     let saved: string | null = null;
     try {

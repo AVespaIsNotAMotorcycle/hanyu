@@ -86,6 +86,10 @@ describe('typedSyllables', () => {
 });
 
 describe('compositionBefore', () => {
+  it('copes with a caret past the end of the text', () => {
+    expect(compositionBefore('', 5)).toBeNull();
+  });
+
   it('finds the pinyin after the last character', () => {
     const text = '你好，wo3 xiang3';
     const c = compositionBefore(text)!;
