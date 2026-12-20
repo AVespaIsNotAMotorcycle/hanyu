@@ -152,10 +152,10 @@ Estimated time: 1–2 weeks
 - [x] Conversation scenarios: a theme, a setup for the partner, target grammar points and words, and an opening line, level-checked and loaded by `db:seed` (hand-written for now)
 - [x] Streamed conversation partner (Sonnet 5.5) with tools over the learner's own data: started words, grammar points, recent mistakes, and a level check on its drafts
 - [x] Every conversation call logged (`llmcalls`), with its own daily limit and monthly budget
-- [ ] Corrector: a parallel structured call per learner message, with inline corrections
+- [x] Corrector: a parallel structured call per learner message (Haiku 5.5, chosen over Sonnet on an eval set), with inline corrections
 - [ ] Lesson report at the end of a conversation (grammar used, new words, error patterns), with recommended words added to the SRS
 - [ ] Generate scenarios offline, with grammar coverage and level checks
-- [ ] Conversation evals (level compliance, grammar elicitation, correction precision and recall) and a usage view
+- [ ] Conversation evals for the partner and the report (level compliance, grammar elicitation; the corrector's are done) and a usage view
 - [ ] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages
 
 **Milestone:** free-form Chinese conversation at the learner's own level, with corrections and a lesson afterwards.

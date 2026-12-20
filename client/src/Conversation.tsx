@@ -5,9 +5,11 @@ import {
   type ConversationLimits,
   type ConversationResponse,
   type ConversationTurn,
+  type Correction,
   type ToolCallRecord,
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson } from './api';
+import { segmentMessage } from './corrections';
 import { streamTurn } from './conversationStream';
 
 /** The exchange being sent: the learner's message until it's saved, and the reply so far. */
@@ -30,26 +32,87 @@ function Tools({ tools }: { tools: readonly ToolCallRecord[] }) {
   );
 }
 
+const CATEGORY_LABELS: Record<Correction['category'], string> = {
+  grammar: 'Grammar',
+  'word-choice': 'Word choice',
+  characters: 'Characters',
+  naturalness: 'Naturalness',
+};
+
+/** What was wrong in a message, each mistake with its fix and why. */
+function Corrections({ corrections }: { corrections: readonly Correction[] }) {
+  return (
+    <ul className="chat-corrections">
+      {corrections.map((c, i) => (
+        <li key={i} className={c.severity}>
+          <span lang="zh-Hans">
+            <del>{c.span}</del> → <ins>{c.suggestion}</ins>
+          </span>
+          <span className="why">
+            {CATEGORY_LABELS[c.category]}: {c.explanation}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Message({
   role,
   text,
   tools = [],
+  corrections = [],
   pending = false,
 }: {
   role: 'learner' | 'partner';
   text: string;
   tools?: readonly ToolCallRecord[];
+  /** Shown only when given: the learner's own messages, if corrections are on. */
+  corrections?: readonly Correction[];
   pending?: boolean;
 }) {
   return (
     <li className={`chat-message ${role} ${pending ? 'pending' : ''}`}>
       <p lang="zh-Hans">
-        {text}
+        {segmentMessage(text, corrections).map((segment, i) =>
+          segment.correction ? (
+            <mark key={i} className={segment.correction.severity}>
+              {segment.text}
+            </mark>
+          ) : (
+            segment.text
+          ),
+        )}
         {pending && <span className="visually-hidden"> (writing…)</span>}
       </p>
+      {corrections.length > 0 && <Corrections corrections={corrections} />}
       <Tools tools={tools} />
     </li>
   );
+}
+
+const SHOW_CORRECTIONS_KEY = 'hanyu.conversation.corrections';
+
+/** Whether to show corrections: on unless turned off on this device. */
+function useShowCorrections(): [boolean, (show: boolean) => void] {
+  const [show, setShow] = useState(() => {
+    try {
+      return localStorage.getItem(SHOW_CORRECTIONS_KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  return [
+    show,
+    (next) => {
+      setShow(next);
+      try {
+        localStorage.setItem(SHOW_CORRECTIONS_KEY, next ? 'on' : 'off');
+      } catch {
+        // Storage unavailable: the choice lasts until the page closes.
+      }
+    },
+  ];
 }
 
 /** One conversation: the messages so far, and a box to write the next. */
@@ -67,6 +130,7 @@ export function Conversation({
   const [limits, setLimits] = useState<ConversationLimits | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [text, setText] = useState('');
+  const [showCorrections, setShowCorrections] = useShowCorrections();
   const [error, setError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -138,6 +202,15 @@ export function Conversation({
             case 'tool':
               setDraft((d) => d && { ...d, tools: [...d.tools, event.tool] });
               break;
+            case 'correction':
+              setTurns((all) =>
+                all.map((t) =>
+                  t._id === event.turnId
+                    ? { ...t, corrections: event.corrections }
+                    : t,
+                ),
+              );
+              break;
             case 'done':
               setTurns((all) => [...all, event.turn]);
               setLimits(event.limits);
@@ -191,6 +264,14 @@ export function Conversation({
           Delete
         </button>
       </p>
+      <label className="chat-toggle">
+        <input
+          type="checkbox"
+          checked={showCorrections}
+          onChange={(event) => setShowCorrections(event.target.checked)}
+        />{' '}
+        Show corrections
+      </label>
       <ol className="chat-log" aria-live="polite">
         {turns.map((turn) => (
           <Message
@@ -198,6 +279,7 @@ export function Conversation({
             role={turn.role}
             text={turn.text}
             tools={turn.toolCalls}
+            corrections={showCorrections ? turn.corrections : []}
           />
         ))}
         {draft?.learner && <Message role="learner" text={draft.learner} />}
