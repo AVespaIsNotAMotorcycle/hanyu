@@ -17,3 +17,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | Password reset and email verification via Resend (mailer interface, hashed link tokens, routes, client pages, tests, checked in a browser) | 1026 | 9 |
 | 2026-12-20 | Client for plans: Plus notice on locked levels, sessions skip them, allowance panel, reading without translation once AI is used up, 402 codes | 261 | 6 |
 | 2026-12-20 | One AI allowance for every paid plan (lifetime now equals Plus); terms draft describes plans, allowance, and optional at-cost credits | 40 | 2 |
+| 2026-12-20 | Plus allowance default $3 | 6 | 1 |

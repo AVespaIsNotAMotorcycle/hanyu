@@ -35,7 +35,7 @@ export const config = {
     /** One-time AI spend (dollars of actual cost) a verified free account may use. */
     freeTrialUsd: Number(process.env.AI_FREE_TRIAL_USD ?? 0.15),
     /** Monthly AI spend allowance of every paid account: subscription, lifetime, or granted. */
-    plusMonthlyUsd: Number(process.env.AI_PLUS_MONTHLY_USD ?? 2),
+    plusMonthlyUsd: Number(process.env.AI_PLUS_MONTHLY_USD ?? 3),
   },
   grading: {
     /** Gradings per user in any 24 hours. */
