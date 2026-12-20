@@ -5,3 +5,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | Date | Change | Lines | Minutes |
 | ---- | ------ | ----- | ------- |
 | 2026-12-20 | Work log and estimate guidance in CLAUDE.md; check off daily use and the stylus test | 16 | 1 |
+| 2026-12-20 | GitHub Actions CI (format, types, build, tests, Mongo integration tests); ignore generated data in Prettier | 62 | 3 |
