@@ -8,7 +8,8 @@
     "shared",
     "server",
     "client",
-    "data"
+    "data",
+    "e2e"
   ],
   "engines": {
     "node": "24.x"
@@ -19,6 +20,7 @@
     "start": "npm run start -w server",
     "test": "npm run build -w shared && npm run test --workspaces --if-present",
     "typecheck": "npm run build -w shared && npm run typecheck --workspaces --if-present",
+    "e2e": "npm run build && npm run e2e -w e2e",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d mongo",

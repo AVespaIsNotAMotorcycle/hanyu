@@ -116,6 +116,7 @@ Run from the repository root:
 | `npm start`                  | Run the built server (set `NODE_ENV=production` to serve UI)           |
 | `npm test`                   | Run all workspace tests                                                |
 | `npm run typecheck`          | Type-check all workspaces                                              |
+| `npm run e2e`                | Build, then run the Playwright browser smoke test (needs MongoDB)      |
 | `npm run format`             | Format with Prettier                                                   |
 | `npm run db:up`/`down`       | Start or stop the local MongoDB container                              |
 | `npm run db:seed`            | Load `data/seed` into MongoDB (idempotent; `-- --force`, `-- --prune`) |

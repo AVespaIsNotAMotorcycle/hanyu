@@ -216,7 +216,7 @@ Capacitor around the existing web build, not React Native: the client is DOM-bas
 - [ ] Screenshots or a short GIF in the README (handwriting quiz, a streamed conversation with corrections) and a live demo link with a demo account
 - [ ] `docs/ARCHITECTURE.md` and an `EVALS.md` explaining the eval method
 - [ ] A LICENSE for the code, stating that `data/seed` carries its own licenses
-- [ ] A Playwright smoke test (sign up, answer a card, open a conversation with a stubbed LLM) in CI
+- [x] A Playwright smoke test (sign up, answer a card, open a conversation with a stubbed LLM) in CI
 - [ ] Dependabot
 - [ ] A 2-minute demo video linked from the README
 
