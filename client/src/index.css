@@ -1613,3 +1613,14 @@ button.speak[aria-pressed='true'] {
 .chat-corrections .why {
   color: var(--muted);
 }
+
+.chat-message .chat-check {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.chat-message .chat-check.ok {
+  color: var(--good);
+}

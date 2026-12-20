@@ -516,6 +516,7 @@ describe.skipIf(!uri)('conversations', () => {
         { type: 'correction' }
       >;
       expect(correction.turnId).toBe(learner.turn._id);
+      expect(correction.status).toBe('checked');
       expect(correction.corrections).toEqual([
         {
           ...mistake.corrections[0],
@@ -534,7 +535,9 @@ describe.skipIf(!uri)('conversations', () => {
         `/api/conversations/${conversation._id}`,
       );
       expect(read.body.turns[1].corrections).toHaveLength(1);
+      expect(read.body.turns[1].correctionStatus).toBe('checked');
       expect(read.body.turns[2].corrections).toEqual([]);
+      expect(read.body.turns[2].correctionStatus).toBeNull();
       const log = await LlmCallModel.findOne({ role: 'corrector' }).lean();
       expect(log).toMatchObject({
         status: 'ok',
@@ -548,7 +551,7 @@ describe.skipIf(!uri)('conversations', () => {
       );
     });
 
-    it('sends no correction event for a message with nothing wrong', async () => {
+    it('says so when a message has nothing wrong, rather than saying nothing', async () => {
       play([{ text: ['好的'] }]);
       const { conversation } = await start(corrected);
       const res = await streamTurn(corrected, conversation._id, {
@@ -556,11 +559,19 @@ describe.skipIf(!uri)('conversations', () => {
       });
       const events = eventsOf(res.body);
       expect(events.find((e) => e.type === 'correction')).toMatchObject({
+        status: 'checked',
+        corrections: [],
+      });
+      const read = await corrected.get(
+        `/api/conversations/${conversation._id}`,
+      );
+      expect(read.body.turns[1]).toMatchObject({
+        correctionStatus: 'checked',
         corrections: [],
       });
     });
 
-    it('goes on without corrections when the corrector fails', async () => {
+    it('goes on, and says the check failed, when the corrector fails', async () => {
       correctorText = new Error('overloaded');
       play([{ text: ['好的'] }]);
       const { conversation } = await start(corrected);
@@ -568,8 +579,18 @@ describe.skipIf(!uri)('conversations', () => {
         text: '你好',
       });
       const events = eventsOf(res.body);
-      expect(events.map((e) => e.type)).not.toContain('correction');
+      expect(events.find((e) => e.type === 'correction')).toMatchObject({
+        status: 'failed',
+        corrections: [],
+      });
       expect(events.at(-1)).toMatchObject({ type: 'done' });
+      const read = await corrected.get(
+        `/api/conversations/${conversation._id}`,
+      );
+      expect(read.body.turns[1]).toMatchObject({
+        correctionStatus: 'failed',
+        corrections: [],
+      });
       expect(
         await LlmCallModel.findOne({ role: 'corrector' }).lean(),
       ).toMatchObject({

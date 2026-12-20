@@ -75,6 +75,13 @@ export interface Correction {
   grammarPoint: string | null;
 }
 
+/**
+ * How the corrector did on a learner message: it found nothing wrong or
+ * something (`checked`), or its call failed (`failed`). A message it hasn't
+ * been run on (still waiting, or conversations without a corrector) has none.
+ */
+export type CorrectionStatus = 'checked' | 'failed';
+
 /** A tool the partner called while writing a reply. */
 export interface ToolCallRecord {
   name: string;
@@ -110,6 +117,8 @@ export interface ConversationTurn {
   text: string;
   /** For learner turns: what the corrector found (empty if the message was fine). */
   corrections: Correction[];
+  /** For learner turns: whether the corrector ran, so "no mistakes" isn't mistaken for a failure. */
+  correctionStatus: CorrectionStatus | null;
   /** For partner turns: the tools it called. */
   toolCalls: ToolCallRecord[];
   /** For partner turns. */
@@ -161,7 +170,13 @@ export type ConversationStreamEvent =
   | { type: 'delta'; text: string }
   | { type: 'tool'; tool: ToolCallRecord }
   /** The corrector's verdict on a learner message; may arrive before or after the reply. */
-  | { type: 'correction'; turnId: string; corrections: Correction[] }
+  | {
+      type: 'correction';
+      turnId: string;
+      status: CorrectionStatus;
+      /** Empty when the check failed. */
+      corrections: Correction[];
+    }
   | { type: 'done'; turn: ConversationTurn; limits: ConversationLimits }
   | { type: 'error'; error: string };
 

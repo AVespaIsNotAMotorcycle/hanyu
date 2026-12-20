@@ -1,7 +1,7 @@
 import { model, Schema, type InferSchemaType } from 'mongoose';
 
 // One message in a conversation. Turns are written once and never edited,
-// except that a learner turn's `corrections` are set when the corrector
+// except that a learner turn's `corrections` and `correctionStatus` are set when the corrector
 // finishes (it runs alongside the partner's reply). Deleting a conversation
 // deletes its turns.
 const conversationTurnSchema = new Schema(
@@ -29,6 +29,12 @@ const conversationTurnSchema = new Schema(
     text: { type: String, required: true, immutable: true },
     /** Correction[]; learner turns. */
     corrections: { type: [Schema.Types.Mixed], default: () => [] },
+    /** Whether the corrector ran: absent until it has. */
+    correctionStatus: {
+      type: String,
+      enum: ['checked', 'failed'],
+      default: null,
+    },
     /** ToolCallRecord[]; partner turns. */
     toolCalls: {
       type: [Schema.Types.Mixed],

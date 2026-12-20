@@ -6,6 +6,7 @@ import {
   type ConversationResponse,
   type ConversationTurn,
   type Correction,
+  type CorrectionStatus,
   type ToolCallRecord,
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson } from './api';
@@ -62,6 +63,7 @@ function Message({
   text,
   tools = [],
   corrections = [],
+  correctionStatus = null,
   pending = false,
 }: {
   role: 'learner' | 'partner';
@@ -69,6 +71,8 @@ function Message({
   tools?: readonly ToolCallRecord[];
   /** Shown only when given: the learner's own messages, if corrections are on. */
   corrections?: readonly Correction[];
+  /** For a learner message, whether the check ran; shown only with corrections on. */
+  correctionStatus?: CorrectionStatus | null;
   pending?: boolean;
 }) {
   return (
@@ -85,7 +89,13 @@ function Message({
         )}
         {pending && <span className="visually-hidden"> (writing…)</span>}
       </p>
-      {corrections.length > 0 && <Corrections corrections={corrections} />}
+      {corrections.length > 0 ? (
+        <Corrections corrections={corrections} />
+      ) : correctionStatus === 'checked' ? (
+        <p className="chat-check ok">No mistakes found</p>
+      ) : correctionStatus === 'failed' ? (
+        <p className="chat-check failed">Couldn’t check this message</p>
+      ) : null}
       <Tools tools={tools} />
     </li>
   );
@@ -206,7 +216,11 @@ export function Conversation({
               setTurns((all) =>
                 all.map((t) =>
                   t._id === event.turnId
-                    ? { ...t, corrections: event.corrections }
+                    ? {
+                        ...t,
+                        corrections: event.corrections,
+                        correctionStatus: event.status,
+                      }
                     : t,
                 ),
               );
@@ -280,6 +294,7 @@ export function Conversation({
             text={turn.text}
             tools={turn.toolCalls}
             corrections={showCorrections ? turn.corrections : []}
+            correctionStatus={showCorrections ? turn.correctionStatus : null}
           />
         ))}
         {draft?.learner && <Message role="learner" text={draft.learner} />}

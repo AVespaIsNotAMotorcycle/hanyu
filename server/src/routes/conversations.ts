@@ -57,6 +57,7 @@ function toTurn(
     role: doc.role,
     text: doc.text,
     corrections: doc.corrections as ConversationTurn['corrections'],
+    correctionStatus: doc.correctionStatus ?? null,
     toolCalls: doc.toolCalls as ConversationTurn['toolCalls'],
     usage: (doc.usage ?? null) as ConversationTurn['usage'],
     createdAt: doc.createdAt.toISOString(),
@@ -333,16 +334,18 @@ export function createConversationsRouter(options: ConversationOptions) {
           content: index,
           message: learnerTurn.text,
           partnerMessage: previous.at(-1)?.text ?? null,
-        }).then(async (corrections) => {
-          if (!corrections) return;
+        }).then(async (found) => {
+          const status = found ? 'checked' : 'failed';
+          const corrections = found ?? [];
           // A no-op if the exchange was dropped meanwhile.
           await ConversationTurnModel.updateOne(
             { _id: learnerTurn._id },
-            { corrections },
+            { corrections, correctionStatus: status },
           );
           send({
             type: 'correction',
             turnId: String(learnerTurn._id),
+            status,
             corrections,
           });
         })

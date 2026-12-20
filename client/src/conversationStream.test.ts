@@ -36,6 +36,7 @@ describe('streamTurn', () => {
           role: 'partner',
           text: '你好！',
           corrections: [],
+          correctionStatus: null,
           toolCalls: [],
           usage: null,
           createdAt: '2026-12-20T00:00:00Z',
