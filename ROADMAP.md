@@ -184,7 +184,7 @@ Opening the app to everyone, with a paid tier. These come before any app-store s
 
 - [ ] Password reset and email verification (needs an email provider)
 - [x] Account deletion that removes the user's data, in the app and the API (Apple requires it)
-- [ ] Privacy policy and terms of service, linked from sign-up and Settings; say that conversation text is stored and sent to Anthropic
+- [ ] Privacy policy and terms of service, linked from sign-up and Settings (drafted at `/privacy` and `/terms`, in `server/src/legalPages.ts`; fill in the `[NAME]`, `[CONTACT EMAIL]`, `[JURISDICTION]`, `[DATE]`, and `[AMOUNT]` placeholders, write the paid-plans section when billing exists, and have a lawyer read them)
 - [ ] Per-user LLM allowance by plan, with `llmcalls` and `translationgradings` as the ledger, in addition to the global monthly budgets
 - [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)
 - [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web, one entitlement record per user

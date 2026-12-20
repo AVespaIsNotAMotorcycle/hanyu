@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { PRIVACY, TERMS } from './legalPages.js';
 
 // Public pages that need no sign-in: reachable from the sign-up form and from
 // an app store listing, readable without the app. Plain server-rendered HTML
@@ -97,6 +98,8 @@ export function pagesRouter() {
   });
   const pages: Record<string, string> = {
     '/credits': renderPage('Credits and licenses', CREDITS),
+    '/privacy': renderPage('Privacy policy', PRIVACY),
+    '/terms': renderPage('Terms of service', TERMS),
   };
   for (const [path, html] of Object.entries(pages)) {
     router.get(path, (_req, res) => {

@@ -87,6 +87,12 @@ export function AuthForm({
         {signingUp ? 'Have an account? Sign in' : 'New here? Create an account'}
       </button>
       <p className="hint">
+        {signingUp && (
+          <>
+            By signing up you agree to the <a href="/terms">terms</a> and the{' '}
+            <a href="/privacy">privacy policy</a>.{' '}
+          </>
+        )}
         <a href="/credits">Credits and licenses</a>
       </p>
     </form>

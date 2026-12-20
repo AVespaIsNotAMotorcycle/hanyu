@@ -176,6 +176,7 @@ export function Settings({
           </button>
         </p>
         <p className="hint">
+          <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·{' '}
           <a href="/credits">Credits and licenses</a>
         </p>
         <DeleteAccount onDelete={onDeleteAccount} />

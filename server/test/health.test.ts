@@ -65,3 +65,12 @@ describe('public pages and the theme', () => {
     expect(script.text).toContain("localStorage.getItem('hanyu.theme')");
   });
 });
+
+describe('GET /privacy and /terms', () => {
+  it.each(['/privacy', '/terms'])('%s is public', async (path) => {
+    const res = await request(createApp()).get(path);
+
+    expect(res.status).toBe(200);
+    expect(res.type).toBe('text/html');
+  });
+});
