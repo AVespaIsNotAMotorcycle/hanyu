@@ -72,7 +72,10 @@ export const TERMS = `
 <p>The app's design and code belong to [NAME]. Its word, character, and stroke data come from open sources under their own licenses, listed on the <a href="/credits">credits page</a>; those licenses apply to that data. You may use the app for your own personal learning.</p>
 
 <h2>Paid plans</h2>
-<p>[To be written before paid plans launch: prices, billing period and renewal, how to cancel, refunds, and what happens to your data and access when a plan ends.]</p>
+<p>Hanyu has a free plan and a paid plan. The free plan includes flashcards at every level, reading, listening, and translation exercises up to HSK 2, and a one-time trial of the AI features. The paid plan adds the exercises above HSK 2 and a monthly AI allowance.</p>
+<p>The AI allowance is measured in what the AI calls actually cost us to run (each conversation message, correction, lesson report, and translation grading), not in a fixed count, so about how many messages it covers can vary. Your allowance is shown in Settings.</p>
+<p>[To be written before paid plans launch: prices, billing period and renewal, how to cancel, refunds, what happens to your data and access when a plan ends, and what "lifetime" means (for the life of the service).]</p>
+<p>[If optional AI credits are offered: you may choose to buy prepaid credits to keep using the AI features after your allowance runs out. Credits are priced at the actual cost of the AI calls they cover plus the payment or app-store fee, with no profit margin, and the price per message is published. You are never charged automatically for going over your allowance: credits are off unless you turn them on.]</p>
 
 <h2>Availability and changes</h2>
 <p>Hanyu is provided as it is. We try to keep it running and your progress safe, but we don't promise it will always be available or free of errors, and we may change or retire features. If we make a change that matters to you, we will say so in the app.</p>
