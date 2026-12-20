@@ -175,6 +175,9 @@ export function Settings({
             Sign out
           </button>
         </p>
+        <p className="hint">
+          <a href="/credits">Credits and licenses</a>
+        </p>
         <DeleteAccount onDelete={onDeleteAccount} />
       </fieldset>
     </section>

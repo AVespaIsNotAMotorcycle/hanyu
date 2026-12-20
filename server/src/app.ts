@@ -18,6 +18,7 @@ import { settingsRouter } from './routes/settings.js';
 import { contentRouter } from './routes/content.js';
 import { passagesRouter } from './routes/passages.js';
 import { createTranslateRouter } from './routes/translate.js';
+import { pagesRouter } from './pages.js';
 import { reportRouteErrors } from './monitoring.js';
 import { securityHeaders } from './security.js';
 import {
@@ -95,6 +96,7 @@ export function createApp({
   });
   app.use('/api', api);
   app.use('/licenses', express.static(licenses));
+  app.use(pagesRouter());
 
   // In production, one dyno serves both the API and the React build.
   if (serveClient) {

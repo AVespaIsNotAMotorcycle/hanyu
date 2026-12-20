@@ -86,6 +86,9 @@ export function AuthForm({
       >
         {signingUp ? 'Have an account? Sign in' : 'New here? Create an account'}
       </button>
+      <p className="hint">
+        <a href="/credits">Credits and licenses</a>
+      </p>
     </form>
   );
 }

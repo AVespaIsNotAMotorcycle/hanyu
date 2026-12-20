@@ -188,7 +188,7 @@ Opening the app to everyone, with a paid tier. These come before any app-store s
 - [ ] Per-user LLM allowance by plan, with `llmcalls` and `translationgradings` as the ledger, in addition to the global monthly budgets
 - [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)
 - [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web, one entitlement record per user
-- [ ] Credits page (also under Licensing)
+- [x] Credits page (also under Licensing)
 - [x] Security headers (`helmet`, with a CSP that allows only this origin and the theme script by hash) and server error monitoring (Sentry, off without `SENTRY_DSN`, with everything personal stripped)
 - [ ] Client-side error monitoring
 - [ ] Load-test the single dyno and Atlas tier before launch
@@ -233,7 +233,7 @@ Licenses apply whether or not the app charges money.
 | HSK 3.0 syllabus                                   | Published by the Chinese government                   | Use the word and grammar lists as reference data; don't republish the syllabus document                                                          |
 | ctext.org                                          | Site terms restrict systematic downloading            | Source Classical texts from Wikisource or other public-domain copies, not bulk downloads from ctext                                              |
 
-- [ ] Add a credits page listing every data source and its license
+- [x] Add a credits page listing every data source and its license (`/credits`, public, linked from sign-up and Settings)
 - [x] Confirm the exact license version in each downloaded file's header (see `data/seed/README.md` and `data/seed/LICENSES/`)
 
 ## Open Decisions

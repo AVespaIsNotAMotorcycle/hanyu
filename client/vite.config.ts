@@ -37,7 +37,11 @@ export default defineConfig({
         importScripts: ['push-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/licenses\//],
+        navigateFallbackDenylist: [
+          /^\/api\//,
+          /^\/licenses/,
+          /^\/(credits|privacy|terms)$/,
+        ],
       },
     }),
   ],
@@ -46,6 +50,9 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:5000',
       '/licenses': 'http://localhost:5000',
+      '/credits': 'http://localhost:5000',
+      '/privacy': 'http://localhost:5000',
+      '/terms': 'http://localhost:5000',
     },
   },
 });

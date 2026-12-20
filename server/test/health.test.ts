@@ -40,3 +40,15 @@ describe('GET /licenses', () => {
     expect(res.text).toMatch(/ARPHIC PUBLIC LICENSE/i);
   });
 });
+
+describe('GET /credits', () => {
+  it('is public and names every data source with its license', async () => {
+    const res = await request(createApp()).get('/credits');
+
+    expect(res.status).toBe(200);
+    expect(res.type).toBe('text/html');
+    for (const text of ['CC-CEDICT', 'wordfreq', 'Make Me a Hanzi', 'Arphic']) {
+      expect(res.text).toContain(text);
+    }
+  });
+});
