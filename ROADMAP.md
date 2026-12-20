@@ -201,6 +201,7 @@ Capacitor around the existing web build, not React Native: the client is DOM-bas
 
 - [ ] Bearer-token auth for native clients next to the cookie (same hashed `sessions` collection; `requireAuth` accepts either), since cookies are unreliable from `capacitor://localhost`
 - [ ] `VITE_API_BASE` for the API origin, and CORS for the native origins
+- [x] Android dev shell (`client/android`, loads the web app from a URL; see README "Android dev build")
 - [ ] Capacitor project (iOS and Android), safe areas, icons and splash screens; the service worker is off inside the shell
 - [ ] Storage durability on iOS: request persistent storage, and move review logs to the SQLite plugin if WebView IndexedDB is evicted in testing
 - [ ] Native push (APNs and FCM) as a second subscription type in `pushsubscriptions`, sent by the same reminder loop
