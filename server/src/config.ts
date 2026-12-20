@@ -24,4 +24,10 @@ export const config = {
     /** Spending cap across all users per calendar month (UTC). */
     monthlyBudgetUsd: Number(process.env.GRADING_MONTHLY_BUDGET_USD ?? 10),
   },
+  conversation: {
+    /** Learner messages per user in any 24 hours. */
+    dailyLimit: Number(process.env.CONVERSATION_DAILY_LIMIT ?? 15),
+    /** Spending cap across all users per calendar month (UTC). */
+    monthlyBudgetUsd: Number(process.env.CONVERSATION_MONTHLY_BUDGET_USD ?? 15),
+  },
 };

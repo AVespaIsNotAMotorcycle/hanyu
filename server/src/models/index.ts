@@ -16,3 +16,5 @@ export {
   PushSubscriptionModel,
   type StoredPushSubscription,
 } from './pushSubscription.js';
+export { ConversationModel } from './conversation.js';
+export { ConversationTurnModel } from './conversationTurn.js';
