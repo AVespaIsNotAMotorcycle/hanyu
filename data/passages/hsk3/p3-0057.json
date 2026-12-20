@@ -1,0 +1,187 @@
+{
+  "_id": "p3-0057",
+  "level": 3,
+  "format": "chunk",
+  "title": "小明的伞",
+  "titleEnglish": "Xiaoming's Umbrella",
+  "text": "小明昨天在商店买了一把红色的伞。今天他坐地铁去上班，可是回家的时候，他忘了拿伞。他马上给车站打电话，可是他们说没有找到。晚上，他在路边看到一把黑色的伞，很便宜，就买了。他对自己说：“这次我一定要记住，不要再忘了！”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-057",
+      "example": "可是他们说没有找到"
+    },
+    {
+      "grammarId": "g3-057",
+      "example": "他在路边看到一把黑色的伞"
+    },
+    {
+      "grammarId": "g3-057",
+      "example": "这次我一定要记住"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么晚上又买了一把伞？",
+      "promptEnglish": "Why did Xiaoming buy another umbrella in the evening?",
+      "options": [
+        "他的伞没有找到",
+        "他喜欢黑色的伞",
+        "昨天下雨了",
+        "朋友给他钱"
+      ],
+      "answer": 0,
+      "explanation": "He forgot his umbrella, called the station, and they said they had not found it (没有找到). Then he saw a cheap black one and bought it."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他马上给＿＿打电话，可是他们说没有找到。",
+      "answer": "车站",
+      "alsoAccepted": [],
+      "hint": "station (where he called about the lost umbrella)"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "昨天",
+      "在",
+      "商店",
+      "买",
+      "了",
+      "一",
+      "把",
+      "红色",
+      "的",
+      "伞",
+      "。",
+      "今天",
+      "他",
+      "坐",
+      "地铁",
+      "去",
+      "上班",
+      "，",
+      "可是",
+      "回",
+      "家",
+      "的",
+      "时候",
+      "，",
+      "他",
+      "忘",
+      "了",
+      "拿",
+      "伞",
+      "。",
+      "他",
+      "马上",
+      "给",
+      "车站",
+      "打电话",
+      "，",
+      "可是",
+      "他们",
+      "说",
+      "没有",
+      "找",
+      "到",
+      "。",
+      "晚上",
+      "，",
+      "他",
+      "在",
+      "路边",
+      "看",
+      "到",
+      "一",
+      "把",
+      "黑色",
+      "的",
+      "伞",
+      "，",
+      "很",
+      "便宜",
+      "，",
+      "就",
+      "买",
+      "了",
+      "。",
+      "他",
+      "对",
+      "自己",
+      "说",
+      "：",
+      "“",
+      "这",
+      "次",
+      "我",
+      "一定",
+      "要",
+      "记",
+      "住",
+      "，",
+      "不要",
+      "再",
+      "忘",
+      "了",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Yesterday Xiaoming bought a red umbrella at a store. Today he took the subway to work, but when he went home, he forgot to take his umbrella. He immediately called the station, but they said they hadn't found it. In the evening, he saw a black umbrella by the side of the road. It was very cheap, so he bought it. He said to himself, \"This time I must remember it and not forget again!\""
+  ],
+  "verification": {
+    "tokens": 86,
+    "atOrBelowLevel": 86,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:39:47.208Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他的伞没有找到",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "车站",
+        "agrees": true,
+        "alternatives": [
+          "地铁站"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage never states that it rained or why he needed an umbrella; the cheap price is also a reason he bought it. The question's answer (his umbrella was not found) is inferred, not explicitly stated as the reason."
+      },
+      {
+        "severity": "minor",
+        "description": "Sentence \"他马上给车站打电话\" is fine, but the blank answer is only '车站' because the passage uses it; the hint 'station' could also fit '地铁站', so the blank is slightly ambiguous."
+      }
+    ],
+    "costUsd": 0.005
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:39:44.465Z",
+    "attempts": 1,
+    "costUsd": 0.0293
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "_id": "p3-0043",
+  "level": 3,
+  "format": "chunk",
+  "title": "电影不怎么样",
+  "titleEnglish": "The Movie Is Not Great",
+  "text": "小明：昨天晚上你去看电影了吗？小红：去了。那个电影不怎么样，我看了一半就想回家。小明：真的吗？我还想明天去看呢。小红：电影院的人很多，可是电影不好看。你不要去了，我们去吃饭吧。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-043",
+      "example": "那个电影不怎么样"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红觉得那个电影怎么样？",
+      "promptEnglish": "What does Xiaohong think of the movie?",
+      "options": [
+        "很好看",
+        "不怎么样",
+        "很好玩儿",
+        "很便宜"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says 那个电影不怎么样 (that movie is not great) and later 电影不好看, so she thinks it is not good."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我看了＿＿就想回家。",
+      "answer": "一半",
+      "alsoAccepted": [],
+      "hint": "half"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "昨天",
+      "晚上",
+      "你",
+      "去",
+      "看",
+      "电影",
+      "了",
+      "吗",
+      "？",
+      "小红",
+      "：",
+      "去",
+      "了",
+      "。",
+      "那个",
+      "电影",
+      "不",
+      "怎么样",
+      "，",
+      "我",
+      "看",
+      "了",
+      "一半",
+      "就",
+      "想",
+      "回",
+      "家",
+      "。",
+      "小明",
+      "：",
+      "真",
+      "的",
+      "吗",
+      "？",
+      "我",
+      "还",
+      "想",
+      "明天",
+      "去",
+      "看",
+      "呢",
+      "。",
+      "小红",
+      "：",
+      "电影院",
+      "的",
+      "人",
+      "很",
+      "多",
+      "，",
+      "可是",
+      "电影",
+      "不",
+      "好看",
+      "。",
+      "你",
+      "不要",
+      "去",
+      "了",
+      "，",
+      "我们",
+      "去",
+      "吃",
+      "饭",
+      "吧",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Did you go to see a movie last night? Xiaohong: Yes, I did. The movie wasn't very good. I wanted to go home halfway through. Xiaoming: Really? I was still planning to go see it tomorrow. Xiaohong: The cinema was crowded, but the movie wasn't good. Don't go. Let's go eat instead."
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 60,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:35:34.993Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "不怎么样",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "一半",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:35:33.536Z",
+    "attempts": 1,
+    "costUsd": 0.0187
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "_id": "p3-0049",
+  "level": 3,
+  "format": "chunk",
+  "title": "越包越好看",
+  "titleEnglish": "The More I Wrap, the Better It Looks",
+  "text": "今天我和奶奶一起做饺子。奶奶教我怎么包，我包得不好看，奶奶笑了。我又包了一些，越包越快，也越包越好看。奶奶说：“你越学越聪明！”晚上，大家都说我们的饺子很好吃。我真高兴，我还想再做一次。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-049",
+      "example": "越包越快"
+    },
+    {
+      "grammarId": "g3-049",
+      "example": "你越学越聪明"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁教我包饺子？",
+      "promptEnglish": "Who taught me to wrap dumplings?",
+      "options": [
+        "妈妈",
+        "奶奶",
+        "姐姐",
+        "老师"
+      ],
+      "answer": 1,
+      "explanation": "The text says '奶奶教我怎么包' (Grandma taught me how to wrap them)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "晚上，＿＿都说我们的饺子很好吃。",
+      "answer": "大家",
+      "alsoAccepted": [],
+      "hint": "everyone"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "奶奶",
+      "一起",
+      "做",
+      "饺子",
+      "。",
+      "奶奶",
+      "教",
+      "我",
+      "怎么",
+      "包",
+      "，",
+      "我",
+      "包",
+      "得",
+      "不",
+      "好看",
+      "，",
+      "奶奶",
+      "笑",
+      "了",
+      "。",
+      "我",
+      "又",
+      "包",
+      "了",
+      "一些",
+      "，",
+      "越",
+      "包",
+      "越",
+      "快",
+      "，",
+      "也",
+      "越",
+      "包",
+      "越",
+      "好看",
+      "。",
+      "奶奶",
+      "说",
+      "：",
+      "“",
+      "你",
+      "越",
+      "学",
+      "越",
+      "聪明",
+      "！",
+      "”",
+      "晚上",
+      "，",
+      "大家",
+      "都",
+      "说",
+      "我们",
+      "的",
+      "饺子",
+      "很",
+      "好吃",
+      "。",
+      "我",
+      "真",
+      "高兴",
+      "，",
+      "我",
+      "还",
+      "想",
+      "再",
+      "做",
+      "一",
+      "次",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today my grandmother and I made dumplings together. She taught me how to wrap them. Mine didn't look good, and my grandmother laughed. I wrapped some more, and the more I wrapped, the faster and better-looking they got. Grandmother said, \"The more you learn, the smarter you get!\" In the evening, everyone said our dumplings were delicious. I was so happy, and I want to make them again."
+  ],
+  "verification": {
+    "tokens": 63,
+    "atOrBelowLevel": 63,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:37:09.200Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "奶奶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "大家",
+        "agrees": true,
+        "alternatives": [
+          "大家们"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:37:07.232Z",
+    "attempts": 1,
+    "costUsd": 0.0217
+  }
+}

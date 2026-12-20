@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0017",
+  "level": 2,
+  "text": "我奶奶经常在晚上给我打电话。她问我今天忙不忙，吃饭了吗，还说天气冷，要多穿衣服。",
+  "textEnglish": "My grandma often phones me in the evening. She asks whether I was busy today and whether I've eaten, and also says the weather is cold and I should wear more clothes.",
+  "topic": "Grandma often calls in the evening",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-017",
+      "example": "经常在晚上给我打电话"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "奶奶经常什么时候打电话？",
+      "promptEnglish": "When does Grandma often call?",
+      "options": [
+        "早上",
+        "中午",
+        "下午",
+        "晚上"
+      ],
+      "answer": 3,
+      "explanation": "The speaker says grandma often calls 在晚上 (in the evening)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "奶奶说天气冷，我要做什么？",
+      "promptEnglish": "Grandma says the weather is cold; what should I do?",
+      "options": [
+        "多穿衣服",
+        "多喝水",
+        "去看病",
+        "多睡觉"
+      ],
+      "answer": 0,
+      "explanation": "She says 天气冷，要多穿衣服, meaning to wear more clothes because it is cold."
+    }
+  ],
+  "verification": {
+    "tokens": 47,
+    "atOrBelowLevel": 47,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:55:08.706Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "晚上",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "多穿衣服",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:55:07.362Z",
+    "attempts": 1,
+    "costUsd": 0.0169
+  }
+}

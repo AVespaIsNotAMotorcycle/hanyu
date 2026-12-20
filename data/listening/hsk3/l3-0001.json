@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0001",
+  "level": 3,
+  "text": "老王是我的同事，他今天没有来上班。他生病了，下午要去医院，明天可能也不能来。",
+  "textEnglish": "Lao Wang is my colleague. He didn't come to work today. He is ill, he's going to the hospital this afternoon, and he may not be able to come tomorrow either.",
+  "topic": "A colleague is absent from work",
+  "names": [
+    "王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-001",
+      "example": "老王"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老王今天为什么没有来上班？",
+      "promptEnglish": "Why didn't Lao Wang come to work today?",
+      "options": [
+        "他在开会",
+        "他生病了",
+        "他要出国",
+        "他去旅游了"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says 他生病了, meaning he is ill, which is why he did not come to work."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "老王下午要去哪儿？",
+      "promptEnglish": "Where is Lao Wang going this afternoon?",
+      "options": [
+        "学校",
+        "机场",
+        "医院",
+        "公司"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says 下午要去医院, so he is going to the hospital in the afternoon."
+    }
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 50,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:56:32.050Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他生病了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "医院",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:56:29.228Z",
+    "attempts": 1,
+    "costUsd": 0.0271
+  }
+}

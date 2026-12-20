@@ -1,0 +1,149 @@
+{
+  "_id": "p3-0044",
+  "level": 3,
+  "format": "chunk",
+  "title": "动物园的一天",
+  "titleEnglish": "A Day at the Zoo",
+  "text": "今天是星期六，我和朋友去了动物园。除了大熊猫以外，我们还看了鸟和马。小明最喜欢鸟，他照了很多照片。中午我们在动物园里吃饭，除了面包以外，还喝了牛奶。下午天气很好，大家都很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-044",
+      "example": "除了大熊猫以外，我们还看了鸟和马"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明最喜欢什么？",
+      "promptEnglish": "What does Xiao Ming like best?",
+      "options": [
+        "大熊猫",
+        "鸟",
+        "马",
+        "牛奶"
+      ],
+      "answer": 1,
+      "explanation": "The text says 小明最喜欢鸟, so he likes the birds best."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明最喜欢鸟，他照了很多＿＿。",
+      "answer": "照片",
+      "alsoAccepted": [],
+      "hint": "photos"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期",
+      "六",
+      "，",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "了",
+      "动物园",
+      "。",
+      "除了",
+      "大熊猫",
+      "以外",
+      "，",
+      "我们",
+      "还",
+      "看",
+      "了",
+      "鸟",
+      "和",
+      "马",
+      "。",
+      "小明",
+      "最",
+      "喜欢",
+      "鸟",
+      "，",
+      "他",
+      "照",
+      "了",
+      "很",
+      "多",
+      "照片",
+      "。",
+      "中午",
+      "我们",
+      "在",
+      "动物园",
+      "里",
+      "吃",
+      "饭",
+      "，",
+      "除了",
+      "面包",
+      "以外",
+      "，",
+      "还",
+      "喝",
+      "了",
+      "牛奶",
+      "。",
+      "下午",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "大家",
+      "都",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Saturday, and a friend and I went to the zoo. Besides the giant pandas, we also saw birds and horses. Xiaoming liked the birds best, and he took a lot of photos. At noon we ate at the zoo, and besides bread, we also drank milk. In the afternoon the weather was very nice, and everyone was very happy."
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 56,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:35:50.624Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "鸟",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "照片",
+        "agrees": true,
+        "alternatives": [
+          "相片"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:35:48.640Z",
+    "attempts": 1,
+    "costUsd": 0.0205
+  }
+}

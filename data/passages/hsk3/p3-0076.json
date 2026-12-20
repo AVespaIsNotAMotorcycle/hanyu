@@ -1,0 +1,155 @@
+{
+  "_id": "p3-0076",
+  "level": 3,
+  "format": "chunk",
+  "title": "买衣服",
+  "titleEnglish": "Buying Clothes",
+  "text": "小明：这件衣服太贵了，我们去那边的商店看看吧。小红：那个商店的衣服不比这里便宜。小明：是吗？小红：是的，我昨天去过。那里的衣服也不比这里好看，但是人很多。小明：好，那我们就在这里买吧。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-076",
+      "example": "那个商店的衣服不比这里便宜"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红说那个商店的衣服怎么样？",
+      "promptEnglish": "What does Xiaohong say about the clothes at that shop?",
+      "options": [
+        "比这里便宜",
+        "不比这里便宜",
+        "比这里好看",
+        "没有衣服"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says “那个商店的衣服不比这里便宜”, meaning the clothes there are not cheaper than here."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "这件衣服太＿＿了，我们去那边的商店看看吧。",
+      "answer": "贵",
+      "alsoAccepted": [],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "这",
+      "件",
+      "衣服",
+      "太",
+      "贵",
+      "了",
+      "，",
+      "我们",
+      "去",
+      "那边",
+      "的",
+      "商店",
+      "看",
+      "看",
+      "吧",
+      "。",
+      "小红",
+      "：",
+      "那个",
+      "商店",
+      "的",
+      "衣服",
+      "不",
+      "比",
+      "这里",
+      "便宜",
+      "。",
+      "小明",
+      "：",
+      "是",
+      "吗",
+      "？",
+      "小红",
+      "：",
+      "是",
+      "的",
+      "，",
+      "我",
+      "昨天",
+      "去",
+      "过",
+      "。",
+      "那里",
+      "的",
+      "衣服",
+      "也",
+      "不",
+      "比",
+      "这里",
+      "好看",
+      "，",
+      "但是",
+      "人",
+      "很",
+      "多",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "，",
+      "那",
+      "我们",
+      "就",
+      "在",
+      "这里",
+      "买",
+      "吧",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: This piece of clothing is too expensive. Let's go and look at the shop over there. Xiaohong: The clothes in that shop aren't any cheaper than they are here. Xiaoming: Really? Xiaohong: Yes, I went there yesterday. The clothes there aren't any nicer than the ones here, either, but there are a lot of people. Xiaoming: OK, then let's buy it here."
+  ],
+  "verification": {
+    "tokens": 67,
+    "atOrBelowLevel": 67,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:45:10.049Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "不比这里便宜",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:45:08.563Z",
+    "attempts": 1,
+    "costUsd": 0.0218
+  }
+}

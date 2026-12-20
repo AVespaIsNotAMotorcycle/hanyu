@@ -1,0 +1,147 @@
+{
+  "_id": "p3-0020",
+  "level": 3,
+  "format": "chunk",
+  "title": "一边做饭，一边听歌",
+  "titleEnglish": "Cooking While Listening to Songs",
+  "text": "今天晚上，我在家做饭。我一边做饭，一边听歌，很高兴。妈妈坐在旁边，一边看电视，一边和我说话。后来，朋友打电话来了。我一边说话，一边做菜，忘记了时间，晚饭做得有点儿慢，大家都很饿。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-020",
+      "example": "我一边做饭，一边听歌"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈在旁边做什么？",
+      "promptEnglish": "What is Mom doing beside the speaker?",
+      "options": [
+        "一边做饭，一边听歌",
+        "一边看电视，一边说话",
+        "一边打电话，一边做菜",
+        "一边吃饭，一边看书"
+      ],
+      "answer": 1,
+      "explanation": "The text says 妈妈坐在旁边，一边看电视，一边和我说话 (Mom sits nearby, watching TV while talking with me)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "妈妈坐在＿＿，一边看电视，一边和我说话。",
+      "answer": "旁边",
+      "alsoAccepted": [],
+      "hint": "beside; next to"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "晚上",
+      "，",
+      "我",
+      "在",
+      "家",
+      "做饭",
+      "。",
+      "我",
+      "一边",
+      "做饭",
+      "，",
+      "一边",
+      "听",
+      "歌",
+      "，",
+      "很",
+      "高兴",
+      "。",
+      "妈妈",
+      "坐",
+      "在",
+      "旁边",
+      "，",
+      "一边",
+      "看",
+      "电视",
+      "，",
+      "一边",
+      "和",
+      "我",
+      "说话",
+      "。",
+      "后来",
+      "，",
+      "朋友",
+      "打电话",
+      "来",
+      "了",
+      "。",
+      "我",
+      "一边",
+      "说话",
+      "，",
+      "一边",
+      "做",
+      "菜",
+      "，",
+      "忘记",
+      "了",
+      "时间",
+      "，",
+      "晚饭",
+      "做",
+      "得",
+      "有点儿",
+      "慢",
+      "，",
+      "大家",
+      "都",
+      "很",
+      "饿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This evening, I cooked at home. I listened to music while I cooked, and I was very happy. My mom sat nearby, watching TV while talking to me. Later, a friend called. I talked on the phone while cooking, lost track of time, and dinner turned out a bit slow. Everyone was very hungry."
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 64,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:28:54.190Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一边看电视，一边说话",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "旁边",
+        "agrees": true,
+        "alternatives": [
+          "身边"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0034
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:28:52.705Z",
+    "attempts": 1,
+    "costUsd": 0.0226
+  }
+}

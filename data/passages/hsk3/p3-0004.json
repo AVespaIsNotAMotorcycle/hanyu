@@ -1,0 +1,165 @@
+{
+  "_id": "p3-0004",
+  "level": 3,
+  "format": "chunk",
+  "title": "小明生病了",
+  "titleEnglish": "Xiao Ming Is Sick",
+  "text": "小明今天早上起床，觉得头很疼，还有点儿发烧。妈妈说：“你应该去医院看病，今天不用上学。”小明说：“可是明天有考试，我得复习。”妈妈说：“身体最重要。你需要休息，我愿意帮你给老师打电话。”小明想了想，说：“好吧，谢谢妈妈。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-004",
+      "example": "你应该去医院看病"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么想复习？",
+      "promptEnglish": "Why does Xiao Ming want to study?",
+      "options": [
+        "因为明天有考试",
+        "因为他喜欢学习",
+        "因为老师让他复习",
+        "因为他今天上学"
+      ],
+      "answer": 0,
+      "explanation": "Xiao Ming says '可是明天有考试，我得复习', so he feels he has to study because he has an exam tomorrow."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "可是明天有＿＿，我得复习。",
+      "answer": "考试",
+      "alsoAccepted": [],
+      "hint": "exam; test"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "早上",
+      "起床",
+      "，",
+      "觉得",
+      "头",
+      "很",
+      "疼",
+      "，",
+      "还",
+      "有点儿",
+      "发烧",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "你",
+      "应该",
+      "去",
+      "医院",
+      "看病",
+      "，",
+      "今天",
+      "不用",
+      "上学",
+      "。",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "可是",
+      "明天",
+      "有",
+      "考试",
+      "，",
+      "我",
+      "得",
+      "复习",
+      "。",
+      "”",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "身体",
+      "最",
+      "重要",
+      "。",
+      "你",
+      "需要",
+      "休息",
+      "，",
+      "我",
+      "愿意",
+      "帮",
+      "你",
+      "给",
+      "老师",
+      "打电话",
+      "。",
+      "”",
+      "小明",
+      "想",
+      "了",
+      "想",
+      "，",
+      "说",
+      "：",
+      "“",
+      "好",
+      "吧",
+      "，",
+      "谢谢",
+      "妈妈",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming got up this morning feeling a bad headache and a bit of a fever. His mother said, \"You should go to the hospital to see a doctor. You don't have to go to school today.\" Xiaoming said, \"But I have an exam tomorrow. I have to study.\" His mother said, \"Your health is the most important thing. You need to rest. I'm willing to call your teacher for you.\" Xiaoming thought for a moment and said, \"All right. Thank you, Mom.\""
+  ],
+  "verification": {
+    "tokens": 75,
+    "atOrBelowLevel": 74,
+    "share": 0.9866666666666667,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:23:31.353Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为明天有考试",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "考试",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:23:29.701Z",
+    "attempts": 1,
+    "costUsd": 0.0224
+  }
+}

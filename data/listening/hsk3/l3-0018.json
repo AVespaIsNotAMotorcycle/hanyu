@@ -1,0 +1,87 @@
+{
+  "_id": "l3-0018",
+  "level": 3,
+  "text": "喂,我是小王。我刚到机场,飞机晚了两个小时。你先去饭店吃饭吧,我一会儿就到。",
+  "textEnglish": "Hello, it's Xiao Wang. I've just arrived at the airport; my plane was two hours late. You go to the restaurant and eat first, and I'll be there in a little while.",
+  "topic": "Calling a friend after landing late",
+  "names": [
+    "小王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-018",
+      "example": "我刚到机场"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他想让朋友先做什么?",
+      "promptEnglish": "What does he want his friend to do first?",
+      "options": [
+        "去机场",
+        "去饭店吃饭",
+        "买飞机票",
+        "打电话"
+      ],
+      "answer": 1,
+      "explanation": "He says \"你先去饭店吃饭吧\", asking his friend to go to the restaurant and eat first."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "飞机晚了多长时间?",
+      "promptEnglish": "How late was the plane?",
+      "options": [
+        "半个小时",
+        "一个小时",
+        "两个小时",
+        "三个小时"
+      ],
+      "answer": 2,
+      "explanation": "He says \"飞机晚了两个小时\", so the plane was two hours late."
+    }
+  ],
+  "verification": {
+    "tokens": 49,
+    "atOrBelowLevel": 49,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:59:45.915Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去饭店吃饭",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "两个小时",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage is slightly illogical. The speaker has just reached the airport and his plane is two hours late, yet he says 我一会儿就到 (I'll be there soon). A two-hour delay does not fit with arriving shortly. It is unclear whether he is departing or has already landed. This does not affect the answers to the questions."
+      }
+    ],
+    "costUsd": 0.0068
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:59:41.842Z",
+    "attempts": 1,
+    "costUsd": 0.0213
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0020",
+  "level": 2,
+  "text": "现在下雨了，天气也很冷，我们还是坐出租车去机场吧。地铁站离这儿很远。",
+  "textEnglish": "It's raining now and the weather is cold too, so we'd better take a taxi to the airport. The subway station is very far from here.",
+  "topic": "Choosing a taxi on a rainy day",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-020",
+      "example": "我们还是坐出租车去机场吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们想怎么去机场？",
+      "promptEnglish": "How do they want to get to the airport?",
+      "options": [
+        "坐地铁",
+        "坐出租车",
+        "坐公交车",
+        "走路"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says '我们还是坐出租车去机场吧', suggesting they had better take a taxi."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们为什么不坐地铁？",
+      "promptEnglish": "Why don't they take the subway?",
+      "options": [
+        "地铁站很远",
+        "地铁很贵",
+        "地铁很慢",
+        "没有钱"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '地铁站离这儿很远', so the subway station is far away."
+    }
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 45,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:55:45.067Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "坐出租车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "地铁站很远",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:55:43.334Z",
+    "attempts": 1,
+    "costUsd": 0.0177
+  }
+}

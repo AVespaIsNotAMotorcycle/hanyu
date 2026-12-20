@@ -1,0 +1,150 @@
+{
+  "_id": "p3-0053",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的汉语学习",
+  "titleEnglish": "My Chinese Study",
+  "text": "今年我在中国学习汉语。刚开始，我在写汉字上有很多问题，也听不懂别人说什么。在朋友的帮助下，我每天练习，现在已经可以和邻居聊天儿了。在学习中，我觉得很有意思。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-053",
+      "example": "在朋友的帮助下"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "现在“我”可以做什么？",
+      "promptEnglish": "What can \"I\" do now?",
+      "options": [
+        "和邻居聊天儿",
+        "去中国学习",
+        "开车上班",
+        "写很多信"
+      ],
+      "answer": 0,
+      "explanation": "The text says 现在已经可以和邻居聊天儿了, so now the writer can chat with a neighbor."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "在朋友的帮助下，我每天＿＿，现在已经可以和邻居聊天儿了。",
+      "answer": "练习",
+      "alsoAccepted": [],
+      "hint": "to practice"
+    }
+  ],
+  "tokens": [
+    [
+      "今年",
+      "我",
+      "在",
+      "中国",
+      "学习",
+      "汉语",
+      "。",
+      "刚",
+      "开始",
+      "，",
+      "我",
+      "在",
+      "写",
+      "汉字",
+      "上",
+      "有",
+      "很",
+      "多",
+      "问题",
+      "，",
+      "也",
+      "听",
+      "不",
+      "懂",
+      "别人",
+      "说",
+      "什么",
+      "。",
+      "在",
+      "朋友",
+      "的",
+      "帮助",
+      "下",
+      "，",
+      "我",
+      "每",
+      "天",
+      "练习",
+      "，",
+      "现在",
+      "已经",
+      "可以",
+      "和",
+      "邻居",
+      "聊天儿",
+      "了",
+      "。",
+      "在",
+      "学习",
+      "中",
+      "，",
+      "我",
+      "觉得",
+      "很",
+      "有",
+      "意思",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This year I am studying Chinese in China. When I first started, I had a lot of trouble writing Chinese characters, and I couldn't understand what other people were saying. With my friends' help, I practiced every day, and now I can already chat with my neighbors. I find the learning very interesting."
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 58,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:38:31.949Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "和邻居聊天儿",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "练习",
+        "agrees": true,
+        "alternatives": [
+          "练"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The last sentence \"在学习中，我觉得很有意思\" is slightly unnatural; \"学习汉语的过程中，我觉得很有意思\" or \"学习很有意思\" would be more natural."
+      },
+      {
+        "severity": "minor",
+        "description": "The passage says the writer has problems writing characters and listening, but does not say whether these are solved; only the ability to chat with neighbors is stated. This does not affect the questions."
+      }
+    ],
+    "costUsd": 0.0048
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:38:28.191Z",
+    "attempts": 1,
+    "costUsd": 0.022
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "_id": "p3-0011",
+  "level": 3,
+  "format": "chunk",
+  "title": "一起买衣服",
+  "titleEnglish": "Buying Clothes Together",
+  "text": "昨天小明给我打电话：“明天你有时间吗？我想去商店买衣服。”我说：“好啊。”他说：“我只喜欢红色的，别的颜色都不太好看。”到了商店，红色的衣服很贵。我说：“你看看其他的吧，别的店也可以去。”小明笑了，我们一起去了旁边的店。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-011",
+      "example": "别的颜色都不太好看"
+    },
+    {
+      "grammarId": "g3-011",
+      "example": "你看看其他的吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明只喜欢什么颜色的衣服？",
+      "promptEnglish": "What color of clothes does Xiao Ming like only?",
+      "options": [
+        "红色",
+        "白色",
+        "黑色",
+        "绿色"
+      ],
+      "answer": 0,
+      "explanation": "Xiao Ming says, “我只喜欢红色的”, meaning he only likes red; he thinks other colors are not good-looking."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我只喜欢红色的，别的＿＿都不太好看。",
+      "answer": "颜色",
+      "alsoAccepted": [],
+      "hint": "color"
+    }
+  ],
+  "tokens": [
+    [
+      "昨天",
+      "小明",
+      "给",
+      "我",
+      "打电话",
+      "：",
+      "“",
+      "明天",
+      "你",
+      "有",
+      "时间",
+      "吗",
+      "？",
+      "我",
+      "想",
+      "去",
+      "商店",
+      "买",
+      "衣服",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "好",
+      "啊",
+      "。",
+      "”",
+      "他",
+      "说",
+      "：",
+      "“",
+      "我",
+      "只",
+      "喜欢",
+      "红色",
+      "的",
+      "，",
+      "别的",
+      "颜色",
+      "都",
+      "不",
+      "太",
+      "好",
+      "看",
+      "。",
+      "”",
+      "到",
+      "了",
+      "商店",
+      "，",
+      "红色",
+      "的",
+      "衣服",
+      "很",
+      "贵",
+      "。",
+      "我",
+      "说",
+      "：",
+      "“",
+      "你",
+      "看",
+      "看",
+      "其他",
+      "的",
+      "吧",
+      "，",
+      "别的",
+      "店",
+      "也",
+      "可以",
+      "去",
+      "。",
+      "”",
+      "小明",
+      "笑",
+      "了",
+      "，",
+      "我们",
+      "一起",
+      "去",
+      "了",
+      "旁边",
+      "的",
+      "店",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Yesterday Xiaoming called me and said, \"Are you free tomorrow? I want to go to a store to buy clothes.\" I said, \"Sure.\" He said, \"I only like red ones. The other colors don't look very good.\" When we got to the store, the red clothes were very expensive. I said, \"Take a look at some others. We could also go to other stores.\" Xiaoming smiled, and we went to the store next door together."
+  ],
+  "verification": {
+    "tokens": 73,
+    "atOrBelowLevel": 73,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:25:52.034Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "红色",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "颜色",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 小明 \"only likes red\" yet he \"smiled\" and went to another shop after being told to look at other options; the ending is vague about whether he bought red clothes or something else. Also \"别的店也可以去\" and \"其他的\" are used somewhat redundantly, but this is natural enough."
+      }
+    ],
+    "costUsd": 0.0044
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:25:49.154Z",
+    "attempts": 1,
+    "costUsd": 0.0242
+  }
+}

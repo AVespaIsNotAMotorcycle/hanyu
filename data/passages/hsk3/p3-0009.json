@@ -1,0 +1,164 @@
+{
+  "_id": "p3-0009",
+  "level": 3,
+  "format": "chunk",
+  "title": "书店里的女孩儿",
+  "titleEnglish": "The Girl in the Bookstore",
+  "text": "今天下午我在书店看见一个女孩儿。我觉得好像在哪儿见过她。我问她：“你是我的同学吗？”她笑了，说：“对不起，我不认识你。”我很不好意思。后来她说：“你想买什么书吗？我可以帮你找一下。”我们就一起找书，真有意思。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-009",
+      "example": "好像在哪儿见过她"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "后来女孩儿做什么？",
+      "promptEnglish": "What did the girl do afterwards?",
+      "options": [
+        "她帮我找书",
+        "她给我打电话",
+        "她去买书",
+        "她回家了"
+      ],
+      "answer": 0,
+      "explanation": "She said, “我可以帮你找一下”, and then they looked for books together, so she helped the speaker find a book."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "她笑了，说：“对不起，我不＿＿你。”",
+      "answer": "认识",
+      "alsoAccepted": [
+        "认得"
+      ],
+      "hint": "to know (a person)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下午",
+      "我",
+      "在",
+      "书店",
+      "看见",
+      "一",
+      "个",
+      "女孩儿",
+      "。",
+      "我",
+      "觉得",
+      "好像",
+      "在",
+      "哪儿",
+      "见",
+      "过",
+      "她",
+      "。",
+      "我",
+      "问",
+      "她",
+      "：",
+      "“",
+      "你",
+      "是",
+      "我",
+      "的",
+      "同学",
+      "吗",
+      "？",
+      "”",
+      "她",
+      "笑",
+      "了",
+      "，",
+      "说",
+      "：",
+      "“",
+      "对不起",
+      "，",
+      "我",
+      "不",
+      "认识",
+      "你",
+      "。",
+      "”",
+      "我",
+      "很",
+      "不好意思",
+      "。",
+      "后来",
+      "她",
+      "说",
+      "：",
+      "“",
+      "你",
+      "想",
+      "买",
+      "什么",
+      "书",
+      "吗",
+      "？",
+      "我",
+      "可以",
+      "帮",
+      "你",
+      "找",
+      "一下",
+      "。",
+      "”",
+      "我们",
+      "就",
+      "一起",
+      "找",
+      "书",
+      "，",
+      "真",
+      "有意思",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This afternoon I saw a girl in a bookstore. I felt as if I had seen her somewhere before. I asked her, \"Are you my classmate?\" She smiled and said, \"Sorry, I don't know you.\" I was very embarrassed. Later she said, \"Are you looking to buy a book? I can help you find it.\" So we looked for books together. It was really fun."
+  ],
+  "verification": {
+    "tokens": 77,
+    "atOrBelowLevel": 77,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:25:20.307Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "她帮我找书",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "认识",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:25:18.369Z",
+    "attempts": 2,
+    "costUsd": 0.0323
+  }
+}

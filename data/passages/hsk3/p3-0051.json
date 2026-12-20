@@ -1,0 +1,160 @@
+{
+  "_id": "p3-0051",
+  "level": 3,
+  "format": "chunk",
+  "title": "怕什么啊",
+  "titleEnglish": "What Are You Afraid Of?",
+  "text": "小明：明天晚上的晚会，我要唱歌，我有点儿害怕。小红：怕什么啊？你唱得很好听。小明：可是有很多人会看我。小红：看什么？大家都是你的同学和朋友，他们一定会喜欢你的歌。小明：好吧，我再练习一会儿。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-051",
+      "example": "怕什么啊"
+    },
+    {
+      "grammarId": "g3-051",
+      "example": "看什么"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明明天晚上要做什么？",
+      "promptEnglish": "What will Xiao Ming do tomorrow evening?",
+      "options": [
+        "唱歌",
+        "看电影",
+        "上课",
+        "打电话"
+      ],
+      "answer": 0,
+      "explanation": "Xiao Ming says, \"明天晚上的晚会，我要唱歌\", so he will sing at the party tomorrow evening."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "大家都是你的同学和朋友，他们一定会＿＿你的歌。",
+      "answer": "喜欢",
+      "alsoAccepted": [],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "明天",
+      "晚上",
+      "的",
+      "晚会",
+      "，",
+      "我",
+      "要",
+      "唱",
+      "歌",
+      "，",
+      "我",
+      "有点儿",
+      "害怕",
+      "。",
+      "小红",
+      "：",
+      "怕",
+      "什么",
+      "啊",
+      "？",
+      "你",
+      "唱",
+      "得",
+      "很",
+      "好听",
+      "。",
+      "小明",
+      "：",
+      "可是",
+      "有",
+      "很",
+      "多",
+      "人",
+      "会",
+      "看",
+      "我",
+      "。",
+      "小红",
+      "：",
+      "看",
+      "什么",
+      "？",
+      "大家",
+      "都",
+      "是",
+      "你",
+      "的",
+      "同学",
+      "和",
+      "朋友",
+      "，",
+      "他们",
+      "一定",
+      "会",
+      "喜欢",
+      "你",
+      "的",
+      "歌",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "吧",
+      "，",
+      "我",
+      "再",
+      "练习",
+      "一会儿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: At tomorrow evening's party, I'm going to sing, and I'm a little scared. Xiaohong: What are you afraid of? You sing very well. Xiaoming: But a lot of people will be watching me. Xiaohong: Watching you? Everyone there is your classmate or friend. They're sure to like your song. Xiaoming: All right, I'll practice a little more."
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:37:48.120Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "唱歌",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:37:45.762Z",
+    "attempts": 2,
+    "costUsd": 0.0339
+  }
+}

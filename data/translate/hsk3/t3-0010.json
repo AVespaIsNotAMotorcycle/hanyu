@@ -1,0 +1,91 @@
+{
+  "_id": "t3-0010",
+  "level": 3,
+  "english": "This Sunday the weather will be very good, so let's go to the park together. Other people say the park is very quiet in the morning. So let's get up a little early and bring some water.",
+  "reference": "这个星期天天气很好，咱们一起去公园玩吧。别人说早上公园很安静，所以咱们早一点儿起床，再带一些水吧。",
+  "topic": "Planning a Sunday trip to the park",
+  "tokens": [
+    "这个",
+    "星期天",
+    "天气",
+    "很",
+    "好",
+    "，",
+    "咱们",
+    "一起",
+    "去",
+    "公园",
+    "玩",
+    "吧",
+    "。",
+    "别人",
+    "说",
+    "早上",
+    "公园",
+    "很",
+    "安静",
+    "，",
+    "所以",
+    "咱们",
+    "早",
+    "一点儿",
+    "起床",
+    "，",
+    "再",
+    "带",
+    "一些",
+    "水",
+    "吧",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-010",
+      "example": "咱们一起去公园玩吧"
+    }
+  ],
+  "verification": {
+    "tokens": 24,
+    "atOrBelowLevel": 24,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:02:53.665Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The English \"so\" in the first sentence (\"so let's go to the park\") is not translated. The reference has no 所以 and just uses a comma. The meaning is mostly preserved, but a learner who writes 所以 would differ from the reference."
+      },
+      {
+        "severity": "minor",
+        "description": "The reference adds 玩 (去公园玩), which is not in the English. It is natural Chinese but is an addition. The grader may mark down a learner who writes just 去公园."
+      },
+      {
+        "severity": "minor",
+        "description": "咱们 is more colloquial and is likely above HSK 3, where learners know 我们. The grader should accept 我们."
+      },
+      {
+        "severity": "minor",
+        "description": "\"Other people say\" is slightly odd English, since it implies a contrast with some earlier group. In Chinese it is translated literally as 别人说, which is less natural than 听说 or 有人说. Learners could reasonably choose different wording."
+      },
+      {
+        "severity": "minor",
+        "description": "再带一些水吧 uses 再 for \"and bring\". This implies a sequence (\"then bring\") and is not a direct equivalent of \"and\". 还要带 or 也带 would be more neutral. The reference is acceptable but may not match what learners write."
+      }
+    ],
+    "costUsd": 0.0103
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:02:46.202Z",
+    "attempts": 1,
+    "costUsd": 0.02
+  }
+}

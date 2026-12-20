@@ -1,0 +1,159 @@
+{
+  "_id": "p3-0045",
+  "level": 3,
+  "format": "chunk",
+  "title": "从今天起",
+  "titleEnglish": "Starting Today",
+  "text": "从今天起，我要早上六点起床，然后去公园跑步。以前我总是睡到八点，所以常常迟到。昨天老师说：“你的身体不太好，应该多运动。”我觉得她说得对。小明也说，他愿意和我一起去。从明天起，我们每天都在公园见面。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-045",
+      "example": "从今天起，我要早上六点起床"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老师说我应该做什么？",
+      "promptEnglish": "What did the teacher say I should do?",
+      "options": [
+        "多运动",
+        "多读书",
+        "多睡觉",
+        "去看病"
+      ],
+      "answer": 0,
+      "explanation": "The teacher says “你的身体不太好，应该多运动”, so I should exercise more."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "以前我总是睡到八点，所以常常＿＿。",
+      "answer": "迟到",
+      "alsoAccepted": [],
+      "hint": "be late"
+    }
+  ],
+  "tokens": [
+    [
+      "从",
+      "今天",
+      "起",
+      "，",
+      "我",
+      "要",
+      "早上",
+      "六",
+      "点",
+      "起床",
+      "，",
+      "然后",
+      "去",
+      "公园",
+      "跑步",
+      "。",
+      "以前",
+      "我",
+      "总是",
+      "睡",
+      "到",
+      "八",
+      "点",
+      "，",
+      "所以",
+      "常常",
+      "迟到",
+      "。",
+      "昨天",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "你",
+      "的",
+      "身体",
+      "不",
+      "太",
+      "好",
+      "，",
+      "应该",
+      "多",
+      "运动",
+      "。",
+      "”",
+      "我",
+      "觉得",
+      "她",
+      "说",
+      "得",
+      "对",
+      "。",
+      "小明",
+      "也",
+      "说",
+      "，",
+      "他",
+      "愿意",
+      "和",
+      "我",
+      "一起",
+      "去",
+      "。",
+      "从",
+      "明天",
+      "起",
+      "，",
+      "我们",
+      "每",
+      "天",
+      "都",
+      "在",
+      "公园",
+      "见面",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Starting today, I'm going to get up at six in the morning and then go running in the park. In the past, I always slept until eight, so I was often late. Yesterday the teacher said, \"You're not very healthy. You should exercise more.\" I think she's right. Xiaoming also said he's willing to go with me. Starting tomorrow, we'll meet in the park every day."
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 64,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:36:04.255Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "多运动",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "迟到",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:36:02.349Z",
+    "attempts": 1,
+    "costUsd": 0.0201
+  }
+}

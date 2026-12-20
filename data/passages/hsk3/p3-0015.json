@@ -1,0 +1,146 @@
+{
+  "_id": "p3-0015",
+  "level": 3,
+  "format": "chunk",
+  "title": "旅游的照片",
+  "titleEnglish": "Photos from a Trip",
+  "text": "今天我在家看去年旅游的照片。张张照片都很好看。这张是在海边照的，那张是在山上照的。照片里的人个个都在笑，我们玩得很高兴。妈妈说：“明年我们还要去！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-015",
+      "example": "张张照片都很好看"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "照片里的人在做什么？",
+      "promptEnglish": "What are the people in the photos doing?",
+      "options": [
+        "笑",
+        "哭",
+        "睡觉",
+        "唱歌"
+      ],
+      "answer": 0,
+      "explanation": "The text says “照片里的人个个都在笑”, meaning every person in the photos is laughing."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天我在家看去年＿＿的照片。",
+      "answer": "旅游",
+      "alsoAccepted": [],
+      "hint": "to travel; a trip"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "在",
+      "家",
+      "看",
+      "去年",
+      "旅游",
+      "的",
+      "照片",
+      "。",
+      "张",
+      "张",
+      "照片",
+      "都",
+      "很",
+      "好看",
+      "。",
+      "这",
+      "张",
+      "是",
+      "在",
+      "海",
+      "边",
+      "照",
+      "的",
+      "，",
+      "那",
+      "张",
+      "是",
+      "在",
+      "山",
+      "上",
+      "照",
+      "的",
+      "。",
+      "照片",
+      "里",
+      "的",
+      "人",
+      "个",
+      "个",
+      "都",
+      "在",
+      "笑",
+      "，",
+      "我们",
+      "玩",
+      "得",
+      "很",
+      "高兴",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "明年",
+      "我们",
+      "还",
+      "要",
+      "去",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today I stayed at home and looked at the photos from last year's trip. Every one of the photos is lovely. This one was taken at the seaside, and that one was taken in the mountains. Everyone in the photos is smiling; we had a great time. Mom said, \"Next year we'll go again!\""
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:27:21.316Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "笑",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "旅游",
+        "agrees": true,
+        "alternatives": [
+          "旅行"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:27:16.641Z",
+    "attempts": 1,
+    "costUsd": 0.0188
+  }
+}

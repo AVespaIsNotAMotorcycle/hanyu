@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0082",
+  "level": 3,
+  "format": "chunk",
+  "title": "我不舒服",
+  "titleEnglish": "I Don't Feel Well",
+  "text": "今天我有点儿不舒服，头疼，还发烧。早上我先给公司打电话，然后去医院看病。医生先看了我的眼睛，再问了我几个问题。他说我感冒了，要多喝水，多休息。我先去药店买药，然后回家睡觉。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-082",
+      "example": "我先给公司打电话，然后去医院看病"
+    },
+    {
+      "grammarId": "g3-082",
+      "example": "医生先看了我的眼睛，再问了我几个问题"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "医生说我怎么了？",
+      "promptEnglish": "What did the doctor say was wrong with me?",
+      "options": [
+        "我感冒了",
+        "我累了",
+        "我饿了",
+        "我没事"
+      ],
+      "answer": 0,
+      "explanation": "The passage says 他说我感冒了 (he said I have a cold), so the answer is the first option."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "早上我先给＿＿打电话，然后去医院看病。",
+      "answer": "公司",
+      "alsoAccepted": [],
+      "hint": "company; workplace"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "有点儿",
+      "不",
+      "舒服",
+      "，",
+      "头",
+      "疼",
+      "，",
+      "还",
+      "发烧",
+      "。",
+      "早上",
+      "我",
+      "先",
+      "给",
+      "公司",
+      "打电话",
+      "，",
+      "然后",
+      "去",
+      "医院",
+      "看病",
+      "。",
+      "医生",
+      "先",
+      "看",
+      "了",
+      "我",
+      "的",
+      "眼睛",
+      "，",
+      "再",
+      "问",
+      "了",
+      "我",
+      "几",
+      "个",
+      "问题",
+      "。",
+      "他",
+      "说",
+      "我",
+      "感冒",
+      "了",
+      "，",
+      "要",
+      "多",
+      "喝",
+      "水",
+      "，",
+      "多",
+      "休息",
+      "。",
+      "我",
+      "先",
+      "去",
+      "药店",
+      "买",
+      "药",
+      "，",
+      "然后",
+      "回",
+      "家",
+      "睡觉",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I wasn't feeling well today. I had a headache and a fever. This morning I called my company first, and then I went to the hospital to see a doctor. The doctor first looked at my eyes and then asked me a few questions. He said I had a cold and that I should drink more water and get more rest. I went to a pharmacy first to buy medicine, and then I went home to sleep."
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:46:54.239Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我感冒了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "公司",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says the doctor first looked at the narrator's eyes (看了我的眼睛), which is odd for a cold/fever; it may be a mistake for 喉咙 (throat) or similar, though it is not contradictory."
+      },
+      {
+        "severity": "minor",
+        "description": "The narrator says they went to the pharmacy to buy medicine after the hospital visit, which is slightly odd because hospitals normally prescribe medicine. This is not a contradiction, but it is a bit unnatural."
+      }
+    ],
+    "costUsd": 0.0049
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:46:51.427Z",
+    "attempts": 1,
+    "costUsd": 0.0214
+  }
+}

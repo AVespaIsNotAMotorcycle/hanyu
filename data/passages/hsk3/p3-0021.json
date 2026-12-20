@@ -1,0 +1,157 @@
+{
+  "_id": "p3-0021",
+  "level": 3,
+  "format": "chunk",
+  "title": "路上的消息",
+  "titleEnglish": "A Message from the Road",
+  "text": "小明，我现在在路上，车很多，几乎不动。我大概十点才能到公司。今天要开会，很重要，你必须带电脑。外面好像要下雨了，我没有带伞。你的工作差不多做完了吗？我到了以后，我们一定先看一下。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-021",
+      "example": "我大概十点才能到公司"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "说话的人现在在哪儿？",
+      "promptEnglish": "Where is the speaker now?",
+      "options": [
+        "在公司",
+        "在路上",
+        "在家",
+        "在医院"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says \"我现在在路上，车很多，几乎不动\", so they are stuck on the road."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "外面好像要下雨了，我没有带＿＿。",
+      "answer": "伞",
+      "alsoAccepted": [],
+      "hint": "umbrella"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "我",
+      "现在",
+      "在",
+      "路上",
+      "，",
+      "车",
+      "很",
+      "多",
+      "，",
+      "几乎",
+      "不",
+      "动",
+      "。",
+      "我",
+      "大概",
+      "十",
+      "点",
+      "才能",
+      "到",
+      "公司",
+      "。",
+      "今天",
+      "要",
+      "开会",
+      "，",
+      "很",
+      "重要",
+      "，",
+      "你",
+      "必须",
+      "带",
+      "电脑",
+      "。",
+      "外面",
+      "好像",
+      "要",
+      "下雨",
+      "了",
+      "，",
+      "我",
+      "没有",
+      "带",
+      "伞",
+      "。",
+      "你",
+      "的",
+      "工作",
+      "差不多",
+      "做",
+      "完",
+      "了",
+      "吗",
+      "？",
+      "我",
+      "到",
+      "了",
+      "以后",
+      "，",
+      "我们",
+      "一定",
+      "先",
+      "看",
+      "一下",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, I'm on the road right now. There's a lot of traffic, and it's hardly moving. I won't get to the office until about ten. There's a meeting today, and it's very important, so you must bring your laptop. It looks like it's about to rain outside, and I didn't bring an umbrella. Have you almost finished your work? Once I get there, we'll definitely take a look at it first."
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:29:09.975Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在路上",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "伞",
+        "agrees": true,
+        "alternatives": [
+          "雨伞"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 你必须带电脑 but the speaker will arrive at the office later; it is slightly unclear who is attending the meeting and whether Xiaoming should already be at the company. This is a minor ambiguity and does not affect the questions."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:29:07.745Z",
+    "attempts": 1,
+    "costUsd": 0.0214
+  }
+}

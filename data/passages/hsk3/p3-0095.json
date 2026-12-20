@@ -1,0 +1,145 @@
+{
+  "_id": "p3-0095",
+  "level": 3,
+  "format": "chunk",
+  "title": "我家离学校不远",
+  "titleEnglish": "My Home Is Not Far from School",
+  "text": "朋友问我家离学校远不远。其实不太远，走路大概二十分钟。我每天早上六点半起床，大概七点半出门。我们学校很大，大概有两千个学生，我们班大概有三十个人。我很喜欢这个学校。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-095",
+      "example": "走路大概二十分钟"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我走路去学校要多长时间？",
+      "promptEnglish": "How long does it take me to walk to school?",
+      "options": [
+        "大概十分钟",
+        "大概二十分钟",
+        "大概三十分钟",
+        "大概七点半"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"走路大概二十分钟\", so walking to school takes about twenty minutes."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "其实不太远，＿＿大概二十分钟。",
+      "answer": "走路",
+      "alsoAccepted": [],
+      "hint": "to walk"
+    }
+  ],
+  "tokens": [
+    [
+      "朋友",
+      "问",
+      "我",
+      "家",
+      "离",
+      "学校",
+      "远",
+      "不",
+      "远",
+      "。",
+      "其实",
+      "不",
+      "太",
+      "远",
+      "，",
+      "走路",
+      "大概",
+      "二",
+      "十分",
+      "钟",
+      "。",
+      "我",
+      "每",
+      "天",
+      "早上",
+      "六",
+      "点",
+      "半",
+      "起床",
+      "，",
+      "大概",
+      "七",
+      "点",
+      "半",
+      "出门",
+      "。",
+      "我们",
+      "学校",
+      "很",
+      "大",
+      "，",
+      "大概",
+      "有",
+      "两",
+      "千",
+      "个",
+      "学生",
+      "，",
+      "我们",
+      "班",
+      "大概",
+      "有",
+      "三",
+      "十",
+      "个",
+      "人",
+      "。",
+      "我",
+      "很",
+      "喜欢",
+      "这个",
+      "学校",
+      "。"
+    ]
+  ],
+  "translation": [
+    "A friend asked me whether my home is far from school. Actually, it's not very far—it's about a twenty-minute walk. Every morning I get up at six thirty and leave the house at about seven thirty. Our school is very big, with about two thousand students, and there are about thirty people in our class. I like this school a lot."
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:50:17.586Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "大概二十分钟",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "走路",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:50:16.276Z",
+    "attempts": 1,
+    "costUsd": 0.0204
+  }
+}

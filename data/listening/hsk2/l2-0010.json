@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0010",
+  "level": 2,
+  "text": "我们大学非常大，有两万多个学生。我在这儿认识了好多朋友，他们都是中国人。",
+  "textEnglish": "Our university is very big, with more than twenty thousand students. I have met lots of friends here, and they are all Chinese.",
+  "topic": "Describing my university",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-010",
+      "example": "两万多个学生"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "大学有多少学生？",
+      "promptEnglish": "How many students does the university have?",
+      "options": [
+        "两千多个",
+        "两万多个",
+        "二十多个",
+        "两百多个"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says the university has '两万多个学生', meaning more than twenty thousand students."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他在大学认识了谁？",
+      "promptEnglish": "Who did he/she meet at the university?",
+      "options": [
+        "好多中国朋友",
+        "一个中国朋友",
+        "好多老师",
+        "一个老师"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '认识了好多朋友，他们都是中国人', so they met lots of Chinese friends."
+    }
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:53:50.483Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两万多个",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "好多中国朋友",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:53:48.638Z",
+    "attempts": 1,
+    "costUsd": 0.0167
+  }
+}

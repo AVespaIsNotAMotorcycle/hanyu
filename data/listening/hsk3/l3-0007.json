@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0007",
+  "level": 3,
+  "text": "喂，我是小王。今天晚上我们在新的饭馆吃饭，可是我不知道怎样去。你能告诉我怎样坐地铁吗？",
+  "textEnglish": "Hello, this is Xiao Wang. Tonight we're eating at a new restaurant, but I don't know how to get there. Can you tell me how to take the subway?",
+  "topic": "Asking a friend how to get to a restaurant",
+  "names": [
+    "小王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-007",
+      "example": "我不知道怎样去"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小王想问什么？",
+      "promptEnglish": "What does Xiao Wang want to ask?",
+      "options": [
+        "怎么去饭馆",
+        "怎么做饭",
+        "怎么买地铁票",
+        "怎么打电话"
+      ],
+      "answer": 0,
+      "explanation": "He says he doesn't know how to get to the new restaurant and asks how to take the subway there."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们什么时候吃饭？",
+      "promptEnglish": "When are they eating?",
+      "options": [
+        "今天早上",
+        "今天中午",
+        "今天下午",
+        "今天晚上"
+      ],
+      "answer": 3,
+      "explanation": "He says '今天晚上我们在新的饭馆吃饭', meaning they eat tonight."
+    }
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 50,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:57:38.366Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "怎么去饭馆",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "今天晚上",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:57:36.575Z",
+    "attempts": 1,
+    "costUsd": 0.0175
+  }
+}

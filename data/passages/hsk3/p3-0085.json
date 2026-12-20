@@ -1,0 +1,141 @@
+{
+  "_id": "p3-0085",
+  "level": 3,
+  "format": "chunk",
+  "title": "动物园里的一天",
+  "titleEnglish": "A Day at the Zoo",
+  "text": "今天星期天，我和妹妹去动物园玩儿。大熊猫又大又可爱，它们正在吃东西。小鸟又会唱歌，又会飞。中午我们在那儿吃了包子。妹妹很高兴，她说：“我们明年还要来！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-085",
+      "example": "又会唱歌，又会飞"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小鸟会做什么？",
+      "promptEnglish": "What can the little birds do?",
+      "options": [
+        "又会唱歌，又会飞",
+        "又会说话，又会写字",
+        "又会跑步，又会游泳",
+        "又会吃包子，又会喝水"
+      ],
+      "answer": 0,
+      "explanation": "The text says 小鸟又会唱歌，又会飞, meaning the birds can both sing and fly."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天星期天，我和妹妹去＿＿玩儿。",
+      "answer": "动物园",
+      "alsoAccepted": [
+        "公园"
+      ],
+      "hint": "zoo"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "星期天",
+      "，",
+      "我",
+      "和",
+      "妹妹",
+      "去",
+      "动物园",
+      "玩儿",
+      "。",
+      "大熊猫",
+      "又",
+      "大",
+      "又",
+      "可爱",
+      "，",
+      "它们",
+      "正在",
+      "吃",
+      "东西",
+      "。",
+      "小",
+      "鸟",
+      "又",
+      "会",
+      "唱",
+      "歌",
+      "，",
+      "又",
+      "会",
+      "飞",
+      "。",
+      "中午",
+      "我们",
+      "在",
+      "那儿",
+      "吃",
+      "了",
+      "包子",
+      "。",
+      "妹妹",
+      "很",
+      "高兴",
+      "，",
+      "她",
+      "说",
+      "：",
+      "“",
+      "我们",
+      "明年",
+      "还",
+      "要",
+      "来",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and my younger sister and I went to the zoo to have fun. The giant pandas were big and cute, and they were eating. The little birds could both sing and fly. At noon we ate baozi there. My sister was very happy and said, \"We'll come again next year!\""
+  ],
+  "verification": {
+    "tokens": 69,
+    "atOrBelowLevel": 68,
+    "share": 0.9855072463768116,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:47:41.529Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "又会唱歌，又会飞",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "动物园",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:47:40.298Z",
+    "attempts": 1,
+    "costUsd": 0.0241
+  }
+}

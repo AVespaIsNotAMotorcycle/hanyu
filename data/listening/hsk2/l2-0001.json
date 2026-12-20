@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0001",
+  "level": 2,
+  "text": "我家前面有一个商店,后面有一个学校。商店里面卖水果和牛奶,我每天都去那里买东西。",
+  "textEnglish": "There is a shop in front of my home and a school behind it. The shop sells fruit and milk inside, and I go there every day to buy things.",
+  "topic": "Describing places near my home",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-001",
+      "example": "里面"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我家后面有什么?",
+      "promptEnglish": "What is behind the speaker's home?",
+      "options": [
+        "商店",
+        "学校",
+        "医院",
+        "超市"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says there is a shop in front of the home and a school behind it (后面有一个学校)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "商店里面卖什么?",
+      "promptEnglish": "What does the shop sell?",
+      "options": [
+        "肉和鱼",
+        "茶和咖啡",
+        "水果和牛奶",
+        "衣服和书"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says the shop sells fruit and milk (商店里面卖水果和牛奶)."
+    }
+  ],
+  "verification": {
+    "tokens": 46,
+    "atOrBelowLevel": 46,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:05.025Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "学校",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "水果和牛奶",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:02.984Z",
+    "attempts": 1,
+    "costUsd": 0.0195
+  }
+}

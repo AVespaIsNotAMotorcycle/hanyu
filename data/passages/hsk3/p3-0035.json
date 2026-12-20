@@ -1,0 +1,156 @@
+{
+  "_id": "p3-0035",
+  "level": 3,
+  "format": "chunk",
+  "title": "不远不近的酒店",
+  "titleEnglish": "A Hotel That Is Not Too Far, Not Too Near",
+  "text": "今天我和朋友到了一个新城市。我们住的酒店离车站不远不近，走路十分钟就到。房间不大不小，也很干净。天气不冷不热，真舒服。晚上我们想去吃饭，朋友说：“这里的东西很好吃，我们快去吧！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-035",
+      "example": "不远不近"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "晚上他们想做什么？",
+      "promptEnglish": "What do they want to do in the evening?",
+      "options": [
+        "去吃饭",
+        "去看电影",
+        "在房间睡觉",
+        "去车站"
+      ],
+      "answer": 0,
+      "explanation": "The text says “晚上我们想去吃饭”, so in the evening they want to go eat."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "房间不大不小，也很＿＿。",
+      "answer": "干净",
+      "alsoAccepted": [
+        "漂亮",
+        "舒服",
+        "好看"
+      ],
+      "hint": "clean"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "朋友",
+      "到",
+      "了",
+      "一",
+      "个",
+      "新",
+      "城市",
+      "。",
+      "我们",
+      "住",
+      "的",
+      "酒店",
+      "离",
+      "车站",
+      "不",
+      "远",
+      "不",
+      "近",
+      "，",
+      "走路",
+      "十分",
+      "钟",
+      "就",
+      "到",
+      "。",
+      "房间",
+      "不",
+      "大",
+      "不",
+      "小",
+      "，",
+      "也",
+      "很",
+      "干净",
+      "。",
+      "天气",
+      "不",
+      "冷",
+      "不",
+      "热",
+      "，",
+      "真",
+      "舒服",
+      "。",
+      "晚上",
+      "我们",
+      "想",
+      "去",
+      "吃",
+      "饭",
+      "，",
+      "朋友",
+      "说",
+      "：",
+      "“",
+      "这里",
+      "的",
+      "东西",
+      "很",
+      "好吃",
+      "，",
+      "我们",
+      "快",
+      "去",
+      "吧",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today a friend and I arrived in a new city. The hotel we are staying in is neither far from nor close to the station; it takes ten minutes to get there on foot. The room is neither big nor small, and it is clean, too. The weather is neither cold nor hot, which is really comfortable. In the evening we wanted to go out for dinner, and my friend said, \"The food here is delicious. Let's go quickly!\""
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 61,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:33:14.656Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去吃饭",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "干净",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:33:12.672Z",
+    "attempts": 1,
+    "costUsd": 0.0236
+  }
+}

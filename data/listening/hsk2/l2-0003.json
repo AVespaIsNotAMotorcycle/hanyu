@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0003",
+  "level": 2,
+  "text": "喂,明天我不上班,想在家休息休息,看看电视。你下午来我家玩吧,我们一起做饭。",
+  "textEnglish": "Hello, I'm not working tomorrow. I want to rest at home for a bit and watch some TV. Come over to my place to hang out in the afternoon, and we'll cook together.",
+  "topic": "Voicemail inviting a friend over",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-003",
+      "example": "休息休息"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他明天做什么?",
+      "promptEnglish": "What will he do tomorrow?",
+      "options": [
+        "去上班",
+        "在家休息",
+        "去商店买东西",
+        "去学校学习"
+      ],
+      "answer": 1,
+      "explanation": "He says he isn't working tomorrow and wants to rest at home (在家休息休息) and watch TV."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "朋友什么时候去他家?",
+      "promptEnglish": "When should the friend go to his home?",
+      "options": [
+        "上午",
+        "中午",
+        "下午",
+        "晚上"
+      ],
+      "answer": 2,
+      "explanation": "He says '你下午来我家玩吧', so he invites the friend in the afternoon."
+    }
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:26.103Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在家休息",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "下午",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:24.973Z",
+    "attempts": 1,
+    "costUsd": 0.0145
+  }
+}

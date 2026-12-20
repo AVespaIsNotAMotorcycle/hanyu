@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0018",
+  "level": 2,
+  "text": "你生病了,今天别去上班,在家休息吧。别喝茶,也别喝咖啡,多喝水。明天再给我打电话。",
+  "textEnglish": "You're sick, so don't go to work today. Stay home and rest. Don't drink tea or coffee, and drink more water. Call me again tomorrow.",
+  "topic": "Advice to a sick friend",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-018",
+      "example": "今天别去上班"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他说今天别做什么?",
+      "promptEnglish": "What does he say not to do today?",
+      "options": [
+        "上班",
+        "上课",
+        "做饭",
+        "看电视"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '今天别去上班', meaning don't go to work today."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他让你多喝什么?",
+      "promptEnglish": "What does he tell you to drink more of?",
+      "options": [
+        "茶",
+        "咖啡",
+        "牛奶",
+        "水"
+      ],
+      "answer": 3,
+      "explanation": "He says not to drink tea or coffee, and to drink more water (多喝水)."
+    }
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:55:19.464Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "上班",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "水",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:55:18.049Z",
+    "attempts": 1,
+    "costUsd": 0.0161
+  }
+}

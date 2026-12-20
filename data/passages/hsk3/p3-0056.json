@@ -1,0 +1,150 @@
+{
+  "_id": "p3-0056",
+  "level": 3,
+  "format": "chunk",
+  "title": "妈妈的生日礼物",
+  "titleEnglish": "Mom's Birthday Present",
+  "text": "今天是妈妈的生日。我在商场给她买了一件红色的新衣服。回家后，爸爸说：“你买的那件红色的新衣服真好看！”妈妈穿了衣服，非常高兴。她说：“这是我最喜欢的生日礼物。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-056",
+      "example": "你买的那件红色的新衣服"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈为什么很高兴？",
+      "promptEnglish": "Why is Mom very happy?",
+      "options": [
+        "她有一件新衣服",
+        "她有一个新手机",
+        "她去了商场",
+        "她想回家"
+      ],
+      "answer": 0,
+      "explanation": "I bought Mom a red new piece of clothing for her birthday. She put it on and was very happy, saying it is her favorite birthday present."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天是妈妈的＿＿。",
+      "answer": "生日",
+      "alsoAccepted": [],
+      "hint": "birthday"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "妈妈",
+      "的",
+      "生日",
+      "。",
+      "我",
+      "在",
+      "商场",
+      "给",
+      "她",
+      "买",
+      "了",
+      "一",
+      "件",
+      "红色",
+      "的",
+      "新",
+      "衣服",
+      "。",
+      "回",
+      "家",
+      "后",
+      "，",
+      "爸爸",
+      "说",
+      "：",
+      "“",
+      "你",
+      "买",
+      "的",
+      "那",
+      "件",
+      "红色",
+      "的",
+      "新",
+      "衣服",
+      "真",
+      "好看",
+      "！",
+      "”",
+      "妈妈",
+      "穿",
+      "了",
+      "衣服",
+      "，",
+      "非常",
+      "高兴",
+      "。",
+      "她",
+      "说",
+      "：",
+      "“",
+      "这",
+      "是",
+      "我",
+      "最",
+      "喜欢",
+      "的",
+      "生日",
+      "礼物",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today is my mother's birthday. I bought her a new red dress at the mall. When I got home, Dad said, \"The new red dress you bought looks really nice!\" Mom put it on and was very happy. She said, \"This is my favorite birthday present.\""
+  ],
+  "verification": {
+    "tokens": 65,
+    "atOrBelowLevel": 65,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:39:25.914Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "她有一件新衣服",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "生日",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The father's line repeats the full phrase \"你买的那件红色的新衣服\" and sounds a bit unnatural; also, since the speaker bought the dress alone and the father only sees it at home, \"那件\" is slightly redundant. Simpler wording such as \"这件衣服真好看\" would be more natural."
+      }
+    ],
+    "costUsd": 0.0044
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:39:23.457Z",
+    "attempts": 1,
+    "costUsd": 0.0226
+  }
+}

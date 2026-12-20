@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0042",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的睡觉时间",
+  "titleEnglish": "My Bedtime",
+  "text": "一般来说，我早上七点起床，晚上十一点睡觉。可是这个星期我很忙，常常十二点才睡。今天早上我觉得很累，不想去上班。同事小王说：“你应该早一点儿睡，身体最重要。”我觉得他说得对，今天晚上我要早一点儿睡。",
+  "names": [
+    "小王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-042",
+      "example": "一般来说"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小王觉得我应该做什么？",
+      "promptEnglish": "What does Xiao Wang think I should do?",
+      "options": [
+        "早一点儿睡",
+        "早一点儿起床",
+        "不要上班",
+        "去医院"
+      ],
+      "answer": 0,
+      "explanation": "Xiao Wang says “你应该早一点儿睡，身体最重要”, so he thinks I should go to bed earlier."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我觉得他说得＿＿，今天晚上我要早一点儿睡。",
+      "answer": "对",
+      "alsoAccepted": [
+        "好"
+      ],
+      "hint": "right, correct"
+    }
+  ],
+  "tokens": [
+    [
+      "一般",
+      "来",
+      "说",
+      "，",
+      "我",
+      "早上",
+      "七",
+      "点",
+      "起床",
+      "，",
+      "晚上",
+      "十",
+      "一",
+      "点",
+      "睡觉",
+      "。",
+      "可是",
+      "这个",
+      "星期",
+      "我",
+      "很",
+      "忙",
+      "，",
+      "常常",
+      "十",
+      "二",
+      "点",
+      "才",
+      "睡",
+      "。",
+      "今天",
+      "早上",
+      "我",
+      "觉得",
+      "很",
+      "累",
+      "，",
+      "不",
+      "想",
+      "去",
+      "上班",
+      "。",
+      "同事",
+      "小王",
+      "说",
+      "：",
+      "“",
+      "你",
+      "应该",
+      "早",
+      "一点儿",
+      "睡",
+      "，",
+      "身体",
+      "最",
+      "重要",
+      "。",
+      "”",
+      "我",
+      "觉得",
+      "他",
+      "说",
+      "得",
+      "对",
+      "，",
+      "今天",
+      "晚上",
+      "我",
+      "要",
+      "早",
+      "一点儿",
+      "睡",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Generally speaking, I get up at seven in the morning and go to bed at eleven at night. But this week I have been very busy, and I often don't go to sleep until twelve. This morning I felt very tired and didn't want to go to work. My coworker Xiao Wang said, \"You should go to bed a bit earlier. Your health is the most important thing.\" I think he is right, so tonight I am going to go to bed a bit earlier."
+  ],
+  "verification": {
+    "tokens": 63,
+    "atOrBelowLevel": 63,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:35:21.383Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "早一点儿睡",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "对",
+        "agrees": true,
+        "alternatives": [
+          "很对"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:35:19.869Z",
+    "attempts": 1,
+    "costUsd": 0.0223
+  }
+}

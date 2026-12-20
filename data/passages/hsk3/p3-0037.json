@@ -1,0 +1,159 @@
+{
+  "_id": "p3-0037",
+  "level": 3,
+  "format": "chunk",
+  "title": "他不冷吗？",
+  "titleEnglish": "Isn't He Cold?",
+  "text": "今天早上很冷，外面下着雪。我看见小明没有穿大衣，只穿了一件衬衫。我问他：“你不冷吗？”他笑着说：“不冷，我每天早上都跑步。”看来他的身体非常好。我觉得我也应该多运动，明天早上和他一起去跑步。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-037",
+      "example": "看来他的身体非常好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么不冷？",
+      "promptEnglish": "Why isn't Xiao Ming cold?",
+      "options": [
+        "他穿了大衣",
+        "他每天早上跑步",
+        "他在家里",
+        "他喝了热茶"
+      ],
+      "answer": 1,
+      "explanation": "Xiao Ming says, “不冷，我每天早上都跑步,” so the narrator concludes his body is very healthy. He is not wearing a coat, only a shirt."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天早上很＿＿，外面下着雪。",
+      "answer": "冷",
+      "alsoAccepted": [],
+      "hint": "cold"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "很",
+      "冷",
+      "，",
+      "外面",
+      "下",
+      "着",
+      "雪",
+      "。",
+      "我",
+      "看见",
+      "小明",
+      "没有",
+      "穿",
+      "大衣",
+      "，",
+      "只",
+      "穿",
+      "了",
+      "一",
+      "件",
+      "衬衫",
+      "。",
+      "我",
+      "问",
+      "他",
+      "：",
+      "“",
+      "你",
+      "不",
+      "冷",
+      "吗",
+      "？",
+      "”",
+      "他",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "不",
+      "冷",
+      "，",
+      "我",
+      "每",
+      "天",
+      "早上",
+      "都",
+      "跑步",
+      "。",
+      "”",
+      "看来",
+      "他",
+      "的",
+      "身体",
+      "非常",
+      "好",
+      "。",
+      "我",
+      "觉得",
+      "我",
+      "也",
+      "应该",
+      "多",
+      "运动",
+      "，",
+      "明天",
+      "早上",
+      "和",
+      "他",
+      "一起",
+      "去",
+      "跑步",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning it was very cold, and it was snowing outside. I saw that Xiaoming wasn't wearing a coat, just a shirt. I asked him, \"Aren't you cold?\" He smiled and said, \"No, I run every morning.\" He seems to be in very good health. I think I should exercise more too, so tomorrow morning I'm going running with him."
+  ],
+  "verification": {
+    "tokens": 72,
+    "atOrBelowLevel": 72,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:33:52.481Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他每天早上跑步",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "冷",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:33:50.688Z",
+    "attempts": 1,
+    "costUsd": 0.0194
+  }
+}

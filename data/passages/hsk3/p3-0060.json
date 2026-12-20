@@ -1,0 +1,172 @@
+{
+  "_id": "p3-0060",
+  "level": 3,
+  "format": "chunk",
+  "title": "读下去",
+  "titleEnglish": "Keep Reading",
+  "text": "小明今天不想读书了。他说：“这本书太长了，我觉得没意思。”我对他说：“别难过，再读下去吧，后面的故事很有意思。”他读了一会儿，笑了：“真的很好看！我要一直读下去。”我说：“对，只要坚持下去，你一定能读完。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-060",
+      "example": "再读下去吧"
+    },
+    {
+      "grammarId": "g3-060",
+      "example": "只要坚持下去"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么今天不想读书了？",
+      "promptEnglish": "Why doesn't Xiaoming want to read today?",
+      "options": [
+        "他觉得书太长，没意思",
+        "他很忙，没有时间",
+        "他生病了",
+        "他没有书"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says, “这本书太长了，我觉得没意思” (This book is too long, and I think it's boring), so he doesn't want to read."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "只要＿＿下去，你一定能读完。",
+      "answer": "坚持",
+      "alsoAccepted": [
+        "读"
+      ],
+      "hint": "to persist, keep at it"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "不",
+      "想",
+      "读书",
+      "了",
+      "。",
+      "他",
+      "说",
+      "：",
+      "“",
+      "这",
+      "本",
+      "书",
+      "太",
+      "长",
+      "了",
+      "，",
+      "我",
+      "觉得",
+      "没意思",
+      "。",
+      "”",
+      "我",
+      "对",
+      "他",
+      "说",
+      "：",
+      "“",
+      "别",
+      "难过",
+      "，",
+      "再",
+      "读",
+      "下去",
+      "吧",
+      "，",
+      "后面",
+      "的",
+      "故事",
+      "很",
+      "有意思",
+      "。",
+      "”",
+      "他",
+      "读",
+      "了",
+      "一会儿",
+      "，",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "真",
+      "的",
+      "很",
+      "好看",
+      "！",
+      "我",
+      "要",
+      "一直",
+      "读",
+      "下去",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "对",
+      "，",
+      "只要",
+      "坚持",
+      "下去",
+      "，",
+      "你",
+      "一定",
+      "能",
+      "读",
+      "完",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming didn't want to read today. He said, \"This book is too long. I don't find it interesting.\" I said to him, \"Don't be sad. Keep reading. The story later on is very interesting.\" He read for a little while, then smiled and said, \"It's really good! I'm going to keep reading.\" I said, \"That's right. As long as you keep at it, you'll definitely be able to finish it.\""
+  ],
+  "verification": {
+    "tokens": 70,
+    "atOrBelowLevel": 70,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:40:40.609Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他觉得书太长，没意思",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "坚持",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:40:39.072Z",
+    "attempts": 1,
+    "costUsd": 0.0248
+  }
+}

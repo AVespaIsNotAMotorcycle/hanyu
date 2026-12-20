@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0017",
+  "level": 3,
+  "text": "我的白色小猫昨天晚上不见了。我在家里和学校旁边到处找,都没有找到。如果你看见它,请给我打电话。",
+  "textEnglish": "My little white cat went missing last night. I've looked everywhere at home and around the school, but I haven't found it. If you see it, please call me.",
+  "topic": "Looking for a lost cat",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-017",
+      "example": "到处找"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小猫是什么时候不见的?",
+      "promptEnglish": "When did the cat go missing?",
+      "options": [
+        "昨天早上",
+        "昨天晚上",
+        "今天早上",
+        "今天晚上"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says the cat went missing 昨天晚上, which means last night."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "如果看见小猫,应该怎么办?",
+      "promptEnglish": "If you see the cat, what should you do?",
+      "options": [
+        "给我打电话",
+        "给我写信",
+        "来学校找我",
+        "带它回家"
+      ],
+      "answer": 0,
+      "explanation": "The speaker ends with 请给我打电话, asking people who see the cat to call."
+    }
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 56,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:59:31.232Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "昨天晚上",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "给我打电话",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:59:29.314Z",
+    "attempts": 1,
+    "costUsd": 0.0191
+  }
+}

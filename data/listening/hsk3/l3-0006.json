@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0006",
+  "level": 3,
+  "text": "妈妈，我今天下午五点离开学校，六点半到家。作业我已经完成了，晚饭我想在家吃。",
+  "textEnglish": "Mom, I'm leaving school at five this afternoon and will be home at six thirty. I've already finished my homework, and I want to eat dinner at home.",
+  "topic": "Telling mom when I'll be home",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-006",
+      "example": "离开学校"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他什么时候离开学校？",
+      "promptEnglish": "When does he leave school?",
+      "options": [
+        "四点半",
+        "五点",
+        "六点",
+        "六点半"
+      ],
+      "answer": 1,
+      "explanation": "He says he leaves school at five this afternoon (下午五点离开学校). Six thirty is when he gets home."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他想在哪儿吃晚饭？",
+      "promptEnglish": "Where does he want to eat dinner?",
+      "options": [
+        "学校",
+        "饭店",
+        "家",
+        "朋友家"
+      ],
+      "answer": 2,
+      "explanation": "He says he wants to eat dinner at home (晚饭我想在家吃)."
+    }
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:57:26.026Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "五点",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "家",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:57:24.490Z",
+    "attempts": 1,
+    "costUsd": 0.016
+  }
+}

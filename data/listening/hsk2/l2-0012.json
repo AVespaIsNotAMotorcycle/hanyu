@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0012",
+  "level": 2,
+  "text": "爸爸,我现在在超市。饺子很贵,我只买了两包。我还买了一包红茶,八块钱。",
+  "textEnglish": "Dad, I'm at the supermarket now. The dumplings are expensive, so I only bought two packs. I also bought a pack of black tea, for eight yuan.",
+  "topic": "Shopping at the supermarket for Dad",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-012",
+      "example": "一包红茶"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他买了几包饺子?",
+      "promptEnglish": "How many packs of dumplings did he buy?",
+      "options": [
+        "一包",
+        "两包",
+        "三包",
+        "五包"
+      ],
+      "answer": 1,
+      "explanation": "He says the dumplings are expensive and he only bought two packs (两包)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "红茶多少钱?",
+      "promptEnglish": "How much is the black tea?",
+      "options": [
+        "四块",
+        "六块",
+        "八块",
+        "九块"
+      ],
+      "answer": 2,
+      "explanation": "He says he bought a pack of black tea for eight yuan (八块钱)."
+    }
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:11.879Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两包",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "八块",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:54:09.183Z",
+    "attempts": 1,
+    "costUsd": 0.0151
+  }
+}

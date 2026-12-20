@@ -1,0 +1,151 @@
+{
+  "_id": "p3-0083",
+  "level": 3,
+  "format": "chunk",
+  "title": "周末去哪儿",
+  "titleEnglish": "Where to Go This Weekend",
+  "text": "小明：这个周末你想做什么？小红：我还没有决定。我们或者去公园玩，或者在家看电影。小明：天气很好，我觉得去公园吧。小红：好啊！那我们早上八点在公园门口见。我带水，你带面包，好不好？",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-083",
+      "example": "我们或者去公园玩，或者在家看电影"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们最后想去哪儿？",
+      "promptEnglish": "Where do they finally want to go?",
+      "options": [
+        "去公园",
+        "在家看电影",
+        "去电影院",
+        "去超市"
+      ],
+      "answer": 0,
+      "explanation": "Xiaoming says the weather is good and suggests the park, and Xiaohong agrees and proposes meeting at the park entrance at eight in the morning."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "那我们早上八点在公园＿＿见。",
+      "answer": "门口",
+      "alsoAccepted": [],
+      "hint": "entrance; doorway"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "这个",
+      "周末",
+      "你",
+      "想",
+      "做",
+      "什么",
+      "？",
+      "小红",
+      "：",
+      "我",
+      "还",
+      "没有",
+      "决定",
+      "。",
+      "我们",
+      "或者",
+      "去",
+      "公园",
+      "玩",
+      "，",
+      "或者",
+      "在",
+      "家",
+      "看",
+      "电影",
+      "。",
+      "小明",
+      "：",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "我",
+      "觉得",
+      "去",
+      "公园",
+      "吧",
+      "。",
+      "小红",
+      "：",
+      "好",
+      "啊",
+      "！",
+      "那",
+      "我们",
+      "早上",
+      "八",
+      "点",
+      "在",
+      "公园",
+      "门口",
+      "见",
+      "。",
+      "我",
+      "带",
+      "水",
+      "，",
+      "你",
+      "带",
+      "面包",
+      "，",
+      "好不",
+      "好",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: What do you want to do this weekend? Xiaohong: I haven't decided yet. We could either go and play in the park, or watch a movie at home. Xiaoming: The weather is nice. I think we should go to the park. Xiaohong: Sure! Then let's meet at the park entrance at eight in the morning. I'll bring water and you bring bread, okay?"
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 61,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:47:12.033Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去公园",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "门口",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:47:10.688Z",
+    "attempts": 2,
+    "costUsd": 0.0309
+  }
+}

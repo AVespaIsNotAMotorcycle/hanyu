@@ -1,0 +1,157 @@
+{
+  "_id": "p3-0073",
+  "level": 3,
+  "format": "chunk",
+  "title": "买哪个手机",
+  "titleEnglish": "Which Phone to Buy",
+  "text": "小明，你看，这个手机很好看，可是五千块，太贵了。那个手机比这个还贵，要六千块。我想买便宜一点儿的。商店里有一个白色的，比这个更便宜，才两千块。我觉得颜色也不错，明天我们一起去买吧。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-073",
+      "example": "那个手机比这个还贵"
+    },
+    {
+      "grammarId": "g3-073",
+      "example": "比这个更便宜"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "哪个手机最便宜？",
+      "promptEnglish": "Which phone is the cheapest?",
+      "options": [
+        "这个手机",
+        "六千块的手机",
+        "白色的手机",
+        "五千块的手机"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says the white phone in the shop is 比这个更便宜, only 两千块, cheaper than the 五千块 and 六千块 phones."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我觉得＿＿也不错，明天我们一起去买吧。",
+      "answer": "颜色",
+      "alsoAccepted": [],
+      "hint": "color"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "你",
+      "看",
+      "，",
+      "这个",
+      "手机",
+      "很",
+      "好看",
+      "，",
+      "可是",
+      "五",
+      "千",
+      "块",
+      "，",
+      "太",
+      "贵",
+      "了",
+      "。",
+      "那个",
+      "手机",
+      "比",
+      "这个",
+      "还",
+      "贵",
+      "，",
+      "要",
+      "六",
+      "千",
+      "块",
+      "。",
+      "我",
+      "想",
+      "买",
+      "便宜",
+      "一点儿",
+      "的",
+      "。",
+      "商店",
+      "里",
+      "有",
+      "一",
+      "个",
+      "白色",
+      "的",
+      "，",
+      "比",
+      "这个",
+      "更",
+      "便宜",
+      "，",
+      "才",
+      "两",
+      "千",
+      "块",
+      "。",
+      "我",
+      "觉得",
+      "颜色",
+      "也",
+      "不错",
+      "，",
+      "明天",
+      "我们",
+      "一起",
+      "去",
+      "买",
+      "吧",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, look, this phone looks really nice, but it's 5,000 yuan. That's too expensive. That one is even more expensive than this one, at 6,000 yuan. I want to buy something a bit cheaper. There's a white one in the store that's even cheaper than this one, only 2,000 yuan. I think the color is nice too. Let's go buy it together tomorrow."
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:44:14.433Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "白色的手机",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "颜色",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:44:12.343Z",
+    "attempts": 2,
+    "costUsd": 0.0301
+  }
+}

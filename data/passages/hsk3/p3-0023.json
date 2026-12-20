@@ -1,0 +1,170 @@
+{
+  "_id": "p3-0023",
+  "level": 3,
+  "format": "chunk",
+  "title": "不用接我",
+  "titleEnglish": "No Need to Pick Me Up",
+  "text": "小明：明天我坐飞机回来，下午三点到机场。小红：我开车去接你吧。小明：不用，你工作很忙，我坐地铁回家就可以。小红：你有很多行李，不用坐地铁。我下班就去机场等你。小明：好，谢谢！你不用做晚饭，我们在外面吃。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-023",
+      "example": "你不用做晚饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红为什么说不用坐地铁？",
+      "promptEnglish": "Why does Xiaohong say there is no need to take the subway?",
+      "options": [
+        "小明很忙",
+        "小明有很多行李",
+        "地铁很贵",
+        "小明不想回家"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says “你有很多行李，不用坐地铁”, so the reason is that Xiaoming has a lot of luggage."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我下班就去＿＿等你。",
+      "answer": "机场",
+      "alsoAccepted": [],
+      "hint": "airport"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "明天",
+      "我",
+      "坐",
+      "飞机",
+      "回来",
+      "，",
+      "下午",
+      "三",
+      "点",
+      "到",
+      "机场",
+      "。",
+      "小红",
+      "：",
+      "我",
+      "开车",
+      "去",
+      "接",
+      "你",
+      "吧",
+      "。",
+      "小明",
+      "：",
+      "不用",
+      "，",
+      "你",
+      "工作",
+      "很",
+      "忙",
+      "，",
+      "我",
+      "坐",
+      "地铁",
+      "回",
+      "家",
+      "就",
+      "可以",
+      "。",
+      "小红",
+      "：",
+      "你",
+      "有",
+      "很",
+      "多",
+      "行李",
+      "，",
+      "不用",
+      "坐",
+      "地铁",
+      "。",
+      "我",
+      "下班",
+      "就",
+      "去",
+      "机场",
+      "等",
+      "你",
+      "。",
+      "小明",
+      "：",
+      "好",
+      "，",
+      "谢谢",
+      "！",
+      "你",
+      "不用",
+      "做",
+      "晚饭",
+      "，",
+      "我们",
+      "在",
+      "外面",
+      "吃",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: I'm flying back tomorrow. I'll arrive at the airport at three in the afternoon. Xiaohong: I'll drive to pick you up. Xiaoming: No need. You're very busy with work. I can just take the subway home. Xiaohong: You have a lot of luggage, so you shouldn't take the subway. I'll go to the airport and wait for you as soon as I get off work. Xiaoming: OK, thanks! You don't need to cook dinner. We'll eat out."
+  ],
+  "verification": {
+    "tokens": 70,
+    "atOrBelowLevel": 70,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:29:46.628Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小明有很多行李",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "机场",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The title 不用接我 matches Xiaoming's initial refusal, but he ultimately accepts the pickup, so the title slightly misrepresents the outcome."
+      },
+      {
+        "severity": "minor",
+        "description": "Timing is slightly unclear: Xiaoming arrives at 3 pm, but Xiaohong says she will go to the airport after work, which is likely later than 3 pm. This is plausible, since he would wait, but it is not stated."
+      }
+    ],
+    "costUsd": 0.0048
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:29:42.940Z",
+    "attempts": 1,
+    "costUsd": 0.0234
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "_id": "p3-0070",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的鱼被吃了",
+  "titleEnglish": "My Fish Got Eaten",
+  "text": "今天早上我做了一条鱼，想晚上吃。下午我回家，看见桌子上没有鱼了。我的鱼被猫吃了！我很生气，可是猫看着我，好像什么都不知道。妈妈笑着说：“别难过，我们去饭馆吃吧。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-070",
+      "example": "我的鱼被猫吃了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁吃了我做的鱼？",
+      "promptEnglish": "Who ate the fish I made?",
+      "options": [
+        "妈妈",
+        "猫",
+        "我",
+        "狗"
+      ],
+      "answer": 1,
+      "explanation": "The text says “我的鱼被猫吃了”, so the cat ate the fish."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "下午我回家，＿＿桌子上没有鱼了。",
+      "answer": "看见",
+      "alsoAccepted": [
+        "发现"
+      ],
+      "hint": "to see / notice"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "我",
+      "做",
+      "了",
+      "一",
+      "条",
+      "鱼",
+      "，",
+      "想",
+      "晚上",
+      "吃",
+      "。",
+      "下午",
+      "我",
+      "回",
+      "家",
+      "，",
+      "看见",
+      "桌子",
+      "上",
+      "没有",
+      "鱼",
+      "了",
+      "。",
+      "我",
+      "的",
+      "鱼",
+      "被",
+      "猫",
+      "吃",
+      "了",
+      "！",
+      "我",
+      "很",
+      "生气",
+      "，",
+      "可是",
+      "猫",
+      "看",
+      "着",
+      "我",
+      "，",
+      "好像",
+      "什么",
+      "都",
+      "不",
+      "知道",
+      "。",
+      "妈妈",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "别",
+      "难过",
+      "，",
+      "我们",
+      "去",
+      "饭馆",
+      "吃",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "This morning I cooked a fish, planning to eat it in the evening. In the afternoon I came home and saw that the fish was no longer on the table. The cat had eaten my fish! I was very angry, but the cat just looked at me as if it didn't know anything. Mom smiled and said, \"Don't be sad. Let's go eat at a restaurant.\""
+  ],
+  "verification": {
+    "tokens": 59,
+    "atOrBelowLevel": 59,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:43:22.655Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "猫",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "看见",
+        "agrees": true,
+        "alternatives": [
+          "看到"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:43:20.673Z",
+    "attempts": 1,
+    "costUsd": 0.0199
+  }
+}

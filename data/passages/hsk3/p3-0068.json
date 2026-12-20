@@ -1,0 +1,168 @@
+{
+  "_id": "p3-0068",
+  "level": 3,
+  "format": "chunk",
+  "title": "谢谢你的铅笔",
+  "titleEnglish": "Thanks for Your Pencil",
+  "text": "昨天我忘了带笔，小红把她的铅笔借给了我。今天我想谢谢她，就买了奶茶。下课以后，我把奶茶送给她。她很高兴，说：“不客气！”然后她又把一个苹果给了我。我觉得她真是一个好朋友。",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-068",
+      "example": "小红把她的铅笔借给了我"
+    },
+    {
+      "grammarId": "g3-068",
+      "example": "我把奶茶送给她"
+    },
+    {
+      "grammarId": "g3-068",
+      "example": "她又把一个苹果给了我"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么买奶茶？",
+      "promptEnglish": "Why did I buy milk tea?",
+      "options": [
+        "因为我想谢谢小红",
+        "因为我很渴",
+        "因为今天是小红的生日",
+        "因为我忘了带笔"
+      ],
+      "answer": 0,
+      "explanation": "The text says “今天我想谢谢她，就买了奶茶”: the writer bought milk tea to thank Xiaohong for lending a pencil."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "昨天我忘了带笔，小红把她的铅笔＿＿给了我。",
+      "answer": "借",
+      "alsoAccepted": [],
+      "hint": "to lend / borrow"
+    }
+  ],
+  "tokens": [
+    [
+      "昨天",
+      "我",
+      "忘",
+      "了",
+      "带",
+      "笔",
+      "，",
+      "小红",
+      "把",
+      "她",
+      "的",
+      "铅笔",
+      "借",
+      "给",
+      "了",
+      "我",
+      "。",
+      "今天",
+      "我",
+      "想",
+      "谢谢",
+      "她",
+      "，",
+      "就",
+      "买",
+      "了",
+      "奶茶",
+      "。",
+      "下课",
+      "以后",
+      "，",
+      "我",
+      "把",
+      "奶茶",
+      "送",
+      "给",
+      "她",
+      "。",
+      "她",
+      "很",
+      "高兴",
+      "，",
+      "说",
+      "：",
+      "“",
+      "不",
+      "客气",
+      "！",
+      "”",
+      "然后",
+      "她",
+      "又",
+      "把",
+      "一",
+      "个",
+      "苹果",
+      "给",
+      "了",
+      "我",
+      "。",
+      "我",
+      "觉得",
+      "她",
+      "真是",
+      "一",
+      "个",
+      "好",
+      "朋友",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Yesterday I forgot to bring a pen, and Xiaohong lent me her pencil. Today I wanted to thank her, so I bought a milk tea. After class, I gave the milk tea to her. She was very happy and said, \"You're welcome!\" Then she gave me an apple as well. I think she is a really good friend."
+  ],
+  "verification": {
+    "tokens": 74,
+    "atOrBelowLevel": 73,
+    "share": 0.9864864864864865,
+    "offLevel": [
+      "客气"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:42:49.085Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为我想谢谢小红",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "借",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 她很高兴，说：“不客气！” right after receiving the gift, but 不客气 is a reply to 谢谢, and the narrator never says 谢谢 aloud in the passage. It is a slightly unnatural sequence, though a learner can still understand it."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:42:46.620Z",
+    "attempts": 1,
+    "costUsd": 0.022
+  }
+}

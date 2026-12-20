@@ -1,0 +1,167 @@
+{
+  "_id": "p3-0014",
+  "level": 3,
+  "format": "chunk",
+  "title": "考试的早上",
+  "titleEnglish": "The Morning of the Exam",
+  "text": "小明今天考试，早上很着急。他把课文读了三遍，只喝了一口牛奶就出门了。路上他听见有人叫了他一声，是同学小红。小红说：“你再看一遍吧，别忘了写名字！”小明笑了，说：“谢谢你。”",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-014",
+      "example": "读了三遍"
+    },
+    {
+      "grammarId": "g3-014",
+      "example": "喝了一口牛奶"
+    },
+    {
+      "grammarId": "g3-014",
+      "example": "叫了他一声"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明早上喝了什么？",
+      "promptEnglish": "What did Xiao Ming drink in the morning?",
+      "options": [
+        "水",
+        "牛奶",
+        "茶",
+        "啤酒"
+      ],
+      "answer": 1,
+      "explanation": "The text says he “只喝了一口牛奶就出门了”, so he drank a mouthful of milk before leaving."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他把课文读了三＿＿，只喝了一口牛奶就出门了。",
+      "answer": "遍",
+      "alsoAccepted": [
+        "次"
+      ],
+      "hint": "times (counting a full read-through)"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "考试",
+      "，",
+      "早上",
+      "很",
+      "着急",
+      "。",
+      "他",
+      "把",
+      "课文",
+      "读",
+      "了",
+      "三",
+      "遍",
+      "，",
+      "只",
+      "喝",
+      "了",
+      "一",
+      "口",
+      "牛奶",
+      "就",
+      "出门",
+      "了",
+      "。",
+      "路上",
+      "他",
+      "听见",
+      "有",
+      "人",
+      "叫",
+      "了",
+      "他",
+      "一",
+      "声",
+      "，",
+      "是",
+      "同学",
+      "小红",
+      "。",
+      "小红",
+      "说",
+      "：",
+      "“",
+      "你",
+      "再",
+      "看",
+      "一",
+      "遍",
+      "吧",
+      "，",
+      "别",
+      "忘",
+      "了",
+      "写",
+      "名字",
+      "！",
+      "”",
+      "小明",
+      "笑",
+      "了",
+      "，",
+      "说",
+      "：",
+      "“",
+      "谢谢",
+      "你",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming had an exam today and was in a big rush that morning. He read through the text three times, and left the house after taking only one sip of milk. On the way, he heard someone call out to him. It was his classmate Xiaohong. Xiaohong said, \"Look it over one more time, and don't forget to write your name!\" Xiaoming smiled and said, \"Thank you.\""
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 54,
+    "share": 0.9818181818181818,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:27:02.625Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "牛奶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "遍",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:27:00.738Z",
+    "attempts": 1,
+    "costUsd": 0.0265
+  }
+}

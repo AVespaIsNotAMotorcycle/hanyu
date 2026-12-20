@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0004",
+  "level": 3,
+  "text": "同学们，明天上午八点有汉语考试，大家应该早一点儿来教室。考试的时候需要带笔，手机不能用。",
+  "textEnglish": "Students, there is a Chinese exam at eight o'clock tomorrow morning, and everyone should come to the classroom a little early. During the exam you need to bring a pen, and you may not use your phone.",
+  "topic": "Teacher's announcement about tomorrow's exam",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-004",
+      "example": "应该早一点儿来教室"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "考试在什么时候？",
+      "promptEnglish": "When is the exam?",
+      "options": [
+        "明天上午八点",
+        "明天下午八点",
+        "今天上午八点",
+        "明天上午九点"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says the Chinese exam is at eight o'clock tomorrow morning (明天上午八点)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "考试的时候需要带什么？",
+      "promptEnglish": "What do students need to bring for the exam?",
+      "options": [
+        "笔",
+        "手机",
+        "书",
+        "电脑"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says 需要带笔, so a pen is needed; the phone cannot be used."
+    }
+  ],
+  "verification": {
+    "tokens": 47,
+    "atOrBelowLevel": 47,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:57:04.950Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "明天上午八点",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "笔",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:57:03.704Z",
+    "attempts": 1,
+    "costUsd": 0.0153
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "_id": "p3-0040",
+  "level": 3,
+  "format": "chunk",
+  "title": "好看的蛋糕",
+  "titleEnglish": "A Nice-Looking Cake",
+  "text": "今天下午，我和小明去商场玩。我们在一家店里看见一个蛋糕。这个蛋糕看起来很好看，红色的，上面有很多水果。小明说：“看起来很甜，我想尝一下。”我说：“太贵了，一块要三十块。”小明笑了，我们还是买了一块，一起吃。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-040",
+      "example": "这个蛋糕看起来很好看"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "一块蛋糕多少钱？",
+      "promptEnglish": "How much is one piece of cake?",
+      "options": [
+        "十块",
+        "二十块",
+        "三十块",
+        "四十块"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says “一块要三十块”, so one piece costs thirty yuan."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我说：“太＿＿了，一块要三十块。”",
+      "answer": "贵",
+      "alsoAccepted": [],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下午",
+      "，",
+      "我",
+      "和",
+      "小明",
+      "去",
+      "商场",
+      "玩",
+      "。",
+      "我们",
+      "在",
+      "一",
+      "家",
+      "店",
+      "里",
+      "看见",
+      "一",
+      "个",
+      "蛋糕",
+      "。",
+      "这个",
+      "蛋糕",
+      "看",
+      "起来",
+      "很",
+      "好看",
+      "，",
+      "红色",
+      "的",
+      "，",
+      "上面",
+      "有",
+      "很",
+      "多",
+      "水果",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "看",
+      "起来",
+      "很",
+      "甜",
+      "，",
+      "我",
+      "想",
+      "尝",
+      "一下",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "太",
+      "贵",
+      "了",
+      "，",
+      "一",
+      "块",
+      "要",
+      "三",
+      "十",
+      "块",
+      "。",
+      "”",
+      "小明",
+      "笑",
+      "了",
+      "，",
+      "我们",
+      "还是",
+      "买",
+      "了",
+      "一",
+      "块",
+      "，",
+      "一起",
+      "吃",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This afternoon, Xiaoming and I went to the mall to have some fun. In one shop, we saw a cake. It looked very pretty. It was red, with lots of fruit on top. Xiaoming said, \"It looks very sweet. I'd like to try it.\" I said, \"It's too expensive. One slice costs thirty yuan.\" Xiaoming laughed, and we bought a slice anyway and ate it together."
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 57,
+    "share": 0.9827586206896551,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:34:48.104Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三十块",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:34:45.849Z",
+    "attempts": 2,
+    "costUsd": 0.0338
+  }
+}

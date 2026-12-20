@@ -1,0 +1,142 @@
+{
+  "_id": "p3-0054",
+  "level": 3,
+  "format": "chunk",
+  "title": "星期六在图书馆",
+  "titleEnglish": "Saturday at the Library",
+  "text": "今天是星期六，我没有出去玩儿，在图书馆看书。这里很安静，看书让我很高兴，可是坐很久有点儿累。小明打电话说：“跳舞很有意思，来吧！”我说：“休息也很重要。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-054",
+      "example": "跳舞很有意思"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我今天在哪儿看书？",
+      "promptEnglish": "Where am I reading today?",
+      "options": [
+        "在家",
+        "在图书馆",
+        "在学校",
+        "在体育馆"
+      ],
+      "answer": 1,
+      "explanation": "The text says “我没有出去玩儿，在图书馆看书”, so the writer is at the library."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "这里很＿＿，看书让我很高兴，可是坐很久有点儿累。",
+      "answer": "安静",
+      "alsoAccepted": [],
+      "hint": "quiet"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期",
+      "六",
+      "，",
+      "我",
+      "没有",
+      "出去",
+      "玩儿",
+      "，",
+      "在",
+      "图书馆",
+      "看",
+      "书",
+      "。",
+      "这里",
+      "很",
+      "安静",
+      "，",
+      "看",
+      "书",
+      "让",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "可是",
+      "坐",
+      "很",
+      "久",
+      "有点儿",
+      "累",
+      "。",
+      "小明",
+      "打电话",
+      "说",
+      "：",
+      "“",
+      "跳舞",
+      "很",
+      "有意思",
+      "，",
+      "来",
+      "吧",
+      "！",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "休息",
+      "也",
+      "很",
+      "重要",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today is Saturday. I didn't go out to have fun; I read in the library. It is very quiet here, and reading makes me very happy, but sitting for a long time makes me a little tired. Xiaoming called and said, \"Dancing is a lot of fun. Come on!\" I said, \"Resting is important too.\""
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 49,
+    "share": 0.98,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:38:48.323Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在图书馆",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "安静",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:38:46.563Z",
+    "attempts": 1,
+    "costUsd": 0.0221
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "_id": "p3-0098",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的邻居是画家",
+  "titleEnglish": "My Neighbor Is a Painter",
+  "text": "我的邻居是一位画家。他的房子不大，但是很干净。桌子上有很多笔和本子。他的儿子是运动员，每天早上去球场跑步。昨天我去他家做客，他送了我一张画。我很喜欢，要把它放在房间里。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-002",
+      "example": "他的儿子是运动员"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他的儿子每天早上做什么？",
+      "promptEnglish": "What does his son do every morning?",
+      "options": [
+        "去球场跑步",
+        "在家画画",
+        "去公司工作",
+        "去学校上课"
+      ],
+      "answer": 0,
+      "explanation": "The text says his son is an athlete (运动员) and 每天早上去球场跑步, so he goes to the sports field to run every morning."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "昨天我去他家做客，他＿＿了我一张画。",
+      "answer": "送",
+      "alsoAccepted": [
+        "给"
+      ],
+      "hint": "to give as a gift"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "邻居",
+      "是",
+      "一",
+      "位",
+      "画家",
+      "。",
+      "他",
+      "的",
+      "房子",
+      "不",
+      "大",
+      "，",
+      "但是",
+      "很",
+      "干净",
+      "。",
+      "桌子",
+      "上",
+      "有",
+      "很",
+      "多",
+      "笔",
+      "和",
+      "本子",
+      "。",
+      "他",
+      "的",
+      "儿子",
+      "是",
+      "运动员",
+      "，",
+      "每",
+      "天",
+      "早上",
+      "去",
+      "球场",
+      "跑步",
+      "。",
+      "昨天",
+      "我",
+      "去",
+      "他",
+      "家",
+      "做客",
+      "，",
+      "他",
+      "送",
+      "了",
+      "我",
+      "一",
+      "张",
+      "画",
+      "。",
+      "我",
+      "很",
+      "喜欢",
+      "，",
+      "要",
+      "把",
+      "它",
+      "放",
+      "在",
+      "房间",
+      "里",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My neighbor is a painter. His house isn't big, but it is very clean. There are a lot of pens and notebooks on the table. His son is an athlete and goes running at the sports field every morning. Yesterday I went to his home as a guest, and he gave me a painting. I like it very much and am going to put it in my room."
+  ],
+  "verification": {
+    "tokens": 69,
+    "atOrBelowLevel": 69,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:51:15.336Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去球场跑步",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "送",
+        "agrees": true,
+        "alternatives": [
+          "送给"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:51:13.500Z",
+    "attempts": 2,
+    "costUsd": 0.0322
+  }
+}

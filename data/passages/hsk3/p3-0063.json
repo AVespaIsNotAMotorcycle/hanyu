@@ -1,0 +1,148 @@
+{
+  "_id": "p3-0063",
+  "level": 3,
+  "format": "chunk",
+  "title": "累坏了，饿坏了",
+  "titleEnglish": "Tired and Hungry",
+  "text": "今天我和朋友去旅游。我们从早上走到下午，累坏了，也饿坏了。后来我们进了一家小饭馆，吃了面条儿和鱼。那些菜好吃极了，我们高兴极了。朋友说：“明天我们还来这里吧！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-063",
+      "example": "好吃极了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们在小饭馆吃了什么？",
+      "promptEnglish": "What did they eat at the small restaurant?",
+      "options": [
+        "包子和茶",
+        "面条儿和鱼",
+        "饺子和肉",
+        "米饭和鸡蛋"
+      ],
+      "answer": 1,
+      "explanation": "The text says “吃了面条儿和鱼”, so they ate noodles and fish."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们从早上走到下午，累坏了，也＿＿坏了。",
+      "answer": "饿",
+      "alsoAccepted": [],
+      "hint": "hungry"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "旅游",
+      "。",
+      "我们",
+      "从",
+      "早上",
+      "走",
+      "到",
+      "下午",
+      "，",
+      "累",
+      "坏",
+      "了",
+      "，",
+      "也",
+      "饿",
+      "坏",
+      "了",
+      "。",
+      "后来",
+      "我们",
+      "进",
+      "了",
+      "一",
+      "家",
+      "小",
+      "饭馆",
+      "，",
+      "吃",
+      "了",
+      "面条儿",
+      "和",
+      "鱼",
+      "。",
+      "那些",
+      "菜",
+      "好吃",
+      "极",
+      "了",
+      "，",
+      "我们",
+      "高兴",
+      "极",
+      "了",
+      "。",
+      "朋友",
+      "说",
+      "：",
+      "“",
+      "明天",
+      "我们",
+      "还",
+      "来",
+      "这里",
+      "吧",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today a friend and I went sightseeing. We walked from morning until afternoon, and we were exhausted and starving. Later we went into a small restaurant and ate noodles and fish. The food was incredibly delicious, and we were extremely happy. My friend said, \"Let's come back here again tomorrow!\""
+  ],
+  "verification": {
+    "tokens": 62,
+    "atOrBelowLevel": 62,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:41:27.163Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "面条儿和鱼",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "饿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 面条儿和鱼 were eaten, then refers to them as 那些菜 (those dishes); noodles are not typically called 菜, though this is acceptable in casual speech."
+      }
+    ],
+    "costUsd": 0.004
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:41:24.641Z",
+    "attempts": 1,
+    "costUsd": 0.0202
+  }
+}

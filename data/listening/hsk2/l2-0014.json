@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0014",
+  "level": 2,
+  "text": "这家饭馆的面条儿最好吃,我经常来。但是今天人好多,我们要等一会儿。",
+  "textEnglish": "The noodles at this restaurant are the best, and I come often. But there are so many people today, so we have to wait a while.",
+  "topic": "Waiting at a busy noodle restaurant",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-014",
+      "example": "最好吃"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "这家饭馆什么最好吃?",
+      "promptEnglish": "What is the best at this restaurant?",
+      "options": [
+        "面条儿",
+        "饺子",
+        "包子",
+        "米饭"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '这家饭馆的面条儿最好吃', so the noodles are the best."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们现在要做什么?",
+      "promptEnglish": "What are they going to do now?",
+      "options": [
+        "回家",
+        "打电话",
+        "等一会儿",
+        "买东西"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says there are many people today and '我们要等一会儿', so they will wait a while."
+    }
+  ],
+  "verification": {
+    "tokens": 37,
+    "atOrBelowLevel": 37,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:35.529Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "面条儿",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "等一会儿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:54:34.104Z",
+    "attempts": 1,
+    "costUsd": 0.0189
+  }
+}

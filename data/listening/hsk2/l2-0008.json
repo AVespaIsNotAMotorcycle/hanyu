@@ -1,0 +1,85 @@
+{
+  "_id": "l2-0008",
+  "level": 2,
+  "text": "我每天早上六点起床，去跑步一个小时。我觉得这样对身体很好。",
+  "textEnglish": "Every morning I get up at six and go running for an hour. I think this is very good for the body.",
+  "topic": "Morning running habit",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-008",
+      "example": "每天早上六点起床"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他早上几点起床？",
+      "promptEnglish": "What time does he get up in the morning?",
+      "options": [
+        "五点",
+        "六点",
+        "七点",
+        "八点"
+      ],
+      "answer": 1,
+      "explanation": "He says he gets up at six every morning (每天早上六点起床)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他每天跑步多长时间？",
+      "promptEnglish": "How long does he run each day?",
+      "options": [
+        "半个小时",
+        "一个小时",
+        "两个小时",
+        "三个小时"
+      ],
+      "answer": 1,
+      "explanation": "He says he goes running for an hour (跑步一个小时)."
+    }
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:53:21.605Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "六点",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "一个小时",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The phrase \"去跑步一个小时\" is slightly unnatural; \"去跑一个小时步\" or \"去跑步，跑一个小时\" would be more idiomatic, because the duration normally goes between the verb and object of a separable verb like 跑步."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:53:19.453Z",
+    "attempts": 1,
+    "costUsd": 0.0169
+  }
+}

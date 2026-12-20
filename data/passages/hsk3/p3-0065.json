@@ -1,0 +1,158 @@
+{
+  "_id": "p3-0065",
+  "level": 3,
+  "format": "chunk",
+  "title": "怎样学游泳",
+  "titleEnglish": "How to Learn to Swim",
+  "text": "小明：你游泳游得真好！你是怎样学游泳的？小红：我从小就喜欢水。爸爸每个星期六都带我去游泳。小明：我也想学。我应该怎样开始呢？小红：先别怕水，慢一点儿。明天上午我教你，好吗？",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-065",
+      "example": "你是怎样学游泳的"
+    },
+    {
+      "grammarId": "g3-065",
+      "example": "我应该怎样开始呢"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁常常带小红去游泳？",
+      "promptEnglish": "Who often takes Xiaohong swimming?",
+      "options": [
+        "妈妈",
+        "爸爸",
+        "哥哥",
+        "老师"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says 爸爸每个星期六都带我去游泳, so her dad takes her swimming every Saturday."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我从小就＿＿水。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "like"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "你",
+      "游泳",
+      "游",
+      "得",
+      "真",
+      "好",
+      "！",
+      "你",
+      "是",
+      "怎样",
+      "学",
+      "游泳",
+      "的",
+      "？",
+      "小红",
+      "：",
+      "我",
+      "从小",
+      "就",
+      "喜欢",
+      "水",
+      "。",
+      "爸爸",
+      "每",
+      "个",
+      "星期",
+      "六",
+      "都",
+      "带",
+      "我",
+      "去",
+      "游泳",
+      "。",
+      "小明",
+      "：",
+      "我",
+      "也",
+      "想",
+      "学",
+      "。",
+      "我",
+      "应该",
+      "怎样",
+      "开始",
+      "呢",
+      "？",
+      "小红",
+      "：",
+      "先",
+      "别",
+      "怕",
+      "水",
+      "，",
+      "慢",
+      "一点儿",
+      "。",
+      "明天",
+      "上午",
+      "我",
+      "教",
+      "你",
+      "，",
+      "好",
+      "吗",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: You swim really well! How did you learn to swim? Xiaohong: I've liked water since I was little. My dad took me swimming every Saturday. Xiaoming: I want to learn too. How should I start? Xiaohong: First, don't be afraid of the water, and take it slowly. I'll teach you tomorrow morning, okay?"
+  ],
+  "verification": {
+    "tokens": 52,
+    "atOrBelowLevel": 52,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:41:57.769Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "爸爸",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:41:56.516Z",
+    "attempts": 1,
+    "costUsd": 0.0215
+  }
+}

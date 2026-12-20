@@ -1,0 +1,74 @@
+{
+  "_id": "t3-0005",
+  "level": 3,
+  "english": "My school has a holiday next week, so I want to meet a friend. She got married last year, but I haven't met her husband yet. We want to have dinner together.",
+  "reference": "下个星期我们学校放假,所以我想和朋友见面。她去年结婚了,但是我还没见过她的丈夫。我们想一起吃晚饭。",
+  "topic": "Meeting a friend during the school holiday",
+  "tokens": [
+    "下",
+    "个",
+    "星期",
+    "我们",
+    "学校",
+    "放假",
+    ",",
+    "所以",
+    "我",
+    "想",
+    "和",
+    "朋友",
+    "见面",
+    "。",
+    "她",
+    "去年",
+    "结婚",
+    "了",
+    ",",
+    "但是",
+    "我",
+    "还",
+    "没见",
+    "过",
+    "她",
+    "的",
+    "丈夫",
+    "。",
+    "我们",
+    "想",
+    "一起",
+    "吃",
+    "晚饭",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-005",
+      "example": "我们学校放假"
+    }
+  ],
+  "verification": {
+    "tokens": 26,
+    "atOrBelowLevel": 25,
+    "share": 0.9615384615384616,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:01:44.688Z",
+    "passed": true,
+    "answers": [],
+    "issues": [],
+    "costUsd": 0.0051
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:01:41.246Z",
+    "attempts": 1,
+    "costUsd": 0.0152
+  }
+}

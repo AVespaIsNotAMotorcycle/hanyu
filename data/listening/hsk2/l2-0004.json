@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0004",
+  "level": 2,
+  "text": "喂，我现在在路上，但是公交车很慢，我可能八点半到公司。你们不要等我。",
+  "textEnglish": "Hello, I'm on my way now, but the bus is very slow, so I might get to the office at half past eight. Don't wait for me.",
+  "topic": "Running late on the bus",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-004",
+      "example": "我可能八点半到公司"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他可能几点到公司？",
+      "promptEnglish": "What time might he arrive at the company?",
+      "options": [
+        "八点",
+        "八点半",
+        "九点",
+        "九点半"
+      ],
+      "answer": 1,
+      "explanation": "He says 我可能八点半到公司, meaning he might arrive at half past eight."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他坐什么车去公司？",
+      "promptEnglish": "What kind of vehicle is he taking to the company?",
+      "options": [
+        "公交车",
+        "地铁",
+        "出租车",
+        "火车"
+      ],
+      "answer": 0,
+      "explanation": "He says 公交车很慢, so he is on the bus."
+    }
+  ],
+  "verification": {
+    "tokens": 36,
+    "atOrBelowLevel": 36,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:35.012Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "八点半",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "公交车",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:33.483Z",
+    "attempts": 1,
+    "costUsd": 0.0136
+  }
+}

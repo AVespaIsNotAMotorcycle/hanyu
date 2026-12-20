@@ -1,0 +1,141 @@
+{
+  "_id": "p3-0031",
+  "level": 3,
+  "format": "chunk",
+  "title": "明天的篮球比赛",
+  "titleEnglish": "Tomorrow's Basketball Game",
+  "text": "小明，明天下午三点的篮球比赛，你能来吗？天气不好的话，比赛可能会晚一点儿开始。下雨的话，我们去体育馆。你没有时间的话，请今天告诉我，我想问问别的同学。我们都希望你来。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-031",
+      "example": "天气不好的话，比赛可能会晚一点儿开始"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "下雨的话，他们去哪儿？",
+      "promptEnglish": "If it rains, where will they go?",
+      "options": [
+        "学校",
+        "体育馆",
+        "公园",
+        "同学家"
+      ],
+      "answer": 1,
+      "explanation": "The text says “下雨的话，我们去体育馆”, so if it rains they go to the gym."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "＿＿的话，我们去体育馆。",
+      "answer": "下雨",
+      "alsoAccepted": [],
+      "hint": "to rain"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "明天",
+      "下午",
+      "三",
+      "点",
+      "的",
+      "篮球",
+      "比赛",
+      "，",
+      "你",
+      "能",
+      "来",
+      "吗",
+      "？",
+      "天气",
+      "不",
+      "好",
+      "的话",
+      "，",
+      "比赛",
+      "可能",
+      "会",
+      "晚",
+      "一点儿",
+      "开始",
+      "。",
+      "下雨",
+      "的话",
+      "，",
+      "我们",
+      "去",
+      "体育馆",
+      "。",
+      "你",
+      "没有",
+      "时间",
+      "的话",
+      "，",
+      "请",
+      "今天",
+      "告诉",
+      "我",
+      "，",
+      "我",
+      "想",
+      "问",
+      "问",
+      "别的",
+      "同学",
+      "。",
+      "我们",
+      "都",
+      "希望",
+      "你",
+      "来",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, can you come to the basketball game at three o'clock tomorrow afternoon? If the weather is bad, the game might start a little later. If it rains, we'll go to the gym. If you don't have time, please tell me today, because I'd like to ask some other classmates. We all hope you can come."
+  ],
+  "verification": {
+    "tokens": 51,
+    "atOrBelowLevel": 51,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:32:06.931Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "体育馆",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "下雨",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:32:05.498Z",
+    "attempts": 1,
+    "costUsd": 0.022
+  }
+}

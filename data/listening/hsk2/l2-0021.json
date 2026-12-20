@@ -1,0 +1,65 @@
+{
+  "_id": "l2-0021",
+  "level": 2,
+  "text": "大家好,我们的书店从星期一到星期六,早上九点开门。星期天从中午十二点开门,晚上八点休息。",
+  "textEnglish": "Hello everyone, our bookshop opens at nine in the morning from Monday to Saturday. On Sunday it opens from twelve noon and closes at eight in the evening.",
+  "topic": "Bookshop opening hours announcement",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-021",
+      "example": "从中午十二点开门"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "星期天书店几点开门?",
+      "promptEnglish": "What time does the bookshop open on Sunday?",
+      "options": [
+        "八点",
+        "九点",
+        "十二点",
+        "十点"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says that on Sunday the shop opens from twelve noon (从中午十二点开门). Nine o'clock is the opening time Monday to Saturday."
+    }
+  ],
+  "verification": {
+    "tokens": 28,
+    "atOrBelowLevel": 28,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:55:56.038Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "十二点",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage gives the Monday–Saturday opening time but no closing time, while it gives one for Sunday. This is a small asymmetry and does not affect the question. Also, '晚上八点休息' is slightly unusual; '关门' would be more natural for closing time."
+      }
+    ],
+    "costUsd": 0.0037
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:55:54.027Z",
+    "attempts": 1,
+    "costUsd": 0.0162
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_id": "p3-0005",
+  "level": 3,
+  "format": "chunk",
+  "title": "小红要结婚了",
+  "titleEnglish": "Xiaohong Is Getting Married",
+  "text": "小红下个月要结婚了。她的男朋友也是我们的大学同学。我们已经三年没有见面了。她说：“你们放假的时候，一定要来！”我很高兴，今天晚上洗了个澡，就开始准备礼物。",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-005",
+      "example": "要结婚了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红下个月要做什么？",
+      "promptEnglish": "What is Xiaohong going to do next month?",
+      "options": [
+        "结婚",
+        "上班",
+        "搬家",
+        "出国"
+      ],
+      "answer": 0,
+      "explanation": "The passage begins with 小红下个月要结婚了, so she is getting married next month."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们＿＿三年没有见面了。",
+      "answer": "已经",
+      "alsoAccepted": [],
+      "hint": "already"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "下",
+      "个",
+      "月",
+      "要",
+      "结婚",
+      "了",
+      "。",
+      "她",
+      "的",
+      "男朋友",
+      "也",
+      "是",
+      "我们",
+      "的",
+      "大学",
+      "同学",
+      "。",
+      "我们",
+      "已经",
+      "三",
+      "年",
+      "没有",
+      "见面",
+      "了",
+      "。",
+      "她",
+      "说",
+      "：",
+      "“",
+      "你们",
+      "放假",
+      "的",
+      "时候",
+      "，",
+      "一定",
+      "要",
+      "来",
+      "！",
+      "”",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "今天",
+      "晚上",
+      "洗",
+      "了",
+      "个",
+      "澡",
+      "，",
+      "就",
+      "开始",
+      "准备",
+      "礼物",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaohong is getting married next month. Her boyfriend was also a university classmate of ours. We haven't seen each other for three years. She said, \"When you have time off, you must come!\" I was very happy. This evening I took a bath and then started preparing a gift."
+  ],
+  "verification": {
+    "tokens": 51,
+    "atOrBelowLevel": 50,
+    "share": 0.9803921568627451,
+    "offLevel": [
+      "澡"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:23:51.194Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "结婚",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "已经",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:23:49.459Z",
+    "attempts": 1,
+    "costUsd": 0.0221
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0019",
+  "level": 3,
+  "text": "我弟弟总是忘记带手机。今天早上他又忘了，所以他用公司的电话给我打电话，说手机在家里的桌子上。",
+  "textEnglish": "My younger brother always forgets to bring his phone. This morning he forgot it again, so he used the company's phone to call me and said his phone was on the table at home.",
+  "topic": "Brother always forgets his phone",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-019",
+      "example": "总是忘记带手机"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他的手机在哪儿？",
+      "promptEnglish": "Where is his phone?",
+      "options": [
+        "在家里的桌子上",
+        "在公司",
+        "在车里",
+        "在书包里"
+      ],
+      "answer": 0,
+      "explanation": "He said his phone was on the table at home (\"手机在家里的桌子上\")."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他用什么给我打电话？",
+      "promptEnglish": "What did he use to call me?",
+      "options": [
+        "公司的电话",
+        "我的手机",
+        "朋友的手机",
+        "家里的电话"
+      ],
+      "answer": 0,
+      "explanation": "Since he forgot his phone, he used the company's phone (\"用公司的电话给我打电话\")."
+    }
+  ],
+  "verification": {
+    "tokens": 63,
+    "atOrBelowLevel": 63,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:59:57.907Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在家里的桌子上",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "公司的电话",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:59:56.137Z",
+    "attempts": 1,
+    "costUsd": 0.017
+  }
+}

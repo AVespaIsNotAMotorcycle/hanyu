@@ -1,0 +1,169 @@
+{
+  "_id": "p3-0022",
+  "level": 3,
+  "format": "chunk",
+  "title": "我终于会游泳了",
+  "titleEnglish": "I Can Finally Swim",
+  "text": "今天我终于会游泳了！我从小就怕水，二十岁才开始学。朋友问我：“你累吗？”我说：“当然累，但是我很高兴。”其实我昨天一直很担心，晚上十一点才睡觉。现在我想明天再去游泳。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-022",
+      "example": "今天我终于会游泳了"
+    },
+    {
+      "grammarId": "g3-022",
+      "example": "二十岁才开始学"
+    },
+    {
+      "grammarId": "g3-022",
+      "example": "当然累"
+    },
+    {
+      "grammarId": "g3-022",
+      "example": "其实我昨天一直很担心"
+    },
+    {
+      "grammarId": "g3-022",
+      "example": "晚上十一点才睡觉"
+    },
+    {
+      "grammarId": "g3-022",
+      "example": "我从小就怕水"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我几岁开始学游泳？",
+      "promptEnglish": "At what age did I start learning to swim?",
+      "options": [
+        "十岁",
+        "十一岁",
+        "二十岁",
+        "二十一岁"
+      ],
+      "answer": 2,
+      "explanation": "The text says “二十岁才开始学”, so the speaker started learning to swim at twenty."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我从小就＿＿水，二十岁才开始学。",
+      "answer": "怕",
+      "alsoAccepted": [],
+      "hint": "to be afraid of"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "终于",
+      "会",
+      "游泳",
+      "了",
+      "！",
+      "我",
+      "从小",
+      "就",
+      "怕",
+      "水",
+      "，",
+      "二",
+      "十",
+      "岁",
+      "才",
+      "开始",
+      "学",
+      "。",
+      "朋友",
+      "问",
+      "我",
+      "：",
+      "“",
+      "你",
+      "累",
+      "吗",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "当然",
+      "累",
+      "，",
+      "但是",
+      "我",
+      "很",
+      "高兴",
+      "。",
+      "”",
+      "其实",
+      "我",
+      "昨天",
+      "一直",
+      "很",
+      "担心",
+      "，",
+      "晚上",
+      "十",
+      "一",
+      "点",
+      "才",
+      "睡觉",
+      "。",
+      "现在",
+      "我",
+      "想",
+      "明天",
+      "再",
+      "去",
+      "游泳",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I can finally swim! I've been afraid of water since I was little, and I only started learning at twenty. A friend asked me, \"Are you tired?\" I said, \"Of course I'm tired, but I'm very happy.\" Actually, I was worried the whole time yesterday, and I didn't go to sleep until eleven at night. Now I want to go swimming again tomorrow."
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:29:28.522Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "二十岁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "怕",
+        "agrees": true,
+        "alternatives": [
+          "害怕"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:29:27.202Z",
+    "attempts": 1,
+    "costUsd": 0.0252
+  }
+}

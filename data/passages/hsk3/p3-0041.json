@@ -1,0 +1,168 @@
+{
+  "_id": "p3-0041",
+  "level": 3,
+  "format": "chunk",
+  "title": "看上去很不错",
+  "titleEnglish": "You Look Great",
+  "text": "今天在咖啡店，我遇见了大学同学小英。她比以前瘦了，看上去很年轻，也很高兴。我问她：“你最近怎么样？”她说：“我每天跑步，还常常游泳，身体很好。”我说：“你看上去真不错！”她笑了，说下个星期想请我吃饭。",
+  "names": [
+    "小英"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-041",
+      "example": "看上去很年轻"
+    },
+    {
+      "grammarId": "g3-041",
+      "example": "你看上去真不错"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小英现在看上去怎么样？",
+      "promptEnglish": "How does Xiaoying look now?",
+      "options": [
+        "很年轻",
+        "很累",
+        "有点儿病",
+        "很不高兴"
+      ],
+      "answer": 0,
+      "explanation": "The text says she is thinner than before and \"看上去很年轻，也很高兴\", so she looks young and happy."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我每天跑步，还常常游泳，＿＿很好。",
+      "answer": "身体",
+      "alsoAccepted": [],
+      "hint": "body / health"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "在",
+      "咖啡",
+      "店",
+      "，",
+      "我",
+      "遇见",
+      "了",
+      "大学",
+      "同学",
+      "小英",
+      "。",
+      "她",
+      "比",
+      "以前",
+      "瘦",
+      "了",
+      "，",
+      "看",
+      "上去",
+      "很",
+      "年轻",
+      "，",
+      "也",
+      "很",
+      "高兴",
+      "。",
+      "我",
+      "问",
+      "她",
+      "：",
+      "“",
+      "你",
+      "最近",
+      "怎么样",
+      "？",
+      "”",
+      "她",
+      "说",
+      "：",
+      "“",
+      "我",
+      "每",
+      "天",
+      "跑步",
+      "，",
+      "还",
+      "常常",
+      "游泳",
+      "，",
+      "身体",
+      "很",
+      "好",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "你",
+      "看",
+      "上去",
+      "真",
+      "不错",
+      "！",
+      "”",
+      "她",
+      "笑",
+      "了",
+      "，",
+      "说",
+      "下",
+      "个",
+      "星期",
+      "想",
+      "请",
+      "我",
+      "吃",
+      "饭",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today at the coffee shop, I ran into my college classmate Xiaoying. She was thinner than before, and she looked young and very happy. I asked her, \"How have you been lately?\" She said, \"I run every day, and I often swim too. I'm in great health.\" I said, \"You look really good!\" She smiled and said she wanted to treat me to a meal next week."
+  ],
+  "verification": {
+    "tokens": 63,
+    "atOrBelowLevel": 63,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:35:05.507Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "很年轻",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "身体",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:35:02.024Z",
+    "attempts": 1,
+    "costUsd": 0.0233
+  }
+}

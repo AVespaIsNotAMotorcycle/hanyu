@@ -1,0 +1,156 @@
+{
+  "_id": "p3-0001",
+  "level": 3,
+  "format": "chunk",
+  "title": "老师和老人",
+  "titleEnglish": "The Teacher and the Old Man",
+  "text": "我们的汉语老师姓王，大家都叫他老王。他今年四十岁，不老，但是学生们觉得这样叫很好听。昨天下课以后，老王请我们去饭馆吃饭。他还给我们介绍了他的爸爸。他爸爸是一位老人，今年八十岁了。",
+  "names": [
+    "王",
+    "老王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-001",
+      "example": "老王"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老王今年多少岁？",
+      "promptEnglish": "How old is Lao Wang this year?",
+      "options": [
+        "四十岁",
+        "八十岁",
+        "二十岁",
+        "六十岁"
+      ],
+      "answer": 0,
+      "explanation": "The passage says \"他今年四十岁，不老\", so Lao Wang is forty. Eighty is his father's age."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "昨天下课以后，老王请我们去＿＿吃饭。",
+      "answer": "饭馆",
+      "alsoAccepted": [
+        "饭店"
+      ],
+      "hint": "restaurant"
+    }
+  ],
+  "tokens": [
+    [
+      "我们",
+      "的",
+      "汉语",
+      "老师",
+      "姓",
+      "王",
+      "，",
+      "大家",
+      "都",
+      "叫",
+      "他",
+      "老王",
+      "。",
+      "他",
+      "今年",
+      "四",
+      "十",
+      "岁",
+      "，",
+      "不",
+      "老",
+      "，",
+      "但是",
+      "学生",
+      "们",
+      "觉得",
+      "这样",
+      "叫",
+      "很",
+      "好听",
+      "。",
+      "昨天",
+      "下课",
+      "以后",
+      "，",
+      "老王",
+      "请",
+      "我们",
+      "去",
+      "饭馆",
+      "吃",
+      "饭",
+      "。",
+      "他",
+      "还",
+      "给",
+      "我们",
+      "介绍",
+      "了",
+      "他",
+      "的",
+      "爸爸",
+      "。",
+      "他",
+      "爸爸",
+      "是",
+      "一",
+      "位",
+      "老人",
+      "，",
+      "今年",
+      "八",
+      "十",
+      "岁",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Our Chinese teacher's surname is Wang, and everyone calls him Lao Wang. He is forty years old this year. He isn't old, but the students think it sounds nice to call him that. Yesterday after class, Lao Wang invited us to a restaurant for a meal. He also introduced his father to us. His father is an elderly man, and he is eighty years old this year."
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:22:36.554Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "四十岁",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "饭馆",
+        "agrees": true,
+        "alternatives": [
+          "餐厅",
+          "餐馆"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0034
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:22:34.415Z",
+    "attempts": 1,
+    "costUsd": 0.0324
+  }
+}

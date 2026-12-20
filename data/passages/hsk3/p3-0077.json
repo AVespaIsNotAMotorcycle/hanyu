@@ -1,0 +1,166 @@
+{
+  "_id": "p3-0077",
+  "level": 3,
+  "format": "chunk",
+  "title": "我起晚了",
+  "titleEnglish": "I Got Up Late",
+  "text": "今天我比哥哥晚起床一个小时。妈妈做了早饭，哥哥已经吃完了。我很着急，只吃了一个鸡蛋就出门了。路上我遇见了同学小明。他说他比我早到学校二十分钟，还看了一会儿书。我觉得他真努力，明天我也要早起床。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-077",
+      "example": "我比哥哥晚起床一个小时"
+    },
+    {
+      "grammarId": "g3-077",
+      "example": "他比我早到学校二十分钟"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁比我早到学校？",
+      "promptEnglish": "Who got to school earlier than I did?",
+      "options": [
+        "哥哥",
+        "小明",
+        "妈妈",
+        "老师"
+      ],
+      "answer": 1,
+      "explanation": "The text says 小明 '比我早到学校二十分钟' (got to school twenty minutes before me)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他说他比我早到学校二十＿＿，还看了一会儿书。",
+      "answer": "分钟",
+      "alsoAccepted": [],
+      "hint": "minutes"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "比",
+      "哥哥",
+      "晚",
+      "起床",
+      "一",
+      "个",
+      "小时",
+      "。",
+      "妈妈",
+      "做",
+      "了",
+      "早饭",
+      "，",
+      "哥哥",
+      "已经",
+      "吃",
+      "完",
+      "了",
+      "。",
+      "我",
+      "很",
+      "着急",
+      "，",
+      "只",
+      "吃",
+      "了",
+      "一",
+      "个",
+      "鸡蛋",
+      "就",
+      "出门",
+      "了",
+      "。",
+      "路上",
+      "我",
+      "遇见",
+      "了",
+      "同学",
+      "小明",
+      "。",
+      "他",
+      "说",
+      "他",
+      "比",
+      "我",
+      "早",
+      "到",
+      "学校",
+      "二",
+      "十分",
+      "钟",
+      "，",
+      "还",
+      "看",
+      "了",
+      "一会儿",
+      "书",
+      "。",
+      "我",
+      "觉得",
+      "他",
+      "真",
+      "努力",
+      "，",
+      "明天",
+      "我",
+      "也",
+      "要",
+      "早",
+      "起床",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I got up an hour later than my older brother. Mom had made breakfast, and my brother had already finished eating. I was in a hurry, so I only ate one egg before heading out. On the way, I ran into my classmate Xiaoming. He said he had arrived at school twenty minutes earlier than me and had even read for a while. I thought he was really hardworking, and I decided that I would get up early tomorrow too."
+  ],
+  "verification": {
+    "tokens": 66,
+    "atOrBelowLevel": 66,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:45:28.480Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小明",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "分钟",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Logical oddity: the narrator met Xiaoming on the way to school, yet Xiaoming says he arrived earlier than the narrator. The timeline is confusing, since he would already be at school. Also, the brother is said to have eaten and finished but it is never stated whether he arrived at school before the narrator, so the question's answer relies on Xiaoming's statement alone."
+      }
+    ],
+    "costUsd": 0.0046
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:45:26.016Z",
+    "attempts": 1,
+    "costUsd": 0.0251
+  }
+}

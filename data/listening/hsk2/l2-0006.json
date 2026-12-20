@@ -1,0 +1,91 @@
+{
+  "_id": "l2-0006",
+  "level": 2,
+  "text": "老师，您问我为什么昨天没来上课。因为我生病了，去医院看医生了。我今天已经好了，明天会来上课。",
+  "textEnglish": "Teacher, you asked me why I didn't come to class yesterday. It's because I was sick and went to the hospital to see a doctor. I'm already better today, and I'll come to class tomorrow.",
+  "topic": "Explaining why I missed class",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-006",
+      "example": "为什么昨天没来上课"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他为什么昨天没来上课？",
+      "promptEnglish": "Why didn't he come to class yesterday?",
+      "options": [
+        "他生病了",
+        "他很忙",
+        "他起床晚了",
+        "他去旅游了"
+      ],
+      "answer": 0,
+      "explanation": "He says '因为我生病了，去医院看医生了' (because I was sick and went to see a doctor)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他什么时候来上课？",
+      "promptEnglish": "When will he come to class?",
+      "options": [
+        "昨天",
+        "明天",
+        "今天",
+        "星期天"
+      ],
+      "answer": 1,
+      "explanation": "He says '明天会来上课' (I will come to class tomorrow). Yesterday he was absent, and today he is only 'already better'."
+    }
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 54,
+    "share": 0.9642857142857143,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:59.478Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他生病了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "明天",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage begins with 老师，您问我为什么昨天没来上课, which is slightly unnatural; the speaker would more naturally say 您问我昨天为什么没来上课. The passage is also a little unclear as written text, but it can be understood."
+      },
+      {
+        "severity": "minor",
+        "description": "Question c2 asks 什么时候来上课, which is ambiguous. The passage says he has recovered today and will come to class tomorrow. Learners could wonder whether 今天 is also possible, but the passage does not say he is attending today, so 明天 is the best answer."
+      }
+    ],
+    "costUsd": 0.0051
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:56.162Z",
+    "attempts": 1,
+    "costUsd": 0.0184
+  }
+}

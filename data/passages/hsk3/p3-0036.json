@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0036",
+  "level": 3,
+  "format": "chunk",
+  "title": "突然下雨了",
+  "titleEnglish": "Suddenly It Rained",
+  "text": "今天下午我在图书馆看书。天气很好，可是突然刮风了，不一会儿就下雨了。我没有伞，只能在门口等。妈妈给我打电话，说她开车来接我。不一会儿，妈妈的车就到了。我很高兴，因为不用走路回家了。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-036",
+      "example": "不一会儿就下雨了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈怎么来接我？",
+      "promptEnglish": "How did Mom come to pick me up?",
+      "options": [
+        "开车",
+        "走路",
+        "坐火车",
+        "坐公交车"
+      ],
+      "answer": 0,
+      "explanation": "The text says 妈妈给我打电话，说她开车来接我 (Mom called and said she would drive to pick me up)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我没有伞，只能在门口＿＿。",
+      "answer": "等",
+      "alsoAccepted": [],
+      "hint": "to wait"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "下午",
+      "我",
+      "在",
+      "图书馆",
+      "看",
+      "书",
+      "。",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "可是",
+      "突然",
+      "刮",
+      "风",
+      "了",
+      "，",
+      "不",
+      "一会儿",
+      "就",
+      "下雨",
+      "了",
+      "。",
+      "我",
+      "没有",
+      "伞",
+      "，",
+      "只能",
+      "在",
+      "门口",
+      "等",
+      "。",
+      "妈妈",
+      "给",
+      "我",
+      "打电话",
+      "，",
+      "说",
+      "她",
+      "开车",
+      "来",
+      "接",
+      "我",
+      "。",
+      "不",
+      "一会儿",
+      "，",
+      "妈妈",
+      "的",
+      "车",
+      "就",
+      "到",
+      "了",
+      "。",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "因为",
+      "不用",
+      "走路",
+      "回",
+      "家",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This afternoon I was reading at the library. The weather was nice, but suddenly the wind picked up, and before long it started to rain. I didn't have an umbrella, so I could only wait at the entrance. Mom called me and said she was driving over to pick me up. Soon afterward, Mom's car arrived. I was very happy because I didn't have to walk home."
+  ],
+  "verification": {
+    "tokens": 56,
+    "atOrBelowLevel": 56,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:33:38.563Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "开车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "等",
+        "agrees": true,
+        "alternatives": [
+          "等着",
+          "等待",
+          "等雨停"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "「不一会儿」在短短几句话中出现两次（「不一会儿就下雨了」和「不一会儿，妈妈的车就到了」），表达略显重复。"
+      },
+      {
+        "severity": "minor",
+        "description": "「天气很好，可是突然刮风了」与标题和上下文基本连贯，但「天气很好」和「下午在图书馆看书」之间没有说明为什么天气好，不影响理解。"
+      }
+    ],
+    "costUsd": 0.0048
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:33:35.491Z",
+    "attempts": 2,
+    "costUsd": 0.0357
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_id": "t3-0003",
+  "level": 3,
+  "english": "In northern China, winter is very cold and it often snows. My friend lives in the south, and winter there is not too cold. This winter I want to go to the south to travel.",
+  "reference": "中国北方的冬天很冷，经常下雪。我的朋友住在南方，那里的冬天不太冷。今年冬天我想去南方旅游。",
+  "topic": "Winter in the north and south of China",
+  "tokens": [
+    "中国",
+    "北方",
+    "的",
+    "冬天",
+    "很",
+    "冷",
+    "，",
+    "经常",
+    "下",
+    "雪",
+    "。",
+    "我",
+    "的",
+    "朋友",
+    "住",
+    "在",
+    "南方",
+    "，",
+    "那里",
+    "的",
+    "冬天",
+    "不",
+    "太",
+    "冷",
+    "。",
+    "今年",
+    "冬天",
+    "我",
+    "想",
+    "去",
+    "南方",
+    "旅游",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-003",
+      "example": "我的朋友住在南方"
+    }
+  ],
+  "verification": {
+    "tokens": 25,
+    "atOrBelowLevel": 25,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:01:20.147Z",
+    "passed": true,
+    "answers": [],
+    "issues": [],
+    "costUsd": 0.0015
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:01:19.191Z",
+    "attempts": 1,
+    "costUsd": 0.0101
+  }
+}

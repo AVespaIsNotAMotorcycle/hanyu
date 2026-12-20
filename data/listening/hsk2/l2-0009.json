@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0009",
+  "level": 2,
+  "text": "我妹妹有一只小狗。它的眼睛大大的,身体小小的,白天喜欢在家里玩。",
+  "textEnglish": "My younger sister has a little dog. Its eyes are big and its body is small, and during the day it likes to play at home.",
+  "topic": "Describing my sister's little dog",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-009",
+      "example": "眼睛大大的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小狗的什么大大的?",
+      "promptEnglish": "What part of the little dog is big?",
+      "options": [
+        "手",
+        "头",
+        "眼睛",
+        "身体"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says 它的眼睛大大的 (its eyes are big), while its body is small (身体小小的)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "小狗白天喜欢在哪里玩?",
+      "promptEnglish": "Where does the little dog like to play during the day?",
+      "options": [
+        "学校",
+        "家里",
+        "外面",
+        "商店"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says 白天喜欢在家里玩, so it likes to play at home during the day."
+    }
+  ],
+  "verification": {
+    "tokens": 34,
+    "atOrBelowLevel": 34,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:53:37.887Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "眼睛",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "家里",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:53:36.351Z",
+    "attempts": 2,
+    "costUsd": 0.0262
+  }
+}

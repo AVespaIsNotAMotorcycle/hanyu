@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0015",
+  "level": 3,
+  "text": "这是我去年在中国旅游的时候照的照片,张张都很漂亮。我最喜欢这张,因为照片里有我的爷爷和奶奶。",
+  "textEnglish": "These are photos I took when I travelled in China last year, and every single one is beautiful. My favourite is this one, because my grandpa and grandma are in it.",
+  "topic": "Showing photos from a trip to China",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-015",
+      "example": "张张都很漂亮"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他最喜欢的照片里有谁?",
+      "promptEnglish": "Who is in the photo he likes best?",
+      "options": [
+        "爷爷和奶奶",
+        "爸爸和妈妈",
+        "哥哥和姐姐",
+        "朋友们"
+      ],
+      "answer": 0,
+      "explanation": "He says he likes this photo best because his grandpa (爷爷) and grandma (奶奶) are in it."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "这些照片是哪年照的?",
+      "promptEnglish": "In which year were these photos taken?",
+      "options": [
+        "今年",
+        "去年",
+        "前年",
+        "小时候"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says the photos were taken when travelling in China last year (去年)."
+    }
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 58,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:59:07.934Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "爷爷和奶奶",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "去年",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:59:06.386Z",
+    "attempts": 1,
+    "costUsd": 0.0144
+  }
+}

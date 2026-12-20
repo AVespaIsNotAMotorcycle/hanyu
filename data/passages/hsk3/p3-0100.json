@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0100",
+  "level": 3,
+  "format": "chunk",
+  "title": "小明要搬家",
+  "titleEnglish": "Xiaoming Is Moving",
+  "text": "小明明天要搬家，他需要帮忙。我愿意去帮他。他的东西很多，有书、衣服和一些大箱子。我们得早上八点就开始。小明说：“电脑很贵，应该自己拿。”我说：“好，你拿电脑，我拿箱子。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-004",
+      "example": "我们得早上八点就开始"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明说什么东西很贵？",
+      "promptEnglish": "What does Xiaoming say is expensive?",
+      "options": [
+        "书",
+        "衣服",
+        "电脑",
+        "箱子"
+      ],
+      "answer": 2,
+      "explanation": "Xiaoming says, “电脑很贵，应该自己拿”, so the computer is the expensive thing and he should carry it himself."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明明天要＿＿，他需要帮忙。",
+      "answer": "搬家",
+      "alsoAccepted": [],
+      "hint": "to move house"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "明天",
+      "要",
+      "搬家",
+      "，",
+      "他",
+      "需要",
+      "帮忙",
+      "。",
+      "我",
+      "愿意",
+      "去",
+      "帮",
+      "他",
+      "。",
+      "他",
+      "的",
+      "东西",
+      "很",
+      "多",
+      "，",
+      "有",
+      "书",
+      "、",
+      "衣服",
+      "和",
+      "一些",
+      "大",
+      "箱子",
+      "。",
+      "我们",
+      "得",
+      "早上",
+      "八",
+      "点",
+      "就",
+      "开始",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "电脑",
+      "很",
+      "贵",
+      "，",
+      "应该",
+      "自己",
+      "拿",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "你",
+      "拿",
+      "电脑",
+      "，",
+      "我",
+      "拿",
+      "箱子",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming is moving tomorrow, and he needs help. I am willing to go and help him. He has a lot of things, including books, clothes, and some big boxes. We have to start at eight o'clock in the morning. Xiaoming said, \"The computer is expensive, so I should carry it myself.\" I said, \"OK, you carry the computer, and I'll carry the boxes.\""
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 52,
+    "share": 0.9629629629629629,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:51:51.175Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "电脑",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "搬家",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "“电脑很贵，应该自己拿”：这句话在语法上没问题，但“应该自己拿”稍显生硬，更自然的说法是“电脑很贵，我应该自己拿”或“得自己拿”。"
+      },
+      {
+        "severity": "minor",
+        "description": "Question z1 is the same as the passage's second sentence with the key word removed, so it can be answered by copying from the title (小明要搬家), making it very easy and less valuable as a comprehension check."
+      }
+    ],
+    "costUsd": 0.0049
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:51:48.224Z",
+    "attempts": 1,
+    "costUsd": 0.0248
+  }
+}

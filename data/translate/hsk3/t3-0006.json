@@ -1,0 +1,79 @@
+{
+  "_id": "t3-0006",
+  "level": 3,
+  "english": "My older brother left home at seven this morning. He has to finish his work before noon, so he didn't eat breakfast. I hope he can come back a little earlier tonight and have dinner with us.",
+  "reference": "我哥哥今天早上七点离开了家，他中午以前要完成工作，所以没有吃早饭。我希望他晚上早一点儿回来，和我们一起吃晚饭。",
+  "topic": "My brother's busy day",
+  "tokens": [
+    "我",
+    "哥哥",
+    "今天",
+    "早上",
+    "七",
+    "点",
+    "离开",
+    "了",
+    "家",
+    "，",
+    "他",
+    "中午",
+    "以前",
+    "要",
+    "完成",
+    "工作",
+    "，",
+    "所以",
+    "没有",
+    "吃",
+    "早饭",
+    "。",
+    "我",
+    "希望",
+    "他",
+    "晚上",
+    "早",
+    "一点儿",
+    "回来",
+    "，",
+    "和",
+    "我们",
+    "一起",
+    "吃",
+    "晚饭",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-006",
+      "example": "离开了家"
+    }
+  ],
+  "verification": {
+    "tokens": 29,
+    "atOrBelowLevel": 29,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:01:56.245Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The reference uses 完成 (\"finish\"), which is usually classed as HSK 4 vocabulary, so it is slightly above HSK 3. A learner could reasonably write 做完工作 instead, and the grader may mark that wrong. Consider accepting 做完 as an alternative."
+      }
+    ],
+    "costUsd": 0.0066
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:01:51.778Z",
+    "attempts": 1,
+    "costUsd": 0.0155
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "_id": "p3-0093",
+  "level": 3,
+  "format": "chunk",
+  "title": "为了去旅游",
+  "titleEnglish": "For the Sake of the Trip",
+  "text": "小明想去外国旅游。为了买机票，他最近不买新衣服，也不去饭馆吃饭。为了身体好，他每天早上跑步，然后自己做早饭。朋友笑着说：“你真努力！”小明说：“为了去旅游，我什么都愿意做。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-093",
+      "example": "为了买机票，他最近不买新衣服"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明为什么最近不买新衣服？",
+      "promptEnglish": "Why has Xiaoming not been buying new clothes lately?",
+      "options": [
+        "他想买机票。",
+        "他不喜欢新衣服。",
+        "他身体不好。",
+        "他要去上班。"
+      ],
+      "answer": 0,
+      "explanation": "The text says 为了买机票，他最近不买新衣服 — he is saving money to buy a plane ticket for his trip abroad."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "为了买＿＿，他最近不买新衣服，也不去饭馆吃饭。",
+      "answer": "机票",
+      "alsoAccepted": [],
+      "hint": "plane ticket"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "想",
+      "去",
+      "外国",
+      "旅游",
+      "。",
+      "为了",
+      "买",
+      "机票",
+      "，",
+      "他",
+      "最近",
+      "不",
+      "买",
+      "新",
+      "衣服",
+      "，",
+      "也",
+      "不",
+      "去",
+      "饭馆",
+      "吃",
+      "饭",
+      "。",
+      "为了",
+      "身体",
+      "好",
+      "，",
+      "他",
+      "每",
+      "天",
+      "早上",
+      "跑步",
+      "，",
+      "然后",
+      "自己",
+      "做",
+      "早饭",
+      "。",
+      "朋友",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "你",
+      "真",
+      "努力",
+      "！",
+      "”",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "为了",
+      "去",
+      "旅游",
+      "，",
+      "我",
+      "什么",
+      "都",
+      "愿意",
+      "做",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming wants to travel abroad. In order to buy a plane ticket, he has recently stopped buying new clothes and has stopped eating out at restaurants. To stay healthy, he goes running every morning and then makes his own breakfast. His friend said with a smile, \"You're really working hard!\" Xiaoming said, \"I'm willing to do anything in order to travel.\""
+  ],
+  "verification": {
+    "tokens": 68,
+    "atOrBelowLevel": 67,
+    "share": 0.9852941176470589,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:49:45.866Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他想买机票。",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "机票",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:49:43.970Z",
+    "attempts": 1,
+    "costUsd": 0.0201
+  }
+}

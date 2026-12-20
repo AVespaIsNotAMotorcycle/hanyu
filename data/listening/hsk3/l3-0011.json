@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0011",
+  "level": 3,
+  "text": "大家好，今天店里的苹果很便宜，一斤三块五。其他水果都是五块一斤，欢迎大家来买。",
+  "textEnglish": "Hello everyone, today the apples in our shop are very cheap, 3.5 yuan per jin. All the other fruit is 5 yuan per jin. Everyone is welcome to come and buy.",
+  "topic": "Fruit prices at a shop announcement",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-011",
+      "example": "其他水果都是五块一斤"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "苹果一斤多少钱？",
+      "promptEnglish": "How much is a jin of apples?",
+      "options": [
+        "三块",
+        "三块五",
+        "五块",
+        "三十五块"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says the apples are 一斤三块五, which is 3.5 yuan per jin."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "其他水果一斤多少钱？",
+      "promptEnglish": "How much is a jin of the other fruit?",
+      "options": [
+        "三块五",
+        "四块",
+        "五块",
+        "六块"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says 其他水果都是五块一斤, so the other fruit is 5 yuan per jin."
+    }
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:26.133Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三块五",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "五块",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:24.600Z",
+    "attempts": 1,
+    "costUsd": 0.0158
+  }
+}

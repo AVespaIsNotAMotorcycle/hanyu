@@ -1,0 +1,147 @@
+{
+  "_id": "p3-0074",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的两只猫",
+  "titleEnglish": "My Two Cats",
+  "text": "我有两只猫。白色的猫叫雪，黑色的猫叫小黑。雪跟小黑一样大，也一样爱吃鱼。但是雪喜欢睡觉，小黑常常跑来跑去。每天下班回家，它们都在门口等我。我觉得它们非常可爱。",
+  "names": [
+    "小黑"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-074",
+      "example": "雪跟小黑一样大"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "雪跟小黑哪里一样？",
+      "promptEnglish": "In what way are Xue and Xiaohei the same?",
+      "options": [
+        "它们都爱吃鱼",
+        "它们都喜欢睡觉",
+        "它们的颜色一样",
+        "它们都常常跑来跑去"
+      ],
+      "answer": 0,
+      "explanation": "The text says 雪跟小黑一样大，也一样爱吃鱼, so they are the same size and both love eating fish. One likes sleeping, the other runs around, and their colors differ (white and black)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "但是雪＿＿睡觉，小黑常常跑来跑去。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "有",
+      "两",
+      "只",
+      "猫",
+      "。",
+      "白色",
+      "的",
+      "猫",
+      "叫",
+      "雪",
+      "，",
+      "黑色",
+      "的",
+      "猫",
+      "叫",
+      "小黑",
+      "。",
+      "雪",
+      "跟",
+      "小黑",
+      "一样",
+      "大",
+      "，",
+      "也",
+      "一样",
+      "爱",
+      "吃",
+      "鱼",
+      "。",
+      "但是",
+      "雪",
+      "喜欢",
+      "睡觉",
+      "，",
+      "小黑",
+      "常常",
+      "跑",
+      "来",
+      "跑",
+      "去",
+      "。",
+      "每",
+      "天",
+      "下班",
+      "回",
+      "家",
+      "，",
+      "它们",
+      "都",
+      "在",
+      "门口",
+      "等",
+      "我",
+      "。",
+      "我",
+      "觉得",
+      "它们",
+      "非常",
+      "可爱",
+      "。"
+    ]
+  ],
+  "translation": [
+    "I have two cats. The white cat is called Xue (Snow), and the black cat is called Xiaohei. Xue is the same size as Xiaohei, and likes eating fish just as much. But Xue likes to sleep, while Xiaohei often runs around. Every day when I get home from work, they are both waiting for me at the door. I think they are very cute."
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 61,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:44:33.524Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "它们都爱吃鱼",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:44:31.997Z",
+    "attempts": 1,
+    "costUsd": 0.0277
+  }
+}

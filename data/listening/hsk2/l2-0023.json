@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0023",
+  "level": 2,
+  "text": "大家好!现在是下午两点半。请大家从右边的门进来,坐在前面的椅子上。",
+  "textEnglish": "Hello everyone! It is half past two in the afternoon now. Please come in through the door on the right and sit on the chairs at the front.",
+  "topic": "Announcement about which door to use",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-023",
+      "example": "从右边的门进来"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "大家要从哪儿进来?",
+      "promptEnglish": "Where should everyone come in from?",
+      "options": [
+        "左边的门",
+        "右边的门",
+        "前面的门",
+        "后面的门"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says '请大家从右边的门进来', so people should enter through the door on the right."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "大家要坐在哪儿?",
+      "promptEnglish": "Where should everyone sit?",
+      "options": [
+        "前面",
+        "左边",
+        "后面",
+        "门口"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '坐在前面的椅子上', meaning sit on the chairs at the front."
+    }
+  ],
+  "verification": {
+    "tokens": 44,
+    "atOrBelowLevel": 44,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:56:17.626Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "右边的门",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "前面",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:56:16.364Z",
+    "attempts": 1,
+    "costUsd": 0.0145
+  }
+}

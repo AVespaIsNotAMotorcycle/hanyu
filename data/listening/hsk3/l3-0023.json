@@ -1,0 +1,85 @@
+{
+  "_id": "l3-0023",
+  "level": 3,
+  "text": "周末你来我家做客吧。不用带礼物,也不用买水果,我已经准备好晚饭了。六点来就行。",
+  "textEnglish": "Come to my place as a guest this weekend. You don't need to bring a gift or buy fruit, because I've already prepared dinner. Just come at six.",
+  "topic": "Inviting a guest and saying not to bring anything",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-023",
+      "example": "不用带礼物"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他说不用买什么?",
+      "promptEnglish": "What does he say you don't need to buy?",
+      "options": [
+        "面包",
+        "牛奶",
+        "水果",
+        "饮料"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says \"也不用买水果\", so there is no need to buy fruit."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "客人几点来?",
+      "promptEnglish": "What time should the guest come?",
+      "options": [
+        "五点",
+        "六点",
+        "八点",
+        "九点"
+      ],
+      "answer": 1,
+      "explanation": "The speaker ends with \"六点来就行\", meaning six o'clock is fine."
+    }
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:00:46.625Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "水果",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "六点",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Question c1 asks what he says not to buy, but the passage also says not to bring gifts (礼物). The question is answerable because 水果 is the only listed option mentioned, but 他说不用买什么 is slightly loose."
+      }
+    ],
+    "costUsd": 0.004
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:00:42.450Z",
+    "attempts": 1,
+    "costUsd": 0.0166
+  }
+}

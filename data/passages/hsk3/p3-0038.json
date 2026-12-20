@@ -1,0 +1,154 @@
+{
+  "_id": "p3-0038",
+  "level": 3,
+  "format": "chunk",
+  "title": "夏天还是冬天",
+  "titleEnglish": "Summer or Winter",
+  "text": "小红问我：“夏天和冬天，你喜欢哪个？”我说：“在我看来，冬天更好。夏天太热，我不想出门。冬天虽然冷，但是可以喝热茶，也可以看雪。”小红笑了：“在我看来，夏天才好玩儿，因为可以去游泳。”",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-038",
+      "example": "在我看来，冬天更好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红觉得哪个季节好玩儿？",
+      "promptEnglish": "Which season does Xiaohong think is fun?",
+      "options": [
+        "春天",
+        "夏天",
+        "秋天",
+        "冬天"
+      ],
+      "answer": 1,
+      "explanation": "Xiaohong says “在我看来，夏天才好玩儿，因为可以去游泳”, so she thinks summer is fun because she can go swimming."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "夏天太＿＿，我不想出门。",
+      "answer": "热",
+      "alsoAccepted": [],
+      "hint": "hot"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "问",
+      "我",
+      "：",
+      "“",
+      "夏天",
+      "和",
+      "冬天",
+      "，",
+      "你",
+      "喜欢",
+      "哪个",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "在",
+      "我",
+      "看来",
+      "，",
+      "冬天",
+      "更",
+      "好",
+      "。",
+      "夏天",
+      "太",
+      "热",
+      "，",
+      "我",
+      "不",
+      "想",
+      "出门",
+      "。",
+      "冬天",
+      "虽然",
+      "冷",
+      "，",
+      "但是",
+      "可以",
+      "喝",
+      "热",
+      "茶",
+      "，",
+      "也",
+      "可以",
+      "看",
+      "雪",
+      "。",
+      "”",
+      "小红",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "在",
+      "我",
+      "看来",
+      "，",
+      "夏天",
+      "才",
+      "好玩儿",
+      "，",
+      "因为",
+      "可以",
+      "去",
+      "游泳",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaohong asked me, \"Which do you like better, summer or winter?\" I said, \"In my opinion, winter is better. Summer is too hot, and I don't want to go out. Although winter is cold, I can drink hot tea and watch the snow.\" Xiaohong laughed and said, \"In my opinion, summer is the fun season, because you can go swimming.\""
+  ],
+  "verification": {
+    "tokens": 47,
+    "atOrBelowLevel": 47,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:34:04.983Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "夏天",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "热",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:34:03.154Z",
+    "attempts": 1,
+    "costUsd": 0.0188
+  }
+}

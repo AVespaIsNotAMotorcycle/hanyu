@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0014",
+  "level": 3,
+  "text": "这个故事很有意思,我昨天听了两遍,今天又读了一遍。可是有些字我还不懂,明天要问老师。",
+  "textEnglish": "This story is very interesting. I listened to it twice yesterday, and today I read it once more. But there are some characters I still don't understand, so tomorrow I'll ask the teacher.",
+  "topic": "Studying a story in Chinese",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-014",
+      "example": "听了两遍"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他昨天听了几遍故事?",
+      "promptEnglish": "How many times did he listen to the story yesterday?",
+      "options": [
+        "一遍",
+        "两遍",
+        "三遍",
+        "四遍"
+      ],
+      "answer": 1,
+      "explanation": "He says 我昨天听了两遍, meaning he listened to it twice yesterday. He read it once today."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他明天要问谁?",
+      "promptEnglish": "Who will he ask tomorrow?",
+      "options": [
+        "同学",
+        "朋友",
+        "老师",
+        "哥哥"
+      ],
+      "answer": 2,
+      "explanation": "He says 明天要问老师, so he will ask the teacher about the characters he doesn't understand."
+    }
+  ],
+  "verification": {
+    "tokens": 44,
+    "atOrBelowLevel": 44,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:58.656Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两遍",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "老师",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:57.377Z",
+    "attempts": 1,
+    "costUsd": 0.0153
+  }
+}

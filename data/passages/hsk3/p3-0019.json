@@ -1,0 +1,167 @@
+{
+  "_id": "p3-0019",
+  "level": 3,
+  "format": "chunk",
+  "title": "哥哥总是忘东西",
+  "titleEnglish": "My Brother Always Forgets Things",
+  "text": "我哥哥总是忘记带手机。昨天他又忘了，给我打电话：“喂，我的手机在哪儿？”我说：“在桌子上。”他很不好意思。哥哥常常很忙，但是我们常常一起吃晚饭。今天他又迟到了，可是他没有忘记买水果。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-019",
+      "example": "哥哥总是忘记带手机"
+    },
+    {
+      "grammarId": "g3-019",
+      "example": "昨天他又忘了"
+    },
+    {
+      "grammarId": "g3-019",
+      "example": "我们常常一起吃晚饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "哥哥的手机在哪儿？",
+      "promptEnglish": "Where is the brother's phone?",
+      "options": [
+        "在桌子上",
+        "在商店里",
+        "在公司里",
+        "在车里"
+      ],
+      "answer": 0,
+      "explanation": "When the brother calls and asks where his phone is, the speaker answers “在桌子上”, so it is on the table."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我哥哥总是忘记带＿＿。",
+      "answer": "手机",
+      "alsoAccepted": [
+        "书包",
+        "钱"
+      ],
+      "hint": "mobile phone"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "哥哥",
+      "总是",
+      "忘记",
+      "带",
+      "手机",
+      "。",
+      "昨天",
+      "他",
+      "又",
+      "忘",
+      "了",
+      "，",
+      "给",
+      "我",
+      "打电话",
+      "：",
+      "“",
+      "喂",
+      "，",
+      "我",
+      "的",
+      "手机",
+      "在",
+      "哪儿",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "在",
+      "桌子",
+      "上",
+      "。",
+      "”",
+      "他",
+      "很",
+      "不好意思",
+      "。",
+      "哥哥",
+      "常常",
+      "很",
+      "忙",
+      "，",
+      "但是",
+      "我们",
+      "常常",
+      "一起",
+      "吃",
+      "晚饭",
+      "。",
+      "今天",
+      "他",
+      "又",
+      "迟到",
+      "了",
+      "，",
+      "可是",
+      "他",
+      "没有",
+      "忘记",
+      "买",
+      "水果",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My older brother always forgets to bring his phone. Yesterday he forgot it again and called me: \"Hello, where is my phone?\" I said, \"It's on the table.\" He was very embarrassed. My brother is often very busy, but we often eat dinner together. Today he was late again, but he didn't forget to buy fruit."
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 64,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:28:38.461Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在桌子上",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "手机",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Logic oddity: the brother phones his sibling to ask where his phone is, which implies he is using a phone to call (perhaps another phone) — slightly illogical, since he forgot to bring his phone. Could be clarified (e.g., he used someone else's phone or a landline)."
+      },
+      {
+        "severity": "minor",
+        "description": "“哥哥常常很忙” is slightly unnatural; “哥哥常常很忙” with repeated “常常” in consecutive sentences (“常常很忙，但是我们常常一起吃晚饭”) is repetitive; “很忙” alone or “哥哥很忙” would be more natural."
+      }
+    ],
+    "costUsd": 0.0054
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:28:35.379Z",
+    "attempts": 1,
+    "costUsd": 0.0313
+  }
+}

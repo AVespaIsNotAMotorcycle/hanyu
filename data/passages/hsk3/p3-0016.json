@@ -1,0 +1,173 @@
+{
+  "_id": "p3-0016",
+  "level": 3,
+  "format": "chunk",
+  "title": "邻居的狗",
+  "titleEnglish": "The Neighbor's Dog",
+  "text": "我的邻居有一只狗，特别可爱。它挺小的，可是跑得很快。我下班回家的时候，它常常在门口等我。我越来越喜欢它。昨天它生病了，我很担心。医生说它有些累，吃药就好。今天它比较安静，明天会更好。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-016",
+      "example": "它挺小的"
+    },
+    {
+      "grammarId": "g3-016",
+      "example": "特别可爱"
+    },
+    {
+      "grammarId": "g3-016",
+      "example": "有些累"
+    },
+    {
+      "grammarId": "g3-016",
+      "example": "比较安静"
+    },
+    {
+      "grammarId": "g3-016",
+      "example": "会更好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "医生说狗怎么样？",
+      "promptEnglish": "What did the doctor say about the dog?",
+      "options": [
+        "有些累",
+        "很饿",
+        "特别热",
+        "很生气"
+      ],
+      "answer": 0,
+      "explanation": "The text says 医生说它有些累，吃药就好, so the doctor said the dog is a little tired and needs medicine."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我越来越＿＿它。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "的",
+      "邻居",
+      "有",
+      "一",
+      "只",
+      "狗",
+      "，",
+      "特别",
+      "可爱",
+      "。",
+      "它",
+      "挺",
+      "小",
+      "的",
+      "，",
+      "可是",
+      "跑",
+      "得",
+      "很",
+      "快",
+      "。",
+      "我",
+      "下班",
+      "回",
+      "家",
+      "的",
+      "时候",
+      "，",
+      "它",
+      "常常",
+      "在",
+      "门口",
+      "等",
+      "我",
+      "。",
+      "我",
+      "越",
+      "来",
+      "越",
+      "喜欢",
+      "它",
+      "。",
+      "昨天",
+      "它",
+      "生病",
+      "了",
+      "，",
+      "我",
+      "很",
+      "担心",
+      "。",
+      "医生",
+      "说",
+      "它",
+      "有些",
+      "累",
+      "，",
+      "吃",
+      "药",
+      "就",
+      "好",
+      "。",
+      "今天",
+      "它",
+      "比较",
+      "安静",
+      "，",
+      "明天",
+      "会",
+      "更",
+      "好",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My neighbor has a dog that is especially cute. It's quite small, but it runs very fast. When I come home from work, it often waits for me at the door. I like it more and more. Yesterday it got sick, and I was very worried. The doctor said it was a bit tired and would be fine after taking some medicine. Today it is relatively quiet, and tomorrow it will be even better."
+  ],
+  "verification": {
+    "tokens": 65,
+    "atOrBelowLevel": 65,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:27:37.720Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "有些累",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:27:35.910Z",
+    "attempts": 1,
+    "costUsd": 0.0222
+  }
+}

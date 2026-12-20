@@ -1,0 +1,179 @@
+{
+  "_id": "p3-0069",
+  "level": 3,
+  "format": "chunk",
+  "title": "打扫房间",
+  "titleEnglish": "Cleaning My Room",
+  "text": "今天是星期日，妈妈下午要来我家。我早上起床以后，就开始打扫房间。我先把桌子上的书都放到书包里，然后把脏衣服洗干净了。最后，我把房间打扫得很干净。可是，小猫跑进来，跳到床上睡觉了。我笑着说：“别睡了，你快出去吧！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-069",
+      "example": "我先把桌子上的书都放到书包里"
+    },
+    {
+      "grammarId": "g3-069",
+      "example": "把脏衣服洗干净了"
+    },
+    {
+      "grammarId": "g3-069",
+      "example": "我把房间打扫得很干净"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妈妈什么时候来我家？",
+      "promptEnglish": "When is Mom coming to my home?",
+      "options": [
+        "早上",
+        "中午",
+        "下午",
+        "晚上"
+      ],
+      "answer": 2,
+      "explanation": "The passage says “妈妈下午要来我家”, so Mom is coming in the afternoon."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "最后，我把房间＿＿得很干净。",
+      "answer": "打扫",
+      "alsoAccepted": [],
+      "hint": "to clean / sweep"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期日",
+      "，",
+      "妈妈",
+      "下午",
+      "要",
+      "来",
+      "我",
+      "家",
+      "。",
+      "我",
+      "早上",
+      "起床",
+      "以后",
+      "，",
+      "就",
+      "开始",
+      "打扫",
+      "房间",
+      "。",
+      "我",
+      "先",
+      "把",
+      "桌子",
+      "上",
+      "的",
+      "书",
+      "都",
+      "放",
+      "到",
+      "书包",
+      "里",
+      "，",
+      "然后",
+      "把",
+      "脏",
+      "衣服",
+      "洗",
+      "干净",
+      "了",
+      "。",
+      "最后",
+      "，",
+      "我",
+      "把",
+      "房间",
+      "打扫",
+      "得",
+      "很",
+      "干净",
+      "。",
+      "可是",
+      "，",
+      "小",
+      "猫",
+      "跑",
+      "进来",
+      "，",
+      "跳",
+      "到",
+      "床",
+      "上",
+      "睡觉",
+      "了",
+      "。",
+      "我",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "别",
+      "睡",
+      "了",
+      "，",
+      "你",
+      "快",
+      "出去",
+      "吧",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and my mom is coming to my home this afternoon. After I got up this morning, I started cleaning my room. First, I put all the books on the table into my schoolbag, and then I washed the dirty clothes until they were clean. In the end, I got the room very clean. But then the kitten ran in and jumped onto the bed to sleep. I said with a smile, \"Stop sleeping, hurry up and get out!\""
+  ],
+  "verification": {
+    "tokens": 69,
+    "atOrBelowLevel": 69,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:43:08.423Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "下午",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "打扫",
+        "agrees": true,
+        "alternatives": [
+          "收拾"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "“把脏衣服洗干净了”与前后文的流程略显不连贯，且“洗衣服”与“打扫房间”关系不大；另外“把桌子上的书都放到书包里”后直接“洗衣服”，动作顺序略不自然。"
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:43:05.557Z",
+    "attempts": 1,
+    "costUsd": 0.0259
+  }
+}

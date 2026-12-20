@@ -1,0 +1,166 @@
+{
+  "_id": "p3-0034",
+  "level": 3,
+  "format": "chunk",
+  "title": "收拾行李",
+  "titleEnglish": "Packing My Suitcase",
+  "text": "明天我要去旅游，现在正在准备行李。我把衣服一件一件放进箱子里，又把书一本一本拿出来，因为箱子太小了。小明打电话问我：“你准备好了吗？”我说：“还没有，我怕忘东西。”他笑了：“别着急，飞机下午才起飞。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-034",
+      "example": "一件一件"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么把书一本一本拿出来？",
+      "promptEnglish": "Why do I take the books out one by one?",
+      "options": [
+        "我不想看书了",
+        "箱子太小了",
+        "小明要看书",
+        "飞机要起飞了"
+      ],
+      "answer": 1,
+      "explanation": "The text says “因为箱子太小了” (because the suitcase is too small), so the books are taken out."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我说：“还没有，我＿＿忘东西。”",
+      "answer": "怕",
+      "alsoAccepted": [],
+      "hint": "afraid, worried that"
+    }
+  ],
+  "tokens": [
+    [
+      "明天",
+      "我",
+      "要",
+      "去",
+      "旅游",
+      "，",
+      "现在",
+      "正在",
+      "准备",
+      "行李",
+      "。",
+      "我",
+      "把",
+      "衣服",
+      "一",
+      "件",
+      "一",
+      "件",
+      "放",
+      "进",
+      "箱子",
+      "里",
+      "，",
+      "又",
+      "把",
+      "书",
+      "一",
+      "本",
+      "一",
+      "本",
+      "拿",
+      "出来",
+      "，",
+      "因为",
+      "箱子",
+      "太",
+      "小",
+      "了",
+      "。",
+      "小明",
+      "打电话",
+      "问",
+      "我",
+      "：",
+      "“",
+      "你",
+      "准备",
+      "好",
+      "了",
+      "吗",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "还",
+      "没有",
+      "，",
+      "我",
+      "怕",
+      "忘",
+      "东西",
+      "。",
+      "”",
+      "他",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "别",
+      "着急",
+      "，",
+      "飞机",
+      "下午",
+      "才",
+      "起飞",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Tomorrow I am going on a trip, and right now I am packing my luggage. I put my clothes into the suitcase one piece at a time, and then took the books out one by one, because the suitcase was too small. Xiaoming called and asked me, \"Are you ready?\" I said, \"Not yet. I'm afraid I'll forget something.\" He laughed and said, \"Don't worry, the plane doesn't take off until the afternoon.\""
+  ],
+  "verification": {
+    "tokens": 71,
+    "atOrBelowLevel": 71,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:32:58.328Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "箱子太小了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "怕",
+        "agrees": true,
+        "alternatives": [
+          "担心",
+          "害怕"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:32:56.737Z",
+    "attempts": 1,
+    "costUsd": 0.0238
+  }
+}

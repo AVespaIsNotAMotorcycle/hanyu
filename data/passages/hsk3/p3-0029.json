@@ -1,0 +1,157 @@
+{
+  "_id": "p3-0029",
+  "level": 3,
+  "format": "chunk",
+  "title": "明天来我家",
+  "titleEnglish": "Come to My Place Tomorrow",
+  "text": "小明，明天下午我在家，你可以两点或者三点来。你想喝什么？茶或者咖啡都可以，我家也有牛奶。如果你累了，我们就不出去玩儿，在家看电影。你来的时候，请给我买一些水果，苹果或者香蕉都行。谢谢！",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-029",
+      "example": "两点或者三点"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明来的时候，要买什么？",
+      "promptEnglish": "What should Xiaoming buy when he comes?",
+      "options": [
+        "茶或者咖啡",
+        "牛奶",
+        "苹果或者香蕉",
+        "面包"
+      ],
+      "answer": 2,
+      "explanation": "The writer says 请给我买一些水果，苹果或者香蕉都行, so Xiaoming should buy apples or bananas. Tea, coffee and milk are things the writer already has at home."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "你来的时候，请给我买一些＿＿，苹果或者香蕉都行。",
+      "answer": "水果",
+      "alsoAccepted": [],
+      "hint": "fruit"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "明天",
+      "下午",
+      "我",
+      "在",
+      "家",
+      "，",
+      "你",
+      "可以",
+      "两",
+      "点",
+      "或者",
+      "三",
+      "点",
+      "来",
+      "。",
+      "你",
+      "想",
+      "喝",
+      "什么",
+      "？",
+      "茶",
+      "或者",
+      "咖啡",
+      "都",
+      "可以",
+      "，",
+      "我",
+      "家",
+      "也",
+      "有",
+      "牛奶",
+      "。",
+      "如果",
+      "你",
+      "累",
+      "了",
+      "，",
+      "我们",
+      "就",
+      "不",
+      "出去",
+      "玩",
+      "儿",
+      "，",
+      "在",
+      "家",
+      "看",
+      "电影",
+      "。",
+      "你",
+      "来",
+      "的",
+      "时候",
+      "，",
+      "请",
+      "给",
+      "我",
+      "买",
+      "一些",
+      "水果",
+      "，",
+      "苹果",
+      "或者",
+      "香蕉",
+      "都",
+      "行",
+      "。",
+      "谢谢",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, I'll be at home tomorrow afternoon, so you can come at two or three o'clock. What would you like to drink? Tea or coffee is fine, and I have milk at home too. If you're tired, we won't go out to have fun; we'll stay at home and watch a movie. When you come, please buy me some fruit. Apples or bananas are both fine. Thanks!"
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 63,
+    "share": 0.984375,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:31:35.382Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "苹果或者香蕉",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "水果",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:31:33.340Z",
+    "attempts": 2,
+    "costUsd": 0.0335
+  }
+}

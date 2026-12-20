@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0002",
+  "level": 3,
+  "text": "我姐姐是画家。她买了一个新房子，房子里有很多画，还有一张大桌子。明天她请我们去她家玩儿。",
+  "textEnglish": "My older sister is a painter. She bought a new house, and in the house there are many paintings and also a big table. Tomorrow she is inviting us to her home to hang out.",
+  "topic": "Sister's new house",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-002",
+      "example": "画家"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "姐姐做什么工作？",
+      "promptEnglish": "What is the older sister's job?",
+      "options": [
+        "老师",
+        "画家",
+        "医生",
+        "运动员"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says \"我姐姐是画家\", so she is a painter."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "明天姐姐请他们做什么？",
+      "promptEnglish": "What is the sister inviting them to do tomorrow?",
+      "options": [
+        "去她家玩儿",
+        "去电影院",
+        "去商店买东西",
+        "去学校"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says \"明天她请我们去她家玩儿\", so they are invited to her home."
+    }
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 48,
+    "share": 0.96,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:56:44.973Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "画家",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "去她家玩儿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:56:42.882Z",
+    "attempts": 1,
+    "costUsd": 0.0169
+  }
+}

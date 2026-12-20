@@ -1,0 +1,76 @@
+{
+  "_id": "t3-0009",
+  "level": 3,
+  "english": "I'm a little hungry and want to eat something. Is there anything to eat in the fridge? It's cold today, so I also want to drink something hot.",
+  "reference": "我有点儿饿，想吃点什么。冰箱里有什么吃的吗？今天很冷，我还想喝点热的。",
+  "topic": "Looking for a snack at home",
+  "tokens": [
+    "我",
+    "有点儿",
+    "饿",
+    "，",
+    "想",
+    "吃",
+    "点",
+    "什么",
+    "。",
+    "冰箱",
+    "里",
+    "有",
+    "什么",
+    "吃",
+    "的",
+    "吗",
+    "？",
+    "今天",
+    "很",
+    "冷",
+    "，",
+    "我",
+    "还",
+    "想",
+    "喝",
+    "点",
+    "热",
+    "的",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-009",
+      "example": "想吃点什么"
+    }
+  ],
+  "verification": {
+    "tokens": 23,
+    "atOrBelowLevel": 23,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:02:38.564Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "“想吃点什么”读起来像在问“想吃点什么呢？”，容易有疑问含义。表示“想吃点东西”更自然的说法是“想吃点东西”，这样也与英文 something 更贴合。"
+      },
+      {
+        "severity": "minor",
+        "description": "英文的 “so”（因果关系）在参考译文中没有体现，可以译成“今天很冷，所以我还想喝点热的”。不过省略连词在中文里也很自然。"
+      }
+    ],
+    "costUsd": 0.0058
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:02:34.108Z",
+    "attempts": 2,
+    "costUsd": 0.0245
+  }
+}

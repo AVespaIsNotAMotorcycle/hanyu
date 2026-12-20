@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0008",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的生日",
+  "titleEnglish": "My Birthday",
+  "text": "今天是我的生日，妈妈问我：“你想吃什么？”我说：“我什么都喜欢吃，你做什么，我就吃什么。”妈妈笑了。晚上，家人都来了，大家一起吃饭，还一起唱歌。我很高兴，因为今天谁都对我很好。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-008",
+      "example": "我什么都喜欢吃"
+    },
+    {
+      "grammarId": "g3-008",
+      "example": "你做什么，我就吃什么"
+    },
+    {
+      "grammarId": "g3-008",
+      "example": "今天谁都对我很好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "晚上谁来了？",
+      "promptEnglish": "Who came in the evening?",
+      "options": [
+        "同学",
+        "老师",
+        "家人",
+        "朋友"
+      ],
+      "answer": 2,
+      "explanation": "The text says “晚上，家人都来了”, so family members came in the evening."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "妈妈＿＿我：“你想吃什么？”",
+      "answer": "问",
+      "alsoAccepted": [],
+      "hint": "to ask"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "我",
+      "的",
+      "生日",
+      "，",
+      "妈妈",
+      "问",
+      "我",
+      "：",
+      "“",
+      "你",
+      "想",
+      "吃",
+      "什么",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "什么",
+      "都",
+      "喜欢",
+      "吃",
+      "，",
+      "你",
+      "做",
+      "什么",
+      "，",
+      "我",
+      "就",
+      "吃",
+      "什么",
+      "。",
+      "”",
+      "妈妈",
+      "笑",
+      "了",
+      "。",
+      "晚上",
+      "，",
+      "家人",
+      "都",
+      "来",
+      "了",
+      "，",
+      "大家",
+      "一起",
+      "吃",
+      "饭",
+      "，",
+      "还",
+      "一起",
+      "唱",
+      "歌",
+      "。",
+      "我",
+      "很",
+      "高兴",
+      "，",
+      "因为",
+      "今天",
+      "谁",
+      "都",
+      "对",
+      "我",
+      "很",
+      "好",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is my birthday. Mom asked me, \"What would you like to eat?\" I said, \"I like eating everything. Whatever you make, I'll eat.\" Mom smiled. In the evening, the whole family came, and we all ate together and sang songs together. I was very happy, because everyone was so nice to me today."
+  ],
+  "verification": {
+    "tokens": 59,
+    "atOrBelowLevel": 59,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:24:59.531Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "家人",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "问",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:24:58.056Z",
+    "attempts": 2,
+    "costUsd": 0.0315
+  }
+}

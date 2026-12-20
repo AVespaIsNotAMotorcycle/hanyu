@@ -1,0 +1,153 @@
+{
+  "_id": "p3-0075",
+  "level": 3,
+  "format": "chunk",
+  "title": "我和弟弟",
+  "titleEnglish": "My Younger Brother and Me",
+  "text": "我有一个弟弟，今年十二岁。他跟我一样高，也跟我一样喜欢吃面条儿。昨天我们一起去商店买衣服，他的新衣服跟我的一样漂亮。但是他比我爱说话，路上一直说，我很累。妈妈说：“你们真像！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-075",
+      "example": "他跟我一样高"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁跟我一样高？",
+      "promptEnglish": "Who is as tall as me?",
+      "options": [
+        "弟弟",
+        "妈妈",
+        "爸爸",
+        "朋友"
+      ],
+      "answer": 0,
+      "explanation": "The text says “他跟我一样高”, and “他” is the younger brother (弟弟) mentioned in the first sentence."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他的新衣服跟我的一样＿＿。",
+      "answer": "漂亮",
+      "alsoAccepted": [
+        "好看",
+        "贵",
+        "便宜"
+      ],
+      "hint": "pretty"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "有",
+      "一",
+      "个",
+      "弟弟",
+      "，",
+      "今年",
+      "十",
+      "二",
+      "岁",
+      "。",
+      "他",
+      "跟",
+      "我",
+      "一样",
+      "高",
+      "，",
+      "也",
+      "跟",
+      "我",
+      "一样",
+      "喜欢",
+      "吃",
+      "面条儿",
+      "。",
+      "昨天",
+      "我们",
+      "一起",
+      "去",
+      "商店",
+      "买",
+      "衣服",
+      "，",
+      "他",
+      "的",
+      "新",
+      "衣服",
+      "跟",
+      "我",
+      "的",
+      "一样",
+      "漂亮",
+      "。",
+      "但是",
+      "他",
+      "比",
+      "我",
+      "爱",
+      "说话",
+      "，",
+      "路上",
+      "一直",
+      "说",
+      "，",
+      "我",
+      "很",
+      "累",
+      "。",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "你们",
+      "真",
+      "像",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "I have a younger brother, who is twelve years old this year. He is as tall as I am, and he likes eating noodles just as much as I do. Yesterday we went to the store together to buy clothes, and his new clothes are just as nice as mine. But he is more talkative than I am. He talked the whole way, and I got very tired. Mom said, \"You two are so alike!\""
+  ],
+  "verification": {
+    "tokens": 59,
+    "atOrBelowLevel": 59,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:44:55.437Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "弟弟",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "漂亮",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:44:54.011Z",
+    "attempts": 2,
+    "costUsd": 0.0345
+  }
+}

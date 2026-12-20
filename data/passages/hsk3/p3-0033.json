@@ -1,0 +1,155 @@
+{
+  "_id": "p3-0033",
+  "level": 3,
+  "format": "chunk",
+  "title": "星期天的电话",
+  "titleEnglish": "A Sunday Phone Call",
+  "text": "今天是星期天，天气很好。早上我起床以后，先把衣服洗干净，然后做完了作业。下午妹妹给我打电话，她问我一个汉字怎么写。我看了一下，发现她写错了。我告诉她以后，她终于写对了。晚上我们一起吃饭，我觉得很快乐。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-033",
+      "example": "洗干净"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "妹妹为什么给我打电话？",
+      "promptEnglish": "Why did my younger sister call me?",
+      "options": [
+        "她想问一个汉字怎么写",
+        "她想和我去买衣服",
+        "她想问我作业做完了没有",
+        "她想请我吃晚饭"
+      ],
+      "answer": 0,
+      "explanation": "The text says 她问我一个汉字怎么写 (she asked me how to write a character), so she called to ask about a Chinese character."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我看了一下，发现她写＿＿了。",
+      "answer": "错",
+      "alsoAccepted": [],
+      "hint": "wrong, mistaken"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "天气",
+      "很",
+      "好",
+      "。",
+      "早上",
+      "我",
+      "起床",
+      "以后",
+      "，",
+      "先",
+      "把",
+      "衣服",
+      "洗",
+      "干净",
+      "，",
+      "然后",
+      "做",
+      "完",
+      "了",
+      "作业",
+      "。",
+      "下午",
+      "妹妹",
+      "给",
+      "我",
+      "打电话",
+      "，",
+      "她",
+      "问",
+      "我",
+      "一",
+      "个",
+      "汉字",
+      "怎么",
+      "写",
+      "。",
+      "我",
+      "看",
+      "了",
+      "一下",
+      "，",
+      "发现",
+      "她",
+      "写",
+      "错",
+      "了",
+      "。",
+      "我",
+      "告诉",
+      "她",
+      "以后",
+      "，",
+      "她",
+      "终于",
+      "写",
+      "对",
+      "了",
+      "。",
+      "晚上",
+      "我们",
+      "一起",
+      "吃",
+      "饭",
+      "，",
+      "我",
+      "觉得",
+      "很",
+      "快乐",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today was Sunday, and the weather was very good. After I got up in the morning, I first washed my clothes until they were clean, and then I finished my homework. In the afternoon my younger sister called me and asked how to write a Chinese character. I took a look and found that she had written it wrong. After I told her, she finally wrote it correctly. In the evening we ate together, and I felt very happy."
+  ],
+  "verification": {
+    "tokens": 90,
+    "atOrBelowLevel": 90,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:32:42.143Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "她想问一个汉字怎么写",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "错",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:32:40.629Z",
+    "attempts": 1,
+    "costUsd": 0.023
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "_id": "p3-0090",
+  "level": 3,
+  "format": "chunk",
+  "title": "来我家吧",
+  "titleEnglish": "Come Over to My Place",
+  "text": "小明，明天你有时间的话，就来我家吧。我家在学校旁边，很近。你可以坐地铁来，也可以走路。如果你有问题，就给我打电话。我们一起做饭，晚上还可以看电影。你来的话，我妈妈也会很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-090",
+      "example": "明天你有时间的话，就来我家吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "如果小明有问题，应该做什么？",
+      "promptEnglish": "If Xiaoming has a problem, what should he do?",
+      "options": [
+        "给朋友打电话",
+        "坐出租车来",
+        "去学校",
+        "看电影"
+      ],
+      "answer": 0,
+      "explanation": "The text says “如果你有问题，就给我打电话”, so if he has a problem he should call his friend, the writer."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我家在学校旁边，很＿＿。",
+      "answer": "近",
+      "alsoAccepted": [],
+      "hint": "close, near"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "明天",
+      "你",
+      "有",
+      "时间",
+      "的话",
+      "，",
+      "就",
+      "来",
+      "我",
+      "家",
+      "吧",
+      "。",
+      "我",
+      "家",
+      "在",
+      "学校",
+      "旁边",
+      "，",
+      "很",
+      "近",
+      "。",
+      "你",
+      "可以",
+      "坐",
+      "地铁",
+      "来",
+      "，",
+      "也",
+      "可以",
+      "走路",
+      "。",
+      "如果",
+      "你",
+      "有",
+      "问题",
+      "，",
+      "就",
+      "给",
+      "我",
+      "打电话",
+      "。",
+      "我们",
+      "一起",
+      "做饭",
+      "，",
+      "晚上",
+      "还",
+      "可以",
+      "看",
+      "电影",
+      "。",
+      "你",
+      "来",
+      "的话",
+      "，",
+      "我",
+      "妈妈",
+      "也",
+      "会",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, if you have time tomorrow, come over to my house. My house is right next to the school, so it's very close. You can take the subway or walk. If you have any problems, call me. We can cook together, and we can also watch a movie in the evening. If you come, my mom will be very happy too."
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 64,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:49:04.044Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "给朋友打电话",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "近",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Question c1 option 0 says \"给朋友打电话\" (call a friend), while the passage says to call the speaker (\"给我打电话\"). The speaker is a friend, so it is acceptable, but it is slightly vague; \"给我打电话\" would be clearer."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:49:02.001Z",
+    "attempts": 2,
+    "costUsd": 0.0338
+  }
+}

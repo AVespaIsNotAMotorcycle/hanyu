@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0005",
+  "level": 3,
+  "text": "下个星期我们放三天假。我想和大学同学见一次面，晚上还要去饭馆吃饭。",
+  "textEnglish": "Next week we have three days off. I want to meet up with my university classmates, and in the evening we're also going to a restaurant to eat.",
+  "topic": "Plans for a short holiday",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-005",
+      "example": "放三天假"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们放几天假？",
+      "promptEnglish": "How many days of holiday do they have?",
+      "options": [
+        "两天",
+        "三天",
+        "四天",
+        "五天"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says '我们放三天假', so the holiday is three days."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "晚上他们要做什么？",
+      "promptEnglish": "What are they going to do in the evening?",
+      "options": [
+        "去看电影",
+        "去买东西",
+        "去饭馆吃饭",
+        "在家休息"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says '晚上还要去饭馆吃饭', so they will eat at a restaurant in the evening."
+    }
+  ],
+  "verification": {
+    "tokens": 42,
+    "atOrBelowLevel": 40,
+    "share": 0.9523809523809523,
+    "offLevel": [
+      "假"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:57:15.366Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "三天",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "去饭馆吃饭",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:57:13.657Z",
+    "attempts": 1,
+    "costUsd": 0.0158
+  }
+}

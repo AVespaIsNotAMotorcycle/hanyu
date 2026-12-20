@@ -1,0 +1,146 @@
+{
+  "_id": "p3-0062",
+  "level": 3,
+  "format": "chunk",
+  "title": "新饭馆的面条儿",
+  "titleEnglish": "Noodles at the New Restaurant",
+  "text": "小明，今天中午我去了一家新饭馆。那里的面条儿好吃得很，也便宜得很，一碗只要十块。可是人太多了，我等了半个小时。下午我回公司上班，累得很。明天你想和我一起去吗？",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-062",
+      "example": "好吃得很"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "一碗面条儿多少钱？",
+      "promptEnglish": "How much is one bowl of noodles?",
+      "options": [
+        "五块",
+        "十块",
+        "二十块",
+        "一百块"
+      ],
+      "answer": 1,
+      "explanation": "The text says \"一碗只要十块\", so one bowl costs ten yuan."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "可是人太多了，我＿＿了半个小时。",
+      "answer": "等",
+      "alsoAccepted": [],
+      "hint": "to wait"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "，",
+      "今天",
+      "中午",
+      "我",
+      "去",
+      "了",
+      "一",
+      "家",
+      "新",
+      "饭馆",
+      "。",
+      "那里",
+      "的",
+      "面条儿",
+      "好吃",
+      "得",
+      "很",
+      "，",
+      "也",
+      "便宜",
+      "得",
+      "很",
+      "，",
+      "一",
+      "碗",
+      "只要",
+      "十",
+      "块",
+      "。",
+      "可是",
+      "人",
+      "太",
+      "多",
+      "了",
+      "，",
+      "我",
+      "等",
+      "了",
+      "半",
+      "个",
+      "小时",
+      "。",
+      "下午",
+      "我",
+      "回",
+      "公司",
+      "上班",
+      "，",
+      "累",
+      "得",
+      "很",
+      "。",
+      "明天",
+      "你",
+      "想",
+      "和",
+      "我",
+      "一起",
+      "去",
+      "吗",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Xiaoming, at noon today I went to a new restaurant. The noodles there were really delicious and also really cheap, only ten yuan a bowl. But there were too many people, and I waited half an hour. In the afternoon I went back to the company to work, and I was exhausted. Would you like to go with me tomorrow?"
+  ],
+  "verification": {
+    "tokens": 53,
+    "atOrBelowLevel": 53,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:41:12.552Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "十块",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "等",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:41:11.082Z",
+    "attempts": 1,
+    "costUsd": 0.0184
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "_id": "p3-0084",
+  "level": 3,
+  "format": "chunk",
+  "title": "奇怪的天气",
+  "titleEnglish": "Strange Weather",
+  "text": "今天的天气真奇怪。早上很热，我就穿了一件衬衫出门。现在一会儿刮风，一会儿下雨，我觉得很冷。我没有伞，也没有大衣。小明给我打电话，问我在哪儿。我说：“我在车站，你能来接我吗？”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-084",
+      "example": "一会儿刮风，一会儿下雨"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我现在在哪儿？",
+      "promptEnglish": "Where am I now?",
+      "options": [
+        "在家里",
+        "在车站",
+        "在公司",
+        "在学校"
+      ],
+      "answer": 1,
+      "explanation": "At the end I say “我在车站”, so I am at the station, waiting for Xiaoming to pick me up."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明给我打＿＿，问我在哪儿。",
+      "answer": "电话",
+      "alsoAccepted": [],
+      "hint": "telephone (call)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "的",
+      "天气",
+      "真",
+      "奇怪",
+      "。",
+      "早上",
+      "很",
+      "热",
+      "，",
+      "我",
+      "就",
+      "穿",
+      "了",
+      "一",
+      "件",
+      "衬衫",
+      "出门",
+      "。",
+      "现在",
+      "一会儿",
+      "刮",
+      "风",
+      "，",
+      "一会儿",
+      "下雨",
+      "，",
+      "我",
+      "觉得",
+      "很",
+      "冷",
+      "。",
+      "我",
+      "没有",
+      "伞",
+      "，",
+      "也",
+      "没有",
+      "大衣",
+      "。",
+      "小明",
+      "给",
+      "我",
+      "打电话",
+      "，",
+      "问",
+      "我",
+      "在",
+      "哪儿",
+      "。",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "在",
+      "车站",
+      "，",
+      "你",
+      "能",
+      "来",
+      "接",
+      "我",
+      "吗",
+      "？",
+      "”"
+    ]
+  ],
+  "translation": [
+    "The weather today is really strange. It was very hot in the morning, so I went out wearing just a shirt. Now it's windy one minute and rainy the next, and I feel very cold. I don't have an umbrella, and I don't have a coat either. Xiaoming called me and asked where I was. I said, \"I'm at the station. Can you come and pick me up?\""
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 61,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:47:25.864Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在车站",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "电话",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:47:24.326Z",
+    "attempts": 1,
+    "costUsd": 0.0215
+  }
+}

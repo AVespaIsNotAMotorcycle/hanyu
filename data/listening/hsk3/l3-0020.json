@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0020",
+  "level": 3,
+  "text": "我弟弟每天晚上一边做作业，一边听歌。妈妈说这样不好，可是他说听歌的时候，作业做得更快。",
+  "textEnglish": "My younger brother does his homework while listening to songs every evening. Mom says that's not good, but he says that when he listens to songs, he finishes his homework faster.",
+  "topic": "Brother does homework while listening to music",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-020",
+      "example": "一边做作业，一边听歌"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "弟弟做作业的时候，做什么？",
+      "promptEnglish": "What does the younger brother do while doing homework?",
+      "options": [
+        "看电视",
+        "听歌",
+        "喝茶",
+        "打电话"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says he does homework 一边...一边听歌, meaning he listens to songs while doing homework."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "妈妈觉得这样怎么样？",
+      "promptEnglish": "What does Mom think of this?",
+      "options": [
+        "很好",
+        "不好",
+        "很有意思",
+        "很快"
+      ],
+      "answer": 1,
+      "explanation": "The recording says 妈妈说这样不好, so Mom thinks it is not good."
+    }
+  ],
+  "verification": {
+    "tokens": 42,
+    "atOrBelowLevel": 42,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:00:08.030Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "听歌",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "不好",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:00:05.467Z",
+    "attempts": 1,
+    "costUsd": 0.0144
+  }
+}

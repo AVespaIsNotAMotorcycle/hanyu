@@ -1,0 +1,167 @@
+{
+  "_id": "p3-0080",
+  "level": 3,
+  "format": "chunk",
+  "title": "去机场",
+  "titleEnglish": "Going to the Airport",
+  "text": "“小红，明天我们去机场，行李准备好了吗？”“已经准备好了。你放心，护照我是不会忘的。”“那就好。明天早上八点出发，我觉得坐地铁是最快的，开车是不行的，因为路上车太多。”“你说得对，坐地铁是很方便的。”",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-080",
+      "example": "是不会忘的"
+    },
+    {
+      "grammarId": "g3-080",
+      "example": "开车是不行的"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们觉得明天为什么不能开车？",
+      "promptEnglish": "Why do they think they can't drive tomorrow?",
+      "options": [
+        "因为路上车太多",
+        "因为他们没有车",
+        "因为天气很冷",
+        "因为机场很近"
+      ],
+      "answer": 0,
+      "explanation": "The passage says “开车是不行的，因为路上车太多”: driving is not an option because there are too many cars on the road."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明天早上八点＿＿，我觉得坐地铁是最快的，开车是不行的，因为路上车太多。",
+      "answer": "出发",
+      "alsoAccepted": [],
+      "hint": "to set off, to depart"
+    }
+  ],
+  "tokens": [
+    [
+      "“",
+      "小红",
+      "，",
+      "明天",
+      "我们",
+      "去",
+      "机场",
+      "，",
+      "行李",
+      "准备",
+      "好",
+      "了",
+      "吗",
+      "？",
+      "”",
+      "“",
+      "已经",
+      "准备",
+      "好",
+      "了",
+      "。",
+      "你",
+      "放心",
+      "，",
+      "护照",
+      "我",
+      "是",
+      "不",
+      "会",
+      "忘",
+      "的",
+      "。",
+      "”",
+      "“",
+      "那",
+      "就",
+      "好",
+      "。",
+      "明天",
+      "早上",
+      "八",
+      "点",
+      "出发",
+      "，",
+      "我",
+      "觉得",
+      "坐",
+      "地铁",
+      "是",
+      "最",
+      "快",
+      "的",
+      "，",
+      "开车",
+      "是",
+      "不行",
+      "的",
+      "，",
+      "因为",
+      "路上",
+      "车",
+      "太",
+      "多",
+      "。",
+      "”",
+      "“",
+      "你",
+      "说",
+      "得",
+      "对",
+      "，",
+      "坐",
+      "地铁",
+      "是",
+      "很",
+      "方便",
+      "的",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "\"Xiaohong, we're going to the airport tomorrow. Is your luggage ready?\" \"It's already packed. Don't worry, I won't forget my passport.\" \"Good. We'll leave at eight tomorrow morning. I think the subway is the fastest way to go. Driving won't work, because there are too many cars on the road.\" \"You're right. Taking the subway is very convenient.\""
+  ],
+  "verification": {
+    "tokens": 67,
+    "atOrBelowLevel": 67,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:46:24.320Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为路上车太多",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "出发",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:46:22.982Z",
+    "attempts": 1,
+    "costUsd": 0.0241
+  }
+}

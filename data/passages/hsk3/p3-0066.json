@@ -1,0 +1,148 @@
+{
+  "_id": "p3-0066",
+  "level": 3,
+  "format": "chunk",
+  "title": "今天有考试",
+  "titleEnglish": "There Is an Exam Today",
+  "text": "小红：小明，你怎么还在睡觉？今天不是有考试吗？小明：啊？现在几点了？小红：已经七点半了！八点开始考试。我们坐出租车去学校吧。小明：对不起，我忘了。谢谢你！",
+  "names": [
+    "小红",
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-066",
+      "example": "今天不是有考试吗？"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天小明有什么事？",
+      "promptEnglish": "What does Xiaoming have to do today?",
+      "options": [
+        "有考试",
+        "上班",
+        "看电影",
+        "看病"
+      ],
+      "answer": 0,
+      "explanation": "Xiaohong says '今天不是有考试吗？', so Xiaoming has an exam today and has forgotten about it."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们坐＿＿去学校吧。",
+      "answer": "出租车",
+      "alsoAccepted": [
+        "公交车",
+        "地铁",
+        "车"
+      ],
+      "hint": "taxi"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "：",
+      "小明",
+      "，",
+      "你",
+      "怎么",
+      "还",
+      "在",
+      "睡觉",
+      "？",
+      "今天",
+      "不",
+      "是",
+      "有",
+      "考试",
+      "吗",
+      "？",
+      "小明",
+      "：",
+      "啊",
+      "？",
+      "现在",
+      "几",
+      "点",
+      "了",
+      "？",
+      "小红",
+      "：",
+      "已经",
+      "七",
+      "点",
+      "半",
+      "了",
+      "！",
+      "八",
+      "点",
+      "开始",
+      "考试",
+      "。",
+      "我们",
+      "坐",
+      "出租车",
+      "去",
+      "学校",
+      "吧",
+      "。",
+      "小明",
+      "：",
+      "对不起",
+      "，",
+      "我",
+      "忘",
+      "了",
+      "。",
+      "谢谢",
+      "你",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Xiaohong: Xiaoming, why are you still sleeping? Don't you have an exam today? Xiaoming: What? What time is it now? Xiaohong: It's already seven thirty! The exam starts at eight. Let's take a taxi to school. Xiaoming: Sorry, I forgot. Thank you!"
+  ],
+  "verification": {
+    "tokens": 49,
+    "atOrBelowLevel": 49,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:42:12.612Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "有考试",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "出租车",
+        "agrees": true,
+        "alternatives": [
+          "计程车"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:42:11.114Z",
+    "attempts": 1,
+    "costUsd": 0.0211
+  }
+}

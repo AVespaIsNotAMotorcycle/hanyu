@@ -1,0 +1,153 @@
+{
+  "_id": "p3-0003",
+  "level": 3,
+  "format": "chunk",
+  "title": "去哪儿玩",
+  "titleEnglish": "Where to Go for Fun",
+  "text": "今天我和朋友在看中国地图。我家在北方，她家在南方。我们的大学在中间，都不太远。我喜欢海，她喜欢山。往东走有海，往西走有山。我们明年想一起去玩，你觉得去哪儿好？",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-003",
+      "example": "我家在北方，她家在南方"
+    },
+    {
+      "grammarId": "g3-003",
+      "example": "往东走有海，往西走有山"
+    },
+    {
+      "grammarId": "g3-003",
+      "example": "我们的大学在中间"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "朋友的家在哪儿？",
+      "promptEnglish": "Where is the friend's home?",
+      "options": [
+        "北方",
+        "南方",
+        "东方",
+        "中间"
+      ],
+      "answer": 1,
+      "explanation": "The text says “我家在北方，她家在南方”. “她” is the friend, so her home is in the south (南方)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们的大学在＿＿，都不太远。",
+      "answer": "中间",
+      "alsoAccepted": [],
+      "hint": "middle; between (the two homes)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "和",
+      "朋友",
+      "在",
+      "看",
+      "中国",
+      "地图",
+      "。",
+      "我",
+      "家",
+      "在",
+      "北方",
+      "，",
+      "她",
+      "家",
+      "在",
+      "南方",
+      "。",
+      "我们",
+      "的",
+      "大学",
+      "在",
+      "中间",
+      "，",
+      "都",
+      "不",
+      "太",
+      "远",
+      "。",
+      "我",
+      "喜欢",
+      "海",
+      "，",
+      "她",
+      "喜欢",
+      "山",
+      "。",
+      "往",
+      "东",
+      "走",
+      "有",
+      "海",
+      "，",
+      "往",
+      "西",
+      "走",
+      "有",
+      "山",
+      "。",
+      "我们",
+      "明年",
+      "想",
+      "一起",
+      "去",
+      "玩",
+      "，",
+      "你",
+      "觉得",
+      "去",
+      "哪儿",
+      "好",
+      "？"
+    ]
+  ],
+  "translation": [
+    "Today a friend and I are looking at a map of China. My home is in the north, and her home is in the south. Our university is in the middle, so neither of us is too far away. I like the sea, and she likes mountains. If you go east, there is the sea, and if you go west, there are mountains. We want to go on a trip together next year. Where do you think would be a good place to go?"
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:23:15.057Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "南方",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "中间",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:23:10.059Z",
+    "attempts": 1,
+    "costUsd": 0.0245
+  }
+}

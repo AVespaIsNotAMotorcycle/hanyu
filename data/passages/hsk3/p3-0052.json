@@ -1,0 +1,162 @@
+{
+  "_id": "p3-0052",
+  "level": 3,
+  "format": "chunk",
+  "title": "该吃晚饭了",
+  "titleEnglish": "Time for Dinner",
+  "text": "妈妈在门口说：“已经七点了，该吃晚饭了。”孩子说：“妈妈，我还在玩电脑游戏。”妈妈说：“你玩了两个小时，该休息了。”孩子说：“好吧，我先洗手。”妈妈笑了：“今天有你爱吃的鱼和鸡蛋。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-052",
+      "example": "该吃晚饭了"
+    },
+    {
+      "grammarId": "g3-052",
+      "example": "该休息了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "孩子玩了几个小时电脑游戏？",
+      "promptEnglish": "How many hours did the child play computer games?",
+      "options": [
+        "一个小时",
+        "两个小时",
+        "三个小时",
+        "七个小时"
+      ],
+      "answer": 1,
+      "explanation": "Mom says “你玩了两个小时，该休息了”, so the child played for two hours."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "妈妈说：“你玩了两个小时，该＿＿了。”",
+      "answer": "休息",
+      "alsoAccepted": [],
+      "hint": "to rest"
+    }
+  ],
+  "tokens": [
+    [
+      "妈妈",
+      "在",
+      "门口",
+      "说",
+      "：",
+      "“",
+      "已经",
+      "七",
+      "点",
+      "了",
+      "，",
+      "该",
+      "吃",
+      "晚饭",
+      "了",
+      "。",
+      "”",
+      "孩子",
+      "说",
+      "：",
+      "“",
+      "妈妈",
+      "，",
+      "我",
+      "还",
+      "在",
+      "玩",
+      "电脑",
+      "游戏",
+      "。",
+      "”",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "你",
+      "玩",
+      "了",
+      "两",
+      "个",
+      "小时",
+      "，",
+      "该",
+      "休息",
+      "了",
+      "。",
+      "”",
+      "孩子",
+      "说",
+      "：",
+      "“",
+      "好",
+      "吧",
+      "，",
+      "我",
+      "先",
+      "洗",
+      "手",
+      "。",
+      "”",
+      "妈妈",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "今天",
+      "有",
+      "你",
+      "爱",
+      "吃",
+      "的",
+      "鱼",
+      "和",
+      "鸡蛋",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Mom said from the doorway, \"It's already seven o'clock. It's time to eat dinner.\" The child said, \"Mom, I'm still playing a computer game.\" Mom said, \"You've been playing for two hours. It's time to take a break.\" The child said, \"All right, I'll wash my hands first.\" Mom smiled and said, \"Today we have fish and eggs, which you love.\""
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 60,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:38:14.689Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "休息",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:38:12.704Z",
+    "attempts": 2,
+    "costUsd": 0.0438
+  }
+}

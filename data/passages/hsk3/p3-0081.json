@@ -1,0 +1,154 @@
+{
+  "_id": "p3-0081",
+  "level": 3,
+  "format": "chunk",
+  "title": "打篮球",
+  "titleEnglish": "Playing Basketball",
+  "text": "今天是星期天，我和同学在学校打篮球。小明打篮球打得很好，我打得不好。他说我跑得太慢。我回家的时候很累，也很饿。妈妈做了鱼和米饭，我吃饭吃得很快。晚上我想早一点儿睡觉。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-081",
+      "example": "小明打篮球打得很好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁打篮球打得很好？",
+      "promptEnglish": "Who plays basketball very well?",
+      "options": [
+        "我",
+        "小明",
+        "妈妈",
+        "爸爸"
+      ],
+      "answer": 1,
+      "explanation": "The text says “小明打篮球打得很好，我打得不好”, so Xiaoming plays well and the speaker does not."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我回家的时候很累，也很＿＿。",
+      "answer": "饿",
+      "alsoAccepted": [
+        "渴"
+      ],
+      "hint": "hungry"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "我",
+      "和",
+      "同学",
+      "在",
+      "学校",
+      "打",
+      "篮球",
+      "。",
+      "小明",
+      "打",
+      "篮球",
+      "打",
+      "得",
+      "很",
+      "好",
+      "，",
+      "我",
+      "打",
+      "得",
+      "不",
+      "好",
+      "。",
+      "他",
+      "说",
+      "我",
+      "跑",
+      "得",
+      "太",
+      "慢",
+      "。",
+      "我",
+      "回",
+      "家",
+      "的",
+      "时候",
+      "很",
+      "累",
+      "，",
+      "也",
+      "很",
+      "饿",
+      "。",
+      "妈妈",
+      "做",
+      "了",
+      "鱼",
+      "和",
+      "米饭",
+      "，",
+      "我",
+      "吃",
+      "饭",
+      "吃",
+      "得",
+      "很",
+      "快",
+      "。",
+      "晚上",
+      "我",
+      "想",
+      "早",
+      "一点儿",
+      "睡觉",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and my classmates and I played basketball at school. Xiaoming plays basketball very well, but I don't play well. He said I run too slowly. When I got home, I was very tired and also very hungry. Mom had made fish and rice, and I ate very quickly. In the evening, I want to go to bed a little early."
+  ],
+  "verification": {
+    "tokens": 58,
+    "atOrBelowLevel": 58,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:46:40.177Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小明",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "饿",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:46:38.453Z",
+    "attempts": 1,
+    "costUsd": 0.0218
+  }
+}

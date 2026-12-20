@@ -1,0 +1,161 @@
+{
+  "_id": "p3-0012",
+  "level": 3,
+  "format": "chunk",
+  "title": "在超市",
+  "titleEnglish": "At the Supermarket",
+  "text": "小红，我在超市里。这里有三层，水果在一层。苹果五块八一斤，我买了两斤。我还看见一双很好看的鞋，可是太贵了。你想要什么？我可以给你买。我坐一辆公交车回家，晚上见。",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-012",
+      "example": "一双很好看的鞋"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我买了几斤苹果？",
+      "promptEnglish": "How many jin of apples did I buy?",
+      "options": [
+        "一斤",
+        "两斤",
+        "三斤",
+        "五斤"
+      ],
+      "answer": 1,
+      "explanation": "The text says “苹果五块八一斤，我买了两斤”, so the speaker bought two jin of apples."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我坐一辆＿＿回家，晚上见。",
+      "answer": "公交车",
+      "alsoAccepted": [
+        "出租车",
+        "车",
+        "汽车",
+        "火车",
+        "自行车"
+      ],
+      "hint": "bus"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "，",
+      "我",
+      "在",
+      "超市",
+      "里",
+      "。",
+      "这里",
+      "有",
+      "三",
+      "层",
+      "，",
+      "水果",
+      "在",
+      "一",
+      "层",
+      "。",
+      "苹果",
+      "五",
+      "块",
+      "八",
+      "一",
+      "斤",
+      "，",
+      "我",
+      "买",
+      "了",
+      "两",
+      "斤",
+      "。",
+      "我",
+      "还",
+      "看见",
+      "一",
+      "双",
+      "很",
+      "好看",
+      "的",
+      "鞋",
+      "，",
+      "可是",
+      "太",
+      "贵",
+      "了",
+      "。",
+      "你",
+      "想",
+      "要",
+      "什么",
+      "？",
+      "我",
+      "可以",
+      "给",
+      "你",
+      "买",
+      "。",
+      "我",
+      "坐",
+      "一",
+      "辆",
+      "公交车",
+      "回",
+      "家",
+      "，",
+      "晚上",
+      "见",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaohong, I'm at the supermarket. It has three floors, and the fruit is on the first floor. Apples are 5.8 yuan per jin, and I bought two jin. I also saw a pair of really nice shoes, but they were too expensive. What do you want? I can buy it for you. I'll take a bus home. See you tonight."
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:26:16.306Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两斤",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "公交车",
+        "agrees": true,
+        "alternatives": [
+          "公共汽车",
+          "公车",
+          "巴士"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:26:14.063Z",
+    "attempts": 1,
+    "costUsd": 0.0256
+  }
+}

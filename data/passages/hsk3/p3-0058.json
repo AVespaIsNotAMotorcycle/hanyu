@@ -1,0 +1,187 @@
+{
+  "_id": "p3-0058",
+  "level": 3,
+  "format": "chunk",
+  "title": "超市里的老同学",
+  "titleEnglish": "An Old Classmate at the Supermarket",
+  "text": "昨天我在超市里看见一个男人，他很高，也很年轻。我觉得认识他，可是想了一会儿，也没想起来他的名字。他笑着对我说：“你好，我是你的中学同学小李。”我才听出来他的声音。我们都很高兴，一起喝了咖啡。回家以后，我把他的电话号码写下来了。",
+  "names": [
+    "小李"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-058",
+      "example": "没想起来他的名字"
+    },
+    {
+      "grammarId": "g3-058",
+      "example": "听出来他的声音"
+    },
+    {
+      "grammarId": "g3-058",
+      "example": "写下来了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我是怎么知道他是谁的？",
+      "promptEnglish": "How did I find out who he was?",
+      "options": [
+        "我看见他的衣服",
+        "我听出来他的声音",
+        "他给我打电话",
+        "同学告诉我"
+      ],
+      "answer": 1,
+      "explanation": "The passage says “我才听出来他的声音”: after he introduced himself, I recognized his voice and knew he was my middle-school classmate."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "回家以后，我把他的电话＿＿写下来了。",
+      "answer": "号码",
+      "alsoAccepted": [],
+      "hint": "number"
+    }
+  ],
+  "tokens": [
+    [
+      "昨天",
+      "我",
+      "在",
+      "超市",
+      "里",
+      "看见",
+      "一",
+      "个",
+      "男人",
+      "，",
+      "他",
+      "很",
+      "高",
+      "，",
+      "也",
+      "很",
+      "年轻",
+      "。",
+      "我",
+      "觉得",
+      "认识",
+      "他",
+      "，",
+      "可是",
+      "想",
+      "了",
+      "一会儿",
+      "，",
+      "也",
+      "没想",
+      "起来",
+      "他",
+      "的",
+      "名字",
+      "。",
+      "他",
+      "笑",
+      "着",
+      "对",
+      "我",
+      "说",
+      "：",
+      "“",
+      "你好",
+      "，",
+      "我",
+      "是",
+      "你",
+      "的",
+      "中学",
+      "同学",
+      "小李",
+      "。",
+      "”",
+      "我",
+      "才",
+      "听",
+      "出来",
+      "他",
+      "的",
+      "声音",
+      "。",
+      "我们",
+      "都",
+      "很",
+      "高兴",
+      "，",
+      "一起",
+      "喝",
+      "了",
+      "咖啡",
+      "。",
+      "回",
+      "家",
+      "以后",
+      "，",
+      "我",
+      "把",
+      "他",
+      "的",
+      "电话",
+      "号码",
+      "写",
+      "下来",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Yesterday I saw a man in the supermarket. He was very tall, and also very young. I felt that I knew him, but even after thinking for a while, I couldn't remember his name. Smiling, he said to me, \"Hello, I'm Xiaoli, your middle school classmate.\" Only then did I recognize his voice. We were both very happy and had coffee together. After I got home, I wrote down his phone number."
+  ],
+  "verification": {
+    "tokens": 93,
+    "atOrBelowLevel": 92,
+    "share": 0.989247311827957,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:40:07.839Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我听出来他的声音",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "号码",
+        "agrees": true,
+        "alternatives": [
+          "号"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says the narrator recognized his voice only after he introduced himself as 小李 (he said who he was first). So question c1 is slightly ambiguous: one could argue he told me his name. However, option 1 is still the best answer; nothing else is offered that fits (no option says 'he told me himself')."
+      }
+    ],
+    "costUsd": 0.0044
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:40:05.029Z",
+    "attempts": 1,
+    "costUsd": 0.0281
+  }
+}

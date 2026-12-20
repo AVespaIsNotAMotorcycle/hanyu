@@ -1,0 +1,170 @@
+{
+  "_id": "p3-0025",
+  "level": 3,
+  "format": "chunk",
+  "title": "问路",
+  "titleEnglish": "Asking for Directions",
+  "text": "今天我想去图书馆，但是不知道路。我问一位老人：“您好，请问图书馆在哪儿？”老人笑着说：“你先向前走，到红绿灯再向右走。图书馆就在路口的左边。”我说：“谢谢您！”老人说：“不客气。”我走了十分钟，真的看见了图书馆。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-025",
+      "example": "你先向前走，到红绿灯再向右走"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "图书馆在哪儿？",
+      "promptEnglish": "Where is the library?",
+      "options": [
+        "路口的左边",
+        "路口的右边",
+        "老人的家里",
+        "红绿灯的前面"
+      ],
+      "answer": 0,
+      "explanation": "The old man says “图书馆就在路口的左边”, so the library is on the left side of the intersection."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天我想去图书馆，但是不知道＿＿。",
+      "answer": "路",
+      "alsoAccepted": [],
+      "hint": "road, way"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "想",
+      "去",
+      "图书馆",
+      "，",
+      "但是",
+      "不知",
+      "道路",
+      "。",
+      "我",
+      "问",
+      "一",
+      "位",
+      "老人",
+      "：",
+      "“",
+      "您",
+      "好",
+      "，",
+      "请问",
+      "图书馆",
+      "在",
+      "哪儿",
+      "？",
+      "”",
+      "老人",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "你",
+      "先",
+      "向",
+      "前",
+      "走",
+      "，",
+      "到",
+      "红绿灯",
+      "再",
+      "向",
+      "右",
+      "走",
+      "。",
+      "图书馆",
+      "就",
+      "在",
+      "路口",
+      "的",
+      "左边",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "谢谢",
+      "您",
+      "！",
+      "”",
+      "老人",
+      "说",
+      "：",
+      "“",
+      "不",
+      "客气",
+      "。",
+      "”",
+      "我",
+      "走",
+      "了",
+      "十分",
+      "钟",
+      "，",
+      "真",
+      "的",
+      "看见",
+      "了",
+      "图书馆",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today I wanted to go to the library, but I didn't know the way. I asked an elderly man, \"Hello, could you tell me where the library is?\" The man smiled and said, \"First go straight ahead, then turn right at the traffic light. The library is on the left side of the intersection.\" I said, \"Thank you!\" The man said, \"You're welcome.\" I walked for ten minutes and, sure enough, I saw the library."
+  ],
+  "verification": {
+    "tokens": 64,
+    "atOrBelowLevel": 61,
+    "share": 0.953125,
+    "offLevel": [
+      "知",
+      "道",
+      "客气"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:30:22.893Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "路口的左边",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "路",
+        "agrees": true,
+        "alternatives": [
+          "路线",
+          "怎么走"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:30:21.253Z",
+    "attempts": 1,
+    "costUsd": 0.0264
+  }
+}

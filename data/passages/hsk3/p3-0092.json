@@ -1,0 +1,170 @@
+{
+  "_id": "p3-0092",
+  "level": 3,
+  "format": "chunk",
+  "title": "给爷爷打电话",
+  "titleEnglish": "Calling Grandpa",
+  "text": "我爷爷今年八十岁了，他不太会用手机。但是他很爱听我说话。只要我晚上给他打电话，他就很高兴。他常常问我：“你吃饭了吗？天气冷不冷？”我说：“只要你身体好，我就放心了。”爷爷笑着说：“好，好，你们都忙，我没事。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-092",
+      "example": "只要我晚上给他打电话，他就很高兴"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爷爷什么时候很高兴？",
+      "promptEnglish": "When is Grandpa very happy?",
+      "options": [
+        "我晚上给他打电话",
+        "我去商店买东西",
+        "我给他买手机",
+        "天气很好"
+      ],
+      "answer": 0,
+      "explanation": "The text says 只要我晚上给他打电话，他就很高兴: as long as the speaker calls him in the evening, Grandpa is happy."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "只要我晚上给他打电话，他就很＿＿。",
+      "answer": "高兴",
+      "alsoAccepted": [
+        "开心"
+      ],
+      "hint": "happy"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "爷爷",
+      "今年",
+      "八",
+      "十",
+      "岁",
+      "了",
+      "，",
+      "他",
+      "不",
+      "太",
+      "会",
+      "用",
+      "手机",
+      "。",
+      "但是",
+      "他",
+      "很",
+      "爱",
+      "听",
+      "我",
+      "说话",
+      "。",
+      "只要",
+      "我",
+      "晚上",
+      "给",
+      "他",
+      "打电话",
+      "，",
+      "他",
+      "就",
+      "很",
+      "高兴",
+      "。",
+      "他",
+      "常常",
+      "问",
+      "我",
+      "：",
+      "“",
+      "你",
+      "吃",
+      "饭",
+      "了",
+      "吗",
+      "？",
+      "天气",
+      "冷",
+      "不",
+      "冷",
+      "？",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "只要",
+      "你",
+      "身体",
+      "好",
+      "，",
+      "我",
+      "就",
+      "放心",
+      "了",
+      "。",
+      "”",
+      "爷爷",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "好",
+      "，",
+      "你们",
+      "都",
+      "忙",
+      "，",
+      "我",
+      "没事",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "My grandfather is eighty years old this year, and he isn't very good at using a phone. But he loves listening to me talk. As long as I call him in the evening, he is very happy. He often asks me, \"Have you eaten? Is it cold where you are?\" I say, \"As long as you're in good health, I can stop worrying.\" Grandpa smiles and says, \"Good, good. You're all busy. I'm fine.\""
+  ],
+  "verification": {
+    "tokens": 79,
+    "atOrBelowLevel": 79,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:49:31.681Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我晚上给他打电话",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "高兴",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:49:30.290Z",
+    "attempts": 1,
+    "costUsd": 0.0211
+  }
+}

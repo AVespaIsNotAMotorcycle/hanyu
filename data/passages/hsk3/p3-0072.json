@@ -1,0 +1,152 @@
+{
+  "_id": "p3-0072",
+  "level": 3,
+  "format": "chunk",
+  "title": "唱着歌做饭",
+  "titleEnglish": "Cooking While Singing",
+  "text": "今天是星期日，我们都在家。爸爸喜欢唱着歌做饭。妈妈坐着看电视，笑着说：“你唱得不错！”弟弟站着喝牛奶，我对他说：“请坐下来喝，别站着喝。”他说：“好。”我们都笑了。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-072",
+      "example": "唱着歌做饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸做饭的时候做什么？",
+      "promptEnglish": "What does Dad do while he cooks?",
+      "options": [
+        "唱歌",
+        "看电视",
+        "喝牛奶",
+        "打电话"
+      ],
+      "answer": 0,
+      "explanation": "The text says 爸爸喜欢唱着歌做饭, so Dad sings while he cooks."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们都＿＿了。",
+      "answer": "笑",
+      "alsoAccepted": [
+        "高兴"
+      ],
+      "hint": "to laugh"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期日",
+      "，",
+      "我们",
+      "都",
+      "在",
+      "家",
+      "。",
+      "爸爸",
+      "喜欢",
+      "唱",
+      "着",
+      "歌",
+      "做饭",
+      "。",
+      "妈妈",
+      "坐",
+      "着",
+      "看",
+      "电视",
+      "，",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "你",
+      "唱",
+      "得",
+      "不错",
+      "！",
+      "”",
+      "弟弟",
+      "站",
+      "着",
+      "喝",
+      "牛奶",
+      "，",
+      "我",
+      "对",
+      "他",
+      "说",
+      "：",
+      "“",
+      "请",
+      "坐",
+      "下来",
+      "喝",
+      "，",
+      "别",
+      "站",
+      "着",
+      "喝",
+      "。",
+      "”",
+      "他",
+      "说",
+      "：",
+      "“",
+      "好",
+      "。",
+      "”",
+      "我们",
+      "都",
+      "笑",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and we are all at home. Dad likes to sing while he cooks. Mom sits watching TV and says with a smile, \"You sing quite well!\" My younger brother is standing up drinking milk. I say to him, \"Please sit down to drink it. Don't drink standing up.\" He says, \"OK.\" We all laughed."
+  ],
+  "verification": {
+    "tokens": 51,
+    "atOrBelowLevel": 51,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:43:56.678Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "唱歌",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "笑",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:43:54.614Z",
+    "attempts": 2,
+    "costUsd": 0.0321
+  }
+}

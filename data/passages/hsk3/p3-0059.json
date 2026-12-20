@@ -1,0 +1,173 @@
+{
+  "_id": "p3-0059",
+  "level": 3,
+  "format": "chunk",
+  "title": "小红的生日",
+  "titleEnglish": "Xiaohong's Birthday",
+  "text": "今天是小红的生日，我们都去她家玩儿。她妈妈做了很多好吃的菜，还有一个很大的蛋糕。大家刚坐下，小红的弟弟就唱起来了。他唱得不太好听，大家都笑起来。小红也很高兴，说：“谢谢你们！”后来我们又一起跳舞，玩儿到晚上才回家。",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-059",
+      "example": "小红的弟弟就唱起来了"
+    },
+    {
+      "grammarId": "g3-059",
+      "example": "大家都笑起来"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁先唱起来了？",
+      "promptEnglish": "Who started singing first?",
+      "options": [
+        "小红",
+        "小红的弟弟",
+        "小红的妈妈",
+        "我"
+      ],
+      "answer": 1,
+      "explanation": "The passage says 大家刚坐下，小红的弟弟就唱起来了, so Xiaohong's younger brother started singing."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "今天是小红的＿＿，我们都去她家玩儿。",
+      "answer": "生日",
+      "alsoAccepted": [],
+      "hint": "birthday"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "小红",
+      "的",
+      "生日",
+      "，",
+      "我们",
+      "都",
+      "去",
+      "她",
+      "家",
+      "玩儿",
+      "。",
+      "她",
+      "妈妈",
+      "做",
+      "了",
+      "很",
+      "多",
+      "好吃",
+      "的",
+      "菜",
+      "，",
+      "还",
+      "有",
+      "一",
+      "个",
+      "很",
+      "大",
+      "的",
+      "蛋糕",
+      "。",
+      "大家",
+      "刚",
+      "坐",
+      "下",
+      "，",
+      "小红",
+      "的",
+      "弟弟",
+      "就",
+      "唱",
+      "起来",
+      "了",
+      "。",
+      "他",
+      "唱",
+      "得",
+      "不",
+      "太",
+      "好",
+      "听",
+      "，",
+      "大家",
+      "都",
+      "笑",
+      "起来",
+      "。",
+      "小红",
+      "也",
+      "很",
+      "高兴",
+      "，",
+      "说",
+      "：",
+      "“",
+      "谢谢",
+      "你们",
+      "！",
+      "”",
+      "后来",
+      "我们",
+      "又",
+      "一起",
+      "跳舞",
+      "，",
+      "玩儿",
+      "到",
+      "晚上",
+      "才",
+      "回",
+      "家",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Xiaohong's birthday, and we all went to her house to hang out. Her mother had made a lot of delicious dishes, and there was also a very big cake. Just as everyone sat down, Xiaohong's younger brother started to sing. He didn't sing very well, and everyone began to laugh. Xiaohong was very happy too and said, \"Thank you, everyone!\" Afterwards, we danced together as well, and we played until evening before going home."
+  ],
+  "verification": {
+    "tokens": 69,
+    "atOrBelowLevel": 67,
+    "share": 0.9710144927536232,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:40:22.714Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "小红的弟弟",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "生日",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:40:20.645Z",
+    "attempts": 1,
+    "costUsd": 0.0208
+  }
+}

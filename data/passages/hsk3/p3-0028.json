@@ -1,0 +1,150 @@
+{
+  "_id": "p3-0028",
+  "level": 3,
+  "format": "chunk",
+  "title": "周末去公园",
+  "titleEnglish": "Going to the Park on the Weekend",
+  "text": "小明和朋友想周末去公园玩。小明在网上看了天气。根据网上的天气，明天会下雨，后天不下雨。所以他们决定后天去。小明说：“我带水果和茶，你带球吧。”朋友很高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-028",
+      "example": "根据网上的天气，明天会下雨，后天不下雨"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们为什么后天去公园？",
+      "promptEnglish": "Why are they going to the park the day after tomorrow?",
+      "options": [
+        "因为明天会下雨",
+        "因为后天是周末",
+        "因为小明明天上班",
+        "因为朋友后天有课"
+      ],
+      "answer": 0,
+      "explanation": "The text says that according to the weather online, it will rain tomorrow but not the day after, so they decide to go the day after tomorrow."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "所以他们＿＿后天去。",
+      "answer": "决定",
+      "alsoAccepted": [],
+      "hint": "to decide"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "和",
+      "朋友",
+      "想",
+      "周末",
+      "去",
+      "公园",
+      "玩",
+      "。",
+      "小明",
+      "在",
+      "网上",
+      "看",
+      "了",
+      "天气",
+      "。",
+      "根据",
+      "网上",
+      "的",
+      "天气",
+      "，",
+      "明天",
+      "会",
+      "下雨",
+      "，",
+      "后天",
+      "不下",
+      "雨",
+      "。",
+      "所以",
+      "他们",
+      "决定",
+      "后天",
+      "去",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "我",
+      "带",
+      "水果",
+      "和",
+      "茶",
+      "，",
+      "你",
+      "带",
+      "球",
+      "吧",
+      "。",
+      "”",
+      "朋友",
+      "很",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming and his friend wanted to go play in the park at the weekend. Xiaoming checked the weather online. According to the online forecast, it would rain tomorrow, but it would not rain the day after tomorrow. So they decided to go the day after tomorrow. Xiaoming said, \"I'll bring fruit and tea. You bring a ball.\" His friend was very happy."
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 60,
+    "share": 0.9836065573770492,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:31:15.729Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为明天会下雨",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "决定",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says they want to go on the weekend, and tomorrow rain is forecast so they go the day after tomorrow. This implies tomorrow and the day after are both weekend days, but it is never stated explicitly. Option 1 (后天是周末) is therefore not clearly contradicted, but the passage gives the reason as rain tomorrow, so option 0 is the best answer."
+      },
+      {
+        "severity": "minor",
+        "description": "Question c1 asks why they go the day after tomorrow; option 0 is stated indirectly (because tomorrow it will rain), which is fine, but the reasoning relies on the 所以 link rather than a direct statement."
+      }
+    ],
+    "costUsd": 0.0054
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:31:12.501Z",
+    "attempts": 1,
+    "costUsd": 0.0241
+  }
+}

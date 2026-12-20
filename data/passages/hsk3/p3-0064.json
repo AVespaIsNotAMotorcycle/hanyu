@@ -1,0 +1,140 @@
+{
+  "_id": "p3-0064",
+  "level": 3,
+  "format": "chunk",
+  "title": "我到饭馆半个小时了",
+  "titleEnglish": "I Got to the Restaurant Half an Hour Ago",
+  "text": "小明：喂，小红，你到哪儿了？小红：我出门十分钟了，现在在地铁里。小明：我到饭馆半个小时了，已经点了菜。小红：对不起，路上人太多了。我马上到。",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-064",
+      "example": "我到饭馆半个小时了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明到饭馆多久了？",
+      "promptEnglish": "How long ago did Xiaoming get to the restaurant?",
+      "options": [
+        "十分钟",
+        "半个小时",
+        "一个小时",
+        "两个小时"
+      ],
+      "answer": 1,
+      "explanation": "Xiaoming says '我到饭馆半个小时了', meaning he arrived half an hour ago. The ten minutes is how long ago Xiaohong left home."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我出门十分钟了，现在在＿＿里。",
+      "answer": "地铁",
+      "alsoAccepted": [],
+      "hint": "subway"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "：",
+      "喂",
+      "，",
+      "小红",
+      "，",
+      "你",
+      "到",
+      "哪儿",
+      "了",
+      "？",
+      "小红",
+      "：",
+      "我",
+      "出门",
+      "十分",
+      "钟",
+      "了",
+      "，",
+      "现在",
+      "在",
+      "地铁",
+      "里",
+      "。",
+      "小明",
+      "：",
+      "我",
+      "到",
+      "饭馆",
+      "半",
+      "个",
+      "小时",
+      "了",
+      "，",
+      "已经",
+      "点",
+      "了",
+      "菜",
+      "。",
+      "小红",
+      "：",
+      "对不起",
+      "，",
+      "路上",
+      "人",
+      "太",
+      "多",
+      "了",
+      "。",
+      "我",
+      "马上",
+      "到",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaoming: Hello, Xiaohong, where are you now? Xiaohong: I left home ten minutes ago, and I'm on the subway now. Xiaoming: I've been at the restaurant for half an hour, and I've already ordered the food. Xiaohong: I'm sorry, there were too many people on the way. I'll be there soon."
+  ],
+  "verification": {
+    "tokens": 47,
+    "atOrBelowLevel": 47,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:41:43.028Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "半个小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "地铁",
+        "agrees": true,
+        "alternatives": [
+          "地铁车厢"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:41:41.152Z",
+    "attempts": 1,
+    "costUsd": 0.0217
+  }
+}

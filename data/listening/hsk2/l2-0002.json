@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0002",
+  "level": 2,
+  "text": "喂，我已经到电影院了。我在门口的右边，不在左边，穿红色的衣服。",
+  "textEnglish": "Hello, I've already arrived at the cinema. I'm on the right side of the entrance, not the left, wearing red clothes.",
+  "topic": "Finding a friend at the cinema",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-002",
+      "example": "我在门口的右边，不在左边"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他在哪儿？",
+      "promptEnglish": "Where is he?",
+      "options": [
+        "门口左边",
+        "门口右边",
+        "电影院里面",
+        "门口前面"
+      ],
+      "answer": 1,
+      "explanation": "He says he is on the right side of the entrance (门口的右边), and explicitly not on the left."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他穿什么颜色的衣服？",
+      "promptEnglish": "What color are his clothes?",
+      "options": [
+        "白色",
+        "黑色",
+        "红色",
+        "绿色"
+      ],
+      "answer": 2,
+      "explanation": "He says he is wearing red clothes (穿红色的衣服)."
+    }
+  ],
+  "verification": {
+    "tokens": 39,
+    "atOrBelowLevel": 39,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:16.201Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "门口右边",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "红色",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:14.732Z",
+    "attempts": 1,
+    "costUsd": 0.0156
+  }
+}

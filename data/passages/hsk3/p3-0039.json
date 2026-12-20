@@ -1,0 +1,163 @@
+{
+  "_id": "p3-0039",
+  "level": 3,
+  "format": "chunk",
+  "title": "爷爷爱上网",
+  "titleEnglish": "Grandpa Loves Going Online",
+  "text": "今天是星期日。我的爷爷七十岁了，但他越来越喜欢上网。他有一个新手机，每天都用它看新闻、听音乐。昨天他还给我打电话，说：“小明，我会发照片了！”我很高兴。爷爷越来越年轻，我也越来越爱和他聊天儿。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-039",
+      "example": "他越来越喜欢上网"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "昨天爷爷给我打电话，说什么？",
+      "promptEnglish": "Yesterday Grandpa called me. What did he say?",
+      "options": [
+        "他会发照片了",
+        "他想买新手机",
+        "他要来我家",
+        "他生病了"
+      ],
+      "answer": 0,
+      "explanation": "The passage says he called yesterday and said, “小明，我会发照片了！” (I can send photos now!)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他有一个新手机，每天都用它看新闻、听＿＿。",
+      "answer": "音乐",
+      "alsoAccepted": [
+        "歌"
+      ],
+      "hint": "music"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期日",
+      "。",
+      "我",
+      "的",
+      "爷爷",
+      "七",
+      "十",
+      "岁",
+      "了",
+      "，",
+      "但",
+      "他",
+      "越",
+      "来",
+      "越",
+      "喜欢",
+      "上网",
+      "。",
+      "他",
+      "有",
+      "一",
+      "个",
+      "新",
+      "手机",
+      "，",
+      "每",
+      "天",
+      "都",
+      "用",
+      "它",
+      "看",
+      "新闻",
+      "、",
+      "听",
+      "音乐",
+      "。",
+      "昨天",
+      "他",
+      "还",
+      "给",
+      "我",
+      "打电话",
+      "，",
+      "说",
+      "：",
+      "“",
+      "小明",
+      "，",
+      "我",
+      "会",
+      "发",
+      "照片",
+      "了",
+      "！",
+      "”",
+      "我",
+      "很",
+      "高兴",
+      "。",
+      "爷爷",
+      "越",
+      "来",
+      "越",
+      "年轻",
+      "，",
+      "我",
+      "也",
+      "越",
+      "来",
+      "越",
+      "爱",
+      "和",
+      "他",
+      "聊天儿",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday. My grandfather is seventy years old, but he likes going online more and more. He has a new phone, and every day he uses it to read the news and listen to music. Yesterday he even called me and said, \"Xiaoming, I can send photos now!\" I was very happy. My grandfather is getting younger and younger, and I enjoy chatting with him more and more."
+  ],
+  "verification": {
+    "tokens": 70,
+    "atOrBelowLevel": 70,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:34:27.415Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "他会发照片了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "音乐",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:34:25.563Z",
+    "attempts": 2,
+    "costUsd": 0.0355
+  }
+}

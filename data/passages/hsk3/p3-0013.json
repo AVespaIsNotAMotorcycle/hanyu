@@ -1,0 +1,173 @@
+{
+  "_id": "p3-0013",
+  "level": 3,
+  "format": "chunk",
+  "title": "在饭馆吃午饭",
+  "titleEnglish": "Lunch at a Restaurant",
+  "text": "今天是星期天，我和朋友去饭馆吃午饭。我要了一碗面条儿，朋友要了一碗米饭和一盘鱼。他说：“这里的鱼很好吃，你尝一下吧。”我尝了一下，真不错！然后我们又要了一碗鸡蛋面条儿。最后，我们一共花了六十块钱，非常便宜。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-013",
+      "example": "一碗米饭和一盘鱼"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "朋友要了什么？",
+      "promptEnglish": "What did the friend order?",
+      "options": [
+        "一碗面条儿",
+        "一碗米饭和一盘鱼",
+        "一盘鱼和一碗鸡蛋面条儿",
+        "两碗面条儿"
+      ],
+      "answer": 1,
+      "explanation": "The text says “朋友要了一碗米饭和一盘鱼”: a bowl of rice and a plate of fish. The narrator ordered the noodles, and the egg noodles were ordered later by both of them."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他说：“这里的鱼很好吃，你＿＿一下吧。”",
+      "answer": "尝",
+      "alsoAccepted": [],
+      "hint": "to taste, to try (food)"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "饭馆",
+      "吃",
+      "午饭",
+      "。",
+      "我",
+      "要",
+      "了",
+      "一",
+      "碗",
+      "面条儿",
+      "，",
+      "朋友",
+      "要",
+      "了",
+      "一",
+      "碗",
+      "米饭",
+      "和",
+      "一",
+      "盘",
+      "鱼",
+      "。",
+      "他",
+      "说",
+      "：",
+      "“",
+      "这里",
+      "的",
+      "鱼",
+      "很",
+      "好吃",
+      "，",
+      "你",
+      "尝",
+      "一下",
+      "吧",
+      "。",
+      "”",
+      "我",
+      "尝",
+      "了",
+      "一下",
+      "，",
+      "真",
+      "不错",
+      "！",
+      "然后",
+      "我们",
+      "又",
+      "要",
+      "了",
+      "一",
+      "碗",
+      "鸡蛋",
+      "面条儿",
+      "。",
+      "最后",
+      "，",
+      "我们",
+      "一共",
+      "花",
+      "了",
+      "六",
+      "十",
+      "块",
+      "钱",
+      "，",
+      "非常",
+      "便宜",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and a friend and I went to a restaurant for lunch. I ordered a bowl of noodles, and my friend ordered a bowl of rice and a plate of fish. He said, \"The fish here is very good. Try some.\" I tried a bit, and it was really good! Then we ordered another bowl of egg noodles. In the end, we spent sixty yuan altogether, which was very cheap."
+  ],
+  "verification": {
+    "tokens": 73,
+    "atOrBelowLevel": 70,
+    "share": 0.958904109589041,
+    "offLevel": [
+      "盘"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:26:42.128Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一碗米饭和一盘鱼",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "尝",
+        "agrees": true,
+        "alternatives": [
+          "尝尝"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The question c1 asks what the friend ordered, but the passage later says 'we' ordered an extra bowl of egg noodles, so it is unclear who ate it; option 2 could be slightly confusing, but option 1 is clearly the friend's initial order."
+      },
+      {
+        "severity": "minor",
+        "description": "For z1, the sentence pattern 'V一下' means 尝 fits the blank; '尝尝' would not fit because '一下' follows the blank."
+      }
+    ],
+    "costUsd": 0.005
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:26:38.687Z",
+    "attempts": 2,
+    "costUsd": 0.0416
+  }
+}

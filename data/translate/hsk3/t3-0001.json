@@ -1,0 +1,72 @@
+{
+  "_id": "t3-0001",
+  "level": 3,
+  "english": "My teacher is Chinese. She teaches us Chinese at the university, and we all like her. After class, I often ask her questions, and she always helps me.",
+  "reference": "我的老师是中国人。她在大学教我们汉语，我们都很喜欢她。下课以后，我经常问她问题，她总是帮我。",
+  "topic": "Talking about my teacher",
+  "tokens": [
+    "我",
+    "的",
+    "老师",
+    "是",
+    "中国",
+    "人",
+    "。",
+    "她",
+    "在",
+    "大学",
+    "教",
+    "我们",
+    "汉语",
+    "，",
+    "我们",
+    "都",
+    "很",
+    "喜欢",
+    "她",
+    "。",
+    "下课",
+    "以后",
+    "，",
+    "我",
+    "经常",
+    "问",
+    "她",
+    "问题",
+    "，",
+    "她",
+    "总是",
+    "帮",
+    "我",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-001",
+      "example": "老师"
+    }
+  ],
+  "verification": {
+    "tokens": 28,
+    "atOrBelowLevel": 28,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:00:59.234Z",
+    "passed": true,
+    "answers": [],
+    "issues": [],
+    "costUsd": 0.0014
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:00:57.487Z",
+    "attempts": 1,
+    "costUsd": 0.0205
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "_id": "p3-0026",
+  "level": 3,
+  "format": "chunk",
+  "title": "为了去中国",
+  "titleEnglish": "In Order to Go to China",
+  "text": "今天晚上我没有看电视，也没有玩手机。为了明年去中国旅游，我正在学习汉语。每天早上起床以后，我先读半个小时课文，然后写十个汉字。小明说我很努力，可是我觉得汉语有点儿难。他告诉我：“别着急，只要每天练习，你一定会说得很好。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-026",
+      "example": "为了明年去中国旅游，我正在学习汉语"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么学习汉语？",
+      "promptEnglish": "Why am I studying Chinese?",
+      "options": [
+        "因为明年要去中国旅游",
+        "因为明年要在中国工作",
+        "因为小明是中国人",
+        "因为明天有考试"
+      ],
+      "answer": 0,
+      "explanation": "The text says “为了明年去中国旅游，我正在学习汉语”, so the purpose is to travel to China next year."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他告诉我：“别＿＿，只要每天练习，你一定会说得很好。”",
+      "answer": "着急",
+      "alsoAccepted": [
+        "担心"
+      ],
+      "hint": "to worry / be anxious"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "晚上",
+      "我",
+      "没有",
+      "看",
+      "电视",
+      "，",
+      "也",
+      "没有",
+      "玩",
+      "手机",
+      "。",
+      "为了",
+      "明年",
+      "去",
+      "中国",
+      "旅游",
+      "，",
+      "我",
+      "正在",
+      "学习",
+      "汉语",
+      "。",
+      "每",
+      "天",
+      "早上",
+      "起床",
+      "以后",
+      "，",
+      "我",
+      "先",
+      "读",
+      "半",
+      "个",
+      "小时",
+      "课文",
+      "，",
+      "然后",
+      "写",
+      "十",
+      "个",
+      "汉字",
+      "。",
+      "小明",
+      "说",
+      "我",
+      "很",
+      "努力",
+      "，",
+      "可是",
+      "我",
+      "觉得",
+      "汉语",
+      "有点儿",
+      "难",
+      "。",
+      "他",
+      "告诉",
+      "我",
+      "：",
+      "“",
+      "别",
+      "着急",
+      "，",
+      "只要",
+      "每",
+      "天",
+      "练习",
+      "，",
+      "你",
+      "一定",
+      "会",
+      "说",
+      "得",
+      "很",
+      "好",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "This evening I didn't watch TV, and I didn't play on my phone either. So that I can travel to China next year, I am studying Chinese. Every day after I get up in the morning, I first read the text for half an hour, and then write ten Chinese characters. Xiaoming says I work very hard, but I think Chinese is a little difficult. He told me, \"Don't worry. As long as you practice every day, you will definitely speak it very well.\""
+  ],
+  "verification": {
+    "tokens": 81,
+    "atOrBelowLevel": 80,
+    "share": 0.9876543209876543,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:30:41.129Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为明年要去中国旅游",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "着急",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage opens with 今天晚上 (this evening) but then says she reads and writes 每天早上起床以后 (every morning after getting up). This is not a contradiction, but the link between the two sentences is loose, so the first sentence reads a little oddly."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:30:39.064Z",
+    "attempts": 1,
+    "costUsd": 0.0259
+  }
+}

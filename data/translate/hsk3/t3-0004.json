@@ -1,0 +1,80 @@
+{
+  "_id": "t3-0004",
+  "level": 3,
+  "english": "I have an exam next week, so I have to study more tonight. I need a dictionary, and my classmate is willing to lend me his. I should thank him.",
+  "reference": "下个星期我有考试，所以今天晚上得多学习。我需要一本词典，同学愿意借给我他的。我应该谢谢他。",
+  "topic": "Getting ready for an exam",
+  "tokens": [
+    "下",
+    "个",
+    "星期",
+    "我",
+    "有",
+    "考试",
+    "，",
+    "所以",
+    "今天",
+    "晚上",
+    "得",
+    "多",
+    "学习",
+    "。",
+    "我",
+    "需要",
+    "一",
+    "本",
+    "词典",
+    "，",
+    "同学",
+    "愿意",
+    "借",
+    "给",
+    "我",
+    "他",
+    "的",
+    "。",
+    "我",
+    "应该",
+    "谢谢",
+    "他",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-004",
+      "example": "今天晚上得多学习"
+    }
+  ],
+  "verification": {
+    "tokens": 24,
+    "atOrBelowLevel": 24,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:01:33.698Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "“词典” (dictionary) is above HSK 3 vocabulary (HSK 4 or higher). Learners may not know it. Consider giving a hint or using a more basic word."
+      },
+      {
+        "severity": "minor",
+        "description": "“同学愿意借给我他的” leaves out “my” (我的同学) and sounds slightly clumsy, with 同学 and 他的 side by side. A more natural version is “我的同学愿意把他的借给我” or “我同学愿意借给我他的”. A learner who writes “我的同学” could be marked down unfairly."
+      }
+    ],
+    "costUsd": 0.0075
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:01:27.704Z",
+    "attempts": 1,
+    "costUsd": 0.018
+  }
+}

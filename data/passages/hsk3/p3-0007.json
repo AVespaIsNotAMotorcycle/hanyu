@@ -1,0 +1,165 @@
+{
+  "_id": "p3-0007",
+  "level": 3,
+  "format": "chunk",
+  "title": "我学做饺子",
+  "titleEnglish": "I Learn to Make Dumplings",
+  "text": "今天是星期天，我想给妈妈做饭。我不知道饺子怎样做，所以给奶奶打电话。奶奶说：“先买肉和鸡蛋，然后包。”我说：“我不太懂。”奶奶笑了：“你来我家吧，我教你。”下午我去奶奶家，我们一起做饺子，真好吃！",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-007",
+      "example": "饺子怎样做"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么给奶奶打电话？",
+      "promptEnglish": "Why did I call Grandma?",
+      "options": [
+        "我不知道饺子怎样做。",
+        "我想吃奶奶的饺子。",
+        "我要去买东西。",
+        "奶奶在医院。"
+      ],
+      "answer": 0,
+      "explanation": "The text says “我不知道饺子怎样做，所以给奶奶打电话”: the speaker doesn't know how to make dumplings, so they call Grandma."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我不＿＿饺子怎样做，所以给奶奶打电话。",
+      "answer": "知道",
+      "alsoAccepted": [
+        "懂"
+      ],
+      "hint": "to know"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "我",
+      "想",
+      "给",
+      "妈妈",
+      "做饭",
+      "。",
+      "我",
+      "不",
+      "知道",
+      "饺子",
+      "怎样",
+      "做",
+      "，",
+      "所以",
+      "给",
+      "奶奶",
+      "打电话",
+      "。",
+      "奶奶",
+      "说",
+      "：",
+      "“",
+      "先",
+      "买",
+      "肉",
+      "和",
+      "鸡蛋",
+      "，",
+      "然后",
+      "包",
+      "。",
+      "”",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "不",
+      "太",
+      "懂",
+      "。",
+      "”",
+      "奶奶",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "你",
+      "来",
+      "我",
+      "家",
+      "吧",
+      "，",
+      "我",
+      "教",
+      "你",
+      "。",
+      "”",
+      "下午",
+      "我",
+      "去",
+      "奶奶",
+      "家",
+      "，",
+      "我们",
+      "一起",
+      "做",
+      "饺子",
+      "，",
+      "真",
+      "好吃",
+      "！"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and I wanted to cook a meal for my mom. I didn't know how to make dumplings, so I called my grandma. Grandma said, \"First buy some meat and eggs, and then wrap them.\" I said, \"I don't really understand.\" Grandma laughed and said, \"Come to my house, and I'll teach you.\" In the afternoon I went to Grandma's house, and we made dumplings together. They were so delicious!"
+  ],
+  "verification": {
+    "tokens": 75,
+    "atOrBelowLevel": 75,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:24:40.163Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我不知道饺子怎样做。",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "知道",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The grandmother's instruction '先买肉和鸡蛋，然后包' is odd for dumplings: it omits the filling and dough steps, and eggs are not a typical essential ingredient. It is also a thin explanation, which is why the narrator says '我不太懂'. This does not affect the answers."
+      }
+    ],
+    "costUsd": 0.0044
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:24:36.371Z",
+    "attempts": 1,
+    "costUsd": 0.0246
+  }
+}

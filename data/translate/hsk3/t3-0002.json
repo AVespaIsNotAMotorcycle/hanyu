@@ -1,0 +1,87 @@
+{
+  "_id": "t3-0002",
+  "level": 3,
+  "english": "My uncle is a painter, and he has a new house near the park. In his room there is a big table and two chairs. His son is an athlete and plays football every day.",
+  "reference": "我叔叔是画家，他在公园附近有一个新房子。他的房间里有一张大桌子和两把椅子。他儿子是运动员，每天都踢足球。",
+  "topic": "Describing my uncle and his family",
+  "tokens": [
+    "我",
+    "叔叔",
+    "是",
+    "画家",
+    "，",
+    "他",
+    "在",
+    "公园",
+    "附近",
+    "有",
+    "一",
+    "个",
+    "新",
+    "房子",
+    "。",
+    "他",
+    "的",
+    "房间",
+    "里",
+    "有",
+    "一",
+    "张",
+    "大",
+    "桌子",
+    "和",
+    "两",
+    "把",
+    "椅子",
+    "。",
+    "他",
+    "儿子",
+    "是",
+    "运动员",
+    "，",
+    "每",
+    "天",
+    "都",
+    "踢",
+    "足球",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-002",
+      "example": "他儿子是运动员"
+    }
+  ],
+  "verification": {
+    "tokens": 29,
+    "atOrBelowLevel": 29,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:01:12.546Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "English \"uncle\" is ambiguous in Chinese (叔叔, 伯父, 舅舅, 姑父, 姨夫). The reference picks 叔叔, so a learner who writes another valid term may be marked wrong. The grader should accept alternatives."
+      },
+      {
+        "severity": "minor",
+        "description": "\"Painter\" could mean an artist (画家) or a house painter (油漆工). The reference uses 画家, which is the likely reading, but 画家 and 运动员 may be slightly above HSK 3 vocabulary."
+      }
+    ],
+    "costUsd": 0.0069
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:01:07.747Z",
+    "attempts": 1,
+    "costUsd": 0.0168
+  }
+}

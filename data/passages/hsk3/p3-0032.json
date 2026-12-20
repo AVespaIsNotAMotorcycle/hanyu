@@ -1,0 +1,165 @@
+{
+  "_id": "p3-0032",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的新手机",
+  "titleEnglish": "My New Phone",
+  "text": "今天是星期天，我朋友小明和我去商店买手机。我们两个人看了很多手机。那个白色的很漂亮，可是太贵了。这个黑色的便宜一点儿，也很好看。小明说：“就买这个吧！”我也觉得不错。现在我有新手机了，高兴极了。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-032",
+      "example": "我朋友小明"
+    },
+    {
+      "grammarId": "g3-032",
+      "example": "我们两个人"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们为什么没买白色的手机？",
+      "promptEnglish": "Why didn't they buy the white phone?",
+      "options": [
+        "太贵了",
+        "太小了",
+        "不漂亮",
+        "小明不喜欢"
+      ],
+      "answer": 0,
+      "explanation": "The text says the white one is pretty “可是太贵了” (but too expensive), and then they choose the cheaper black one."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "那个白色的很漂亮，可是太＿＿了。",
+      "answer": "贵",
+      "alsoAccepted": [
+        "大",
+        "小"
+      ],
+      "hint": "expensive"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "我",
+      "朋友",
+      "小明",
+      "和",
+      "我",
+      "去",
+      "商店",
+      "买",
+      "手机",
+      "。",
+      "我们",
+      "两",
+      "个",
+      "人",
+      "看",
+      "了",
+      "很",
+      "多",
+      "手机",
+      "。",
+      "那个",
+      "白色",
+      "的",
+      "很",
+      "漂亮",
+      "，",
+      "可是",
+      "太",
+      "贵",
+      "了",
+      "。",
+      "这个",
+      "黑色",
+      "的",
+      "便宜",
+      "一点儿",
+      "，",
+      "也",
+      "很",
+      "好看",
+      "。",
+      "小明",
+      "说",
+      "：",
+      "“",
+      "就",
+      "买",
+      "这个",
+      "吧",
+      "！",
+      "”",
+      "我",
+      "也",
+      "觉得",
+      "不错",
+      "。",
+      "现在",
+      "我",
+      "有",
+      "新",
+      "手机",
+      "了",
+      "，",
+      "高兴",
+      "极",
+      "了",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday. My friend Xiaoming and I went to a store to buy a cell phone. The two of us looked at a lot of phones. That white one is very pretty, but it's too expensive. This black one is a little cheaper, and it looks nice too. Xiaoming said, \"Let's just buy this one!\" I thought it was pretty good too. Now I have a new phone, and I'm extremely happy."
+  ],
+  "verification": {
+    "tokens": 65,
+    "atOrBelowLevel": 63,
+    "share": 0.9692307692307692,
+    "offLevel": [
+      "明",
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:32:25.460Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "太贵了",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "贵",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:32:23.844Z",
+    "attempts": 1,
+    "costUsd": 0.0246
+  }
+}

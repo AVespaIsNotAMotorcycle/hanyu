@@ -1,0 +1,163 @@
+{
+  "_id": "p3-0027",
+  "level": 3,
+  "format": "chunk",
+  "title": "打扫房间",
+  "titleEnglish": "Cleaning the Room",
+  "text": "明天妈妈要来我家，所以我今天早上很早起床，开始打扫房间。我把桌子和椅子都洗干净了，还把衣服放进了箱子里。可是我的猫突然跳上桌子，把杯子打坏了。我的新书也被它拿到床下面去了！我只能再打扫一遍。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-027",
+      "example": "我把桌子和椅子都洗干净了"
+    },
+    {
+      "grammarId": "g3-027",
+      "example": "我的新书也被它拿到床下面去了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "谁把杯子打坏了？",
+      "promptEnglish": "Who broke the cup?",
+      "options": [
+        "我",
+        "妈妈",
+        "猫",
+        "朋友"
+      ],
+      "answer": 2,
+      "explanation": "The text says 我的猫突然跳上桌子，把杯子打坏了 — the cat jumped onto the table and broke the cup."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明天妈妈要来我家，所以我今天早上很早起床，开始＿＿房间。",
+      "answer": "打扫",
+      "alsoAccepted": [],
+      "hint": "to clean / sweep"
+    }
+  ],
+  "tokens": [
+    [
+      "明天",
+      "妈妈",
+      "要",
+      "来",
+      "我",
+      "家",
+      "，",
+      "所以",
+      "我",
+      "今天",
+      "早上",
+      "很",
+      "早",
+      "起床",
+      "，",
+      "开始",
+      "打扫",
+      "房间",
+      "。",
+      "我",
+      "把",
+      "桌子",
+      "和",
+      "椅子",
+      "都",
+      "洗",
+      "干净",
+      "了",
+      "，",
+      "还",
+      "把",
+      "衣服",
+      "放",
+      "进",
+      "了",
+      "箱子",
+      "里",
+      "。",
+      "可是",
+      "我",
+      "的",
+      "猫",
+      "突然",
+      "跳",
+      "上",
+      "桌子",
+      "，",
+      "把",
+      "杯子",
+      "打",
+      "坏",
+      "了",
+      "。",
+      "我",
+      "的",
+      "新",
+      "书",
+      "也",
+      "被",
+      "它",
+      "拿",
+      "到",
+      "床",
+      "下面",
+      "去",
+      "了",
+      "！",
+      "我",
+      "只能",
+      "再",
+      "打扫",
+      "一",
+      "遍",
+      "。"
+    ]
+  ],
+  "translation": [
+    "My mom is coming to my home tomorrow, so I got up very early this morning and started cleaning my room. I washed the tables and chairs clean, and I also put my clothes away in a box. But my cat suddenly jumped onto the table and broke a cup. It also took my new book under the bed! I had no choice but to clean everything again."
+  ],
+  "verification": {
+    "tokens": 66,
+    "atOrBelowLevel": 66,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:30:57.389Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "猫",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "打扫",
+        "agrees": true,
+        "alternatives": [
+          "收拾",
+          "清扫"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0034
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:30:55.853Z",
+    "attempts": 1,
+    "costUsd": 0.0231
+  }
+}

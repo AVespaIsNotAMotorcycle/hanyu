@@ -1,0 +1,89 @@
+{
+  "_id": "l2-0019",
+  "level": 2,
+  "text": "我下午四点下课。下课我就去商场买衣服，买完再回家做饭。",
+  "textEnglish": "I finish class at four this afternoon. As soon as class is over I'll go to the shopping mall to buy clothes, and after I finish buying, I'll go home and cook.",
+  "topic": "Plans after class today",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-019",
+      "example": "下课我就去商场买衣服"
+    },
+    {
+      "grammarId": "g2-019",
+      "example": "买完再回家做饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "她下课就去哪儿？",
+      "promptEnglish": "Where does she go as soon as class is over?",
+      "options": [
+        "商场",
+        "超市",
+        "书店",
+        "医院"
+      ],
+      "answer": 0,
+      "explanation": "She says 下课我就去商场, so she goes to the shopping mall right after class."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "她买完东西，再做什么？",
+      "promptEnglish": "What does she do after she finishes shopping?",
+      "options": [
+        "去看电影",
+        "回家做饭",
+        "去饭店吃饭",
+        "去学校"
+      ],
+      "answer": 1,
+      "explanation": "She says 买完再回家做饭: after shopping she goes home and cooks."
+    }
+  ],
+  "verification": {
+    "tokens": 42,
+    "atOrBelowLevel": 42,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:55:33.097Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "商场",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "回家做饭",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Question c2 says '买完东西' (finished buying things), but the passage says she buys clothes (买衣服). This is a slight wording mismatch but does not affect the answer."
+      }
+    ],
+    "costUsd": 0.0038
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:55:31.037Z",
+    "attempts": 1,
+    "costUsd": 0.0181
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "_id": "p3-0096",
+  "level": 3,
+  "format": "chunk",
+  "title": "等公交车",
+  "titleEnglish": "Waiting for the Bus",
+  "text": "今天早上，我去公司上班，先在车站等公交车。车站有七八个人，大家都在看手机。我等了四五分钟，车还是没来。我很着急，因为八点我要开会。后来我坐了出租车，花了三四十块钱。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-096",
+      "example": "车站有七八个人"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "车站有多少人？",
+      "promptEnglish": "How many people are at the bus stop?",
+      "options": [
+        "三四个人",
+        "七八个人",
+        "四五个人",
+        "十八个人"
+      ],
+      "answer": 1,
+      "explanation": "The text says “车站有七八个人”, meaning about seven or eight people."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我很＿＿，因为八点我要开会。",
+      "answer": "着急",
+      "alsoAccepted": [],
+      "hint": "anxious, worried"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "去",
+      "公司",
+      "上班",
+      "，",
+      "先",
+      "在",
+      "车站",
+      "等",
+      "公交车",
+      "。",
+      "车站",
+      "有",
+      "七",
+      "八",
+      "个",
+      "人",
+      "，",
+      "大家",
+      "都",
+      "在",
+      "看",
+      "手机",
+      "。",
+      "我",
+      "等",
+      "了",
+      "四",
+      "五",
+      "分钟",
+      "，",
+      "车",
+      "还是",
+      "没",
+      "来",
+      "。",
+      "我",
+      "很",
+      "着急",
+      "，",
+      "因为",
+      "八",
+      "点",
+      "我",
+      "要",
+      "开会",
+      "。",
+      "后来",
+      "我",
+      "坐",
+      "了",
+      "出租车",
+      "，",
+      "花",
+      "了",
+      "三",
+      "四",
+      "十",
+      "块",
+      "钱",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning I went to work at my company, and first I waited for the bus at the bus stop. There were seven or eight people at the stop, and everyone was looking at their phones. I waited for four or five minutes, but the bus still hadn't come. I was very anxious because I had a meeting at eight o'clock. In the end I took a taxi, which cost thirty or forty yuan."
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 54,
+    "share": 0.9818181818181818,
+    "offLevel": [
+      "没"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:50:35.919Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "七八个人",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "着急",
+        "agrees": true,
+        "alternatives": [
+          "担心",
+          "紧张"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:50:34.474Z",
+    "attempts": 2,
+    "costUsd": 0.0311
+  }
+}

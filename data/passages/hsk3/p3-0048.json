@@ -1,0 +1,144 @@
+{
+  "_id": "p3-0048",
+  "level": 3,
+  "format": "chunk",
+  "title": "走路去上班",
+  "titleEnglish": "Walking to Work",
+  "text": "今天早上我走路去上班。从家到公司很远，我走了一个半小时。我以为会很累，但是我一点儿也不累，因为天气很好，路上还有很多花。我觉得走路比坐车有意思。明天我还要走路去。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-048",
+      "example": "我一点儿也不累"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他为什么不累？",
+      "promptEnglish": "Why isn't he tired?",
+      "options": [
+        "因为他坐车去公司",
+        "因为天气很好，路上有很多花",
+        "因为家离公司很近",
+        "因为他走得很慢"
+      ],
+      "answer": 1,
+      "explanation": "The text says he was not tired at all 'because the weather was nice and there were many flowers on the road' (因为天气很好，路上还有很多花)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "从家到公司很＿＿，我走了一个半小时。",
+      "answer": "远",
+      "alsoAccepted": [],
+      "hint": "far"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "我",
+      "走路",
+      "去",
+      "上班",
+      "。",
+      "从",
+      "家",
+      "到",
+      "公司",
+      "很",
+      "远",
+      "，",
+      "我",
+      "走",
+      "了",
+      "一",
+      "个",
+      "半",
+      "小时",
+      "。",
+      "我",
+      "以为",
+      "会",
+      "很",
+      "累",
+      "，",
+      "但是",
+      "我",
+      "一点儿",
+      "也",
+      "不",
+      "累",
+      "，",
+      "因为",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "路上",
+      "还",
+      "有",
+      "很",
+      "多",
+      "花",
+      "。",
+      "我",
+      "觉得",
+      "走路",
+      "比",
+      "坐",
+      "车",
+      "有意思",
+      "。",
+      "明天",
+      "我",
+      "还",
+      "要",
+      "走路",
+      "去",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning I walked to work. It's a long way from my home to the company, and it took me an hour and a half. I thought I would be very tired, but I wasn't tired at all, because the weather was nice and there were lots of flowers along the way. I think walking is more interesting than taking a bus or car. I'm going to walk there again tomorrow."
+  ],
+  "verification": {
+    "tokens": 70,
+    "atOrBelowLevel": 70,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:36:52.457Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "因为天气很好，路上有很多花",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "远",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:36:50.654Z",
+    "attempts": 1,
+    "costUsd": 0.0201
+  }
+}

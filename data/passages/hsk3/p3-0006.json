@@ -1,0 +1,155 @@
+{
+  "_id": "p3-0006",
+  "level": 3,
+  "format": "chunk",
+  "title": "朋友要分开了",
+  "titleEnglish": "Friends Are About to Part",
+  "text": "小明和小红是好朋友，可是今年他们要分开了。小红明天要离开这个城市，去中国学习。小明很难过。他说：“我今天要先完成作业，然后去机场见你。”小红笑了：“好，我在机场等你。”",
+  "names": [
+    "小明",
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-006",
+      "example": "小红明天要离开这个城市"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小红明天要做什么？",
+      "promptEnglish": "What is Xiaohong going to do tomorrow?",
+      "options": [
+        "去中国学习",
+        "去学校上课",
+        "去小明家",
+        "去超市买东西"
+      ],
+      "answer": 0,
+      "explanation": "The text says 小红明天要离开这个城市，去中国学习 — she will leave the city tomorrow to study in China."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小红明天要离开这个＿＿，去中国学习。",
+      "answer": "城市",
+      "alsoAccepted": [],
+      "hint": "city"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "和",
+      "小红",
+      "是",
+      "好",
+      "朋友",
+      "，",
+      "可是",
+      "今年",
+      "他们",
+      "要",
+      "分开",
+      "了",
+      "。",
+      "小红",
+      "明天",
+      "要",
+      "离开",
+      "这个",
+      "城市",
+      "，",
+      "去",
+      "中国",
+      "学习",
+      "。",
+      "小明",
+      "很",
+      "难过",
+      "。",
+      "他",
+      "说",
+      "：",
+      "“",
+      "我",
+      "今天",
+      "要",
+      "先",
+      "完成",
+      "作业",
+      "，",
+      "然后",
+      "去",
+      "机场",
+      "见",
+      "你",
+      "。",
+      "”",
+      "小红",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "好",
+      "，",
+      "我",
+      "在",
+      "机场",
+      "等",
+      "你",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming and Xiaohong are good friends, but this year they are going to be separated. Tomorrow Xiaohong is leaving this city to go to China to study. Xiaoming is very sad. He says, \"Today I have to finish my homework first, and then I'll go to the airport to see you.\" Xiaohong smiled and said, \"OK, I'll wait for you at the airport.\""
+  ],
+  "verification": {
+    "tokens": 61,
+    "atOrBelowLevel": 61,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:24:21.602Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "去中国学习",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "城市",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Timing is slightly inconsistent: Xiaoming says he will finish homework today and then go to the airport to see Xiaohong, but Xiaohong leaves tomorrow, so going to the airport 'today' doesn't match unless he means tomorrow. Minor ambiguity."
+      },
+      {
+        "severity": "minor",
+        "description": "小红 is going to China to study but the passage sets them in a city apparently outside China; this is fine but '去中国学习' is not explicitly contradictory. Also '今年他们要分开了' is slightly loose but natural."
+      }
+    ],
+    "costUsd": 0.0051
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:24:18.542Z",
+    "attempts": 1,
+    "costUsd": 0.0244
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0013",
+  "level": 2,
+  "text": "我去年去了两次中国，第一次是和朋友去的，第二次是和妈妈一起去的。我觉得中国非常有意思，明年还想去。",
+  "textEnglish": "Last year I went to China twice. The first time I went with a friend, and the second time I went with my mom. I think China is very interesting, and I still want to go next year.",
+  "topic": "Talking about trips to China",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-013",
+      "example": "去了两次中国"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "她去年去了几次中国？",
+      "promptEnglish": "How many times did she go to China last year?",
+      "options": [
+        "一次",
+        "两次",
+        "三次",
+        "四次"
+      ],
+      "answer": 1,
+      "explanation": "She says she went to China \"两次\" (twice) last year."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "第二次她和谁去中国？",
+      "promptEnglish": "Who did she go to China with the second time?",
+      "options": [
+        "朋友",
+        "妈妈",
+        "同学",
+        "哥哥"
+      ],
+      "answer": 1,
+      "explanation": "She says the first time was with a friend, and the second time was \"和妈妈一起去的\" (with her mom)."
+    }
+  ],
+  "verification": {
+    "tokens": 48,
+    "atOrBelowLevel": 48,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:22.421Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两次",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "妈妈",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:54:21.100Z",
+    "attempts": 1,
+    "costUsd": 0.0149
+  }
+}

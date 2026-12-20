@@ -1,0 +1,163 @@
+{
+  "_id": "p3-0097",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的同事老王",
+  "titleEnglish": "My Colleague Lao Wang",
+  "text": "今天上午，我在公司门口遇见了老王。他是我的同事，今年五十岁，以前是中学老师。他喜欢喝茶，也喜欢唱歌。下午，他给我一些红茶，我觉得很不错。老王还告诉我，明天是他女儿的生日，他想买一个蛋糕。我说：“我可以帮你。”",
+  "names": [
+    "老王"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-001",
+      "example": "老王"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老王为什么想买蛋糕？",
+      "promptEnglish": "Why does Lao Wang want to buy a cake?",
+      "options": [
+        "明天是他女儿的生日",
+        "他喜欢喝茶",
+        "他今年五十岁",
+        "他以前是老师"
+      ],
+      "answer": 0,
+      "explanation": "The text says 明天是他女儿的生日，他想买一个蛋糕: tomorrow is his daughter's birthday, so he wants to buy a cake."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "老王还告诉我，明天是他女儿的＿＿，他想买一个蛋糕。",
+      "answer": "生日",
+      "alsoAccepted": [],
+      "hint": "birthday"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "上午",
+      "，",
+      "我",
+      "在",
+      "公司",
+      "门口",
+      "遇见",
+      "了",
+      "老王",
+      "。",
+      "他",
+      "是",
+      "我",
+      "的",
+      "同事",
+      "，",
+      "今年",
+      "五",
+      "十",
+      "岁",
+      "，",
+      "以前",
+      "是",
+      "中学",
+      "老师",
+      "。",
+      "他",
+      "喜欢",
+      "喝",
+      "茶",
+      "，",
+      "也",
+      "喜欢",
+      "唱",
+      "歌",
+      "。",
+      "下午",
+      "，",
+      "他",
+      "给",
+      "我",
+      "一些",
+      "红茶",
+      "，",
+      "我",
+      "觉得",
+      "很",
+      "不错",
+      "。",
+      "老王",
+      "还",
+      "告诉",
+      "我",
+      "，",
+      "明天",
+      "是",
+      "他",
+      "女儿",
+      "的",
+      "生日",
+      "，",
+      "他",
+      "想",
+      "买",
+      "一",
+      "个",
+      "蛋糕",
+      "。",
+      "我",
+      "说",
+      "：",
+      "“",
+      "我",
+      "可以",
+      "帮",
+      "你",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "This morning, I ran into Lao Wang at the entrance of the company. He is my colleague. He is fifty years old this year, and he used to be a middle school teacher. He likes drinking tea, and he also likes singing. In the afternoon, he gave me some black tea, and I thought it was very good. Lao Wang also told me that tomorrow is his daughter's birthday and he wants to buy a cake. I said, \"I can help you.\""
+  ],
+  "verification": {
+    "tokens": 76,
+    "atOrBelowLevel": 76,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:50:54.624Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "明天是他女儿的生日",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "生日",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:50:52.641Z",
+    "attempts": 1,
+    "costUsd": 0.0266
+  }
+}

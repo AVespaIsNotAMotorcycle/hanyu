@@ -1,0 +1,82 @@
+{
+  "_id": "l2-0011",
+  "level": 2,
+  "text": "你好，我是王明。我想在你们酒店要两间房间，我们有四位朋友，明天下午到。",
+  "textEnglish": "Hello, I'm Wang Ming. I'd like to book two rooms at your hotel. There are four of us friends, and we'll arrive tomorrow afternoon.",
+  "topic": "Booking hotel rooms for friends",
+  "names": [
+    "王明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g2-011",
+      "example": "两间房间"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他要几间房间？",
+      "promptEnglish": "How many rooms does he want?",
+      "options": [
+        "一间",
+        "两间",
+        "三间",
+        "四间"
+      ],
+      "answer": 1,
+      "explanation": "He says 我想在你们酒店要两间房间, so he wants two rooms."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们什么时候到？",
+      "promptEnglish": "When will they arrive?",
+      "options": [
+        "今天下午",
+        "明天下午",
+        "明天晚上",
+        "明天中午"
+      ],
+      "answer": 1,
+      "explanation": "He says 明天下午到, so they arrive tomorrow afternoon."
+    }
+  ],
+  "verification": {
+    "tokens": 38,
+    "atOrBelowLevel": 38,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:01.327Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两间",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "明天下午",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:53:59.804Z",
+    "attempts": 1,
+    "costUsd": 0.0157
+  }
+}

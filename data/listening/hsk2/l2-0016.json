@@ -1,0 +1,85 @@
+{
+  "_id": "l2-0016",
+  "level": 2,
+  "text": "我已经学了两个小时汉语了，但是还有一些汉字不会写。明天要考试，我现在很累，不能睡觉。",
+  "textEnglish": "I have already studied Chinese for two hours, but there are still some characters I can't write. I have an exam tomorrow. I'm very tired now, but I can't sleep.",
+  "topic": "Studying the night before an exam",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-016",
+      "example": "已经学了两个小时汉语了"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他学了几个小时汉语？",
+      "promptEnglish": "How many hours has he studied Chinese?",
+      "options": [
+        "一个小时",
+        "两个小时",
+        "三个小时",
+        "四个小时"
+      ],
+      "answer": 1,
+      "explanation": "He says he has already studied Chinese for two hours (已经学了两个小时汉语了)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "明天他要做什么？",
+      "promptEnglish": "What will he do tomorrow?",
+      "options": [
+        "上班",
+        "看病",
+        "考试",
+        "旅游"
+      ],
+      "answer": 2,
+      "explanation": "He says 明天要考试, meaning he has an exam tomorrow."
+    }
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 43,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:57.754Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两个小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "考试",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 我现在很累，不能睡觉 without explaining why he cannot sleep (presumably he must keep studying for the exam). The link is implied but not stated, which may slightly confuse learners."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:54:55.804Z",
+    "attempts": 1,
+    "costUsd": 0.0165
+  }
+}

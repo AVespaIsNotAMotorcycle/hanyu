@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0021",
+  "level": 3,
+  "text": "明天你去机场，一定要带护照。从我家到机场差不多要一个小时，所以我们必须早上六点出门。",
+  "textEnglish": "Tomorrow when you go to the airport, you must bring your passport. From my home to the airport it takes about an hour, so we have to leave the house at six in the morning.",
+  "topic": "Getting ready to go to the airport",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-021",
+      "example": "差不多要一个小时"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "从我家到机场要多久？",
+      "promptEnglish": "How long does it take to get from the speaker's home to the airport?",
+      "options": [
+        "半个小时",
+        "一个小时",
+        "两个小时",
+        "三个小时"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says 从我家到机场差不多要一个小时, so it takes about one hour."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们早上几点出门？",
+      "promptEnglish": "What time do they leave the house in the morning?",
+      "options": [
+        "五点",
+        "七点",
+        "六点",
+        "八点"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says 我们必须早上六点出门, so they must leave at six in the morning."
+    }
+  ],
+  "verification": {
+    "tokens": 44,
+    "atOrBelowLevel": 44,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:00:20.565Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一个小时",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "六点",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:00:19.178Z",
+    "attempts": 1,
+    "costUsd": 0.0181
+  }
+}

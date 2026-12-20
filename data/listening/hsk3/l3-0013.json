@@ -1,0 +1,85 @@
+{
+  "_id": "l3-0013",
+  "level": 3,
+  "text": "你好,我们要两碗米饭、一碗面条儿,还要三个鸡蛋。我们很饿,请快一点儿。",
+  "textEnglish": "Hello, we'd like two bowls of rice, one bowl of noodles, and also three eggs. We're very hungry, so please be a bit quick.",
+  "topic": "Ordering food at a restaurant",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-013",
+      "example": "两碗米饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们要几碗米饭?",
+      "promptEnglish": "How many bowls of rice do they want?",
+      "options": [
+        "一碗",
+        "两碗",
+        "三碗",
+        "四碗"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says \"两碗米饭\", which is two bowls of rice. One bowl is the noodles, and three is the number of eggs."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他们还要什么?",
+      "promptEnglish": "What else do they want?",
+      "options": [
+        "两个包子",
+        "一些水果",
+        "三个鸡蛋",
+        "一些肉"
+      ],
+      "answer": 2,
+      "explanation": "After the rice and noodles, the speaker says \"还要三个鸡蛋\", so they also want three eggs."
+    }
+  ],
+  "verification": {
+    "tokens": 35,
+    "atOrBelowLevel": 35,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:48.672Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "两碗",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "三个鸡蛋",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "Question c2 (他们还要什么?) is slightly ambiguous: besides the eggs, they also order noodles (一碗面条儿), so \"还要\" could refer to noodles as well. However, only the eggs appear among the options, and the passage uses 还要 directly before the eggs, so the answer is clear."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:46.129Z",
+    "attempts": 1,
+    "costUsd": 0.0173
+  }
+}

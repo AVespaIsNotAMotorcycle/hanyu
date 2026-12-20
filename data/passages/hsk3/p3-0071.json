@@ -1,0 +1,149 @@
+{
+  "_id": "p3-0071",
+  "level": 3,
+  "format": "chunk",
+  "title": "我的牛奶不见了",
+  "titleEnglish": "My Milk Is Gone",
+  "text": "今天早上，我起床以后想喝牛奶，可是牛奶不见了。我去问弟弟，他说：“对不起，牛奶被我喝了。”桌子上的面包也被他吃了一半。我有点儿生气，但是我说：“没关系，以后先问我。”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-071",
+      "example": "牛奶被我喝了"
+    },
+    {
+      "grammarId": "g3-071",
+      "example": "桌子上的面包也被他吃了一半"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "牛奶是谁喝了？",
+      "promptEnglish": "Who drank the milk?",
+      "options": [
+        "我",
+        "弟弟",
+        "妈妈",
+        "爸爸"
+      ],
+      "answer": 1,
+      "explanation": "The younger brother says \"牛奶被我喝了\" (the milk was drunk by me), so he drank it."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我去＿＿弟弟，他说：“对不起，牛奶被我喝了。”",
+      "answer": "问",
+      "alsoAccepted": [
+        "找"
+      ],
+      "hint": "to ask"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "起床",
+      "以后",
+      "想",
+      "喝",
+      "牛奶",
+      "，",
+      "可是",
+      "牛奶",
+      "不见",
+      "了",
+      "。",
+      "我",
+      "去",
+      "问",
+      "弟弟",
+      "，",
+      "他",
+      "说",
+      "：",
+      "“",
+      "对不起",
+      "，",
+      "牛奶",
+      "被",
+      "我",
+      "喝",
+      "了",
+      "。",
+      "”",
+      "桌子",
+      "上",
+      "的",
+      "面包",
+      "也",
+      "被",
+      "他",
+      "吃",
+      "了",
+      "一半",
+      "。",
+      "我",
+      "有点儿",
+      "生气",
+      "，",
+      "但是",
+      "我",
+      "说",
+      "：",
+      "“",
+      "没关系",
+      "，",
+      "以后",
+      "先",
+      "问",
+      "我",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "This morning, after I got up, I wanted to drink some milk, but the milk was gone. I asked my younger brother, and he said, \"Sorry, I drank the milk.\" Half of the bread on the table had also been eaten by him. I was a little angry, but I said, \"It's okay. Next time, ask me first.\""
+  ],
+  "verification": {
+    "tokens": 52,
+    "atOrBelowLevel": 52,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:43:37.125Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "弟弟",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "问",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:43:35.874Z",
+    "attempts": 1,
+    "costUsd": 0.0217
+  }
+}

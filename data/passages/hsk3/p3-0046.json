@@ -1,0 +1,157 @@
+{
+  "_id": "p3-0046",
+  "level": 3,
+  "format": "chunk",
+  "title": "对我来说，汉字很难",
+  "titleEnglish": "For Me, Chinese Characters Are Hard",
+  "text": "对我来说，汉字很难，但是很有意思。我每天写十个字，也常常听中文歌。昨天老师说，对学生来说，多写多读最重要。所以我今天去书店买了一本新的字典。我希望明年能读中文书。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-046",
+      "example": "对我来说，汉字很难"
+    },
+    {
+      "grammarId": "g3-046",
+      "example": "对学生来说，多写多读最重要"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "老师说，什么最重要？",
+      "promptEnglish": "What did the teacher say is most important?",
+      "options": [
+        "多写多读",
+        "多听歌",
+        "多买书",
+        "多说话"
+      ],
+      "answer": 0,
+      "explanation": "The passage says 'Yesterday the teacher said, for students, writing more and reading more is most important' (多写多读最重要)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我每天写十个字，也＿＿听中文歌。",
+      "answer": "常常",
+      "alsoAccepted": [
+        "经常"
+      ],
+      "hint": "often"
+    }
+  ],
+  "tokens": [
+    [
+      "对",
+      "我",
+      "来",
+      "说",
+      "，",
+      "汉字",
+      "很",
+      "难",
+      "，",
+      "但是",
+      "很",
+      "有意思",
+      "。",
+      "我",
+      "每",
+      "天",
+      "写",
+      "十",
+      "个",
+      "字",
+      "，",
+      "也",
+      "常常",
+      "听",
+      "中文",
+      "歌",
+      "。",
+      "昨天",
+      "老师",
+      "说",
+      "，",
+      "对",
+      "学生",
+      "来",
+      "说",
+      "，",
+      "多",
+      "写",
+      "多",
+      "读",
+      "最",
+      "重要",
+      "。",
+      "所以",
+      "我",
+      "今天",
+      "去",
+      "书店",
+      "买",
+      "了",
+      "一",
+      "本",
+      "新",
+      "的",
+      "字典",
+      "。",
+      "我",
+      "希望",
+      "明年",
+      "能",
+      "读",
+      "中",
+      "文",
+      "书",
+      "。"
+    ]
+  ],
+  "translation": [
+    "For me, Chinese characters are difficult, but very interesting. I write ten characters every day, and I also often listen to Chinese songs. Yesterday the teacher said that, for students, writing a lot and reading a lot is the most important thing. So today I went to a bookstore and bought a new dictionary. I hope that next year I will be able to read Chinese books."
+  ],
+  "verification": {
+    "tokens": 57,
+    "atOrBelowLevel": 56,
+    "share": 0.9824561403508771,
+    "offLevel": [
+      "文"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:36:18.082Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "多写多读",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "常常",
+        "agrees": true,
+        "alternatives": [
+          "常"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:36:16.037Z",
+    "attempts": 1,
+    "costUsd": 0.0193
+  }
+}

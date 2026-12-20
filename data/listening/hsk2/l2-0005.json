@@ -1,0 +1,85 @@
+{
+  "_id": "l2-0005",
+  "level": 2,
+  "text": "我明天早上不上班，想去学校游泳。下午我要帮妈妈的忙，晚上和朋友一起跳舞。",
+  "textEnglish": "I don't work tomorrow morning, and I want to go swimming at the school. In the afternoon I'm going to help my mom, and in the evening I'll dance with a friend.",
+  "topic": "Plans for tomorrow",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-005",
+      "example": "帮妈妈的忙"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他明天早上做什么？",
+      "promptEnglish": "What will he do tomorrow morning?",
+      "options": [
+        "上班",
+        "游泳",
+        "跑步",
+        "跳舞"
+      ],
+      "answer": 1,
+      "explanation": "He says he doesn't work tomorrow morning and wants to go to the school to swim (去学校游泳)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他下午要做什么？",
+      "promptEnglish": "What will he do in the afternoon?",
+      "options": [
+        "帮妈妈",
+        "去上课",
+        "买东西",
+        "看电影"
+      ],
+      "answer": 0,
+      "explanation": "He says 下午我要帮妈妈的忙, meaning he will help his mom in the afternoon."
+    }
+  ],
+  "verification": {
+    "tokens": 42,
+    "atOrBelowLevel": 42,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:52:46.269Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "游泳",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "帮妈妈",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "c2 option 0 '帮妈妈' is a truncated form of '帮妈妈的忙' in the passage; '帮妈妈' alone is incomplete and slightly unnatural (would normally be '帮妈妈做事/帮妈妈的忙'), though the meaning is clear."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:52:43.826Z",
+    "attempts": 1,
+    "costUsd": 0.0166
+  }
+}

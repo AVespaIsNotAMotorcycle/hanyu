@@ -1,0 +1,80 @@
+{
+  "_id": "l2-0022",
+  "level": 2,
+  "text": "你从地铁站出来，往左走，到书店那儿再往右走。我在书店旁边的饭馆等你。",
+  "textEnglish": "Come out of the subway station and go left, then when you get to the bookshop go right. I'll be waiting for you at the restaurant next to the bookshop.",
+  "topic": "Directions from the subway to a restaurant",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-022",
+      "example": "往左走"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "到了书店，要往哪边走？",
+      "promptEnglish": "When you get to the bookshop, which way should you go?",
+      "options": [
+        "往左走",
+        "往右走",
+        "往前走",
+        "往后走"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says to go left out of the station, but at the bookshop to go right (再往右走)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他在哪儿等你？",
+      "promptEnglish": "Where is he waiting for you?",
+      "options": [
+        "地铁站旁边的书店",
+        "书店旁边的饭馆",
+        "饭馆旁边的书店",
+        "地铁站旁边的饭馆"
+      ],
+      "answer": 1,
+      "explanation": "He says 我在书店旁边的饭馆等你: he is at the restaurant next to the bookshop."
+    }
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 55,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:56:08.109Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "往右走",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "书店旁边的饭馆",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:56:06.668Z",
+    "attempts": 1,
+    "costUsd": 0.0181
+  }
+}

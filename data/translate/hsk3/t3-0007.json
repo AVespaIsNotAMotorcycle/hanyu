@@ -1,0 +1,79 @@
+{
+  "_id": "t3-0007",
+  "level": 3,
+  "english": "My friend wants to make dumplings at home this weekend, but she doesn't know how to make them. She asked me how to do it, but I'm not very good at it. So I want to ask my mother tomorrow.",
+  "reference": "我朋友想这个周末在家做饺子,但是她不知道怎样做。她问我怎样做,我不太会,所以明天我想问一下妈妈。",
+  "topic": "Asking how to make dumplings",
+  "tokens": [
+    "我",
+    "朋友",
+    "想",
+    "这个",
+    "周末",
+    "在",
+    "家",
+    "做",
+    "饺子",
+    ",",
+    "但是",
+    "她",
+    "不",
+    "知道",
+    "怎样",
+    "做",
+    "。",
+    "她",
+    "问",
+    "我",
+    "怎样",
+    "做",
+    ",",
+    "我",
+    "不",
+    "太",
+    "会",
+    ",",
+    "所以",
+    "明天",
+    "我",
+    "想",
+    "问",
+    "一下",
+    "妈妈",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-007",
+      "example": "她不知道怎样做"
+    }
+  ],
+  "verification": {
+    "tokens": 28,
+    "atOrBelowLevel": 28,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:02:08.470Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The English \"but I'm not very good at it\" has a contrast marker, but the reference leaves out \"但是/可是\" (我不太会). The meaning is still clear, but a learner who writes \"但是\" may be marked down by the automatic grader. The grader should accept it, or the reference could add \"但是\"."
+      }
+    ],
+    "costUsd": 0.0066
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:02:03.838Z",
+    "attempts": 1,
+    "costUsd": 0.0166
+  }
+}

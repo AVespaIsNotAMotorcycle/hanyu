@@ -1,0 +1,158 @@
+{
+  "_id": "p3-0050",
+  "level": 3,
+  "format": "chunk",
+  "title": "奶奶的生日",
+  "titleEnglish": "Grandma's Birthday",
+  "text": "明天是奶奶的生日。小明下班以后，要去商店买蛋糕。买蛋糕以前，他先给妈妈打电话，问：“奶奶喜欢什么蛋糕？”妈妈说：“她喜欢水果蛋糕。”小明在六点以前回到家。晚饭后，大家一起给奶奶唱生日歌，奶奶非常高兴。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-050",
+      "example": "买蛋糕以前"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明买蛋糕以前做什么？",
+      "promptEnglish": "What does Xiaoming do before buying the cake?",
+      "options": [
+        "给妈妈打电话",
+        "去看电影",
+        "回家做饭",
+        "给奶奶唱歌"
+      ],
+      "answer": 0,
+      "explanation": "The text says 买蛋糕以前，他先给妈妈打电话 — before buying the cake, he first phones his mother to ask what cake Grandma likes."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "明天是奶奶的＿＿。",
+      "answer": "生日",
+      "alsoAccepted": [],
+      "hint": "birthday"
+    }
+  ],
+  "tokens": [
+    [
+      "明天",
+      "是",
+      "奶奶",
+      "的",
+      "生日",
+      "。",
+      "小明",
+      "下班",
+      "以后",
+      "，",
+      "要",
+      "去",
+      "商店",
+      "买",
+      "蛋糕",
+      "。",
+      "买",
+      "蛋糕",
+      "以前",
+      "，",
+      "他",
+      "先",
+      "给",
+      "妈妈",
+      "打电话",
+      "，",
+      "问",
+      "：",
+      "“",
+      "奶奶",
+      "喜欢",
+      "什么",
+      "蛋糕",
+      "？",
+      "”",
+      "妈妈",
+      "说",
+      "：",
+      "“",
+      "她",
+      "喜欢",
+      "水果",
+      "蛋糕",
+      "。",
+      "”",
+      "小明",
+      "在",
+      "六",
+      "点",
+      "以前",
+      "回",
+      "到",
+      "家",
+      "。",
+      "晚饭",
+      "后",
+      "，",
+      "大家",
+      "一起",
+      "给",
+      "奶奶",
+      "唱",
+      "生日",
+      "歌",
+      "，",
+      "奶奶",
+      "非常",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Tomorrow is Grandma's birthday. After getting off work, Xiaoming is going to go to the store to buy a cake. Before buying the cake, he first calls his mother and asks, \"What kind of cake does Grandma like?\" His mother says, \"She likes fruit cake.\" Xiaoming gets home before six o'clock. After dinner, everyone sings the birthday song to Grandma together, and Grandma is very happy."
+  ],
+  "verification": {
+    "tokens": 65,
+    "atOrBelowLevel": 65,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:37:27.326Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "给妈妈打电话",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "生日",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage is set tomorrow (明天是奶奶的生日) but the later events are narrated as if they had already happened (小明在六点以前回到家, 大家一起唱生日歌), so the time frame is inconsistent: tomorrow's birthday is described in the past/completed sense. It also says Xiao Ming buys the cake after work and sings after dinner, but it is unclear whether these happen today or tomorrow."
+      }
+    ],
+    "costUsd": 0.0048
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:37:24.364Z",
+    "attempts": 1,
+    "costUsd": 0.0272
+  }
+}

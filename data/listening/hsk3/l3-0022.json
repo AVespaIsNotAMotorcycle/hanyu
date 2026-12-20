@@ -1,0 +1,85 @@
+{
+  "_id": "l3-0022",
+  "level": 3,
+  "text": "我今天早上六点就起床了,可是公交车八点才来。我等了快两个小时,到公司的时候已经十点了。",
+  "textEnglish": "I got up at six o'clock this morning, but the bus didn't come until eight. I waited almost two hours, and by the time I got to the office it was already ten.",
+  "topic": "Waiting a long time for the bus",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-022",
+      "example": "公交车八点才来"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "公交车几点来?",
+      "promptEnglish": "What time did the bus come?",
+      "options": [
+        "六点",
+        "八点",
+        "九点",
+        "十点"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says the bus 八点才来, meaning it did not come until eight o'clock. Six o'clock is when the speaker got up."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他几点到公司?",
+      "promptEnglish": "What time did he get to the office?",
+      "options": [
+        "六点",
+        "八点",
+        "九点",
+        "十点"
+      ],
+      "answer": 3,
+      "explanation": "The speaker says that when arriving at the company it was 已经十点了, so it was already ten o'clock."
+    }
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:00:33.125Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "八点",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "十点",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says he got up at six and the bus came at eight, so waiting 'nearly two hours' is consistent. However, arriving at the office at ten after an eight o'clock bus implies a two-hour ride, which the passage does not mention. This is plausible, but it could briefly confuse a learner."
+      }
+    ],
+    "costUsd": 0.0042
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:00:30.871Z",
+    "attempts": 1,
+    "costUsd": 0.018
+  }
+}

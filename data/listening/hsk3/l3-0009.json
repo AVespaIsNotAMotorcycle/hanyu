@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0009",
+  "level": 3,
+  "text": "喂,我在超市呢。你想吃什么吗?家里已经没有鸡蛋了,我先买十个鸡蛋,再给你买一些水果。",
+  "textEnglish": "Hello, I'm at the supermarket. Would you like something to eat? We have no eggs left at home, so I'll buy ten eggs first, and then get you some fruit.",
+  "topic": "Voicemail from the supermarket",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-009",
+      "example": "你想吃什么吗"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "家里已经没有什么了?",
+      "promptEnglish": "What is there no more of at home?",
+      "options": [
+        "牛奶",
+        "鸡蛋",
+        "水果",
+        "面包"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says 家里已经没有鸡蛋了, so there are no eggs left at home."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他先买几个鸡蛋?",
+      "promptEnglish": "How many eggs will he buy first?",
+      "options": [
+        "两个",
+        "五个",
+        "八个",
+        "十个"
+      ],
+      "answer": 3,
+      "explanation": "He says 我先买十个鸡蛋, meaning he will buy ten eggs first."
+    }
+  ],
+  "verification": {
+    "tokens": 42,
+    "atOrBelowLevel": 42,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:05.161Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "鸡蛋",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "十个",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:03.440Z",
+    "attempts": 1,
+    "costUsd": 0.0188
+  }
+}

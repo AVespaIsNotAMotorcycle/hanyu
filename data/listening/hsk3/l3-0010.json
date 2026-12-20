@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0010",
+  "level": 3,
+  "text": "今天天气很好,咱们下午一起去公园跑步吧。别人都在上班,公园里人很少,很安静。",
+  "textEnglish": "The weather is very nice today, so let's go running in the park together this afternoon. Everyone else is at work, so there are very few people in the park and it's very quiet.",
+  "topic": "Suggesting a run in the park",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-010",
+      "example": "咱们下午一起去公园跑步吧"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他们想什么时候去公园?",
+      "promptEnglish": "When do they want to go to the park?",
+      "options": [
+        "上午",
+        "中午",
+        "下午",
+        "晚上"
+      ],
+      "answer": 2,
+      "explanation": "The speaker says '咱们下午一起去公园跑步吧', so they plan to go in the afternoon."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "公园里为什么人很少?",
+      "promptEnglish": "Why are there few people in the park?",
+      "options": [
+        "别人都在上班",
+        "别人都在上课",
+        "大家都在家",
+        "公园很小"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says '别人都在上班', meaning everyone else is at work, so the park has few people."
+    }
+  ],
+  "verification": {
+    "tokens": 48,
+    "atOrBelowLevel": 48,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:15.645Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "下午",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "别人都在上班",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:14.364Z",
+    "attempts": 1,
+    "costUsd": 0.0164
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "_id": "p3-0088",
+  "level": 3,
+  "format": "chunk",
+  "title": "公园跑步",
+  "titleEnglish": "Running in the Park",
+  "text": "小明今天早上去公园跑步。虽然天气很冷，可是他一点儿也不累。他跑了半个小时，然后在公园里喝了一些热水。他觉得很舒服，也很高兴。他说：“明天我还要和朋友一起来！”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-088",
+      "example": "虽然天气很冷，可是他一点儿也不累"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明跑步以后喝了什么？",
+      "promptEnglish": "What did Xiaoming drink after running?",
+      "options": [
+        "热水",
+        "牛奶",
+        "红茶",
+        "咖啡"
+      ],
+      "answer": 0,
+      "explanation": "The passage says he 'drank some hot water in the park' (在公园里喝了一些热水) after running."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "他跑了半个＿＿，然后在公园里喝了一些热水。",
+      "answer": "小时",
+      "alsoAccepted": [],
+      "hint": "hour"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "今天",
+      "早上",
+      "去",
+      "公园",
+      "跑步",
+      "。",
+      "虽然",
+      "天气",
+      "很",
+      "冷",
+      "，",
+      "可是",
+      "他",
+      "一点儿",
+      "也",
+      "不",
+      "累",
+      "。",
+      "他",
+      "跑",
+      "了",
+      "半",
+      "个",
+      "小时",
+      "，",
+      "然后",
+      "在",
+      "公园",
+      "里",
+      "喝",
+      "了",
+      "一些",
+      "热",
+      "水",
+      "。",
+      "他",
+      "觉得",
+      "很",
+      "舒服",
+      "，",
+      "也",
+      "很",
+      "高兴",
+      "。",
+      "他",
+      "说",
+      "：",
+      "“",
+      "明天",
+      "我",
+      "还",
+      "要",
+      "和",
+      "朋友",
+      "一",
+      "起来",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming went to the park to run this morning. Although the weather was very cold, he wasn't tired at all. He ran for half an hour, and then he drank some hot water in the park. He felt very comfortable and happy. He said, \"Tomorrow I'm going to come again with my friends!\""
+  ],
+  "verification": {
+    "tokens": 54,
+    "atOrBelowLevel": 54,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:48:24.334Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "热水",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "小时",
+        "agrees": true,
+        "alternatives": [
+          "钟头"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 半个小时 (half an hour), so the cloze answer 小时 is in the passage, but the hint 'hour' alone is a bit ambiguous: 钟头 would also fit the sentence, though it is not in the passage."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:48:22.091Z",
+    "attempts": 1,
+    "costUsd": 0.0209
+  }
+}

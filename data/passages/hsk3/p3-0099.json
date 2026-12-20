@@ -1,0 +1,170 @@
+{
+  "_id": "p3-0099",
+  "level": 3,
+  "format": "chunk",
+  "title": "北方的雪",
+  "titleEnglish": "Snow in the North",
+  "text": "我是北方人，朋友小云是南方人。今年冬天，她第一次来我家。她看见雪，非常高兴，说：“南方很少下雪！”我告诉她：“学校在东边，商店在西边，中间有一个公园。我们明天去那里玩儿吧。”她笑着说：“好，我想在雪里拍照！”",
+  "names": [
+    "小云"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-003",
+      "example": "学校在东边，商店在西边，中间有一个公园"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "公园在哪里？",
+      "promptEnglish": "Where is the park?",
+      "options": [
+        "在学校和商店中间",
+        "在南方",
+        "在我家里",
+        "在商店西边"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says the school is in the east, the shop is in the west, and 中间有一个公园, so the park is between the school and the shop."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我是北方人，朋友小云是＿＿人。",
+      "answer": "南方",
+      "alsoAccepted": [],
+      "hint": "the south (southern region)"
+    }
+  ],
+  "tokens": [
+    [
+      "我",
+      "是",
+      "北方",
+      "人",
+      "，",
+      "朋友",
+      "小云",
+      "是",
+      "南方",
+      "人",
+      "。",
+      "今年",
+      "冬天",
+      "，",
+      "她",
+      "第",
+      "一",
+      "次",
+      "来",
+      "我",
+      "家",
+      "。",
+      "她",
+      "看见",
+      "雪",
+      "，",
+      "非常",
+      "高兴",
+      "，",
+      "说",
+      "：",
+      "“",
+      "南方",
+      "很",
+      "少",
+      "下",
+      "雪",
+      "！",
+      "”",
+      "我",
+      "告诉",
+      "她",
+      "：",
+      "“",
+      "学校",
+      "在",
+      "东",
+      "边",
+      "，",
+      "商店",
+      "在",
+      "西",
+      "边",
+      "，",
+      "中间",
+      "有",
+      "一",
+      "个",
+      "公园",
+      "。",
+      "我们",
+      "明天",
+      "去",
+      "那里",
+      "玩儿",
+      "吧",
+      "。",
+      "”",
+      "她",
+      "笑",
+      "着",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "我",
+      "想",
+      "在",
+      "雪",
+      "里",
+      "拍照",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "I am from the north, and my friend Xiaoyun is from the south. This winter, she came to my home for the first time. When she saw the snow, she was very happy and said, \"It rarely snows in the south!\" I told her, \"The school is to the east, and the shops are to the west. There is a park in the middle. Let's go and have fun there tomorrow.\" She smiled and said, \"Great, I want to take photos in the snow!\""
+  ],
+  "verification": {
+    "tokens": 66,
+    "atOrBelowLevel": 65,
+    "share": 0.9848484848484849,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:51:33.345Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在学校和商店中间",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "南方",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:51:32.027Z",
+    "attempts": 1,
+    "costUsd": 0.0262
+  }
+}

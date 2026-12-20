@@ -1,0 +1,162 @@
+{
+  "_id": "p3-0091",
+  "level": 3,
+  "format": "chunk",
+  "title": "学骑自行车",
+  "titleEnglish": "Learning to Ride a Bike",
+  "text": "小明想学骑自行车，但是他有点儿怕。爸爸说：“别怕，我在旁边。只有多练习，你才会骑得好。”小明不太高兴，说：“我已经练了三天了。”爸爸笑了：“只有每天都练，才能骑得快。我们明天再来吧。”",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-091",
+      "example": "只有多练习，你才会骑得好"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "爸爸说，怎么样才能骑得好？",
+      "promptEnglish": "What does Dad say you must do to ride well?",
+      "options": [
+        "多练习",
+        "多睡觉",
+        "买新车",
+        "看电视"
+      ],
+      "answer": 0,
+      "explanation": "Dad says “只有多练习，你才会骑得好”, meaning only by practicing a lot can Xiaoming ride well."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我已经＿＿了三天了。",
+      "answer": "练",
+      "alsoAccepted": [
+        "学"
+      ],
+      "hint": "to practice"
+    }
+  ],
+  "tokens": [
+    [
+      "小明",
+      "想",
+      "学",
+      "骑",
+      "自行车",
+      "，",
+      "但是",
+      "他",
+      "有点儿",
+      "怕",
+      "。",
+      "爸爸",
+      "说",
+      "：",
+      "“",
+      "别",
+      "怕",
+      "，",
+      "我",
+      "在",
+      "旁边",
+      "。",
+      "只有",
+      "多",
+      "练习",
+      "，",
+      "你",
+      "才",
+      "会",
+      "骑",
+      "得",
+      "好",
+      "。",
+      "”",
+      "小明",
+      "不",
+      "太",
+      "高兴",
+      "，",
+      "说",
+      "：",
+      "“",
+      "我",
+      "已经",
+      "练",
+      "了",
+      "三",
+      "天",
+      "了",
+      "。",
+      "”",
+      "爸爸",
+      "笑",
+      "了",
+      "：",
+      "“",
+      "只有",
+      "每",
+      "天",
+      "都",
+      "练",
+      "，",
+      "才能",
+      "骑",
+      "得",
+      "快",
+      "。",
+      "我们",
+      "明天",
+      "再",
+      "来",
+      "吧",
+      "。",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Xiaoming wanted to learn to ride a bike, but he was a little scared. His dad said, \"Don't be afraid. I'm right here beside you. Only by practicing more will you learn to ride well.\" Xiaoming was a bit unhappy and said, \"I've already practiced for three days.\" His dad smiled and said, \"Only if you practice every day can you ride fast. Let's come back again tomorrow.\""
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 60,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:49:17.345Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "多练习",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "练",
+        "agrees": true,
+        "alternatives": [
+          "练习"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:49:15.629Z",
+    "attempts": 1,
+    "costUsd": 0.0195
+  }
+}

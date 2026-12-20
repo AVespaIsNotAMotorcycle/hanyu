@@ -1,0 +1,187 @@
+{
+  "_id": "p3-0061",
+  "level": 3,
+  "format": "chunk",
+  "title": "坐在最后面",
+  "titleEnglish": "Sitting at the Back",
+  "text": "今天我坐在教室最后面。老师的声音很小，我听不清楚。黑板上的字也太小，我看不见。下课后，我问同学：“你看得见吗？”他说：“我也看不太清楚。”我们请老师再说一下。老师说：“好，我说慢一点儿，你们听得懂吗？”大家都说：“听得懂！”",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-061",
+      "example": "听不清楚"
+    },
+    {
+      "grammarId": "g3-061",
+      "example": "看不见"
+    },
+    {
+      "grammarId": "g3-061",
+      "example": "听得懂"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "我为什么听不清楚？",
+      "promptEnglish": "Why can't I hear clearly?",
+      "options": [
+        "老师说得太快",
+        "老师的声音很小",
+        "我没有坐在教室里",
+        "同学一直说话"
+      ],
+      "answer": 1,
+      "explanation": "The text says “老师的声音很小，我听不清楚”: the teacher's voice is very quiet, so the speaker can't hear clearly."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "老师的＿＿很小，我听不清楚。",
+      "answer": "声音",
+      "alsoAccepted": [],
+      "hint": "voice, sound"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "我",
+      "坐",
+      "在",
+      "教室",
+      "最后",
+      "面",
+      "。",
+      "老师",
+      "的",
+      "声音",
+      "很",
+      "小",
+      "，",
+      "我",
+      "听",
+      "不",
+      "清楚",
+      "。",
+      "黑板",
+      "上",
+      "的",
+      "字",
+      "也",
+      "太",
+      "小",
+      "，",
+      "我",
+      "看",
+      "不见",
+      "。",
+      "下课",
+      "后",
+      "，",
+      "我",
+      "问",
+      "同学",
+      "：",
+      "“",
+      "你",
+      "看",
+      "得",
+      "见",
+      "吗",
+      "？",
+      "”",
+      "他",
+      "说",
+      "：",
+      "“",
+      "我",
+      "也",
+      "看",
+      "不",
+      "太",
+      "清楚",
+      "。",
+      "”",
+      "我们",
+      "请",
+      "老师",
+      "再说",
+      "一下",
+      "。",
+      "老师",
+      "说",
+      "：",
+      "“",
+      "好",
+      "，",
+      "我",
+      "说",
+      "慢",
+      "一点儿",
+      "，",
+      "你们",
+      "听",
+      "得",
+      "懂",
+      "吗",
+      "？",
+      "”",
+      "大家",
+      "都",
+      "说",
+      "：",
+      "“",
+      "听",
+      "得",
+      "懂",
+      "！",
+      "”"
+    ]
+  ],
+  "translation": [
+    "Today I sat at the very back of the classroom. The teacher's voice was quiet, and I couldn't hear clearly. The writing on the blackboard was also too small, and I couldn't see it. After class, I asked a classmate, \"Can you see it?\" He said, \"I can't see it very clearly either.\" We asked the teacher to say it again. The teacher said, \"All right, I'll speak a little more slowly. Can you understand?\" Everyone said, \"Yes, we can!\""
+  ],
+  "verification": {
+    "tokens": 77,
+    "atOrBelowLevel": 77,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:40:58.278Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "老师的声音很小",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "声音",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage has a small timeline oddity: the narrator asks a classmate after class whether he can see, then they ask the teacher to repeat, yet the teacher's reply seems to be in class. This does not hinder comprehension."
+      }
+    ],
+    "costUsd": 0.0041
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:40:55.911Z",
+    "attempts": 1,
+    "costUsd": 0.0245
+  }
+}

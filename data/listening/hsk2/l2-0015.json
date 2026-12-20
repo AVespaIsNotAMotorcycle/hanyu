@@ -1,0 +1,85 @@
+{
+  "_id": "l2-0015",
+  "level": 2,
+  "text": "星期天我不上班，想和朋友一起去踢足球。踢完球，我们一起去饭馆吃饺子。",
+  "textEnglish": "On Sunday I don't have to work, so I want to go play football with a friend. After the game, we'll go to a restaurant together to eat dumplings.",
+  "topic": "Weekend football and dinner with a friend",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-015",
+      "example": "和朋友一起去踢足球"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "星期天他和谁一起去踢足球？",
+      "promptEnglish": "Who is he going to play football with on Sunday?",
+      "options": [
+        "朋友",
+        "同学",
+        "哥哥",
+        "弟弟"
+      ],
+      "answer": 0,
+      "explanation": "He says he wants to play football with a friend (和朋友一起去踢足球)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "踢完球，他们去做什么？",
+      "promptEnglish": "After the game, what will they do?",
+      "options": [
+        "看电影",
+        "吃饺子",
+        "回家",
+        "买衣服"
+      ],
+      "answer": 1,
+      "explanation": "He says that after the game they will go to a restaurant to eat dumplings (去饭馆吃饺子)."
+    }
+  ],
+  "verification": {
+    "tokens": 40,
+    "atOrBelowLevel": 40,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:54:46.106Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "朋友",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "吃饺子",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says he 'wants to' (想) go play football with a friend, so it is a plan rather than a certain event. Question c1 asks 'who did he go with' as if it already happened, but the answer is still clear."
+      }
+    ],
+    "costUsd": 0.0039
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:54:44.066Z",
+    "attempts": 1,
+    "costUsd": 0.0149
+  }
+}

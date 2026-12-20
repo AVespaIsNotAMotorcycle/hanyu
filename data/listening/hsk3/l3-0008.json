@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0008",
+  "level": 3,
+  "text": "星期六是我的生日,我想请朋友们来家里吃晚饭。大家想吃什么,我就做什么,什么都可以。",
+  "textEnglish": "Saturday is my birthday, and I'd like to invite my friends to my home for dinner. Whatever everyone wants to eat, I'll cook it. Anything is fine.",
+  "topic": "Inviting friends to a birthday dinner",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-008",
+      "example": "大家想吃什么,我就做什么"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "星期六她想做什么?",
+      "promptEnglish": "What does she want to do on Saturday?",
+      "options": [
+        "在家请朋友吃饭",
+        "去饭店吃饭",
+        "去朋友家玩儿",
+        "和家人看电影"
+      ],
+      "answer": 0,
+      "explanation": "She says Saturday is her birthday and she wants to invite friends to her home for dinner."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "她会做什么菜?",
+      "promptEnglish": "What dishes will she cook?",
+      "options": [
+        "饺子",
+        "面条儿",
+        "朋友想吃的菜",
+        "她自己喜欢的菜"
+      ],
+      "answer": 2,
+      "explanation": "She says 大家想吃什么,我就做什么: she will cook whatever her friends want to eat."
+    }
+  ],
+  "verification": {
+    "tokens": 60,
+    "atOrBelowLevel": 59,
+    "share": 0.9833333333333333,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:57:51.634Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在家请朋友吃饭",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "朋友想吃的菜",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:57:49.863Z",
+    "attempts": 1,
+    "costUsd": 0.0185
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "_id": "p3-0087",
+  "level": 3,
+  "format": "chunk",
+  "title": "便宜的好酒店",
+  "titleEnglish": "A Good, Cheap Hotel",
+  "text": "今年春天，我和朋友去外地旅游。我们住的酒店不但很干净，而且很便宜。房间里有电视，也有空调。酒店旁边有一个公园，早上我们常常去那里跑步。我觉得这里非常好，明年我还想再来。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-087",
+      "example": "不但很干净，而且很便宜"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "酒店旁边有什么？",
+      "promptEnglish": "What is next to the hotel?",
+      "options": [
+        "公园",
+        "超市",
+        "饭店",
+        "医院"
+      ],
+      "answer": 0,
+      "explanation": "The text says \"酒店旁边有一个公园\" (There is a park next to the hotel), and they go there to run in the morning."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "酒店旁边有一个＿＿，早上我们常常去那里跑步。",
+      "answer": "公园",
+      "alsoAccepted": [],
+      "hint": "park"
+    }
+  ],
+  "tokens": [
+    [
+      "今年",
+      "春天",
+      "，",
+      "我",
+      "和",
+      "朋友",
+      "去",
+      "外地",
+      "旅游",
+      "。",
+      "我们",
+      "住",
+      "的",
+      "酒店",
+      "不但",
+      "很",
+      "干净",
+      "，",
+      "而且",
+      "很",
+      "便宜",
+      "。",
+      "房间",
+      "里",
+      "有",
+      "电视",
+      "，",
+      "也",
+      "有",
+      "空调",
+      "。",
+      "酒店",
+      "旁边",
+      "有",
+      "一",
+      "个",
+      "公园",
+      "，",
+      "早上",
+      "我们",
+      "常常",
+      "去",
+      "那里",
+      "跑步",
+      "。",
+      "我",
+      "觉得",
+      "这里",
+      "非常",
+      "好",
+      "，",
+      "明年",
+      "我",
+      "还",
+      "想",
+      "再",
+      "来",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This spring, a friend and I went traveling in another part of the country. The hotel we stayed in was not only very clean but also very cheap. The room had a TV and also air conditioning. Next to the hotel there was a park, where we often went jogging in the morning. I thought this place was great, and I want to come again next year."
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 55,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:48:10.399Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "公园",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "公园",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:48:08.480Z",
+    "attempts": 1,
+    "costUsd": 0.0216
+  }
+}

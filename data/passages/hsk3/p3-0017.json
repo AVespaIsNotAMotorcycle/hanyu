@@ -1,0 +1,140 @@
+{
+  "_id": "p3-0017",
+  "level": 3,
+  "format": "chunk",
+  "title": "找猫",
+  "titleEnglish": "Looking for the Cat",
+  "text": "今天早上，我的猫不见了。我在家里到处找，只看见一只鸟，没有看见猫。后来，邻居跟我一块儿找。我们一共找了两个小时。最后，猫就在床下面睡觉！我非常高兴。",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-017",
+      "example": "我们一共找了两个小时"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "猫在哪儿？",
+      "promptEnglish": "Where was the cat?",
+      "options": [
+        "床下面",
+        "椅子下面",
+        "家外面",
+        "邻居家"
+      ],
+      "answer": 0,
+      "explanation": "The text says 最后，猫就在床下面睡觉, so the cat was asleep under the bed."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我们＿＿找了两个小时。",
+      "answer": "一共",
+      "alsoAccepted": [],
+      "hint": "altogether; in total"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "早上",
+      "，",
+      "我",
+      "的",
+      "猫",
+      "不见",
+      "了",
+      "。",
+      "我",
+      "在",
+      "家",
+      "里",
+      "到处",
+      "找",
+      "，",
+      "只",
+      "看见",
+      "一",
+      "只",
+      "鸟",
+      "，",
+      "没有",
+      "看见",
+      "猫",
+      "。",
+      "后来",
+      "，",
+      "邻居",
+      "跟",
+      "我",
+      "一块儿",
+      "找",
+      "。",
+      "我们",
+      "一共",
+      "找",
+      "了",
+      "两",
+      "个",
+      "小时",
+      "。",
+      "最后",
+      "，",
+      "猫",
+      "就",
+      "在",
+      "床",
+      "下面",
+      "睡觉",
+      "！",
+      "我",
+      "非常",
+      "高兴",
+      "。"
+    ]
+  ],
+  "translation": [
+    "This morning, my cat went missing. I looked all over the house and only saw a bird, not the cat. Later, my neighbor searched with me. We searched for two hours in total. In the end, the cat was under the bed, sleeping! I was very happy."
+  ],
+  "verification": {
+    "tokens": 50,
+    "atOrBelowLevel": 50,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:27:51.716Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "床下面",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "一共",
+        "agrees": true,
+        "alternatives": [
+          "共",
+          "总共"
+        ]
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:27:50.000Z",
+    "attempts": 1,
+    "costUsd": 0.0179
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "_id": "t3-0008",
+  "level": 3,
+  "english": "My friend asked me what I wanted to eat tonight. I told her I like everything, and I will eat whatever she orders. I don't mind where we go, but the restaurant should not be too far.",
+  "reference": "朋友问我今天晚上想吃什么。我说我什么都喜欢吃，你点什么我就吃什么。去哪儿都可以，但是饭馆不要太远。",
+  "topic": "Choosing a restaurant with a friend",
+  "tokens": [
+    "朋友",
+    "问",
+    "我",
+    "今天",
+    "晚上",
+    "想",
+    "吃",
+    "什么",
+    "。",
+    "我",
+    "说",
+    "我",
+    "什么",
+    "都",
+    "喜欢",
+    "吃",
+    "，",
+    "你",
+    "点",
+    "什么",
+    "我",
+    "就",
+    "吃",
+    "什么",
+    "。",
+    "去",
+    "哪儿",
+    "都",
+    "可以",
+    "，",
+    "但是",
+    "饭馆",
+    "不要",
+    "太",
+    "远",
+    "。"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-008",
+      "example": "我什么都喜欢吃"
+    }
+  ],
+  "verification": {
+    "tokens": 29,
+    "atOrBelowLevel": 29,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T22:02:21.281Z",
+    "passed": true,
+    "answers": [],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The English uses indirect speech (\"I told her ... whatever she orders\"), but the reference switches to direct speech with 你 (你点什么我就吃什么). The meaning is close, but it does not follow the English. A more faithful version is 我告诉她……她点什么我就吃什么. The reference also leaves out \"her\" in \"I told her\" (我说 instead of 我告诉她/我对她说), so learners who translate it literally may be marked down."
+      },
+      {
+        "severity": "minor",
+        "description": "The English specifies the friend is female (\"her\"/\"she\"), but the reference never includes 她. Learners who correctly write 她 will not match the reference, so the grader should accept it."
+      }
+    ],
+    "costUsd": 0.0084
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T22:02:15.315Z",
+    "attempts": 1,
+    "costUsd": 0.0175
+  }
+}

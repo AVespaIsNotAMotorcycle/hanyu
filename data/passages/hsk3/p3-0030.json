@@ -1,0 +1,142 @@
+{
+  "_id": "p3-0030",
+  "level": 3,
+  "format": "chunk",
+  "title": "一起去跑步吧",
+  "titleEnglish": "Let's Go Running Together",
+  "text": "小红，我每天早上六点起床，然后去跑步。跑步不但对身体好，而且让我很高兴。如果下雨，我就在家看书。今天天气很好，可是我有点儿累。只要你愿意，明天就可以和我一起去。",
+  "names": [
+    "小红"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-030",
+      "example": "跑步不但对身体好，而且让我很高兴"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "如果下雨，我做什么？",
+      "promptEnglish": "If it rains, what do I do?",
+      "options": [
+        "去跑步",
+        "在家看书",
+        "去学校",
+        "在家睡觉"
+      ],
+      "answer": 1,
+      "explanation": "The text says “如果下雨，我就在家看书”, so if it rains the writer stays home and reads."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "我每天早上六点＿＿，然后去跑步。",
+      "answer": "起床",
+      "alsoAccepted": [],
+      "hint": "to get up"
+    }
+  ],
+  "tokens": [
+    [
+      "小红",
+      "，",
+      "我",
+      "每",
+      "天",
+      "早上",
+      "六",
+      "点",
+      "起床",
+      "，",
+      "然后",
+      "去",
+      "跑步",
+      "。",
+      "跑步",
+      "不但",
+      "对",
+      "身体",
+      "好",
+      "，",
+      "而且",
+      "让",
+      "我",
+      "很",
+      "高兴",
+      "。",
+      "如果",
+      "下雨",
+      "，",
+      "我",
+      "就",
+      "在",
+      "家",
+      "看",
+      "书",
+      "。",
+      "今天",
+      "天气",
+      "很",
+      "好",
+      "，",
+      "可是",
+      "我",
+      "有点儿",
+      "累",
+      "。",
+      "只要",
+      "你",
+      "愿意",
+      "，",
+      "明天",
+      "就",
+      "可以",
+      "和",
+      "我",
+      "一起",
+      "去",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Xiaohong, I get up at six every morning and then go running. Running is not only good for my health, but it also makes me very happy. If it rains, I stay at home and read. The weather is very nice today, but I'm a little tired. As long as you're willing, you can come with me tomorrow."
+  ],
+  "verification": {
+    "tokens": 55,
+    "atOrBelowLevel": 55,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:31:50.444Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "在家看书",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "起床",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:31:49.120Z",
+    "attempts": 1,
+    "costUsd": 0.0215
+  }
+}

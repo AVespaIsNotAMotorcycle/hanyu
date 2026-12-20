@@ -1,0 +1,85 @@
+{
+  "_id": "l2-0007",
+  "level": 2,
+  "text": "今天妈妈很忙,所以我自己做晚饭。我做了饺子和鸡蛋,朋友们都说很好吃。",
+  "textEnglish": "Mom is very busy today, so I made dinner myself. I made dumplings and eggs, and my friends all said it was delicious.",
+  "topic": "Cooking dinner by myself",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g2-007",
+      "example": "我自己做晚饭"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "今天谁做晚饭?",
+      "promptEnglish": "Who made dinner today?",
+      "options": [
+        "妈妈",
+        "我",
+        "爸爸",
+        "朋友"
+      ],
+      "answer": 1,
+      "explanation": "The speaker says Mom is busy, so \"我自己做晚饭\" (I made dinner myself)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "我做了什么?",
+      "promptEnglish": "What did the speaker make?",
+      "options": [
+        "饺子和鸡蛋",
+        "面条儿和鸡蛋",
+        "包子和米饭",
+        "饺子和米饭"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says \"我做了饺子和鸡蛋\" (I made dumplings and eggs)."
+    }
+  ],
+  "verification": {
+    "tokens": 45,
+    "atOrBelowLevel": 45,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:53:09.217Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "我",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "饺子和鸡蛋",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [
+      {
+        "severity": "minor",
+        "description": "The passage says 朋友们都说很好吃 although it never mentions the friends being present or eating; this is slightly unnatural, but it does not affect the answers. Also, 饺子和鸡蛋 is an odd pairing (a dish like 炒鸡蛋 would be more natural), though it is still understandable."
+      }
+    ],
+    "costUsd": 0.0043
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:53:07.162Z",
+    "attempts": 1,
+    "costUsd": 0.0153
+  }
+}

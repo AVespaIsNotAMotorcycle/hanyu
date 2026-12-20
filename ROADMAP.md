@@ -192,6 +192,7 @@ Opening the app to everyone, with a paid tier. These come before any app-store s
 - [x] Credits page (also under Licensing)
 - [x] Security headers (`helmet`, with a CSP that allows only this origin and the theme script by hash) and server error monitoring (Sentry, off without `SENTRY_DSN`, with everything personal stripped)
 - [ ] Client-side error monitoring
+- [x] Generate HSK 3 reading, listening, and translate content so the paid tier has something above HSK 2 (100 reading chunks covering all 96 HSK 3 grammar points; listening for HSK 2 and 3; 10 translate exercises; recorded audio). Still thin above HSK 3: nothing at HSK 4 and up
 - [ ] Load-test the single dyno and Atlas tier before launch
 
 ## Mobile Apps

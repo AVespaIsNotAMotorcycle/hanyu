@@ -1,0 +1,156 @@
+{
+  "_id": "p3-0002",
+  "level": 3,
+  "format": "chunk",
+  "title": "小明的新房子",
+  "titleEnglish": "Xiao Ming's New House",
+  "text": "今天是星期天，我和朋友小明去看他的新房子。他是画家，房子里有很多画。屋子里有一张大桌子和两把椅子。小明说，他的儿子喜欢运动，以后想做运动员。我觉得这个孩子很可爱。我们一起吃了饺子，非常好吃。",
+  "names": [
+    "小明"
+  ],
+  "grammar": [
+    {
+      "grammarId": "g3-002",
+      "example": "他是画家"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "小明的儿子以后想做什么？",
+      "promptEnglish": "What does Xiao Ming's son want to be in the future?",
+      "options": [
+        "画家",
+        "运动员",
+        "司机",
+        "老师"
+      ],
+      "answer": 1,
+      "explanation": "The text says 他的儿子喜欢运动，以后想做运动员, so the son wants to be an athlete (运动员). Xiao Ming himself is the painter (画家)."
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "sentence": "小明说，他的儿子＿＿运动，以后想做运动员。",
+      "answer": "喜欢",
+      "alsoAccepted": [
+        "爱"
+      ],
+      "hint": "to like"
+    }
+  ],
+  "tokens": [
+    [
+      "今天",
+      "是",
+      "星期天",
+      "，",
+      "我",
+      "和",
+      "朋友",
+      "小明",
+      "去",
+      "看",
+      "他",
+      "的",
+      "新",
+      "房子",
+      "。",
+      "他",
+      "是",
+      "画家",
+      "，",
+      "房子",
+      "里",
+      "有",
+      "很",
+      "多",
+      "画",
+      "。",
+      "屋子",
+      "里",
+      "有",
+      "一",
+      "张",
+      "大",
+      "桌子",
+      "和",
+      "两",
+      "把",
+      "椅子",
+      "。",
+      "小明",
+      "说",
+      "，",
+      "他",
+      "的",
+      "儿子",
+      "喜欢",
+      "运动",
+      "，",
+      "以后",
+      "想",
+      "做",
+      "运动员",
+      "。",
+      "我",
+      "觉得",
+      "这个",
+      "孩子",
+      "很",
+      "可爱",
+      "。",
+      "我们",
+      "一起",
+      "吃",
+      "了",
+      "饺子",
+      "，",
+      "非常",
+      "好吃",
+      "。"
+    ]
+  ],
+  "translation": [
+    "Today is Sunday, and my friend Xiaoming and I went to see his new house. He is a painter, and there are many paintings in the house. In the room there is a big table and two chairs. Xiaoming said that his son likes sports and wants to be an athlete in the future. I think the child is very cute. We ate dumplings together, and they were delicious."
+  ],
+  "verification": {
+    "tokens": 63,
+    "atOrBelowLevel": 62,
+    "share": 0.9841269841269841,
+    "offLevel": [
+      "明"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:22:52.706Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "运动员",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "z1",
+        "given": "喜欢",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0033
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "3",
+    "generatedAt": "2026-12-20T21:22:51.171Z",
+    "attempts": 1,
+    "costUsd": 0.0215
+  }
+}

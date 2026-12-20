@@ -1,0 +1,82 @@
+{
+  "_id": "l3-0003",
+  "level": 3,
+  "text": "我是北方人,我的朋友住在南方。今年春天,我想坐火车去南方看他,我们一起去公园玩儿。",
+  "textEnglish": "I am from the north, and my friend lives in the south. This spring I want to take the train to the south to see him, and we will go to the park together.",
+  "topic": "Planning a trip to visit a friend in the south",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-003",
+      "example": "住在南方"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他想怎么去南方?",
+      "promptEnglish": "How does he want to go to the south?",
+      "options": [
+        "坐火车",
+        "坐飞机",
+        "开车",
+        "坐公交车"
+      ],
+      "answer": 0,
+      "explanation": "The speaker says he wants to take the train (坐火车) to the south to see his friend."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "他想什么时候去?",
+      "promptEnglish": "When does he want to go?",
+      "options": [
+        "夏天",
+        "春天",
+        "秋天",
+        "冬天"
+      ],
+      "answer": 1,
+      "explanation": "He says 今年春天, meaning this spring, he wants to go to the south."
+    }
+  ],
+  "verification": {
+    "tokens": 43,
+    "atOrBelowLevel": 42,
+    "share": 0.9767441860465116,
+    "offLevel": [
+      "儿"
+    ]
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:56:55.110Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "坐火车",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "春天",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0031
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:56:53.370Z",
+    "attempts": 1,
+    "costUsd": 0.0148
+  }
+}

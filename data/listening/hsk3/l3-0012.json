@@ -1,0 +1,80 @@
+{
+  "_id": "l3-0012",
+  "level": 3,
+  "text": "明天可能下雨，所以我下午去商店买一把伞和一双新鞋。伞五十块，鞋一百二十块。",
+  "textEnglish": "It might rain tomorrow, so this afternoon I'm going to the shop to buy an umbrella and a pair of new shoes. The umbrella is fifty yuan and the shoes are one hundred and twenty yuan.",
+  "topic": "Buying an umbrella and shoes before rain",
+  "names": [],
+  "grammar": [
+    {
+      "grammarId": "g3-012",
+      "example": "一把伞和一双新鞋"
+    }
+  ],
+  "questions": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "prompt": "他下午想买什么？",
+      "promptEnglish": "What does he want to buy this afternoon?",
+      "options": [
+        "一把伞和一双鞋",
+        "两把伞",
+        "一双鞋和一件衣服",
+        "一把伞和一件衣服"
+      ],
+      "answer": 0,
+      "explanation": "He says he will go to the shop to buy 一把伞 (one umbrella) and 一双新鞋 (a pair of new shoes)."
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "prompt": "鞋多少钱？",
+      "promptEnglish": "How much are the shoes?",
+      "options": [
+        "五十块",
+        "八十块",
+        "一百块",
+        "一百二十块"
+      ],
+      "answer": 3,
+      "explanation": "He says the umbrella is fifty yuan, and the shoes are 一百二十块, one hundred and twenty yuan."
+    }
+  ],
+  "verification": {
+    "tokens": 47,
+    "atOrBelowLevel": 47,
+    "share": 1,
+    "offLevel": []
+  },
+  "answerKeyCheck": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "checkedAt": "2026-12-20T21:58:37.234Z",
+    "passed": true,
+    "answers": [
+      {
+        "questionId": "c1",
+        "given": "一把伞和一双鞋",
+        "agrees": true,
+        "alternatives": []
+      },
+      {
+        "questionId": "c2",
+        "given": "一百二十块",
+        "agrees": true,
+        "alternatives": []
+      }
+    ],
+    "issues": [],
+    "costUsd": 0.0032
+  },
+  "review": null,
+  "generation": {
+    "model": "claude-sonnet-5-5",
+    "promptVersion": "1",
+    "generatedAt": "2026-12-20T21:58:35.864Z",
+    "attempts": 1,
+    "costUsd": 0.0165
+  }
+}
