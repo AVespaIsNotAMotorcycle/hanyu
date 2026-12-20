@@ -137,17 +137,18 @@ Run from the repository root:
 
 Environment variables, read from `.env` locally (see `.env.example`) or Heroku config vars in production:
 
-| Variable                     | Default                           | Purpose                                                                       |
-| ---------------------------- | --------------------------------- | ----------------------------------------------------------------------------- |
-| `NODE_ENV`                   | `development`                     | `production` serves the client, uses `Secure` cookies, trusts Heroku's proxy  |
-| `PORT`                       | `5000`                            | API port (Heroku sets this)                                                   |
-| `MONGODB_URI`                | `mongodb://localhost:27017/hanyu` | MongoDB connection string                                                     |
-| `MONGODB_TEST_URI`           | (unset)                           | MongoDB server for the database integration tests; they're skipped when unset |
-| `ANTHROPIC_API_KEY`          | (unset)                           | Translation grading (off without it) and the offline passage and eval scripts |
-| `GRADING_DAILY_LIMIT`        | `20`                              | Gradings per user in any 24 hours                                             |
-| `GRADING_MONTHLY_BUDGET_USD` | `10`                              | Grading spend across all users per calendar month (UTC)                       |
-| `AZURE_SPEECH_KEY`           | (unset)                           | Recording audio offline (`audio:generate`); not needed on Heroku              |
-| `AZURE_SPEECH_REGION`        | (unset)                           | The Azure Speech resource's region, e.g. `eastus`                             |
+| Variable                     | Default                           | Purpose                                                                                                 |
+| ---------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                   | `development`                     | `production` serves the client, uses `Secure` cookies, trusts Heroku's proxy                            |
+| `PORT`                       | `5000`                            | API port (Heroku sets this)                                                                             |
+| `MONGODB_URI`                | `mongodb://localhost:27017/hanyu` | MongoDB connection string                                                                               |
+| `MONGODB_TEST_URI`           | (unset)                           | MongoDB server for the database integration tests; they're skipped when unset                           |
+| `SENTRY_DSN`                 | (unset)                           | Report unexpected server errors to Sentry (off without it; bodies, cookies, and headers are never sent) |
+| `ANTHROPIC_API_KEY`          | (unset)                           | Translation grading (off without it) and the offline passage and eval scripts                           |
+| `GRADING_DAILY_LIMIT`        | `20`                              | Gradings per user in any 24 hours                                                                       |
+| `GRADING_MONTHLY_BUDGET_USD` | `10`                              | Grading spend across all users per calendar month (UTC)                                                 |
+| `AZURE_SPEECH_KEY`           | (unset)                           | Recording audio offline (`audio:generate`); not needed on Heroku                                        |
+| `AZURE_SPEECH_REGION`        | (unset)                           | The Azure Speech resource's region, e.g. `eastus`                                                       |
 
 ## Authentication
 

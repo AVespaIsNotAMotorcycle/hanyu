@@ -3,7 +3,11 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { anthropicChat } from './conversation/anthropicChat.js';
 import { connectDb } from './db.js';
+import { initMonitoring } from './monitoring.js';
 import { createPushOptions, startReminders } from './reminders.js';
+
+const monitoring = initMonitoring(config.sentryDsn, config.nodeEnv);
+if (!monitoring) console.warn('SENTRY_DSN is not set: errors are only logged.');
 
 await connectDb(config.mongodbUri);
 
@@ -38,6 +42,7 @@ const app = createApp({
     ...config.conversation,
   },
   push,
+  reportErrors: monitoring,
 });
 
 app.listen(config.port, () => {

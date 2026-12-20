@@ -189,7 +189,8 @@ Opening the app to everyone, with a paid tier. These come before any app-store s
 - [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)
 - [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web, one entitlement record per user
 - [ ] Credits page (also under Licensing)
-- [ ] Security headers (`helmet`) and error monitoring (Sentry)
+- [x] Security headers (`helmet`, with a CSP that allows only this origin and the theme script by hash) and server error monitoring (Sentry, off without `SENTRY_DSN`, with everything personal stripped)
+- [ ] Client-side error monitoring
 - [ ] Load-test the single dyno and Atlas tier before launch
 
 ## Mobile Apps

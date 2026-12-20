@@ -18,6 +18,8 @@ import { settingsRouter } from './routes/settings.js';
 import { contentRouter } from './routes/content.js';
 import { passagesRouter } from './routes/passages.js';
 import { createTranslateRouter } from './routes/translate.js';
+import { reportRouteErrors } from './monitoring.js';
+import { securityHeaders } from './security.js';
 import {
   createTranslationsRouter,
   type GradingOptions,
@@ -43,6 +45,8 @@ export interface AppOptions {
   conversations?: ConversationOptions;
   /** Daily reminders. Off unless given. */
   push?: PushOptions | null;
+  /** Send unexpected (5xx) route errors to Sentry; see initMonitoring. */
+  reportErrors?: boolean;
 }
 
 export function createApp({
@@ -51,10 +55,19 @@ export function createApp({
   grading = { llm: null, dailyLimit: 20, monthlyBudgetUsd: 10 },
   conversations = { llm: null, dailyLimit: 15, monthlyBudgetUsd: 15 },
   push = null,
+  reportErrors = false,
 }: AppOptions = {}) {
   const app = express();
 
   app.disable('x-powered-by');
+  app.use(
+    securityHeaders({
+      indexHtmlPath: serveClient
+        ? path.join(clientDist, 'index.html')
+        : undefined,
+      production: serveClient,
+    }),
+  );
   // Word lists for the offline cache compress about 6×.
   app.use(compression());
   if (trustProxy) app.set('trust proxy', 1);
@@ -90,6 +103,8 @@ export function createApp({
       res.sendFile(path.join(clientDist, 'index.html'));
     });
   }
+
+  if (reportErrors) reportRouteErrors(app);
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     // Client errors that are safe to show: validation failures thrown by

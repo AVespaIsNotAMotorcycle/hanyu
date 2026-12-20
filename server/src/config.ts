@@ -5,6 +5,8 @@ export const config = {
   isProduction: nodeEnv === 'production',
   port: Number(process.env.PORT ?? 5000),
   mongodbUri: process.env.MONGODB_URI ?? 'mongodb://localhost:27017/hanyu',
+  /** Error reporting is off without it. */
+  sentryDsn: process.env.SENTRY_DSN ?? null,
   /** Translation grading is off without it. */
   anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? null,
   /** Daily reminders are off without these. */
