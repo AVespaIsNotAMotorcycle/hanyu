@@ -1,14 +1,78 @@
 # 汉语 Hanyu
 
-A personal app for learning to read Chinese, starting with modern Mandarin in simplified characters and working toward traditional characters and Classical Chinese. It combines spaced-repetition flashcards (handwriting and pinyin), graded reading passages, and LLM-graded translation challenges.
+[![CI](https://github.com/AVespaIsNotAMotorcycle/hanyu/actions/workflows/ci.yml/badge.svg)](https://github.com/AVespaIsNotAMotorcycle/hanyu/actions/workflows/ci.yml)
+
+A MERN app for learning to read Mandarin. It combines spaced-repetition flashcards (typed pinyin and handwritten characters), level-checked reading and listening exercises, LLM-graded translation, and a free-form conversation partner with inline corrections and a lesson report afterwards. It follows the HSK 3.0 syllabus and works offline.
 
 See [ROADMAP.md](ROADMAP.md) for goals, design decisions, and the phase plan.
+
+## What's in it
+
+- **Flashcards (FSRS).** Pinyin cards graded automatically (a wrong tone is Hard, a wrong syllable is Again) and handwriting cards that check every stroke against Make Me a Hanzi data. Per-level decks, daily new-card limits, leech detection, and an exam-readiness estimate.
+- **Reading, listening, and translation.** Passages and short reading chunks with multiple-choice and cloze questions (typed or handwritten), listening exercises with recorded audio and a hidden transcript, and English ⇄ Chinese translation exercises. All content is generated offline and verified before it ships. Tap any word to look it up and add it to the SRS.
+- **Conversation partner.** A streamed chat at the learner's level. Each message is corrected in parallel, and a lesson report at the end recommends words and a next scenario. Learners without a Chinese keyboard can type pinyin and pick characters from suggestions.
+- **Local-first.** Reviews are written to IndexedDB first and synced to the server as an append-only log. It's an installable PWA with daily push reminders.
+- **Multi-user.** Email and password accounts with server-side sessions, and per-user and global limits on every LLM call.
+
+## AI engineering
+
+The LLM work is the part I'd most like to be judged on, so here is how it's built.
+
+**Where models run**
+
+| Job                  | Model             | How                                                                                                                                                                                                                                                                                    |
+| -------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Conversation partner | Claude Sonnet 5.5 | Streamed over server-sent events. A tool-use loop over the learner's own state (started words, grammar points, recent mistakes, and a `check_level` call on its drafts). The system prompt is identical for every learner, so it caches; everything per-learner arrives through tools. |
+| Message corrector    | Claude Haiku 5.5  | A structured call run in parallel with the reply. Spans must quote the learner's message or the correction is dropped. Chosen over Sonnet on an eval set.                                                                                                                              |
+| Lesson report        | Claude Sonnet 5.5 | A structured call that only chooses from lists the server computed. Any quote that isn't in a learner message, any word or scenario that wasn't offered, and any grammar credit without a quote is dropped.                                                                            |
+| Translation grading  | Claude Sonnet 5.5 | A fixed rubric with structured JSON and quoted error spans, in both directions, each with its own prompt.                                                                                                                                                                              |
+| Content generation   | Claude Sonnet 5.5 | Offline scripts only, never at request time. Level verification (at least 95% of tokens at or below the target level), an LLM answer-key check, and reference translations.                                                                                                            |
+
+**Guardrails.** The server owns the facts and the model only chooses. Every call is logged in `llmcalls` or `translationgradings` before and after it runs, including failures. Each user has a daily limit, and there is a monthly budget across users, separate for grading and conversation. A usage panel in Settings shows spend, latency, and cache share per role and model.
+
+**Evals.** Every prompt and model is versioned. Changing one means re-running its eval, and a test fails until results exist for the current version. Results are committed in [`data/conversation-evals/results`](data/conversation-evals/results) and [`data/grader-evals/results`](data/grader-evals/results). Current results, as the sets stand today:
+
+| Eval                                   | Version | Set                                                | Result                                                                                                                                                                                                                                        |
+| -------------------------------------- | ------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Corrector (Haiku 5.5)                  | v2      | 51 messages with known mistakes                    | Recall 100%, precision 100%, 0% false positives, 1.5 s mean latency, $0.00026 per message                                                                                                                                                     |
+| Corrector (Sonnet 5.5, for comparison) | v1      | 43 messages                                        | Same accuracy at about 12× the cost per message ($0.0031), which is why Haiku was chosen                                                                                                                                                      |
+| Partner                                | v2      | 12 scenarios, simulated learners (Haiku)           | 97.5% mean share of words at or below the level (73% of replies reach the 95% threshold), every reply asks a question, 100% format compliance, 82% of scenarios elicit their target grammar, $0.016 per exchange, 2.5 s median to first token |
+| Lesson report                          | v2      | 10 transcripts with known answers                  | Grammar status exact in 94%, word recall 100%, pattern recall 100%, $0.009 per report                                                                                                                                                         |
+| Grader, Chinese → English              | v1      | 42 injected-error cases, 40 MQM-annotated segments | Injected errors found 90%, faithful paraphrases not flagged major 95%. Agreement with human MQM scores is weak (penalty Spearman 0.34)                                                                                                        |
+| Grader, English → Chinese              | v1      | 38 injected-error cases                            | Injected errors found 97%, faithful paraphrases not flagged major 95%                                                                                                                                                                         |
+
+The sets are small, so read these as regression guards rather than benchmarks. The weak spots are visible: only 73% of the partner's replies reach the 95% level threshold (the others drift above it, and one of the twelve scenarios failed to complete), and the grader's agreement with MQM is low. They are tracked as numbers, so a prompt change shows up as a delta.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Device
+    UI[React UI] --> Local[(IndexedDB: review logs, content cache)]
+    UI --> Shared[shared: FSRS, queue, pinyin grading]
+    Local --> Shared
+  end
+  Local <-- "append-only log sync" --> API
+  UI -- "REST + SSE" --> API[Express API]
+  API --> DB[(MongoDB)]
+  API --> LLM[Claude: partner, corrector, analyst, grader]
+  LLM -- "tools over learner state" --> API
+  Pipeline[Offline data pipeline] -- "seed, passages, audio" --> DB
+```
+
+The decisions that shape it:
+
+- **Sync logs, not card state.** Reviews are an append-only stream with client-generated UUIDs, and scheduling state is recomputed from the logs by shared, deterministic code, so merging devices is a set union.
+- **Local-first.** The queue is built on the device from its own logs, so the server has no queue route and reviews work offline.
+- **One shared package.** Scheduling, grading, and the level checks run identically on the client, the server, and the offline pipeline.
+- **Generation is offline.** Passages, exercises, audio, and scenarios are generated and checked by scripts, committed, and seeded. Requests never wait on content generation.
+- **Tools are pure functions** over a content index and the learner's state, so the partner's tools and its loop are tested without a database or a model (`fakeChatLlm`).
 
 ## Stack
 
 - **MongoDB** (Atlas in production) via Mongoose
 - **Express 5** REST API in TypeScript
-- **React 19** + TypeScript, built with Vite
+- **React 19** + TypeScript, built with Vite, installable PWA
 - **Node.js 24**
 - Deployed as one Heroku dyno, where Express serves both the API and the React build
 
@@ -19,9 +83,11 @@ npm workspaces monorepo:
 ```
 client/   React app (Vite). Dev server on :5173, proxies /api to :5000
 server/   Express API. Serves client/dist in production
-shared/   TypeScript shared by all workspaces (content types, pinyin helpers)
-data/     Pipeline that builds the seed dataset in data/seed (see data/README.md)
+shared/   TypeScript shared by all workspaces (scheduling, grading, pinyin, API types)
+data/     Offline pipeline: seed dataset, generated content, audio, eval sets (see data/README.md)
 ```
+
+CI (GitHub Actions) checks formatting, types, the build, and every workspace's tests, and runs the database integration tests against MongoDB in a service container.
 
 ## Getting Started
 
