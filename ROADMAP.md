@@ -144,6 +144,22 @@ Estimated time: 1–2 weeks
 
 **Milestone:** consistent, actionable feedback on HSK 1–3 translation exercises.
 
+## Practice Flow and Conversation
+
+- [x] Fold review, new words, reading, listening, and English → Chinese translation into one Practice session (`buildSession`: an exercise after every few cards, a study-mode dropdown), with the library reachable from the Practice tab
+- [x] Shorter reading chunks (one paragraph, a choice and a cloze question, and a translation exercise) covering every HSK 1–2 grammar point; whole passages remain
+- [ ] Reference links from sessions to the Grammar tab
+- [x] Conversation scenarios: a theme, a setup for the partner, target grammar points and words, and an opening line, level-checked and loaded by `db:seed` (hand-written for now)
+- [x] Streamed conversation partner (Sonnet 5.5) with tools over the learner's own data: started words, grammar points, recent mistakes, and a level check on its drafts
+- [x] Every conversation call logged (`llmcalls`), with its own daily limit and monthly budget
+- [ ] Corrector: a parallel structured call per learner message, with inline corrections
+- [ ] Lesson report at the end of a conversation (grammar used, new words, error patterns), with recommended words added to the SRS
+- [ ] Generate scenarios offline, with grammar coverage and level checks
+- [ ] Conversation evals (level compliance, grammar elicitation, correction precision and recall) and a usage view
+- [ ] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages
+
+**Milestone:** free-form Chinese conversation at the learner's own level, with corrections and a lesson afterwards.
+
 ## Phase 5: Traditional Characters
 
 - [ ] Add a simplified/traditional display toggle
