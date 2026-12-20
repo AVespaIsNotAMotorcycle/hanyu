@@ -178,6 +178,45 @@ HSK does not cover Classical Chinese, so this phase requires its own curriculum.
 - [ ] Assemble a graded reading sequence from public-domain texts (ctext.org, Wikisource) rather than generated passages
 - [ ] Rely more heavily on reference translations when grading, since LLMs are weaker on Classical Chinese than on modern Mandarin
 
+## Going Public
+
+Opening the app to everyone, with a paid tier. These come before any app-store submission, since the web app needs them too.
+
+- [ ] Password reset and email verification (needs an email provider)
+- [ ] Account deletion that removes the user's data, in the app and the API (Apple requires it)
+- [ ] Privacy policy and terms of service, linked from sign-up and Settings; say that conversation text is stored and sent to Anthropic
+- [ ] Per-user LLM allowance by plan, with `llmcalls` and `translationgradings` as the ledger, in addition to the global monthly budgets
+- [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)
+- [ ] Billing: RevenueCat for the iOS and Android subscriptions, Stripe for the web, one entitlement record per user
+- [ ] Credits page (also under Licensing)
+- [ ] Security headers (`helmet`) and error monitoring (Sentry)
+- [ ] Load-test the single dyno and Atlas tier before launch
+
+## Mobile Apps
+
+Capacitor around the existing web build, not React Native: the client is DOM-based (hanzi-writer SVG, IndexedDB, CSS), so a React Native app would rewrite every screen while reusing only `shared/` and the server. Revisit Expo only if the app gets traction and the WebView feel is the limit. Apple rejects thin web wrappers (guideline 4.2), so the native pieces below are what make it reviewable.
+
+- [ ] Bearer-token auth for native clients next to the cookie (same hashed `sessions` collection; `requireAuth` accepts either), since cookies are unreliable from `capacitor://localhost`
+- [ ] `VITE_API_BASE` for the API origin, and CORS for the native origins
+- [ ] Capacitor project (iOS and Android), safe areas, icons and splash screens; the service worker is off inside the shell
+- [ ] Storage durability on iOS: request persistent storage, and move review logs to the SQLite plugin if WebView IndexedDB is evicted in testing
+- [ ] Native push (APNs and FCM) as a second subscription type in `pushsubscriptions`, sent by the same reminder loop
+- [ ] Offline audio on the device filesystem instead of Cache Storage
+- [ ] In-app purchase through RevenueCat, and entitlements checked on the server
+- [ ] TestFlight and the Play internal track, including a tablet and stylus test
+- [ ] Store listings: screenshots, privacy labels, review notes, and a demo account for the reviewers
+
+## Portfolio Polish
+
+- [x] GitHub Actions CI: format, types, build, tests, and the database tests against MongoDB
+- [x] README with the AI engineering section, eval results, and an architecture diagram
+- [ ] Screenshots or a short GIF in the README (handwriting quiz, a streamed conversation with corrections) and a live demo link with a demo account
+- [ ] `docs/ARCHITECTURE.md` and an `EVALS.md` explaining the eval method
+- [ ] A LICENSE for the code, stating that `data/seed` carries its own licenses
+- [ ] A Playwright smoke test (sign up, answer a card, open a conversation with a stubbed LLM) in CI
+- [ ] Dependabot
+- [ ] A 2-minute demo video linked from the README
+
 ## Licensing
 
 Licenses apply whether or not the app charges money.
