@@ -12,6 +12,7 @@ import {
   type ConversationSummary,
   type ConversationTurn,
   type ConversationLimits,
+  type ConversationReport,
 } from '@hanyu/shared';
 import { Types } from 'mongoose';
 import { createContentCache } from '../conversation/content.js';
@@ -19,6 +20,8 @@ import { runCorrector } from '../conversation/corrector.js';
 import { loadLearnerState } from '../conversation/learner.js';
 import {
   conversationLimits,
+  REPORT_ESTIMATE_USD,
+  spentThisMonth,
   type ConversationOptions,
 } from '../conversation/limits.js';
 import {
@@ -28,6 +31,7 @@ import {
   runPartner,
   type PartnerReply,
 } from '../conversation/partner.js';
+import { runAnalyst } from '../conversation/report.js';
 import {
   ConversationModel,
   ConversationScenarioModel,
@@ -41,6 +45,8 @@ export type { ConversationOptions } from '../conversation/limits.js';
 
 /** Keeps idle connections open through Heroku's 55-second timeout. */
 const HEARTBEAT_MS = 15_000;
+/** A report call this old with no result is taken to have died with its server. */
+const REPORT_STALE_MS = 2 * 60 * 1000;
 
 const fail = (status: number, error: string) =>
   Object.assign(new Error(error), { status, expose: true });
@@ -142,6 +148,7 @@ export function createConversationsRouter(options: ConversationOptions) {
       scenario: toScenarioSummary(scenario),
       turns: turns.map(toTurn),
       limits,
+      report: (conversation.report ?? null) as ConversationReport | null,
     };
   }
 
@@ -223,6 +230,103 @@ export function createConversationsRouter(options: ConversationOptions) {
     });
     await ConversationModel.deleteOne({ _id: conversation._id });
     res.status(204).end();
+  });
+
+  // Ends the conversation (no more messages). Cheap and repeatable; the
+  // report is written by POST /:id/report.
+  router.post('/:id/finish', async (req, res) => {
+    const conversation = await findConversation(req.params.id, req.user!._id);
+    if (conversation.status === 'active') {
+      if (conversation.turns < 1) {
+        throw fail(409, 'Send a message before finishing the conversation');
+      }
+      await ConversationModel.updateOne(
+        { _id: conversation._id },
+        { status: 'finished' },
+      );
+      conversation.status = 'finished';
+    }
+    res.json(await responseFor(conversation, req.user!));
+  });
+
+  // Writes the lesson for a finished conversation, once: asking again returns
+  // the report already written, and only a failed attempt can be retried.
+  router.post('/:id/report', async (req, res) => {
+    const user = req.user!;
+    const conversation = await findConversation(req.params.id, user._id);
+    if (conversation.status !== 'finished') {
+      throw fail(409, 'Finish the conversation first');
+    }
+    if (conversation.report) {
+      res.json(await responseFor(conversation, user));
+      return;
+    }
+    // As with replies, the error handler only passes client errors through.
+    if (!options.analyst) {
+      res
+        .status(503)
+        .json({ error: 'Lesson reports aren’t set up on this server.' });
+      return;
+    }
+    if (
+      (await spentThisMonth()) + REPORT_ESTIMATE_USD >
+      options.monthlyBudgetUsd
+    ) {
+      res.status(503).json({
+        error:
+          'This month’s conversation budget is used up. Reports resume next month.',
+      });
+      return;
+    }
+    // One report at a time; a stale call (its server died) doesn't block.
+    if (
+      await LlmCallModel.exists({
+        conversationId: conversation._id,
+        role: 'analyst',
+        status: 'pending',
+        createdAt: { $gte: new Date(Date.now() - REPORT_STALE_MS) },
+      })
+    ) {
+      throw fail(409, 'The report is being written. Check back in a moment.');
+    }
+
+    const scenario = await ConversationScenarioModel.findById(
+      conversation.scenarioId,
+    ).lean<ConversationScenario>();
+    if (!scenario) throw fail(404, 'That conversation’s scenario is gone');
+    const [index, learner, turns] = await Promise.all([
+      content.get(),
+      loadLearnerState(user),
+      ConversationTurnModel.find({ conversationId: conversation._id })
+        .sort({ index: 1 })
+        .lean<ConversationTurnDoc[]>(),
+    ]);
+    try {
+      const report = await runAnalyst({
+        llm: options.analyst,
+        userId: user._id,
+        conversationId: conversation._id,
+        scenario,
+        turns: turns.map((t) => ({
+          role: t.role,
+          text: t.text,
+          corrections: t.corrections as ConversationTurn['corrections'],
+          correctionStatus: t.correctionStatus ?? null,
+        })),
+        content: index,
+        learner,
+      });
+      // Saved even if the learner has left, so asking again finds it.
+      await ConversationModel.updateOne({ _id: conversation._id }, { report });
+      conversation.report = report;
+    } catch (error) {
+      console.error('Conversation report failed:', error);
+      res
+        .status(502)
+        .json({ error: 'The report couldn’t be written. Please try again.' });
+      return;
+    }
+    res.json(await responseFor(conversation, user));
   });
 
   // Body: { text }. Replies as a stream of ConversationStreamEvents.

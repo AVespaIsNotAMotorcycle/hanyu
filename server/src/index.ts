@@ -32,6 +32,9 @@ const app = createApp({
     corrector: anthropic && {
       create: (params) => anthropic.messages.create(params),
     },
+    analyst: anthropic && {
+      create: (params) => anthropic.messages.create(params),
+    },
     ...config.conversation,
   },
   push,

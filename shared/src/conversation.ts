@@ -140,6 +140,100 @@ export interface ConversationLimits {
   unavailable: string | null;
 }
 
+/** A word, as the lesson report shows it. */
+export interface WordRef {
+  wordId: string;
+  simplified: string;
+  pinyin: string;
+  /** A short English gloss. */
+  gloss: string;
+  level: HskLevel;
+}
+
+/** What the conversation showed, counted from the transcript (no model involved). */
+export interface ReportStats {
+  learnerMessages: number;
+  /** Hanzi the learner wrote. */
+  learnerCharacters: number;
+  /** Hanzi the partner wrote. */
+  partnerCharacters: number;
+  /** Distinct HSK words the learner wrote. */
+  distinctWords: number;
+  /** Of those, the words the partner hadn't used before the learner did. */
+  ownWords: number;
+  /** Messages the corrector found nothing wrong with. */
+  cleanMessages: number;
+  /** Messages with at least one mistake. */
+  mistakeMessages: number;
+  /** Messages the corrector didn't check (it failed, or wasn't running). */
+  uncheckedMessages: number;
+  mistakes: {
+    total: number;
+    major: number;
+    byCategory: Record<CorrectionCategory, number>;
+  };
+  /** HSK words the learner wrote that they haven't started studying. */
+  usedUnstarted: WordRef[];
+}
+
+/** How the learner did with one of the scenario's grammar points. */
+export type GrammarOutcome = 'used-well' | 'used-with-errors' | 'not-attempted';
+
+export interface GrammarTargetResult {
+  grammarPoint: string;
+  /** The point's English title. */
+  title: string;
+  outcome: GrammarOutcome;
+  /** Corrections tagged with this point. */
+  mistakes: number;
+  /** A learner sentence that used it, quoted; null if they didn't. */
+  evidence: string | null;
+  /** A short note for the learner, in English. */
+  note: string;
+}
+
+/** A kind of mistake the learner made more than once, or one worth a closer look. */
+export interface ErrorPattern {
+  title: string;
+  explanation: string;
+  /** Quoted from the learner's messages. */
+  examples: string[];
+  grammarPoint: string | null;
+}
+
+export interface WordRecommendation extends WordRef {
+  /** Why it's worth learning, from this conversation. */
+  reason: string;
+}
+
+export interface NextScenario {
+  scenarioId: string;
+  title: string;
+  level: HskLevel;
+  reason: string;
+}
+
+/**
+ * The lesson after a finished conversation: counts from the transcript, and
+ * the analyst's reading of it. Everything it points at (words, grammar
+ * points, scenarios, quotes) is checked against real records before it's kept.
+ */
+export interface ConversationReport {
+  generatedAt: string;
+  model: string;
+  promptVersion: string;
+  /** Two or three sentences, in English. */
+  summary: string;
+  strengths: string[];
+  /** The one thing to work on next. */
+  focus: string;
+  stats: ReportStats;
+  grammarTargets: GrammarTargetResult[];
+  errorPatterns: ErrorPattern[];
+  recommendedWords: WordRecommendation[];
+  nextScenario: NextScenario | null;
+}
+
 /** GET /api/conversations/scenarios */
 export interface ConversationScenariosResponse {
   scenarios: ConversationScenarioSummary[];
@@ -150,13 +244,19 @@ export interface ConversationListResponse {
   conversations: ConversationSummary[];
 }
 
-/** POST /api/conversations (body: { scenarioId }) and GET /api/conversations/:id */
+/**
+ * POST /api/conversations (body: { scenarioId }), GET /api/conversations/:id,
+ * and POST /api/conversations/:id/finish and /report (which return the
+ * conversation as it is then).
+ */
 export interface ConversationResponse {
   conversation: ConversationSummary;
   scenario: ConversationScenarioSummary;
   /** In order, starting with the partner's opening. */
   turns: ConversationTurn[];
   limits: ConversationLimits;
+  /** Once the conversation is finished and its report written. */
+  report: ConversationReport | null;
 }
 
 /**

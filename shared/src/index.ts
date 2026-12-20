@@ -1,6 +1,7 @@
 // Code shared by the client, server, and data pipeline.
 
 export * from './activity.js';
+export * from './analysis.js';
 export * from './audio.js';
 export * from './auth.js';
 export * from './chat.js';

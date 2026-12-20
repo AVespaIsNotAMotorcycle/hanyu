@@ -2,6 +2,7 @@ import {
   createStreamParser,
   MAX_CONVERSATION_TURNS,
   MAX_LEARNER_MESSAGE_LENGTH,
+  type ConversationReport,
   type ConversationResponse,
   type ConversationScenario,
   type ConversationStreamEvent,
@@ -33,6 +34,8 @@ describe('conversation routes without a session', () => {
     ['get', '/api/conversations/abc'],
     ['delete', '/api/conversations/abc'],
     ['post', '/api/conversations/abc/turns'],
+    ['post', '/api/conversations/abc/finish'],
+    ['post', '/api/conversations/abc/report'],
   ] as const)('%s %s requires a session', async (method, path) => {
     expect((await request(createApp())[method](path)).status).toBe(401);
   });
@@ -745,6 +748,275 @@ describe.skipIf(!uri)('conversations', () => {
         .send({ text: '你好' });
       expect(res.status).toBe(503);
       expect(res.body.error).toMatch(/budget/);
+    });
+  });
+
+  describe('finishing and the lesson report', () => {
+    const calls: JsonCall[] = [];
+    let analystText: string | Error = '';
+    const analyst: JsonLlm = {
+      async create(params) {
+        calls.push(params);
+        if (analystText instanceof Error) throw analystText;
+        return {
+          content: [{ type: 'text', text: analystText }],
+          usage: { input_tokens: 3000, output_tokens: 800 },
+          stop_reason: 'end_turn',
+        };
+      },
+    };
+    const reported = request.agent(
+      createApp({ conversations: { ...options, analyst } }),
+    );
+    const analysis = {
+      summary: 'You ordered a drink.',
+      strengths: ['Used 想 correctly'],
+      focus: 'Try a longer sentence.',
+      grammarTargets: [
+        {
+          grammarPoint: 'g1-005',
+          outcome: 'used-well',
+          evidence: '我想喝茶',
+          note: 'Good use of 想.',
+        },
+      ],
+      errorPatterns: [],
+      recommendedWords: [
+        { wordId: 'hsk30-00001', reason: 'You asked for it.' },
+        { wordId: 'hsk30-99999', reason: 'Not a real word.' },
+      ],
+      nextScenario: { scenarioId: 'c1-0002', reason: 'Something new.' },
+    };
+
+    beforeAll(async () => {
+      await ConversationScenarioModel.create({
+        ...scenario,
+        _id: 'c1-0002',
+        title: 'At the market',
+      });
+      await reported
+        .post('/api/auth/sign-up')
+        .send({ email: 'reporter@example.com', password: 'long enough' });
+    });
+    afterAll(async () => {
+      await ConversationScenarioModel.deleteOne({ _id: 'c1-0002' });
+    });
+    beforeEach(() => {
+      calls.length = 0;
+      analystText = JSON.stringify(analysis);
+    });
+
+    /** A conversation with one exchange, finished. */
+    async function finished() {
+      play([{ text: ['好的！'] }]);
+      const { conversation } = await start(reported);
+      await streamTurn(reported, conversation._id, { text: '我想喝茶。' });
+      await reported.post(`/api/conversations/${conversation._id}/finish`);
+      return conversation._id as string;
+    }
+
+    it('won’t finish a conversation with no messages in it', async () => {
+      const { conversation } = await start(reported);
+      const res = await reported.post(
+        `/api/conversations/${conversation._id}/finish`,
+      );
+      expect(res.status).toBe(409);
+      expect(
+        (await reported.get(`/api/conversations/${conversation._id}`)).body
+          .conversation.status,
+      ).toBe('active');
+    });
+
+    it('finishes a conversation, after which it takes no more messages', async () => {
+      play([{ text: ['好的！'] }]);
+      const { conversation } = await start(reported);
+      await streamTurn(reported, conversation._id, { text: '我想喝茶。' });
+      const res = await reported.post(
+        `/api/conversations/${conversation._id}/finish`,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.conversation.status).toBe('finished');
+      expect(res.body.report).toBeNull();
+      // Finishing again changes nothing.
+      expect(
+        (await reported.post(`/api/conversations/${conversation._id}/finish`))
+          .body.conversation.status,
+      ).toBe('finished');
+      const after = await streamTurn(reported, conversation._id, {
+        text: '你好',
+      });
+      expect(after.status).toBe(409);
+      expect(after.body).toMatch(/finished/);
+    });
+
+    it('writes the report from the transcript, checks it, and keeps it', async () => {
+      const id = await finished();
+      const res = await reported.post(`/api/conversations/${id}/report`);
+      expect(res.status).toBe(200);
+      const report = res.body.report as ConversationReport;
+      expect(report).toMatchObject({
+        model: 'claude-sonnet-5-5',
+        summary: 'You ordered a drink.',
+        focus: 'Try a longer sentence.',
+        strengths: ['Used 想 correctly'],
+      });
+      expect(report.stats).toMatchObject({
+        learnerMessages: 1,
+        learnerCharacters: 4,
+        // No corrector in this app.
+        uncheckedMessages: 1,
+      });
+      expect(report.grammarTargets).toEqual([
+        {
+          grammarPoint: 'g1-005',
+          title: 'Helper verbs 想 and 要',
+          outcome: 'used-well',
+          mistakes: 0,
+          evidence: '我想喝茶',
+          note: 'Good use of 想.',
+        },
+      ]);
+      // The invented word is dropped; 茶 is one of the scenario's words.
+      expect(report.recommendedWords).toEqual([
+        {
+          wordId: 'hsk30-00001',
+          simplified: '茶',
+          pinyin: 'chá',
+          gloss: 'thing',
+          level: 1,
+          reason: 'You asked for it.',
+        },
+      ]);
+      expect(report.nextScenario).toMatchObject({
+        scenarioId: 'c1-0002',
+        title: 'At the market',
+      });
+
+      // The model saw the transcript, and only the offered words.
+      expect(calls).toHaveLength(1);
+      const prompt = calls[0].messages[0].content;
+      expect(prompt).toContain('Learner: 我想喝茶。');
+      expect(prompt).toContain('hsk30-00001 | 茶 chá');
+      expect(prompt).not.toContain('Secret');
+
+      const log = await LlmCallModel.findOne({ role: 'analyst' }).lean();
+      expect(log).toMatchObject({ status: 'ok', model: 'claude-sonnet-5-5' });
+      expect(log!.costUsd).toBeCloseTo((3000 * 2 + 800 * 10) / 1e6);
+
+      // Asking again, or reading the conversation, gives the same report
+      // without another call.
+      const again = await reported.post(`/api/conversations/${id}/report`);
+      expect(again.body.report).toEqual(res.body.report);
+      expect(
+        (await reported.get(`/api/conversations/${id}`)).body.report,
+      ).toEqual(res.body.report);
+      expect(calls).toHaveLength(1);
+    });
+
+    it('needs the conversation to be finished first', async () => {
+      const { conversation } = await start(reported);
+      const res = await reported.post(
+        `/api/conversations/${conversation._id}/report`,
+      );
+      expect(res.status).toBe(409);
+      expect(calls).toHaveLength(0);
+    });
+
+    it('keeps reports private to their user', async () => {
+      const id = await finished();
+      const other = request.agent(app);
+      await other
+        .post('/api/auth/sign-up')
+        .send({ email: 'other-reporter@example.com', password: 'long enough' });
+      expect((await other.post(`/api/conversations/${id}/finish`)).status).toBe(
+        404,
+      );
+      expect((await other.post(`/api/conversations/${id}/report`)).status).toBe(
+        404,
+      );
+    });
+
+    it('can be retried after the analyst fails, and a failure costs nothing it didn’t spend', async () => {
+      const id = await finished();
+      analystText = new Error('overloaded');
+      const failed = await reported.post(`/api/conversations/${id}/report`);
+      expect(failed.status).toBe(502);
+      expect(failed.body.error).toMatch(/try again/);
+      expect(
+        (await reported.get(`/api/conversations/${id}`)).body.report,
+      ).toBeNull();
+      expect(
+        await LlmCallModel.findOne({ role: 'analyst' }).lean(),
+      ).toMatchObject({ status: 'failed', error: 'overloaded' });
+
+      analystText = JSON.stringify(analysis);
+      const retried = await reported.post(`/api/conversations/${id}/report`);
+      expect(retried.status).toBe(200);
+      expect(retried.body.report.summary).toBe('You ordered a drink.');
+      expect(await LlmCallModel.countDocuments({ role: 'analyst' })).toBe(2);
+    });
+
+    it('fails, and charges what the call cost, when the reply is unusable', async () => {
+      const id = await finished();
+      analystText = JSON.stringify({ ...analysis, summary: '' });
+      const res = await reported.post(`/api/conversations/${id}/report`);
+      expect(res.status).toBe(502);
+      const log = await LlmCallModel.findOne({ role: 'analyst' }).lean();
+      expect(log).toMatchObject({ status: 'failed' });
+      expect(log!.costUsd).toBeGreaterThan(0);
+    });
+
+    it('doesn’t start a second report while one is being written', async () => {
+      const id = await finished();
+      const pending = {
+        userId: new mongoose.Types.ObjectId(),
+        conversationId: id,
+        role: 'analyst',
+        model: 'm',
+        promptVersion: '1',
+        status: 'pending',
+      };
+      const call = await LlmCallModel.create(pending);
+      const res = await reported.post(`/api/conversations/${id}/report`);
+      expect(res.status).toBe(409);
+      expect(calls).toHaveLength(0);
+
+      // One left by a server that died doesn’t block it for good.
+      await LlmCallModel.collection.updateOne(
+        { _id: call._id },
+        { $set: { createdAt: new Date(Date.now() - 10 * 60 * 1000) } },
+      );
+      expect(
+        (await reported.post(`/api/conversations/${id}/report`)).status,
+      ).toBe(200);
+    });
+
+    it('is unavailable without an analyst, or once the month’s budget is spent', async () => {
+      const id = await finished();
+      // The app under test has none.
+      const { conversation } = await start();
+      await ConversationModel.updateOne(
+        { _id: conversation._id },
+        { status: 'finished', turns: 1 },
+      );
+      const none = await agent.post(
+        `/api/conversations/${conversation._id}/report`,
+      );
+      expect(none.status).toBe(503);
+      expect(none.body.error).toMatch(/aren’t set up/);
+
+      await LlmCallModel.create({
+        userId: new mongoose.Types.ObjectId(),
+        role: 'partner',
+        model: 'm',
+        promptVersion: '1',
+        status: 'ok',
+        costUsd: 14.99,
+      });
+      const broke = await reported.post(`/api/conversations/${id}/report`);
+      expect(broke.status).toBe(503);
+      expect(broke.body.error).toMatch(/budget/);
+      expect(calls).toHaveLength(0);
     });
   });
 });
