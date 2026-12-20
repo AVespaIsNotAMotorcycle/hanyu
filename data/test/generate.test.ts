@@ -701,3 +701,13 @@ describe('userPrompt', () => {
     expect(userPrompt(1, targets, 'chunk')).not.toContain('different');
   });
 });
+
+describe('punctuation', () => {
+  it('asks for full-width Chinese punctuation', () => {
+    const draft = goodDraft();
+    draft.text = draft.text.replace('。他有', ',他有');
+    expect(check(draft)).toEqual([
+      expect.stringMatching(/full-width Chinese punctuation/),
+    ]);
+  });
+});

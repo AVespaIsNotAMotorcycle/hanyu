@@ -26,7 +26,7 @@ import { closeObjects, costOf, MODEL, type Llm } from './llm.js';
 export { costOf, MODEL, PRICING, type Llm } from './llm.js';
 
 /** Bump when the prompt or schema changes; stored with each passage. */
-export const PROMPT_VERSION = '2';
+export const PROMPT_VERSION = '3';
 
 /** Target length in characters, by level. */
 export const LENGTHS: Record<HskLevel, [number, number]> = {
@@ -223,6 +223,7 @@ ${
     : `- Write in simplified Chinese, ${min}–${max} characters, as a coherent short story, diary entry, dialogue, or message about everyday life. Make it natural and a little interesting, not a word list.`
 }
 - Use only words from the vocabulary list below (all are at or below this level). The only exceptions are up to ${MAX_NAMES} personal names, which you must declare in "names". Numbers written with listed characters are fine.
+- Use full-width Chinese punctuation (，。？！：；and “ ”), never ASCII , . ? ! : ;.
 - Prefer short sentences and common patterns. Do not use idioms or literary forms unless they are in the list.
 - Use every target grammar point at least once, clearly, and quote the exact span that shows it.
 - Questions must be answerable from the text alone. Write question prompts and options at the same level, using the same vocabulary.
@@ -287,6 +288,11 @@ export function draftProblems(
   const length = [...flat].length;
   if (length < min * 0.7 || length > max * 1.3) {
     problems.push(`The text is ${length} characters; aim for ${min}–${max}.`);
+  }
+  if (/[,;:?!]/.test(text)) {
+    problems.push(
+      'Use full-width Chinese punctuation (，。？！：；), not ASCII , ; : ? !.',
+    );
   }
   if (format === 'chunk' && paragraphs(text).length !== 1) {
     problems.push('Write one paragraph, with no blank lines.');

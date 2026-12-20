@@ -86,7 +86,7 @@ Generation and checking need `ANTHROPIC_API_KEY` in `.env`. Each passage or chun
 
 **Spot-checks by hand.** The automated checks come first; `passages:review` then shows a random sample of passages that passed them and haven't been reviewed (text, key, the checker's answers and issues) and asks to approve (recorded in the file's `review`, with an optional note), delete, or skip. `passages:coverage` shows how many passages at each level have been reviewed.
 
-Costs come from the API's reported usage at Sonnet 5.5 prices (`PRICING` in `src/passages/llm.ts`). A run stops before any call that could pass `--max-cost` (default $5 for generation, $1 for checks). Answer-key checks cost under a cent each. Bump `PROMPT_VERSION` when the generation prompt or schema changes (version 2 added chunks), and `CHECK_PROMPT_VERSION` when the check's does.
+Costs come from the API's reported usage at Sonnet 5.5 prices (`PRICING` in `src/passages/llm.ts`). A run stops before any call that could pass `--max-cost` (default $5 for generation, $1 for checks). Answer-key checks cost under a cent each. Bump `PROMPT_VERSION` when the generation prompt or schema changes (version 2 added chunks, 3 full-width punctuation), and `CHECK_PROMPT_VERSION` when the check's does.
 
 ## Listening Exercises
 
