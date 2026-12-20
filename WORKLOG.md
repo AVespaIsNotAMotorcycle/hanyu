@@ -1,0 +1,7 @@
+# Work Log
+
+One row per logical change, newest last. "Lines" is insertions plus deletions (lockfiles and generated data excluded); "Minutes" is Claude's wall-clock time from starting to commit, including typecheck and tests. See "Work Log and Estimates" in [CLAUDE.md](CLAUDE.md) for how it's used. Baseline before there was data: about 0.5 minutes per 100 lines plus about 2 minutes for tests.
+
+| Date | Change | Lines | Minutes |
+| ---- | ------ | ----- | ------- |
+| 2026-12-20 | Work log and estimate guidance in CLAUDE.md; check off daily use and the stylus test | 16 | 1 |

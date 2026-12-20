@@ -46,6 +46,12 @@ Before finishing a change, run `npm run typecheck` and `npm test`. Database inte
 - Local MongoDB is pinned to `mongo:8.2` because the current `mongo:8` image refuses to start on Linux 6.19+.
 - Never inspect any `.env` file other than `.env.example` (no reading, `cat`, `grep`, or printing its values): they hold secrets. Treat the variables in `.env.example` as the source of truth for what exists.
 
+## Work Log and Estimates
+
+Keep [WORKLOG.md](WORKLOG.md): one row per commit or logical change, with the date, what it was, how many lines changed (`git diff --shortstat`: insertions plus deletions, excluding lockfiles and generated data), and how many minutes it took Claude (wall-clock from starting to commit, including typecheck and tests). Add the row in the same commit as the change.
+
+When asked how long something will take, estimate Claude's time, not a human's, and use the log: find comparable rows and scale by size. Until the log has enough rows to go on, the baseline is about 0.5 minutes per 100 changed lines plus about 2 minutes for tests, rounded up a little. When the log and the baseline disagree, trust the log and say so.
+
 ## Rules From the Roadmap
 
 - Every API route except sign-up, sign-in, and sign-out must require authentication. `app.ts` mounts `requireAuth` in front of everything after `/api/auth`, so new routers mounted below it are protected automatically; read the user from `req.user`. Every card, review log, and grading record carries a `userId`.
