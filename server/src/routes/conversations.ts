@@ -13,6 +13,7 @@ import {
   type ConversationTurn,
   type ConversationLimits,
   type ConversationReport,
+  type ConversationUsage,
 } from '@hanyu/shared';
 import { Types } from 'mongoose';
 import { createContentCache } from '../conversation/content.js';
@@ -20,6 +21,8 @@ import { runCorrector } from '../conversation/corrector.js';
 import { loadLearnerState } from '../conversation/learner.js';
 import {
   conversationLimits,
+  DAY_WINDOW_MS,
+  monthlyUsage,
   REPORT_ESTIMATE_USD,
   spentThisMonth,
   type ConversationOptions,
@@ -167,6 +170,32 @@ export function createConversationsRouter(options: ConversationOptions) {
       options,
       req.user!,
     );
+    res.json(body);
+  });
+
+  // The user's own usage, and the month's spending against the budget.
+  router.get('/usage', async (req, res) => {
+    const user = req.user!;
+    const [limits, month, spent, reports] = await Promise.all([
+      conversationLimits(options, user),
+      monthlyUsage(user),
+      spentThisMonth(),
+      LlmCallModel.countDocuments({
+        userId: user._id,
+        role: 'analyst',
+        status: 'ok',
+        createdAt: { $gte: new Date(Date.now() - DAY_WINDOW_MS) },
+      }),
+    ]);
+    const body: ConversationUsage = {
+      limits,
+      reportsLast24h: reports,
+      month,
+      spend: {
+        monthUsd: Math.round(spent * 1e6) / 1e6,
+        budgetUsd: options.monthlyBudgetUsd,
+      },
+    };
     res.json(body);
   });
 

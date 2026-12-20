@@ -252,6 +252,36 @@ export interface ConversationReport {
   nextScenario: NextScenario | null;
 }
 
+/** What one kind of call (a role on a model) has used. */
+export interface UsageRow {
+  role: 'partner' | 'corrector' | 'analyst';
+  model: string;
+  calls: number;
+  /** Of those, calls that failed or were aborted (they still cost what they used). */
+  failed: number;
+  costUsd: number;
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  /** Mean time from request to last token, over calls that finished. */
+  avgLatencyMs: number | null;
+}
+
+/**
+ * GET /api/conversations/usage: the signed-in user's own calls, and the
+ * month's spending across everyone against the budget (nothing about anyone
+ * else's calls).
+ */
+export interface ConversationUsage {
+  limits: ConversationLimits;
+  /** Reports written in the last 24 hours. */
+  reportsLast24h: number;
+  /** The user's calls since the start of the month (UTC), by role and model. */
+  month: UsageRow[];
+  /** Everyone's conversation spending this month, and the cap. */
+  spend: { monthUsd: number; budgetUsd: number };
+}
+
 /** GET /api/conversations/scenarios */
 export interface ConversationScenariosResponse {
   scenarios: ConversationScenarioSummary[];

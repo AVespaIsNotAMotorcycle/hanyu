@@ -1721,3 +1721,38 @@ button.speak[aria-pressed='true'] {
   align-items: baseline;
   gap: 0.75rem;
 }
+
+/* Conversation usage in Settings. */
+.usage progress {
+  width: 8rem;
+  height: 0.5rem;
+  vertical-align: middle;
+}
+
+.usage-table {
+  overflow-x: auto;
+}
+
+.usage-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-table th,
+.usage-table td {
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.usage-table thead th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.usage-table tbody th {
+  font-weight: 600;
+}

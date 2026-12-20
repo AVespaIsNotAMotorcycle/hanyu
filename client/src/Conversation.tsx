@@ -14,6 +14,7 @@ import {
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson, postJson } from './api';
 import { Report } from './ConversationReport';
+import { announceConversationLimits } from './local/conversationLimits';
 import { segmentMessage } from './corrections';
 import { streamTurn } from './conversationStream';
 
@@ -249,6 +250,7 @@ export function Conversation({
               setTurns((all) => [...all, event.turn]);
               setLimits(event.limits);
               setDraft(null);
+              announceConversationLimits();
               break;
             case 'error':
               throw new Error(event.error);
@@ -263,6 +265,8 @@ export function Conversation({
       setDraft(null);
       setText(message);
       setError(err instanceof Error ? err.message : String(err));
+      // A failed exchange still counts against the limit.
+      announceConversationLimits();
       if (err instanceof ApiError && err.status === 429) {
         getJson<ConversationLimits>('/conversations/limits')
           .then(setLimits)

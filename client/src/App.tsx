@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { AuthResponse, AuthUser, GradingLimits } from '@hanyu/shared';
+import type {
+  AuthResponse,
+  AuthUser,
+  ConversationLimits,
+  GradingLimits,
+} from '@hanyu/shared';
 import { ApiError, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
 import { Converse } from './Converse';
@@ -7,6 +12,7 @@ import { Grammar } from './Grammar';
 import { GearIcon, HourglassIcon, ThemeIcon } from './icons';
 import { Listening } from './Listening';
 import { useActivity } from './local/activity';
+import { useConversationLimits } from './local/conversationLimits';
 import { useGradingLimits } from './local/gradingLimits';
 import { LocalDataProvider, useLocalData } from './local/LocalData';
 import { disableReminders } from './local/push';
@@ -89,6 +95,26 @@ function GradingBudget({ limits }: { limits: GradingLimits }) {
   );
 }
 
+/** How many conversation messages are left in the last 24 hours. */
+function ConversationBudget({ limits }: { limits: ConversationLimits }) {
+  const left = Math.max(0, limits.dailyLimit - limits.used);
+  const out = left === 0 || limits.unavailable !== null;
+  const title =
+    limits.unavailable ??
+    `${left} of ${limits.dailyLimit} conversation messages left in the last 24 hours`;
+  return (
+    <span className={`budget ${out ? 'out' : ''}`} title={title}>
+      <span lang="zh-Hans" aria-hidden="true">
+        会
+      </span>
+      <span aria-hidden="true">
+        {limits.unavailable !== null && left > 0 ? '–' : left}
+      </span>
+      <span className="visually-hidden">{title}</span>
+    </span>
+  );
+}
+
 export function App() {
   // undefined: still checking for an existing session.
   const [user, setUserState] = useState<AuthUser | null | undefined>(undefined);
@@ -158,6 +184,7 @@ function Home({
   // Refetched on changing view, to pick up what was just done there.
   const activity = useActivity(`${route.name}:${studying}`);
   const limits = useGradingLimits(`${route.name}:${studying}`);
+  const chatLimits = useConversationLimits(`${route.name}:${studying}`);
 
   // The server session ended (expired, or signed out elsewhere). Ask for a
   // sign-in, keeping this device's reviews: the same account picks them up.
@@ -231,6 +258,7 @@ function Home({
           </nav>
           <div className="topbar-actions">
             {limits && <GradingBudget limits={limits} />}
+            {chatLimits && <ConversationBudget limits={chatLimits} />}
             <button
               type="button"
               className="icon-button"

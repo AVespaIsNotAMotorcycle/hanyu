@@ -2,7 +2,12 @@
 // monthly spending cap across users. Both are counted from `llmcalls`, which
 // logs each call before it's made.
 
-import type { ChatLlm, ConversationLimits, JsonLlm } from '@hanyu/shared';
+import type {
+  ChatLlm,
+  ConversationLimits,
+  JsonLlm,
+  UsageRow,
+} from '@hanyu/shared';
 import { LlmCallModel } from '../models/index.js';
 import type { UserDocument } from '../models/user.js';
 
@@ -25,7 +30,7 @@ export const MESSAGE_ESTIMATE_USD = 0.03;
 /** What a lesson report may cost, for the same check. */
 export const REPORT_ESTIMATE_USD = 0.05;
 
-function monthStart(now: Date) {
+export function monthStart(now: Date) {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 }
 
@@ -37,6 +42,8 @@ export async function spentThisMonth(now = new Date()): Promise<number> {
   ]);
   return spent?.total ?? 0;
 }
+
+export const DAY_WINDOW_MS = DAY_MS;
 
 export async function conversationLimits(
   options: ConversationOptions,
@@ -61,4 +68,55 @@ export async function conversationLimits(
       'This month’s conversation budget is used up. Conversations resume next month.';
   }
   return { used, dailyLimit: options.dailyLimit, unavailable };
+}
+
+/** A user's calls since the start of the month, by role and model. */
+export async function monthlyUsage(
+  user: UserDocument,
+  now = new Date(),
+): Promise<UsageRow[]> {
+  const rows = await LlmCallModel.aggregate<{
+    _id: { role: UsageRow['role']; model: string };
+    calls: number;
+    failed: number;
+    costUsd: number;
+    inputTokens: number;
+    outputTokens: number;
+    cacheReadTokens: number;
+    latencySum: number;
+    latencyCount: number;
+  }>([
+    { $match: { userId: user._id, createdAt: { $gte: monthStart(now) } } },
+    {
+      $group: {
+        _id: { role: '$role', model: '$model' },
+        calls: { $sum: 1 },
+        failed: {
+          $sum: { $cond: [{ $in: ['$status', ['failed', 'aborted']] }, 1, 0] },
+        },
+        costUsd: { $sum: '$costUsd' },
+        inputTokens: { $sum: { $ifNull: ['$usage.inputTokens', 0] } },
+        outputTokens: { $sum: { $ifNull: ['$usage.outputTokens', 0] } },
+        cacheReadTokens: { $sum: { $ifNull: ['$usage.cacheReadTokens', 0] } },
+        latencySum: { $sum: { $ifNull: ['$usage.latencyMs', 0] } },
+        latencyCount: {
+          $sum: { $cond: [{ $gt: ['$usage.latencyMs', 0] }, 1, 0] },
+        },
+      },
+    },
+    { $sort: { '_id.role': 1, '_id.model': 1 } },
+  ]);
+  return rows.map((r) => ({
+    role: r._id.role,
+    model: r._id.model,
+    calls: r.calls,
+    failed: r.failed,
+    costUsd: Math.round(r.costUsd * 1e6) / 1e6,
+    inputTokens: r.inputTokens,
+    outputTokens: r.outputTokens,
+    cacheReadTokens: r.cacheReadTokens,
+    avgLatencyMs: r.latencyCount
+      ? Math.round(r.latencySum / r.latencyCount)
+      : null,
+  }));
 }

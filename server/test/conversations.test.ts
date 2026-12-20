@@ -6,6 +6,7 @@ import {
   type ConversationResponse,
   type ConversationScenario,
   type ConversationStreamEvent,
+  type ConversationUsage,
   type GrammarPoint,
   type JsonCall,
   type JsonLlm,
@@ -21,6 +22,7 @@ import {
   ConversationTurnModel,
   GrammarPointModel,
   LlmCallModel,
+  UserModel,
   WordModel,
 } from '../src/models/index.js';
 import { fakeChatLlm, type ScriptedReply } from './fakeChatLlm.js';
@@ -30,6 +32,7 @@ describe('conversation routes without a session', () => {
     ['get', '/api/conversations'],
     ['get', '/api/conversations/scenarios'],
     ['get', '/api/conversations/limits'],
+    ['get', '/api/conversations/usage'],
     ['post', '/api/conversations'],
     ['get', '/api/conversations/abc'],
     ['delete', '/api/conversations/abc'],
@@ -1017,6 +1020,99 @@ describe.skipIf(!uri)('conversations', () => {
       expect(broke.status).toBe(503);
       expect(broke.body.error).toMatch(/budget/);
       expect(calls).toHaveLength(0);
+    });
+  });
+
+  describe('usage', () => {
+    const user = request.agent(app);
+    beforeAll(async () => {
+      await user
+        .post('/api/auth/sign-up')
+        .send({ email: 'usage@example.com', password: 'long enough' });
+    });
+
+    const call = (
+      userId: unknown,
+      role: string,
+      status: string,
+      costUsd: number,
+      usage: object | null = null,
+    ) =>
+      LlmCallModel.create({
+        userId,
+        role,
+        model: role === 'corrector' ? 'claude-haiku-5-5' : 'claude-sonnet-5-5',
+        promptVersion: '1',
+        status,
+        costUsd,
+        usage,
+      });
+    const used = (latencyMs: number) => ({
+      inputTokens: 1000,
+      outputTokens: 100,
+      cacheReadTokens: 500,
+      latencyMs,
+    });
+
+    it('totals the user’s calls this month by role and model, and the month’s spend', async () => {
+      const me = (await UserModel.findOne({ email: 'usage@example.com' }))!._id;
+      const someone = new mongoose.Types.ObjectId();
+      await call(me, 'partner', 'ok', 0.01, used(4000));
+      await call(me, 'partner', 'ok', 0.02, used(6000));
+      await call(me, 'partner', 'failed', 0.005, used(1000));
+      await call(me, 'corrector', 'ok', 0.0002, used(1500));
+      await call(me, 'analyst', 'ok', 0.01, used(5000));
+      await call(me, 'analyst', 'pending', 0);
+      await call(someone, 'partner', 'ok', 0.5, used(4000));
+      // Last month: out of this month’s totals (and out of the 24 hours).
+      const old = await call(me, 'partner', 'ok', 7, used(4000));
+      await LlmCallModel.collection.updateOne(
+        { _id: old._id },
+        { $set: { createdAt: new Date(Date.now() - 45 * 24 * 3600 * 1000) } },
+      );
+
+      const res = await user.get('/api/conversations/usage');
+      expect(res.status).toBe(200);
+      const body = res.body as ConversationUsage;
+      expect(
+        body.month.map((r) => [r.role, r.model, r.calls, r.failed]),
+      ).toEqual([
+        ['analyst', 'claude-sonnet-5-5', 2, 0],
+        ['corrector', 'claude-haiku-5-5', 1, 0],
+        ['partner', 'claude-sonnet-5-5', 3, 1],
+      ]);
+      const partner = body.month.find((r) => r.role === 'partner')!;
+      expect(partner).toMatchObject({
+        costUsd: 0.035,
+        inputTokens: 3000,
+        outputTokens: 300,
+        cacheReadTokens: 1500,
+        // Over the three calls that have a latency.
+        avgLatencyMs: 3667,
+      });
+      // The pending analyst call has no usage yet.
+      expect(body.month.find((r) => r.role === 'analyst')!.avgLatencyMs).toBe(
+        5000,
+      );
+      expect(body.reportsLast24h).toBe(1);
+      expect(body.limits).toMatchObject({ used: 3, dailyLimit: 3 });
+      // Everyone’s spending this month, but not last month’s.
+      expect(body.spend.monthUsd).toBeCloseTo(
+        0.01 + 0.02 + 0.005 + 0.0002 + 0.01 + 0.5,
+      );
+      expect(body.spend.budgetUsd).toBe(15);
+      // Nothing of anyone else’s calls.
+      expect(JSON.stringify(body)).not.toContain(String(someone));
+    });
+
+    it('is empty for a user who hasn’t used it', async () => {
+      const fresh = request.agent(app);
+      await fresh
+        .post('/api/auth/sign-up')
+        .send({ email: 'unused@example.com', password: 'long enough' });
+      const res = await fresh.get('/api/conversations/usage');
+      expect(res.body.month).toEqual([]);
+      expect(res.body.reportsLast24h).toBe(0);
     });
   });
 });
