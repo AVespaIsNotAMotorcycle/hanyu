@@ -158,6 +158,7 @@ Estimated time: 1–2 weeks
 - [x] Conversation evals for the partner (simulated learners: level and vocabulary compliance, format, grammar elicitation) and the report (ten transcripts with known answers); the corrector's were done before
 - [x] A usage view over `llmcalls` (a Settings panel: messages left, the month's spend against the budget, and calls, cost, time, and cache share per role and model)
 - [x] Conversation limits in the header budget chip; tap-to-look-up on the partner's messages (words and entries cut on the server, since the segmenter lives there)
+- [x] Pinyin input in conversations: the corrector and partner accept pinyin as the way a learner types, and the message box suggests characters for it (tap a word, or convert everything)
 
 **Milestone:** free-form Chinese conversation at the learner's own level, with corrections and a lesson afterwards.
 

@@ -35,7 +35,7 @@ export const PINYIN_SYLLABLES: ReadonlySet<string> = new Set(
 );
 
 /** A syllable, or a syllable with an erhua r (哪儿 nǎr). */
-function isSyllable(toneless: string): boolean {
+export function isPinyinSyllable(toneless: string): boolean {
   return (
     PINYIN_SYLLABLES.has(toneless) ||
     (toneless.length > 1 &&
@@ -97,7 +97,7 @@ export function convertToneNumbers(
           const bare = toneless(candidate);
           // An r right after a marked syllable is its erhua (nǎ + r5 → nǎr).
           const erhua = from === unmarked && unmarked > start && bare === 'r';
-          if (isSyllable(bare) || erhua) {
+          if (isPinyinSyllable(bare) || erhua) {
             syllable = candidate;
             start = i;
           }
@@ -127,7 +127,7 @@ export function convertToneNumbers(
 
 // --- Grading ------------------------------------------------------------------
 
-interface Unit {
+export interface Unit {
   /** Toneless letters, erhua r included. */
   letters: string;
   tone: number;
@@ -136,7 +136,7 @@ interface Unit {
 }
 
 /** Splits a numbered reading (`na3 r5`) into units, merging erhua r5. */
-function readingUnits(reading: string): Unit[] {
+export function readingUnits(reading: string): Unit[] {
   const units: Unit[] = [];
   for (const syllable of reading.trim().split(/\s+/)) {
     const match = /^([a-zü]+)([1-5])$/.exec(normalizeUmlaut(syllable));

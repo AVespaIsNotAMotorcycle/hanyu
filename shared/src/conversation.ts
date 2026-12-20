@@ -55,7 +55,7 @@ export const PARTNER_MODEL = SONNET;
  * `npm run conversations:eval-partner` (a test fails until results exist for
  * the version).
  */
-export const PARTNER_PROMPT_VERSION = '1';
+export const PARTNER_PROMPT_VERSION = '2';
 
 export type ConversationStatus = 'active' | 'finished';
 

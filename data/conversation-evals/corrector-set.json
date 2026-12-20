@@ -486,5 +486,89 @@
     "message": "我想喝茶，不对，我想喝水。",
     "grammarPoints": [],
     "injected": []
+  },
+  {
+    "id": "pinyin-marks-correct",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "wǒ xiǎng hē shuǐ, xièxie.",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "pinyin-numbers-correct",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "wo3 xiang3 he1 cha2, xie4 xie.",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "pinyin-toneless-correct",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "wo xiang he cha, xiexie",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "pinyin-mixed-correct",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "我 xiang3 喝 cha2。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "pinyin-time-after-verb",
+    "level": 1,
+    "partner": "你昨天做什么了？",
+    "message": "wo qu xuexiao zuotian.",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "zuotian",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "pinyin-bi-with-hen",
+    "level": 2,
+    "partner": "你哥哥高吗？",
+    "message": "ta1 bi3 wo3 hen3 gao1.",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "hen3",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "pinyin-wrong-tone",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "wo3 xiang3 he1 cha1.",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "cha1",
+        "category": "characters"
+      }
+    ]
+  },
+  {
+    "id": "pinyin-buy-sell",
+    "level": 1,
+    "partner": "你想做什么？",
+    "message": "wǒ xiǎng mài yī běn shū.",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "mài",
+        "category": "word-choice"
+      }
+    ]
   }
 ]

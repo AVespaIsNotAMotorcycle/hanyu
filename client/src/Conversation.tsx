@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import {
   MAX_CONVERSATION_TURNS,
   isHanziToken,
@@ -18,6 +24,7 @@ import {
 import { ApiError, deleteJson, getJson, postJson } from './api';
 import { Report } from './ConversationReport';
 import { useStudyData } from './local/LocalData';
+import { PinyinSuggestions } from './PinyinSuggestions';
 import { WordLookup } from './Reading';
 import { announceConversationLimits } from './local/conversationLimits';
 import { segmentMessage } from './corrections';
@@ -210,6 +217,21 @@ export function Conversation({
   const end = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
   const { data: study } = useStudyData(user.settings);
+  // For pinyin suggestions: where the caret is, and whether an input method
+  // is composing (it has candidates of its own).
+  const [caret, setCaret] = useState(0);
+  const [composing, setComposing] = useState(false);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const pendingCaret = useRef<number | null>(null);
+
+  // Put the caret after a word chosen from the suggestions.
+  useLayoutEffect(() => {
+    if (pendingCaret.current !== null && box.current) {
+      box.current.focus();
+      box.current.setSelectionRange(pendingCaret.current, pendingCaret.current);
+      pendingCaret.current = null;
+    }
+  }, [text]);
 
   useEffect(() => {
     getJson<ConversationResponse>(`/conversations/${encodeURIComponent(id)}`)
@@ -477,38 +499,60 @@ export function Conversation({
       ) : blocked ? (
         <p className="notice">{blocked}</p>
       ) : (
-        <form className="chat-form" onSubmit={submit}>
-          <textarea
-            lang="zh-Hans"
-            rows={2}
-            value={text}
-            maxLength={MAX_LEARNER_MESSAGE_LENGTH}
-            placeholder="用中文写…"
-            aria-label="Your message, in Chinese"
-            disabled={sending}
-            onChange={(event) => setText(event.target.value)}
-            onKeyDown={(event) => {
-              // Enter sends; Shift+Enter breaks the line. Enter that confirms
-              // an input method's candidate (keyCode 229 on Safari) doesn't.
-              if (
-                event.key === 'Enter' &&
-                !event.shiftKey &&
-                !event.nativeEvent.isComposing &&
-                event.keyCode !== 229
-              ) {
-                event.preventDefault();
-                void send();
-              }
-            }}
-          />
-          <button
-            type="submit"
-            className="primary"
-            disabled={sending || !text.trim()}
-          >
-            Send
-          </button>
-        </form>
+        <>
+          {!sending && (
+            <PinyinSuggestions
+              text={text}
+              caret={caret}
+              level={data?.scenario.level ?? 1}
+              disabled={composing}
+              onReplace={(next) => {
+                pendingCaret.current = next.caret;
+                setText(next.text);
+                setCaret(next.caret);
+              }}
+            />
+          )}
+          <form className="chat-form" onSubmit={submit}>
+            <textarea
+              ref={box}
+              lang="zh-Hans"
+              rows={2}
+              value={text}
+              maxLength={MAX_LEARNER_MESSAGE_LENGTH}
+              placeholder="用中文写… (or in pinyin)"
+              aria-label="Your message, in Chinese or pinyin"
+              disabled={sending}
+              onChange={(event) => {
+                setText(event.target.value);
+                setCaret(event.target.selectionStart);
+              }}
+              onSelect={(event) => setCaret(event.currentTarget.selectionStart)}
+              onCompositionStart={() => setComposing(true)}
+              onCompositionEnd={() => setComposing(false)}
+              onKeyDown={(event) => {
+                // Enter sends; Shift+Enter breaks the line. Enter that confirms
+                // an input method's candidate (keyCode 229 on Safari) doesn't.
+                if (
+                  event.key === 'Enter' &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing &&
+                  event.keyCode !== 229
+                ) {
+                  event.preventDefault();
+                  void send();
+                }
+              }}
+            />
+            <button
+              type="submit"
+              className="primary"
+              disabled={sending || !text.trim()}
+            >
+              Send
+            </button>
+          </form>
+        </>
       )}
       <p className="hint chat-meta">
         {sent} of {MAX_CONVERSATION_TURNS} messages
