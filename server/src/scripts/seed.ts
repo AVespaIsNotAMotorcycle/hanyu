@@ -1,4 +1,4 @@
-// Loads data/seed, data/passages, data/listening, data/translate, and data/audio (if recorded) into MongoDB.
+// Loads data/seed, data/passages, data/listening, data/translate, data/conversations, and data/audio (if recorded) into MongoDB.
 // Usage: npm run seed -w server [-- --force] [-- --prune]
 
 import path from 'node:path';
@@ -7,7 +7,12 @@ import mongoose from 'mongoose';
 import { seedAudio } from '../audio.js';
 import { config } from '../config.js';
 import { connectDb } from '../db.js';
-import { seedListening, seedPassages, seedTranslate } from '../passages.js';
+import {
+  seedConversations,
+  seedListening,
+  seedPassages,
+  seedTranslate,
+} from '../passages.js';
 import { seedDatabase } from '../seed.js';
 
 // Same relative paths from src/scripts and dist/scripts.
@@ -25,6 +30,11 @@ try {
   await seedPassages({ dir: path.join(dataDir, 'passages'), force, prune });
   await seedListening({ dir: path.join(dataDir, 'listening'), force, prune });
   await seedTranslate({ dir: path.join(dataDir, 'translate'), force, prune });
+  await seedConversations({
+    dir: path.join(dataDir, 'conversations'),
+    force,
+    prune,
+  });
   await seedAudio({ dir: path.join(dataDir, 'audio'), prune });
 } finally {
   await mongoose.disconnect();

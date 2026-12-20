@@ -1,10 +1,19 @@
-import type { GrammarPoint, WordNote } from '@hanyu/shared';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import type {
+  ConversationScenario,
+  GrammarPoint,
+  WordNote,
+} from '@hanyu/shared';
 import mongoose from 'mongoose';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadContentIndex } from '../src/conversation/content.js';
 import { loadLearnerState } from '../src/conversation/learner.js';
+import { seedConversations } from '../src/passages.js';
 import {
   ConversationModel,
+  ConversationScenarioModel,
   ConversationTurnModel,
   GrammarPointModel,
   ReviewLogModel,
@@ -165,6 +174,53 @@ describe.skipIf(!uri)('conversation state', () => {
       ['conversation', '了'],
       ['translation', '我喝了茶每天'],
     ]);
+  });
+
+  describe('seeding scenarios', () => {
+    const scenario = (id: string, share = 1): ConversationScenario => ({
+      _id: id,
+      level: 1,
+      title: 'Ordering a drink',
+      theme: 'A tea shop',
+      setup: 'You work at a tea shop.',
+      grammarTargets: ['g1-001'],
+      targetWords: [],
+      names: [],
+      opening: '你好！',
+      verification: { tokens: 1, atOrBelowLevel: 1, share, offLevel: [] },
+    });
+    let dir: string;
+    beforeAll(async () => {
+      dir = await mkdtemp(path.join(os.tmpdir(), 'scenarios-'));
+    });
+    afterAll(() => rm(dir, { recursive: true, force: true }));
+
+    async function write(s: ConversationScenario) {
+      await mkdir(path.join(dir, 'hsk1'), { recursive: true });
+      await writeFile(
+        path.join(dir, 'hsk1', `${s._id}.json`),
+        JSON.stringify(s),
+      );
+    }
+
+    it('loads scenarios without an answer key, and refuses ones below the level share', async () => {
+      await write(scenario('c1-0001'));
+      const log = () => {};
+      expect(await seedConversations({ dir, log })).toMatchObject({
+        loaded: 1,
+      });
+      expect((await ConversationScenarioModel.findById('c1-0001'))?.title).toBe(
+        'Ordering a drink',
+      );
+      // Unchanged files are skipped.
+      expect(await seedConversations({ dir, log })).toMatchObject({
+        skipped: true,
+      });
+      await write(scenario('c1-0002', 0.5));
+      await expect(seedConversations({ dir, log })).rejects.toThrow(
+        /fails the level check/,
+      );
+    });
   });
 
   describe('conversation turns', () => {

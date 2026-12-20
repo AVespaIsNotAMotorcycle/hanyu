@@ -3,12 +3,14 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   MIN_LEVEL_SHARE,
+  type ConversationScenario,
   type ListeningExercise,
   type Passage,
   type TranslateExercise,
 } from '@hanyu/shared';
 import type { Model } from 'mongoose';
 import {
+  ConversationScenarioModel,
   DatasetMetaModel,
   ListeningExerciseModel,
   PassageModel,
@@ -48,7 +50,7 @@ async function readAll(
 interface Checked {
   _id: string;
   verification: { share: number };
-  answerKeyCheck: { passed: boolean } | null;
+  answerKeyCheck?: { passed: boolean } | null;
 }
 
 /**
@@ -64,6 +66,7 @@ async function seedGenerated<T extends Checked>(
     metaId,
     noun,
     checkCommand,
+    answerKey = true,
     validate = () => {},
   }: {
     // Any virtuals (Mongoose adds `id`); only the document shape matters here.
@@ -71,7 +74,9 @@ async function seedGenerated<T extends Checked>(
     metaId: string;
     /** Plural, for the log: passages, listening exercises, translate exercises. */
     noun: string;
-    checkCommand: string;
+    checkCommand?: string;
+    /** Whether files need a passed answer-key check (conversation scenarios have no key). */
+    answerKey?: boolean;
     /** Throws for anything else that makes a file unloadable. */
     validate?: (doc: T, file: string) => void;
   },
@@ -98,11 +103,11 @@ async function seedGenerated<T extends Checked>(
         `${files[i]} fails the level check; regenerate or delete it`,
       );
     }
-    if (!doc.answerKeyCheck) {
+    if (answerKey && !doc.answerKeyCheck) {
       throw new Error(`${files[i]} hasn't been checked; run ${checkCommand}`);
     }
     validate(doc, files[i]!);
-    if (!doc.answerKeyCheck.passed) {
+    if (answerKey && !doc.answerKeyCheck!.passed) {
       throw new Error(
         `${files[i]} failed the answer-key check; regenerate or delete it`,
       );
@@ -176,5 +181,15 @@ export function seedTranslate(options: SeedPassagesOptions) {
     metaId: 'translate',
     noun: 'translate exercises',
     checkCommand: 'npm run translate:check',
+  });
+}
+
+/** Loads data/conversations into MongoDB (see seedGenerated). */
+export function seedConversations(options: SeedPassagesOptions) {
+  return seedGenerated<ConversationScenario>(options, {
+    model: ConversationScenarioModel,
+    metaId: 'conversations',
+    noun: 'conversation scenarios',
+    answerKey: false,
   });
 }

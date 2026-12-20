@@ -1,0 +1,26 @@
+{
+  "_id": "c2-0001",
+  "level": 2,
+  "title": "Which phone is better?",
+  "theme": "Comparing two phones before buying one",
+  "setup": "You are a friend who is helping the learner pick a new phone. You have two in mind, a cheaper one and a more expensive one. Ask what matters to them and compare the two phones with them, inviting them to make comparisons too. Keep each turn to one or two short sentences.",
+  "grammarTargets": ["g2-025", "g2-061"],
+  "targetWords": [
+    "hsk30-00189",
+    "hsk30-00309",
+    "hsk30-00065",
+    "hsk30-00157",
+    "hsk30-00071",
+    "hsk30-00116",
+    "hsk30-00206",
+    "hsk30-00233"
+  ],
+  "names": [],
+  "opening": "你好！我想买一个新手机。你觉得这个手机怎么样？",
+  "verification": {
+    "tokens": 11,
+    "atOrBelowLevel": 11,
+    "share": 1,
+    "offLevel": []
+  }
+}

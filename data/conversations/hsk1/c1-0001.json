@@ -1,0 +1,29 @@
+{
+  "_id": "c1-0001",
+  "level": 1,
+  "title": "Ordering a drink",
+  "theme": "Ordering a drink at a small tea shop",
+  "setup": "You are a friendly worker at a small tea shop and the learner is a customer. Find out what they want to drink and what size or kind, say what things cost, and chat a little about the weather or their day while you prepare it. Keep each turn to one or two short sentences and end with a question the learner can answer.",
+  "grammarTargets": ["g1-005", "g1-015", "g1-048"],
+  "targetWords": [
+    "hsk30-00233",
+    "hsk30-00252",
+    "hsk30-00077",
+    "hsk30-00017",
+    "hsk30-00192",
+    "hsk30-00079",
+    "hsk30-00206",
+    "hsk30-00053",
+    "hsk30-00047",
+    "hsk30-00164",
+    "hsk30-00105"
+  ],
+  "names": [],
+  "opening": "你好！你想喝什么？",
+  "verification": {
+    "tokens": 5,
+    "atOrBelowLevel": 5,
+    "share": 1,
+    "offLevel": []
+  }
+}

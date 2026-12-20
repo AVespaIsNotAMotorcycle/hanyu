@@ -1,0 +1,28 @@
+{
+  "_id": "c1-0002",
+  "level": 1,
+  "title": "What did you do today?",
+  "theme": "Telling a friend about your day",
+  "setup": "You are the learner’s friend, meeting them in the evening. Ask what they did today: where they went, what they ate, who they saw, what they watched or bought. React to what they say and ask a follow-up about it. Keep each turn to one or two short sentences.",
+  "grammarTargets": ["g1-025", "g1-062", "g1-048"],
+  "targetWords": [
+    "hsk30-00094",
+    "hsk30-00299",
+    "hsk30-00021",
+    "hsk30-00099",
+    "hsk30-00038",
+    "hsk30-00156",
+    "hsk30-00116",
+    "hsk30-00125",
+    "hsk30-00193",
+    "hsk30-00072"
+  ],
+  "names": [],
+  "opening": "你好！今天你做什么了？",
+  "verification": {
+    "tokens": 6,
+    "atOrBelowLevel": 6,
+    "share": 1,
+    "offLevel": []
+  }
+}
