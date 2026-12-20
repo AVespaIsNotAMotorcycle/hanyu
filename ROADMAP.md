@@ -148,7 +148,7 @@ Estimated time: 1–2 weeks
 
 - [x] Fold review, new words, reading, listening, and English → Chinese translation into one Practice session (`buildSession`: an exercise after every few cards, a study-mode dropdown), with the library reachable from the Practice tab
 - [x] Shorter reading chunks (one paragraph, a choice and a cloze question, and a translation exercise) covering every HSK 1–2 grammar point; whole passages remain
-- [ ] Reference links from sessions to the Grammar tab
+- [x] Reference links from sessions to the Grammar tab (each point in a passage links to its entry, in a new tab so the session keeps its place)
 - [x] Conversation scenarios: a theme, a setup for the partner, target grammar points and words, and an opening line, level-checked and loaded by `db:seed` (hand-written for now)
 - [x] Streamed conversation partner (Sonnet 5.5) with tools over the learner's own data: started words, grammar points, recent mistakes, and a level check on its drafts
 - [x] Every conversation call logged (`llmcalls`), with its own daily limit and monthly budget
