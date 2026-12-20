@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   MAX_TRANSLATION_LENGTH,
   paragraphs,
+  type GradingLimits,
   type Passage,
   type TranslationGradingsResponse,
 } from '@hanyu/shared';
@@ -35,6 +36,12 @@ export function translationText(translation: unknown): string {
 export function createTranslationsRouter(options: GradingOptions) {
   const router = Router();
   const grader = createGrader(options);
+
+  // How many gradings the user has left (shared with the Translate exercises).
+  router.get('/limits', async (req, res) => {
+    const body: GradingLimits = await grader.limits(req.user!);
+    res.json(body);
+  });
 
   router.get('/', async (req, res) => {
     const passageId = req.query.passageId;

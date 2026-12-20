@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import type { AuthResponse, AuthUser } from '@hanyu/shared';
+import type { AuthResponse, AuthUser, GradingLimits } from '@hanyu/shared';
 import { ApiError, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
 import { Grammar } from './Grammar';
 import { GearIcon, HourglassIcon, ThemeIcon } from './icons';
 import { Listening } from './Listening';
 import { useActivity } from './local/activity';
+import { useGradingLimits } from './local/gradingLimits';
 import { LocalDataProvider, useLocalData } from './local/LocalData';
 import { disableReminders } from './local/push';
 import { LocalStore } from './local/store';
@@ -64,6 +65,26 @@ function sectionOf(route: Route): Section {
     default:
       return route.name;
   }
+}
+
+/** How many gradings are left in the last 24 hours (the translation budget). */
+function GradingBudget({ limits }: { limits: GradingLimits }) {
+  const left = Math.max(0, limits.dailyLimit - limits.used);
+  const out = left === 0 || limits.unavailable !== null;
+  const title =
+    limits.unavailable ??
+    `${left} of ${limits.dailyLimit} translation gradings left in the last 24 hours`;
+  return (
+    <span className={`budget ${out ? 'out' : ''}`} title={title}>
+      <span lang="zh-Hans" aria-hidden="true">
+        评
+      </span>
+      <span aria-hidden="true">
+        {limits.unavailable !== null && left > 0 ? '–' : left}
+      </span>
+      <span className="visually-hidden">{title}</span>
+    </span>
+  );
 }
 
 export function App() {
@@ -134,6 +155,7 @@ function Home({
 
   // Refetched on changing view, to pick up what was just done there.
   const activity = useActivity(`${route.name}:${studying}`);
+  const limits = useGradingLimits(`${route.name}:${studying}`);
 
   // The server session ended (expired, or signed out elsewhere). Ask for a
   // sign-in, keeping this device's reviews: the same account picks them up.
@@ -206,6 +228,7 @@ function Home({
             ))}
           </nav>
           <div className="topbar-actions">
+            {limits && <GradingBudget limits={limits} />}
             <button
               type="button"
               className="icon-button"

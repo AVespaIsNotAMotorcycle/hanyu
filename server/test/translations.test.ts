@@ -12,6 +12,7 @@ import {
 describe('translation routes without a session', () => {
   it.each([
     ['get', '/api/translations?passageId=p1-0001'],
+    ['get', '/api/translations/limits'],
     ['post', '/api/translations'],
   ] as const)('%s %s requires a session', async (method, path) => {
     expect((await request(createApp())[method](path)).status).toBe(401);
@@ -131,6 +132,14 @@ describe.skipIf(!uri)('translation grading', () => {
     await TranslationGradingModel.deleteMany();
   });
 
+  it('reports how many gradings are left', async () => {
+    expect((await agent.get('/api/translations/limits')).body).toEqual({
+      used: 0,
+      dailyLimit: 3,
+      unavailable: null,
+    });
+  });
+
   it('grades a paragraph against its reference and logs the result', async () => {
     const res = await grade(valid);
     expect(res.status).toBe(200);
@@ -149,6 +158,7 @@ describe.skipIf(!uri)('translation grading', () => {
     expect(grading.addedWords).toEqual(['hsk30-00003', 'hsk30-00001']);
     expect(user.settings.addedWords).toEqual(['hsk30-00003', 'hsk30-00001']);
     expect(limits).toEqual({ used: 1, dailyLimit: 3, unavailable: null });
+    expect((await agent.get('/api/translations/limits')).body).toEqual(limits);
 
     const prompt = grader.calls.at(-1)!.messages[0]!.content;
     expect(prompt).toContain('他买书了。');

@@ -121,12 +121,13 @@ export function SessionRunner({
       const queue = buildQueue({ ...input, mode });
       // Flagged cards are a drill, so no exercises.
       const cardsOnly = focus === 'cards' || mode === 'flagged';
-      const exercises = cardsOnly
-        ? []
+      const { exercises, unavailable } = cardsOnly
+        ? { exercises: [], unavailable: [] }
         : await loadExercises(user.settings.levels, data.summaries);
       const items = buildSession({
         cards: queue.cards,
         exercises,
+        unavailable,
         // What today still lacks, whatever the mode.
         checklist: activity
           ? dailyChecklist(

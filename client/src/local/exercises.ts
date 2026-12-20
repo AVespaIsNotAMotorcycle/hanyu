@@ -5,6 +5,8 @@ import {
   translateCandidate,
   type CardSummary,
   type ExerciseCandidate,
+  type ExerciseType,
+  type GradingLimits,
   type HskLevel,
   type ListeningListResponse,
   type PassagesResponse,
@@ -23,23 +25,39 @@ function orNull<T>(request: Promise<T>): Promise<T | null> {
   ]);
 }
 
+export interface ExerciseOptions {
+  exercises: ExerciseCandidate[];
+  /**
+   * Types that can't be finished now. Translating needs a grading, and so
+   * does finishing a reading chunk, so both wait when none is left.
+   */
+  unavailable: ExerciseType[];
+}
+
 /**
  * The reading, listening, and translate exercises a session could include,
- * at the learner's levels. Exercises need the server, so whatever can't be
- * fetched is left out: offline, a session is just cards.
+ * at the learner's levels, and which types can't be done right now.
+ * Exercises need the server, so whatever can't be fetched is left out:
+ * offline, a session is just cards.
  */
 export async function loadExercises(
   levels: readonly HskLevel[],
   summaries: ReadonlyMap<string, CardSummary>,
-): Promise<ExerciseCandidate[]> {
-  const [passages, listening, translate] = await Promise.all([
+): Promise<ExerciseOptions> {
+  const [passages, listening, translate, limits] = await Promise.all([
     orNull(getJson<PassagesResponse>('/passages')),
     orNull(getJson<ListeningListResponse>('/listening')),
     orNull(getJson<TranslateListResponse>('/translate')),
+    orNull(getJson<GradingLimits>('/translations/limits')),
   ]);
-  return [
-    ...sessionPassages(passages?.passages ?? []).map((p) => readingCandidate(p, summaries)),
-    ...(listening?.exercises ?? []).map(listeningCandidate),
-    ...(translate?.exercises ?? []).map(translateCandidate),
-  ].filter((exercise) => levels.includes(exercise.level as HskLevel));
+  return {
+    exercises: [
+      ...sessionPassages(passages?.passages ?? []).map((p) =>
+        readingCandidate(p, summaries),
+      ),
+      ...(listening?.exercises ?? []).map(listeningCandidate),
+      ...(translate?.exercises ?? []).map(translateCandidate),
+    ].filter((exercise) => levels.includes(exercise.level as HskLevel)),
+    unavailable: limits?.unavailable ? ['reading', 'translate'] : [],
+  };
 }
