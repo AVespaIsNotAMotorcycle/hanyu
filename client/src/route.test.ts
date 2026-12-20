@@ -14,6 +14,7 @@ describe('routes', () => {
     ['/converse/65a1b2c3', { name: 'converse', conversation: '65a1b2c3' }],
     ['/grammar', { name: 'grammar' }],
     ['/grammar/p1-0001', { name: 'grammar', passage: 'p1-0001' }],
+    ['/grammar/g1-005', { name: 'grammar', point: 'g1-005' }],
     ['/progress', { name: 'progress' }],
     ['/settings', { name: 'settings' }],
     ['/study/regular', { name: 'study', mode: 'regular' }],

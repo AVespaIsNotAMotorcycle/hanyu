@@ -41,7 +41,7 @@ import { HandwritingQuiz } from './HandwritingQuiz';
 import { loadCharacters } from './local/content';
 import { useLocalData, useStudyData } from './local/LocalData';
 import type { LocalStore } from './local/store';
-import { navigate, navigateUp } from './route';
+import { navigate, navigateUp, routePath } from './route';
 import { SpeakButton, SpeakSlowlyToggle } from './Speak';
 import { TranslationExercises } from './Translation';
 import { useOnComplete } from './useOnComplete';
@@ -371,7 +371,16 @@ export function PassageView({
           <ul>
             {grammarPoints.map((g) => (
               <li key={g._id}>
-                <strong>{g.title}</strong>
+                <strong>{g.title}</strong>{' '}
+                {/* A new tab, so a session in progress isn't left behind. */}
+                <a
+                  href={routePath({ name: 'grammar', point: g._id })}
+                  target="_blank"
+                  rel="noopener"
+                  className="hint"
+                >
+                  In the Grammar tab ↗
+                </a>
                 <p>{g.explanation}</p>
                 {passage.grammar
                   .filter((use) => use.grammarId === g._id)

@@ -15,7 +15,8 @@ export type Route =
   | { name: 'listen'; exercise?: string }
   | { name: 'translate'; exercise?: string }
   | { name: 'converse'; conversation?: string }
-  | { name: 'grammar'; passage?: string }
+  /** The list, a passage opened from it, or one grammar point (`g1-001`). */
+  | { name: 'grammar'; passage?: string; point?: string }
   | { name: 'progress' }
   | { name: 'settings' }
   /** A session; `lead` is an exercise type to open with. */
@@ -27,6 +28,9 @@ const STUDY_MODES: readonly StudyMode[] = [
   'new',
   'flagged',
 ];
+
+/** Grammar point IDs (`g1-001`); passage IDs start with `p`. */
+const GRAMMAR_POINT_ID = /^g\d/;
 
 function decoded(segment: string): string | null {
   try {
@@ -55,8 +59,9 @@ export function parseRoute(pathname: string): Route {
         ? { name: section }
         : { name: section, exercise: id };
     case 'grammar':
-      return id === undefined
-        ? { name: 'grammar' }
+      if (id === undefined) return { name: 'grammar' };
+      return GRAMMAR_POINT_ID.test(id)
+        ? { name: 'grammar', point: id }
         : { name: 'grammar', passage: id };
     case 'converse':
       return id === undefined
@@ -84,8 +89,9 @@ export function routePath(route: Route): string {
     case 'practice':
       return '/';
     case 'read':
-    case 'grammar':
       return under(route.name, route.passage);
+    case 'grammar':
+      return under(route.name, route.point ?? route.passage);
     case 'listen':
     case 'translate':
       return under(route.name, route.exercise);

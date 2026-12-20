@@ -316,6 +316,7 @@ function Home({
           <Grammar
             user={user}
             passage={route.passage ?? null}
+            point={route.point ?? null}
             onUserChange={onUserChange}
           />
         ) : tab === 'progress' ? (

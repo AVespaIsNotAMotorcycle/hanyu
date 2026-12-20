@@ -22,11 +22,14 @@ const NO_CARDS: ReadonlyMap<string, CardSummary> = new Map();
 export function Grammar({
   user,
   passage: open,
+  point: openPoint,
   onUserChange,
 }: {
   user: AuthUser;
   /** The passage opened from here, from the URL. */
   passage: string | null;
+  /** A single grammar point, from the URL (linked from a session). */
+  point: string | null;
   onUserChange: (user: AuthUser) => void;
 }) {
   const { data, error: cardsError } = useStudyData(user.settings);
@@ -70,6 +73,60 @@ export function Grammar({
   }
 
   const entries = grammarIndex(points, passages, summaries);
+  const shown = openPoint
+    ? entries.filter(({ point }) => point._id === openPoint)
+    : entries;
+  const entry = (item: (typeof entries)[number]) => (
+    <li key={item.point._id}>
+      <h3>{item.point.title}</h3>
+      <p className="hint">
+        HSK {HSK_LEVEL_LABELS[item.point.level]}
+        {data && ` · Up to ${Math.round(item.bestKnown * 100)}% of words known`}
+      </p>
+      <p>{item.point.explanation}</p>
+      <ul className="passage-list">
+        {item.passages.map((passage) => (
+          <li key={passage._id}>
+            <PassageItem
+              passage={passage}
+              familiarity={
+                data ? passageFamiliarity(passage.vocabulary, summaries) : null
+              }
+              onOpen={() =>
+                navigate({
+                  name: 'grammar',
+                  passage: passage._id,
+                })
+              }
+            />
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+
+  if (openPoint) {
+    return (
+      <section className="reading">
+        <p className="session-bar">
+          <button
+            type="button"
+            className="link"
+            onClick={() => navigateUp({ name: 'grammar' })}
+          >
+            ← Grammar
+          </button>
+        </p>
+        {shown.length === 0 ? (
+          <p className="hint">
+            No reading passage uses that grammar point yet.
+          </p>
+        ) : (
+          <ul className="grammar-list">{shown.map(entry)}</ul>
+        )}
+      </section>
+    );
+  }
   return (
     <section className="reading">
       <h2>Grammar</h2>
@@ -80,36 +137,7 @@ export function Grammar({
       {entries.length === 0 ? (
         <p className="hint">No passages yet.</p>
       ) : (
-        <ul className="grammar-list">
-          {entries.map(({ point, passages, bestKnown }) => (
-            <li key={point._id}>
-              <h3>{point.title}</h3>
-              <p className="hint">
-                HSK {HSK_LEVEL_LABELS[point.level]}
-                {data &&
-                  ` · Up to ${Math.round(bestKnown * 100)}% of words known`}
-              </p>
-              <p>{point.explanation}</p>
-              <ul className="passage-list">
-                {passages.map((passage) => (
-                  <li key={passage._id}>
-                    <PassageItem
-                      passage={passage}
-                      familiarity={
-                        data
-                          ? passageFamiliarity(passage.vocabulary, summaries)
-                          : null
-                      }
-                      onOpen={() =>
-                        navigate({ name: 'grammar', passage: passage._id })
-                      }
-                    />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        <ul className="grammar-list">{entries.map(entry)}</ul>
       )}
     </section>
   );
