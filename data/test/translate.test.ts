@@ -6,7 +6,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { loadSeedContent } from '../src/passages/content.js';
 import { nextPassageId } from '../src/passages/library.js';
 import type { Llm } from '../src/passages/llm.js';
-import { createSegmenter } from '../src/segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 import { CHECK_PROMPT_VERSION, needsCheck } from '../src/translate/check.js';
 import {
   draftProblems,

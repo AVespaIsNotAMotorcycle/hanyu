@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { checkLevel, tokenize } from '../src/passages/level.js';
+import { checkLevel, tokenize } from '@hanyu/shared';
 import { loadSeedContent } from '../src/passages/content.js';
-import { createSegmenter } from '../src/segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 
 const content = loadSeedContent();
 const segmenter = createSegmenter(content.wordLevels.keys());

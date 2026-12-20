@@ -1,16 +1,12 @@
+// The jieba segmenter. It's a separate entry point (`@hanyu/shared/segmenter`),
+// not part of the main one, so the client bundle never pulls in jieba.
+
 import { Jieba } from '@node-rs/jieba';
 import { dict } from '@node-rs/jieba/dict.js';
+import type { Segmenter } from './level.js';
 
-export interface Segmenter {
-  /** Splits text into words, dropping whitespace. */
-  segment(text: string): string[];
-  /** Splits text into tokens that join back into the text, whitespace included. */
-  cut(text: string): string[];
-  /** Whether jieba's dictionary (plus the extra words) has a word. */
-  has(word: string): boolean;
-}
-
-export { isHanziToken } from '@hanyu/shared';
+export type { Segmenter };
+export { isHanziToken } from './passages.js';
 
 /**
  * Creates a jieba segmenter. Extra words (e.g. the HSK vocabulary) that are
@@ -20,15 +16,17 @@ export { isHanziToken } from '@hanyu/shared';
 export function createSegmenter(extraWords: Iterable<string> = []): Segmenter {
   const jieba = Jieba.withDict(dict);
   const known = new Set(
-    Buffer.from(dict)
-      .toString('utf8')
+    new TextDecoder()
+      .decode(dict)
       .split('\n')
       .map((line) => line.split(' ', 1)[0]),
   );
   const missing = [...new Set(extraWords)].filter((w) => !known.has(w));
   if (missing.length) {
     // jieba's suggested frequency for user-dictionary words.
-    jieba.loadDict(Buffer.from(missing.map((w) => `${w} 3`).join('\n')));
+    jieba.loadDict(
+      new TextEncoder().encode(missing.map((w) => `${w} 3`).join('\n')),
+    );
   }
   for (const word of missing) known.add(word);
   return {

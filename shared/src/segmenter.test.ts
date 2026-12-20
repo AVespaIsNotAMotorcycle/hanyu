@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSegmenter, isHanziToken } from '../src/segmenter.js';
+import { createSegmenter, isHanziToken } from './segmenter.js';
 
 describe('createSegmenter', () => {
   it('segments Chinese text into words', () => {

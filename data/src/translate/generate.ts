@@ -7,15 +7,16 @@
 
 import type Anthropic from '@anthropic-ai/sdk';
 import {
+  checkLevel,
   countSentences,
   MIN_LEVEL_SHARE,
   type GrammarPoint,
+  tokenize,
   type HskLevel,
+  type Segmenter,
   type TranslateExercise,
 } from '@hanyu/shared';
-import type { Segmenter } from '../segmenter.js';
 import type { SeedContent } from '../passages/content.js';
-import { checkLevel, tokenize } from '../passages/level.js';
 import { closeObjects, costOf, MODEL, type Llm } from '../passages/llm.js';
 import { checkReference } from './check.js';
 

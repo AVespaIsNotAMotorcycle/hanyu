@@ -14,7 +14,7 @@ import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import Anthropic from '@anthropic-ai/sdk';
 import { HSK_LEVELS, isHskLevel, type HskLevel } from '@hanyu/shared';
-import { createSegmenter } from '../segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 import { checkAnswerKey, needsCheck } from '../passages/answerKey.js';
 import { loadSeedContent } from '../passages/content.js';
 import {

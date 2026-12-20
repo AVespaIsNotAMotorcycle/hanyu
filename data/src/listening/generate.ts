@@ -7,6 +7,7 @@
 
 import type Anthropic from '@anthropic-ai/sdk';
 import {
+  checkLevel,
   countSentences,
   LISTENING_QUESTIONS,
   MAX_LISTENING_SENTENCES,
@@ -15,11 +16,10 @@ import {
   type GrammarPoint,
   type HskLevel,
   type ListeningExercise,
+  type Segmenter,
 } from '@hanyu/shared';
-import type { Segmenter } from '../segmenter.js';
 import { checkAnswerKey } from '../passages/answerKey.js';
 import type { SeedContent } from '../passages/content.js';
-import { checkLevel } from '../passages/level.js';
 import { closeObjects, costOf, MODEL, type Llm } from '../passages/llm.js';
 
 /** Bump when the prompt or schema changes; stored with each exercise. */

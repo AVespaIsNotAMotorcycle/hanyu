@@ -17,10 +17,11 @@ import Anthropic from '@anthropic-ai/sdk';
 import {
   HSK_LEVELS,
   isHskLevel,
+  tokenize,
   type HskLevel,
   type PassageFormat,
 } from '@hanyu/shared';
-import { createSegmenter } from '../segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 import { checkAnswerKey, needsCheck } from './answerKey.js';
 import { loadSeedContent } from './content.js';
 import {
@@ -31,7 +32,6 @@ import {
   userPrompt,
   type Llm,
 } from './generate.js';
-import { tokenize } from './level.js';
 import {
   deletePassage,
   grammarCoverage,

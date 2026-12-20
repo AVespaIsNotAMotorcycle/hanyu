@@ -19,7 +19,7 @@ import {
   writeExercise,
 } from '../src/listening/library.js';
 import { formatForReview } from '../src/listening/review.js';
-import { createSegmenter } from '../src/segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 
 const content = loadSeedContent();
 const segmenter = createSegmenter(content.wordLevels.keys());

@@ -1,8 +1,18 @@
 // Level verification: what share of a passage a learner at a given HSK level
 // already has the words for.
 
-import { paragraphs, type HskLevel, type LevelCheck } from '@hanyu/shared';
-import { isHanziToken, type Segmenter } from '../segmenter.js';
+import type { HskLevel } from './content.js';
+import { isHanziToken, paragraphs, type LevelCheck } from './passages.js';
+
+/** The slice of a Chinese word segmenter that level checks need. */
+export interface Segmenter {
+  /** Splits text into words, dropping whitespace. */
+  segment(text: string): string[];
+  /** Splits text into tokens that join back into the text, whitespace included. */
+  cut(text: string): string[];
+  /** Whether the segmenter's dictionary has a word. */
+  has(word: string): boolean;
+}
 
 /** Longest HSK word, bounding the split search. */
 const MAX_WORD_LENGTH = 8;

@@ -32,7 +32,7 @@ import {
 } from '../src/passages/library.js';
 import { formatForReview } from '../src/passages/review.js';
 import { translatePassage } from '../src/passages/translate.js';
-import { createSegmenter } from '../src/segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 
 const content = loadSeedContent();
 const segmenter = createSegmenter(content.wordLevels.keys());

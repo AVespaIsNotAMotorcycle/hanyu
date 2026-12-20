@@ -40,7 +40,7 @@ import { parseCharacterList, parseHskWords, parseLevel } from './parse/hsk.js';
 import { parseMmahDictionary, parseMmahGraphics } from './parse/mmah.js';
 import { parseWordfreq } from './parse/wordfreq.js';
 import { dataDir, rawDir, seedDir } from './paths.js';
-import { createSegmenter } from './segmenter.js';
+import { createSegmenter } from '@hanyu/shared/segmenter';
 import { sourceById, sources } from './sources.js';
 
 const raw = (id: string) => path.join(rawDir, sourceById(id).file);
