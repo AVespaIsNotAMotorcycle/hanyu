@@ -3,17 +3,48 @@
 // pass the real client; tests pass fakes), and what calls cost.
 
 export const SONNET = 'claude-sonnet-5-5';
+export const HAIKU = 'claude-haiku-5-5';
+
+export interface Pricing {
+  input: number;
+  output: number;
+  cacheWrite: number;
+  cacheRead: number;
+}
 
 /**
  * USD per million tokens for claude-sonnet-5-5 (October 2026,
  * https://platform.claude.com/docs/en/about-claude/pricing).
  */
-export const PRICING = {
+export const PRICING: Pricing = {
   input: 2,
   output: 10,
   cacheWrite: 2.5,
   cacheRead: 0.1,
 };
+
+/**
+ * claude-haiku-5-5, for prompts up to 100K tokens (cache writes at 1.25× and
+ * reads at 0.1× the input price, as for every model).
+ */
+export const HAIKU_PRICING: Pricing = {
+  input: 0.1,
+  output: 0.5,
+  cacheWrite: 0.125,
+  cacheRead: 0.01,
+};
+
+const PRICING_BY_MODEL: Record<string, Pricing> = {
+  [SONNET]: PRICING,
+  [HAIKU]: HAIKU_PRICING,
+};
+
+/** The prices for a model. Throws for one without prices, so costs are never silently wrong. */
+export function pricingFor(model: string): Pricing {
+  const pricing = PRICING_BY_MODEL[model];
+  if (!pricing) throw new Error(`No prices are known for ${model}`);
+  return pricing;
+}
 
 export interface LlmUsage {
   input_tokens: number;
@@ -22,12 +53,13 @@ export interface LlmUsage {
   cache_read_input_tokens?: number | null;
 }
 
-export function costOf(usage: LlmUsage): number {
+export function costOf(usage: LlmUsage, model: string = SONNET): number {
+  const price = pricingFor(model);
   return (
-    (usage.input_tokens * PRICING.input +
-      usage.output_tokens * PRICING.output +
-      (usage.cache_creation_input_tokens ?? 0) * PRICING.cacheWrite +
-      (usage.cache_read_input_tokens ?? 0) * PRICING.cacheRead) /
+    (usage.input_tokens * price.input +
+      usage.output_tokens * price.output +
+      (usage.cache_creation_input_tokens ?? 0) * price.cacheWrite +
+      (usage.cache_read_input_tokens ?? 0) * price.cacheRead) /
     1_000_000
   );
 }
@@ -54,7 +86,11 @@ export interface JsonCall {
   model: string;
   max_tokens: number;
   system: string;
-  output_config: { format: { type: 'json_schema'; schema: JsonSchema } };
+  output_config: {
+    format: { type: 'json_schema'; schema: JsonSchema };
+    /** How hard the model thinks; omitted, the model's default. */
+    effort?: 'low' | 'medium' | 'high';
+  };
   messages: { role: 'user'; content: string }[];
 }
 

@@ -6,6 +6,7 @@ export * from './auth.js';
 export * from './chat.js';
 export * from './content.js';
 export * from './conversation.js';
+export * from './correction.js';
 export * from './dataset.js';
 export * from './grading.js';
 export * from './handwriting.js';
