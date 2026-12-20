@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import compression from 'compression';
 import express, { type ErrorRequestHandler } from 'express';
 import { requireAuth } from './auth/requireAuth.js';
+import type { ConversationOptions } from './conversation/limits.js';
 import type { PushOptions } from './reminders.js';
 import { activityRouter } from './routes/activity.js';
 import { audioRouter } from './routes/audio.js';
@@ -10,6 +11,7 @@ import { createAuthRouter } from './routes/auth.js';
 import { grammarRouter } from './routes/grammar.js';
 import { healthRouter } from './routes/health.js';
 import { listeningRouter } from './routes/listening.js';
+import { createConversationsRouter } from './routes/conversations.js';
 import { createPushRouter } from './routes/push.js';
 import { reviewsRouter } from './routes/reviews.js';
 import { settingsRouter } from './routes/settings.js';
@@ -37,6 +39,8 @@ export interface AppOptions {
   trustProxy?: boolean;
   /** Translation grading. Off (no LLM) unless given. */
   grading?: GradingOptions;
+  /** Conversations with the AI partner. Off (no LLM) unless given. */
+  conversations?: ConversationOptions;
   /** Daily reminders. Off unless given. */
   push?: PushOptions | null;
 }
@@ -45,6 +49,7 @@ export function createApp({
   serveClient = false,
   trustProxy = false,
   grading = { llm: null, dailyLimit: 20, monthlyBudgetUsd: 10 },
+  conversations = { llm: null, dailyLimit: 15, monthlyBudgetUsd: 15 },
   push = null,
 }: AppOptions = {}) {
   const app = express();
@@ -71,6 +76,7 @@ export function createApp({
   api.use('/audio', audioRouter);
   api.use('/translations', createTranslationsRouter(grading));
   api.use('/translate', createTranslateRouter(grading));
+  api.use('/conversations', createConversationsRouter(conversations));
   api.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
   });

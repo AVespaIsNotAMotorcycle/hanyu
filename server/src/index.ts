@@ -1,16 +1,20 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { createApp } from './app.js';
 import { config } from './config.js';
+import { anthropicChat } from './conversation/anthropicChat.js';
 import { connectDb } from './db.js';
 import { createPushOptions, startReminders } from './reminders.js';
 
 await connectDb(config.mongodbUri);
 
-// The only LLM calls the web app makes: translation grading.
+// The web app's LLM calls: translation grading and conversations.
 const anthropic = config.anthropicApiKey
   ? new Anthropic({ apiKey: config.anthropicApiKey })
   : null;
-if (!anthropic) console.warn('ANTHROPIC_API_KEY is not set: grading is off.');
+if (!anthropic)
+  console.warn(
+    'ANTHROPIC_API_KEY is not set: grading and conversations are off.',
+  );
 
 const push = config.vapid && createPushOptions(config.vapid);
 if (push) startReminders(push.send);
@@ -22,6 +26,10 @@ const app = createApp({
   grading: {
     llm: anthropic && { create: (params) => anthropic.messages.create(params) },
     ...config.grading,
+  },
+  conversations: {
+    llm: anthropic && anthropicChat(anthropic),
+    ...config.conversation,
   },
   push,
 });
