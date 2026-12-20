@@ -14,33 +14,27 @@ import {
 import { timeZone } from './api';
 import type { Activity } from './local/activity';
 import { useStudyData } from './local/LocalData';
+import { ProgressBox } from './ProgressBox';
 
 const LABELS: Record<ChecklistId, string> = {
   review: 'Review',
   new: 'New words',
-  reading: 'Reading exercise',
-  listening: 'Listening exercise',
-  translate: 'Translation into Chinese',
+  reading: 'Reading',
+  listening: 'Listening',
+  translate: 'Translation',
 };
 
+/** What an item's box shows, for screen readers and as a tooltip. */
 function detail({ id, done, count, goal }: ChecklistItem): string {
-  if (id === 'reading') {
-    return done
-      ? 'Passage finished'
-      : 'Answer the questions and translate a passage';
-  }
-  if (id === 'listening') {
-    return done ? 'Exercise finished' : 'Answer every question in an exercise';
-  }
-  if (id === 'translate') {
-    return done ? 'Translation graded' : 'Write a short paragraph in Chinese';
-  }
   if (id === 'review') {
-    if (goal === 0) return 'Nothing due';
+    if (goal === 0) return 'nothing due';
     return done ? `${count} reviewed` : `${goal - count} due`;
   }
-  if (goal === 0) return 'None left today';
-  return done ? `${count} learned` : `${goal - count} to learn`;
+  if (id === 'new') {
+    if (goal === 0) return 'none left today';
+    return done ? `${count} learned` : `${goal - count} to learn`;
+  }
+  return done ? 'done' : 'not done yet';
 }
 
 const MODE_HINTS: Record<StudyMode, string> = {
@@ -55,15 +49,10 @@ const MODE_HINTS: Record<StudyMode, string> = {
 const LIBRARY: readonly {
   name: 'read' | 'listen' | 'translate';
   label: string;
-  detail: string;
 }[] = [
-  { name: 'read', label: 'Reading passages', detail: 'Pick a passage' },
-  { name: 'listen', label: 'Listening exercises', detail: 'Pick an exercise' },
-  {
-    name: 'translate',
-    label: 'Translation exercises',
-    detail: 'English into Chinese',
-  },
+  { name: 'read', label: 'Reading passages' },
+  { name: 'listen', label: 'Listening exercises' },
+  { name: 'translate', label: 'Translation exercises' },
 ];
 
 /**
@@ -211,43 +200,43 @@ export function Practice({
         </ol>
       </div>
       <ul className="checklist">
-        {items.map((item) => (
-          <li key={item.id}>
-            <button
-              type="button"
-              className={item.done ? 'done' : undefined}
-              onClick={open[item.id] ?? undefined}
-              disabled={!open[item.id]}
-            >
-              <span className="check" aria-hidden="true">
-                {item.done ? '✓' : ''}
-              </span>
+        {items.map((item) => {
+          const label = (
+            <>
+              <ProgressBox
+                fraction={
+                  item.done ? 1 : item.goal > 0 ? item.count / item.goal : 0
+                }
+              />
               <span className="label">
                 {LABELS[item.id]}
-                <span className="visually-hidden">
-                  {item.done ? ' (done)' : ''}
-                </span>
-                <span className="detail">{detail(item)}</span>
+                <span className="visually-hidden"> ({detail(item)})</span>
               </span>
-              <span className="chevron" aria-hidden="true">
-                {open[item.id] ? '›' : ''}
-              </span>
-            </button>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={item.id} title={detail(item)}>
+              {open[item.id] ? (
+                <button
+                  type="button"
+                  className={item.done ? 'done' : undefined}
+                  onClick={open[item.id]!}
+                >
+                  {label}
+                </button>
+              ) : (
+                <div className={item.done ? 'done' : undefined}>{label}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
       <h3>Library</h3>
       <ul className="checklist library">
-        {LIBRARY.map(({ name, label, detail }) => (
+        {LIBRARY.map(({ name, label }) => (
           <li key={name}>
             <button type="button" onClick={() => onOpen(name)}>
-              <span className="label">
-                {label}
-                <span className="detail">{detail}</span>
-              </span>
-              <span className="chevron" aria-hidden="true">
-                ›
-              </span>
+              <span className="label">{label}</span>
             </button>
           </li>
         ))}

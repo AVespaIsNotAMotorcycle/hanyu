@@ -1148,6 +1148,1350 @@
       "voice": "zh-CN-XiaoxiaoNeural",
       "bytes": 11520
     },
+    "passage:p1-0012:c:z1": {
+      "hash": "a557aad54e8bd6638bdabf5c51780234",
+      "text": "今天我和妈妈去超市。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14832
+    },
+    "passage:p1-0012:p0": {
+      "hash": "0d6c365a42f533d07c7b00bcb1b7ada3",
+      "text": "今天我和妈妈去超市。我们买了苹果和牛奶，还买了面包。妈妈说：“晚上我做饭，你喝牛奶吧。”我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 65088
+    },
+    "passage:p1-0012:q:c1": {
+      "hash": "7003d8c22050d8fec25c1aae01a1ca9d",
+      "text": "他们买了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0012:title": {
+      "hash": "1db92e6ea6ef144a737634c24e9124fe",
+      "text": "在超市",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0013:c:z1": {
+      "hash": "8671c5e1c4ffeb9a3c17bcfea390deb4",
+      "text": "他妈妈做的饭很好吃。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14688
+    },
+    "passage:p1-0013:p0": {
+      "hash": "3545cf7e989253ee5feaad263a8b3872",
+      "text": "小明是我的同学。今天我去他家玩儿。他妈妈做的饭很好吃。我吃了很多米饭，也喝了牛奶。我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 65520
+    },
+    "passage:p1-0013:q:c1": {
+      "hash": "8d2ee017a6040f206b3f8c7d823b8ae1",
+      "text": "谁做的饭？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0013:title": {
+      "hash": "b7a37f56b3ba646ecbb783982dc099bb",
+      "text": "我同学的家",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0014:c:z1": {
+      "hash": "7a56be7504c01a7f342e42d8639b7715",
+      "text": "我买了五个苹果和一些牛奶。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18000
+    },
+    "passage:p1-0014:p0": {
+      "hash": "7b72861e9b439708f01b7371df2ff95f",
+      "text": "今天是星期日，我和妈妈去了超市。我买了五个苹果和一些牛奶。妈妈买了一件新衣服。我们都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 61920
+    },
+    "passage:p1-0014:q:c1": {
+      "hash": "9c9f4bf1844ca73a94f4cfcec8d2a7bc",
+      "text": "妈妈买了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0014:title": {
+      "hash": "73eb97223c05c0c008a722780059228c",
+      "text": "和妈妈去超市",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12096
+    },
+    "passage:p1-0015:c:z1": {
+      "hash": "9a226c87f3d1272c4d59e3f5a3e976b9",
+      "text": "弟弟，妈妈在哪儿呢？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p1-0015:p0": {
+      "hash": "c83144cd56c41abaa565116302a4d486",
+      "text": "小明：弟弟，妈妈在哪儿呢？弟弟：她在房间里看电视呢。小明：六点了，我们做饭吧。你会做饭吗？弟弟：会！我想吃面条儿，你呢？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 86688
+    },
+    "passage:p1-0015:q:c1": {
+      "hash": "8cf60635b833e005588cd27f60afd2a3",
+      "text": "妈妈在做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0015:title": {
+      "hash": "ded5ece0e79f8770b695c429cd00d9b6",
+      "text": "做晚饭",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0016:c:z1": {
+      "hash": "82b16504985218503774fad1a5ac447c",
+      "text": "今天晚上我想去你家吃饭，可以吗？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21456
+    },
+    "passage:p1-0016:p0": {
+      "hash": "7b0f25bc45ea77541f04de166affeef2",
+      "text": "“喂，小明，你在哪儿？”“我在公司。你有什么事？”“今天晚上我想去你家吃饭，可以吗？”“可以！我做饺子。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69120
+    },
+    "passage:p1-0016:q:c1": {
+      "hash": "75ccb2a58b1a592c9b36521a74348d1d",
+      "text": "小明现在在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0016:title": {
+      "hash": "2a014e9728fb321bbc58710902f1b3d5",
+      "text": "晚上去你家",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0018:c:z1": {
+      "hash": "845639c7ebdd3e51cf708fe8d5a02c55",
+      "text": "我的新老师是中国人，她很漂亮。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20880
+    },
+    "passage:p1-0018:p0": {
+      "hash": "04410cf3ace7229b46ca431f96de5137",
+      "text": "今天上午我有汉语课。我的新老师是中国人，她很漂亮。她说：“你们好！我很喜欢好学生。”我觉得她的课很好玩儿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 71856
+    },
+    "passage:p1-0018:q:c1": {
+      "hash": "4eb82d894d05a29b44d4bcd87797ef2b",
+      "text": "她的课怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0018:title": {
+      "hash": "4b5a3e77fcf649e3868d4f474ac651c1",
+      "text": "我的新老师",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0019:c:z1": {
+      "hash": "84c6ce068e9d57e744327a4a442cec58",
+      "text": "朋友打电话来，我们说汉语。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17712
+    },
+    "passage:p1-0019:p0": {
+      "hash": "20d8ca70060e7c9c91ba8eded14913c1",
+      "text": "今天下雨，我在家学习。我写汉字，读书，还喝茶。我觉得很好玩儿。朋友打电话来，我们说汉语。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 62784
+    },
+    "passage:p1-0019:q:c1": {
+      "hash": "d0b0b0e96d87ad1c957573ce403cdf60",
+      "text": "我在家喝什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0019:title": {
+      "hash": "2963c7c47c68b5128dd18be54b8fc7ad",
+      "text": "在家学汉语",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0020:c:z1": {
+      "hash": "8e749cca95ec7075d443aa492b86d3ee",
+      "text": "今天天气很热。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p1-0020:p0": {
+      "hash": "bcaaed6517b725898d88967b2a57f974",
+      "text": "今天天气很热。下午我和朋友去商店买水。我觉得这里的水很便宜。朋友说他想喝茶。我们都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 66672
+    },
+    "passage:p1-0020:q:c1": {
+      "hash": "0975b81f820e7e3b944a8e47dcfd6064",
+      "text": "朋友想喝什么?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0020:title": {
+      "hash": "64a7629dd67088442d182e5adb37e9b1",
+      "text": "热天买水",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0021:c:z1": {
+      "hash": "2635a171b54fa313ceefedbada24d636",
+      "text": "都是十二块钱，很便宜！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16704
+    },
+    "passage:p1-0021:p0": {
+      "hash": "a651ae0f972091f80e58c39949affaaf",
+      "text": "今天早上，我和小明在饭店吃早饭。我吃了两个包子和一个鸡蛋。小明吃了三个饺子。我们还要了一些水。都是十二块钱，很便宜！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 79200
+    },
+    "passage:p1-0021:q:c1": {
+      "hash": "69be59fae0d5673cc0c8f757969a4c62",
+      "text": "小明吃了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0021:title": {
+      "hash": "061a831321c609f34844de9c73a01c71",
+      "text": "饭店的早饭",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0022:c:z1": {
+      "hash": "c1eda276fbeca0a20cefe5e27cf3e7a6",
+      "text": "他很忙，白天在公司工作，晚上给我打电话。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 26640
+    },
+    "passage:p1-0022:p0": {
+      "hash": "2c20b8104199ff2c5997e1f0a7192c2b",
+      "text": "我哥哥在中国工作。他很忙，白天在公司工作，晚上给我打电话。今天他对我说：“明年我想回家。”我非常高兴！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 68688
+    },
+    "passage:p1-0022:q:c1": {
+      "hash": "ed7acb8ee4d77ed3ae326aa14cee7751",
+      "text": "哥哥晚上做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12096
+    },
+    "passage:p1-0022:title": {
+      "hash": "6e4772e0b7b0837ebd0264ae5cbcefb9",
+      "text": "哥哥的电话",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0023:c:z1": {
+      "hash": "2dde8cb63e130a25dca16295ac84428c",
+      "text": "我真高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0023:p0": {
+      "hash": "36ccd1e43697fe036e3b086cecc1c516",
+      "text": "我的手机在哪儿？桌子上没有，椅子上也没有。弟弟说：“你看，在你的衣服里！”我真高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 55872
+    },
+    "passage:p1-0023:q:c1": {
+      "hash": "0c6aa9866d00f8d93ea7920b598d699a",
+      "text": "手机在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0023:title": {
+      "hash": "76af9a03282523f8bd4085fd9a6709aa",
+      "text": "我的手机在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0024:c:z1": {
+      "hash": "fee30e9924d17bac5f8b26a460e9ece3",
+      "text": "妈妈做饭，爸爸喝茶。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15984
+    },
+    "passage:p1-0024:p0": {
+      "hash": "b844ed43fe74e53d3797303a1a227b83",
+      "text": "今天下雨，很冷。我在家里看电视。妹妹在房间里写汉字。妈妈做饭，爸爸喝茶。我们家人都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 67968
+    },
+    "passage:p1-0024:q:c1": {
+      "hash": "5567d9e2a5f988ca1de75ce13c284a5b",
+      "text": "谁在房间里写汉字？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14112
+    },
+    "passage:p1-0024:title": {
+      "hash": "5540445564cb092ca83e479a8e42593b",
+      "text": "下雨天",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0025:c:z1": {
+      "hash": "aaba555101b72fa7e1a6be2732f0e2af",
+      "text": "我们家五口人，大家都在家。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18000
+    },
+    "passage:p1-0025:p0": {
+      "hash": "d14da0ace4514d019ba88910a96e2031",
+      "text": "我叫小明，今年十九岁。我哥哥二十四岁，妹妹十岁。今天八号，星期天。我们家五口人，大家都在家。我爸爸做饭，我喝茶。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 81504
+    },
+    "passage:p1-0025:q:c1": {
+      "hash": "73077bb80802277bbd790ca05647b2cf",
+      "text": "小明的妹妹几岁？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12528
+    },
+    "passage:p1-0025:title": {
+      "hash": "997e444005a7ccfa8e4a562295a0288e",
+      "text": "我家的人",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0026:c:z1": {
+      "hash": "bcfb9b2b659a7a35ae74c61069a88e07",
+      "text": "我不上班，在家休息。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15408
+    },
+    "passage:p1-0026:p0": {
+      "hash": "eb9f62e1f86e5cdd1b7a2de18c189622",
+      "text": "今天下雪了。天气很冷。我不上班，在家休息。妈妈做饭，我喝热茶。小明说：“外边很漂亮，我们去玩吧！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 70848
+    },
+    "passage:p1-0026:q:c1": {
+      "hash": "b3cbe8995b862c3bf2d34a7a2d831f67",
+      "text": "今天天气怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0026:title": {
+      "hash": "69349e5cb5994d748829fb3f99236732",
+      "text": "下雪了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0027:c:z1": {
+      "hash": "b59448f2deeb2c3e74542a3db8dbfc9f",
+      "text": "我给小明打电话，他说：“我也喜欢这个歌，你唱吧！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 29520
+    },
+    "passage:p1-0027:p0": {
+      "hash": "ea34b67b5da2d78aeb251077c0a887fe",
+      "text": "今天我在家听歌。这个歌很好听，我想唱给朋友听。我给小明打电话，他说：“我也喜欢这个歌，你唱吧！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 60768
+    },
+    "passage:p1-0027:q:c1": {
+      "hash": "0598957f3deb7d4b2b76f51e22c19851",
+      "text": "小明喜欢什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0027:title": {
+      "hash": "b71abdf00d78677c204eed5e0167a2f7",
+      "text": "好听的歌",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0028:c:z1": {
+      "hash": "adb8826420a1dfd74ec5ee70fb6738f9",
+      "text": "他喜欢吃妈妈做的饺子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15120
+    },
+    "passage:p1-0028:p0": {
+      "hash": "a4b9786a372e07d5c83b631bd12fb97c",
+      "text": "我有一个中国朋友，他叫小明。他是大学生，他的汉语很好。他喜欢吃妈妈做的饺子。今天他给我两个好吃的包子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 67824
+    },
+    "passage:p1-0028:q:c1": {
+      "hash": "8b22bc75b347438137b4aec604c8e2f5",
+      "text": "今天小明给我什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p1-0028:title": {
+      "hash": "6ba354a206f105e1d2c77c2a11505124",
+      "text": "我的中国朋友",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0029:c:z1": {
+      "hash": "16c3b2fb1f81afbdffc5fa580dbcb66e",
+      "text": "明天他坐飞机回家。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p1-0029:p0": {
+      "hash": "3fe7a662e58331d75eca86f3eb0f01ee",
+      "text": "小明的哥哥在中国工作。明天他坐飞机回家。小明非常高兴，今天早上很早起床，在家做饭。他想给哥哥做好吃的菜。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 73728
+    },
+    "passage:p1-0029:q:c1": {
+      "hash": "712856d3b4672e23b5838044af02cd7e",
+      "text": "小明的哥哥在哪儿工作？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15696
+    },
+    "passage:p1-0029:title": {
+      "hash": "db8cc9f4906dccd151e3b34bdc8fdffa",
+      "text": "哥哥明天回家",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11952
+    },
+    "passage:p1-0030:c:z1": {
+      "hash": "29dd2da1a701b88d62b8a3da76545b98",
+      "text": "他有一个问题，不知道这个汉字怎么写。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22176
+    },
+    "passage:p1-0030:p0": {
+      "hash": "9d97512b9fc8a4936e855917ca4a88e9",
+      "text": "小明在上课。他有一个问题，不知道这个汉字怎么写。他问老师：“请您写一下，可以吗？”老师说：“可以，你看一下。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69264
+    },
+    "passage:p1-0030:q:c1": {
+      "hash": "61ec9901fa39aaa18f1e1ad2955f56c0",
+      "text": "小明有什么问题？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p1-0030:title": {
+      "hash": "12d79b6d1bd0cf720679ad913f538b12",
+      "text": "请您写一下",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0031:c:z1": {
+      "hash": "51a4db5bd3bd82d5111f7516fc87b531",
+      "text": "爸爸开车，我坐在车里。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16416
+    },
+    "passage:p1-0031:p0": {
+      "hash": "1e6eab7c71378c32dd074212890a1f71",
+      "text": "今天早上，我起床很早。爸爸开车，我坐在车里。我们去学校。我在学校学习汉语，爸爸去公司工作。晚上我们都回家，妈妈做饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 80352
+    },
+    "passage:p1-0031:q:c1": {
+      "hash": "325d508ae096151d0a5134fe80bb57ef",
+      "text": "爸爸去哪儿工作？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0031:title": {
+      "hash": "f564ea2551b23cafee301aa63e0051c2",
+      "text": "和爸爸去学校",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p1-0032:c:z1": {
+      "hash": "ed73309cc2ab2941f6874cfa4480b1fa",
+      "text": "晚上他在房间里看书，觉得很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21456
+    },
+    "passage:p1-0032:p0": {
+      "hash": "459893406f3782b56dc5ef938e10d91e",
+      "text": "小明的新房间很小，也有点儿冷。桌子很新，椅子也很好看。他很喜欢这个房间。晚上他在房间里看书，觉得很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69264
+    },
+    "passage:p1-0032:q:c1": {
+      "hash": "c6d24780a336957e6467c12b8e80727f",
+      "text": "小明的新房间怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13968
+    },
+    "passage:p1-0032:title": {
+      "hash": "eb32bc9c29c430c3f48b9a890cdf7ef5",
+      "text": "小明的新房间",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0033:c:z1": {
+      "hash": "24653b8788b956c0c44ff636c69f7089",
+      "text": "晚上我们去饭店吃饭，七点半。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19296
+    },
+    "passage:p1-0033:p0": {
+      "hash": "4fb8f02584909a61748dbbe9f79b619b",
+      "text": "今天八月六号，星期五。我今年二十岁，小明十九岁。他是我的同学。晚上我们去饭店吃饭，七点半。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 64224
+    },
+    "passage:p1-0033:q:c1": {
+      "hash": "b97e9da6184f4599c5972f56adb2c97d",
+      "text": "小明今年多少岁？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13104
+    },
+    "passage:p1-0033:title": {
+      "hash": "fd2d4ebc99df495b6d5c94e0e81b3968",
+      "text": "今天八月六号",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p1-0035:c:z1": {
+      "hash": "a7c5ba7861c80b7465c3bf2c66c09485",
+      "text": "书店里有很多书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p1-0035:p0": {
+      "hash": "dbcf81838e33416fa76d9743fe4cfe79",
+      "text": "今天是星期六。我和朋友去书店。书店里有很多书。我买了两本汉语书，朋友买了一本电影书。我们都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 68256
+    },
+    "passage:p1-0035:q:c1": {
+      "hash": "e9c6aa6859540f234d0b1b1129f3b143",
+      "text": "朋友买了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0035:title": {
+      "hash": "dda90dd005e4e2511fc50504a1feb673",
+      "text": "在书店",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0036:c:z1": {
+      "hash": "6dfd275f0a9969cf1f1b99bd489ee842",
+      "text": "你喜欢喝茶吗？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0036:p0": {
+      "hash": "84d172a2d56486d5b14e80d5c13a52aa",
+      "text": "小明问小英：“你喜欢喝茶吗？”小英说：“很喜欢。”小明说：“我有中国茶，你想喝一点儿吗？”小英说：“好！这是新茶吗？”小明说：“是，我今天买的。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 93888
+    },
+    "passage:p1-0036:q:c1": {
+      "hash": "3bef135f6328465b62050dfa8c7c6fad",
+      "text": "小明今天买了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p1-0036:title": {
+      "hash": "13659faa8ee13d359671a01d5b862f56",
+      "text": "喝茶吗？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0037:c:z1": {
+      "hash": "466cb73881651548f8c04f3884a4a757",
+      "text": "坐飞机去。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0037:p0": {
+      "hash": "dfad498fb5389686714fb7654038ff5e",
+      "text": "小明问：“明年你想去哪儿？”我说：“我想去中国。”小明问：“你怎么去？”我说：“坐飞机去。”小明问：“中国有什么好玩儿的？”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 75888
+    },
+    "passage:p1-0037:q:c1": {
+      "hash": "48e4103bc2354a0c54d1d288414d1b4a",
+      "text": "“我”明年想去哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0037:title": {
+      "hash": "b0771230925a7d8484a433dc942bcf53",
+      "text": "明年去哪儿",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0038:c:z1": {
+      "hash": "868fc638d8dba45d25ad505e83e8cdd1",
+      "text": "我很喜欢吃饺子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p1-0038:p0": {
+      "hash": "8e85106aba1e9ce041c0825b5f7ee260",
+      "text": "小明问我：“明天中午我做饺子，你想不想来我家？”我说：“想，我很喜欢吃饺子。你家有没有水果？”他说：“有，你不要买东西。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 76032
+    },
+    "passage:p1-0038:q:c1": {
+      "hash": "9e84e5fa422343fec5501afdc49c4822",
+      "text": "小明明天中午做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14544
+    },
+    "passage:p1-0038:title": {
+      "hash": "2e3ebfbd937a9baa4f42f213648fcf5e",
+      "text": "你想不想来我家？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0039:c:z1": {
+      "hash": "b26bb43aa48b292046acebe525c728b2",
+      "text": "今天天气很冷，外边还下雨。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19152
+    },
+    "passage:p1-0039:p0": {
+      "hash": "dadc9cbce031c570adc1466605d78e07",
+      "text": "今天天气很冷，外边还下雨。妈妈对儿子说：“多穿一件衣服！不要玩手机，现在去上学吧。”儿子说：“好，妈妈再见！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 72144
+    },
+    "passage:p1-0039:q:c1": {
+      "hash": "b3cbe8995b862c3bf2d34a7a2d831f67",
+      "text": "今天天气怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0039:title": {
+      "hash": "0f20ed63e5219a3a364d9e887a5ccb50",
+      "text": "今天很冷",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0040:c:z1": {
+      "hash": "57a400b8f7a3ccf3bbfa568f686cb0b7",
+      "text": "你是在哪儿学的？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p1-0040:p0": {
+      "hash": "e1ac5341ec32b6ea2b8d551bb289c03d",
+      "text": "小明，你做的饺子真好吃！我太喜欢了！你是在哪儿学的？是妈妈给你的书吗？我也想学做饺子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 61344
+    },
+    "passage:p1-0040:q:c1": {
+      "hash": "0ca17339232ac7b3cf0433a2cc659369",
+      "text": "小明做了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0040:title": {
+      "hash": "8c89c649c639c55c9231372284b94b47",
+      "text": "好吃的饺子",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0041:c:z1": {
+      "hash": "e95e15e0da0a1cab04ea342f56316b24",
+      "text": "我们都很喜欢她。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0041:p0": {
+      "hash": "7d4e5f31af36c347281f04d4f4773ba8",
+      "text": "小红问：“那个人是谁？”小明说：“他是我哥哥，他是大学生。那个女士是他的女朋友，她是医生。我们都很喜欢她。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69408
+    },
+    "passage:p1-0041:q:c1": {
+      "hash": "75cb2788e2675874555d36d43473f30e",
+      "text": "哥哥的女朋友的工作是什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15696
+    },
+    "passage:p1-0041:title": {
+      "hash": "a97f8767a0fdbd8d4814e456c9840ebb",
+      "text": "那个人是谁？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0044:c:z1": {
+      "hash": "ecfe5eb20788c2380627ef5e67e21a18",
+      "text": "公司里有八个人，包子太少了！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18288
+    },
+    "passage:p1-0044:p0": {
+      "hash": "d643b5bd56f88abe65694e9db2aa33e8",
+      "text": "中午我在公司吃饭。桌子上有六个包子和两个鸡蛋。公司里有八个人，包子太少了！小明说：“我去超市买一些吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 66816
+    },
+    "passage:p1-0044:q:c1": {
+      "hash": "d9bf62611f17faec249928060420d7bf",
+      "text": "公司里有几个人？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p1-0044:title": {
+      "hash": "f532e67c4b666c08cd34acdbacd4ab9f",
+      "text": "公司的午饭",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0045:c:z1": {
+      "hash": "58b21c8d5dada1e71bd46c4b111aeb2e",
+      "text": "下午我回家睡觉。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p1-0045:p0": {
+      "hash": "2a7335fcb74d4d1eba7f8fba525f0bd2",
+      "text": "小明，我今天不能上班。我生病了，早上去医院看病。医生说没有大事，我要多喝水，多休息。下午我回家睡觉。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 71136
+    },
+    "passage:p1-0045:q:c1": {
+      "hash": "0fac2a0c0e91081d4dbf8159a4c7a504",
+      "text": "她早上去医院做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14112
+    },
+    "passage:p1-0045:title": {
+      "hash": "7d751c312d8d5780e33f541f2a0c81e1",
+      "text": "我生病了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0046:c:z1": {
+      "hash": "8e1a956308100c12e77d20ab14b896f3",
+      "text": "明年我想坐飞机去看他。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15552
+    },
+    "passage:p1-0046:p0": {
+      "hash": "95e3f7f9412ea93aaa1ef13ed12a10ab",
+      "text": "我哥哥在中国工作。明年我想坐飞机去看他。他说，那里的火车很好玩儿，我们可以坐火车去玩儿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 56880
+    },
+    "passage:p1-0046:q:c1": {
+      "hash": "5ae6dc342f4ab5312bc3f6d4e9eb51a4",
+      "text": "明年我想怎么去看哥哥？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15696
+    },
+    "passage:p1-0046:title": {
+      "hash": "09b7d66493757be5aafbd58ff9576a2c",
+      "text": "坐飞机去看哥哥",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p1-0047:c:z1": {
+      "hash": "a041b810817f4d3484b839bc210ec165",
+      "text": "我没有多少钱，我给妈妈一个苹果。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21024
+    },
+    "passage:p1-0047:p0": {
+      "hash": "cee780ddfd846e3feaf5d88627e597f7",
+      "text": "今天我很高兴。妈妈给我一个新手机。我没有多少钱，我给妈妈一个苹果。妈妈说：“谢谢，我很喜欢！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 62784
+    },
+    "passage:p1-0047:q:c1": {
+      "hash": "bdc717d7c6673b719c0d869a08d43af6",
+      "text": "我给妈妈什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0047:title": {
+      "hash": "f0d55a62cf793626b4d677e6835a04b9",
+      "text": "一个苹果",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0048:c:z1": {
+      "hash": "6ef4805caa9b8942c0a17a9c3e26ba69",
+      "text": "今天星期日，我不上班。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16128
+    },
+    "passage:p1-0048:p0": {
+      "hash": "cfac436315a18402e2e1f601d9507e28",
+      "text": "今天星期日，我不上班。我起床很晚，没吃早饭。现在十二点了，我很想吃面条儿。外边很热，我不想去饭店。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 67392
+    },
+    "passage:p1-0048:q:c1": {
+      "hash": "18870a769f774a855d01c2609d24a1aa",
+      "text": "我现在想做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p1-0048:title": {
+      "hash": "82ae79bdfb1dd6109598231b16e5ba73",
+      "text": "星期日的中午",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p1-0049:c:z1": {
+      "hash": "50ea91f2194040f1a9b5ae03ec1f47ba",
+      "text": "这件衣服很漂亮，也很便宜。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18576
+    },
+    "passage:p1-0049:p0": {
+      "hash": "fbfd50e17778abbf84eb963171b79378",
+      "text": "今天我和姐姐去商店买衣服。这件衣服很漂亮，也很便宜。姐姐买了一件，我也买了一件。我们都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 63936
+    },
+    "passage:p1-0049:q:c1": {
+      "hash": "bdd3f600a93160d4c82abd45540b77ea",
+      "text": "这件衣服怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0049:title": {
+      "hash": "ccbc2a32fb7dfcf2eeb610c028e97cac",
+      "text": "和姐姐买衣服",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p1-0050:c:z1": {
+      "hash": "804387d2842fa1c1e50e477717fac6cd",
+      "text": "今天晚上她给我们做饭，我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21744
+    },
+    "passage:p1-0050:p0": {
+      "hash": "98985d0cb7e6d683076727715728f5ad",
+      "text": "我姐姐在大学工作。她是老师，还是我的好朋友。她会做饭，还会唱歌。今天晚上她给我们做饭，我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 67536
+    },
+    "passage:p1-0050:q:c1": {
+      "hash": "4f727b2b544669fc3ef9fd5117045c01",
+      "text": "姐姐在哪儿工作？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0050:title": {
+      "hash": "323fde049998d731149efe70ae43e819",
+      "text": "我的姐姐",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0051:c:z1": {
+      "hash": "36e58ae1503df4ba268af2678b2ac56f",
+      "text": "下午我给小明打电话，我们去商店买了一些东西。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 26496
+    },
+    "passage:p1-0051:p0": {
+      "hash": "bd9208acbba196018310d8f869658f49",
+      "text": "昨天是星期日，我起床很晚。我吃了两个包子，喝了牛奶。下午我给小明打电话，我们去商店买了一些东西。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 61776
+    },
+    "passage:p1-0051:q:c1": {
+      "hash": "efdebb4c47a7b75ce0daa21080355f63",
+      "text": "我昨天吃了几个包子？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13680
+    },
+    "passage:p1-0051:title": {
+      "hash": "c2134a95db6214fa1f0baadb3efc993a",
+      "text": "星期日",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0052:c:z1": {
+      "hash": "aef8f37b5e72899b95235e67da85d449",
+      "text": "我下班了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0052:p0": {
+      "hash": "a051c18beba425fce07474a74fc7fff9",
+      "text": "妈妈：小明，现在九点了，你还在公司吗？小明：我下班了。天晚了，我坐出租车回家。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 55008
+    },
+    "passage:p1-0052:q:c1": {
+      "hash": "49d8ce9ee7543e09f2d877a3a7f07dc5",
+      "text": "小明怎么回家？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0052:title": {
+      "hash": "7ffe30f1f722428e1a6ef7e66b771b38",
+      "text": "九点了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0053:c:z1": {
+      "hash": "1babf458ca1d38bb2669417534552102",
+      "text": "我正在公司工作。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12528
+    },
+    "passage:p1-0053:p0": {
+      "hash": "506aa04eece4ab3ab8ebd99cc9ac3fcb",
+      "text": "小明：喂，爸爸，你在做什么？爸爸：我正在公司工作。你呢？小明：我在家看电视。晚上你回家吗？爸爸：回，我六点下班。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 85392
+    },
+    "passage:p1-0053:q:c1": {
+      "hash": "50fb86adaf4c4674578e387a0e130f67",
+      "text": "爸爸现在在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0053:title": {
+      "hash": "66d9575a72d512fa8f98a3e55d164526",
+      "text": "你在做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0055:c:z1": {
+      "hash": "cfc36c765ccd5ac7cb3f125305a84eec",
+      "text": "我在超市呢，我在买苹果和牛奶。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21024
+    },
+    "passage:p1-0055:p0": {
+      "hash": "37b647c0658bf0bd4cfaa9c87104e052",
+      "text": "喂，小明，你在哪儿呢？我在超市呢，我在买苹果和牛奶。你呢？我在家看电视呢。好，你也买一些面包吧。晚上见！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 76608
+    },
+    "passage:p1-0055:q:c1": {
+      "hash": "82548c41845e8786561edcc1b9f79716",
+      "text": "小明在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0055:title": {
+      "hash": "d926e0daba1d440972a4524146b54917",
+      "text": "你在哪儿呢？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0056:c:z1": {
+      "hash": "8ce47d9260a66d8631dac6020982cf4d",
+      "text": "“太贵了，那个呢？”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13104
+    },
+    "passage:p1-0056:p0": {
+      "hash": "239e8168c4ab3f87f2bb96671130f66e",
+      "text": "小明在超市买水果。他问：“苹果多少钱？”“五块五。”“太贵了，那个呢？”“那个四块。”小明买了两个，给了她十块钱。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 76896
+    },
+    "passage:p1-0056:q:c1": {
+      "hash": "9685bd1af83cf70f8b271a9d9bd9ba98",
+      "text": "小明买了几个苹果？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p1-0056:title": {
+      "hash": "41ca21b81287aaab2a1b778892a1db75",
+      "text": "在超市买苹果",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p1-0058:c:z1": {
+      "hash": "12636f02cd6bfaab0c44dff47adcdd27",
+      "text": "我和女朋友想去电影院看电影。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19584
+    },
+    "passage:p1-0058:p0": {
+      "hash": "938e5ac15bccc733b9aa3fa49b0dc414",
+      "text": "小明：今年十月八号是星期六。我和女朋友想去电影院看电影。你也去吧？电影是下午三点。我们在电影院见！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 70992
+    },
+    "passage:p1-0058:q:c1": {
+      "hash": "eb44e177259e969156d520cdea159176",
+      "text": "他们星期几去看电影？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14112
+    },
+    "passage:p1-0058:title": {
+      "hash": "c804480a1c9e0c8e9e0db71e835d78f4",
+      "text": "星期六看电影",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p1-0059:c:z1": {
+      "hash": "fa407a7ce15382048b6dc9bbe53f9b41",
+      "text": "晚上七点，我们在家吃晚饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18576
+    },
+    "passage:p1-0059:p0": {
+      "hash": "b066a3c700fabac517338ea0d244390d",
+      "text": "我爸爸工作很忙。他早上六点起床，七点半去公司。下午五点十分下班。晚上七点，我们在家吃晚饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 63072
+    },
+    "passage:p1-0059:q:c1": {
+      "hash": "83ecc38d35986215ee999bf35bdae399",
+      "text": "爸爸下午几点下班？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p1-0059:title": {
+      "hash": "681c273cfe6b939c1ea25de7593a6cc8",
+      "text": "爸爸的一天",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0060:c:z1": {
+      "hash": "907f9cd84a2204a5262e52815d8ffd95",
+      "text": "白天，爸爸和妈妈去上班，我去上学。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 24048
+    },
+    "passage:p1-0060:p0": {
+      "hash": "37dc8521f343fb3a61abdf6502aee23d",
+      "text": "我家有一只猫和一只狗。白天，爸爸和妈妈去上班，我去上学。晚上我们都在家。我喜欢猫和狗，猫和狗也喜欢我。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69696
+    },
+    "passage:p1-0060:q:c1": {
+      "hash": "88f3acb64d8195996677eb4daaa0b051",
+      "text": "白天谁去上班？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p1-0060:title": {
+      "hash": "9e36719419fa023485e0bc386fa728bf",
+      "text": "我家的猫和狗",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p1-0061:c:z1": {
+      "hash": "9d168b9f52146d1dfa4cd0ce64e767c8",
+      "text": "现在请读汉字，不要说话。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17424
+    },
+    "passage:p1-0061:p0": {
+      "hash": "cfbc2aeb9da08fc91589f03f382635a4",
+      "text": "上课了！老师说：“大家好！请坐。现在请读汉字，不要说话。”小明说：“老师，我有问题。”老师说：“好，请问。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 78624
+    },
+    "passage:p1-0061:q:c1": {
+      "hash": "4896073f273284fb301820167ab1d77a",
+      "text": "小明有什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0061:title": {
+      "hash": "4b9bb201189b4793367e3f828d94b4e0",
+      "text": "上课了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0062:c:z1": {
+      "hash": "7b02dea38b1e90178b44b88dcf99de61",
+      "text": "小明有两个面包，他给了我一个。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19152
+    },
+    "passage:p1-0062:p0": {
+      "hash": "e128a3c3c243f94b7e34b64e0a807c19",
+      "text": "今天我有很多工作，没有时间吃午饭。小明有两个面包，他给了我一个。我很高兴，说：“谢谢你！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 57312
+    },
+    "passage:p1-0062:q:c1": {
+      "hash": "4896073f273284fb301820167ab1d77a",
+      "text": "小明有什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0062:title": {
+      "hash": "0379f1b6206d76d851bdece3279ed44c",
+      "text": "我很忙",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0063:c:z1": {
+      "hash": "944284178648801f90a074d938dee5f2",
+      "text": "我喜欢去书店看书，也喜欢去商店买水果。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 25632
+    },
+    "passage:p1-0063:p0": {
+      "hash": "26c2c3804ccd75417199bda6478c5b15",
+      "text": "我住在学校里。我的房间外边是一个商店，那边是书店。我喜欢去书店看书，也喜欢去商店买水果。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 59616
+    },
+    "passage:p1-0063:q:c1": {
+      "hash": "167447a1e4670c53f1a54cbd1bb54c1b",
+      "text": "我的房间外边是什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p1-0063:title": {
+      "hash": "69002e54d8ee02386b7fe88b51827bf8",
+      "text": "我住在学校里",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p1-0064:c:z1": {
+      "hash": "59a9b64dc0ec69e94568ee193d66eeb1",
+      "text": "他在看电视呢。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p1-0064:p0": {
+      "hash": "284124bdc4f8923490f4a9cd096491ce",
+      "text": "小明：妈妈，你在做什么呢？妈妈：我正在做晚饭呢。今天我做饺子和鸡蛋。小明：太好了！爸爸呢？妈妈：他在看电视呢。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 82656
+    },
+    "passage:p1-0064:q:c1": {
+      "hash": "014140d86f634aee110a0071eadde9ad",
+      "text": "爸爸现在在做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12960
+    },
+    "passage:p1-0064:title": {
+      "hash": "d3f8439ad186169cff0fc9bb6a5d696f",
+      "text": "妈妈在做什么呢？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p1-0065:c:z1": {
+      "hash": "8b0f264b55c460cc098a1973eb196a50",
+      "text": "第二课是电脑课，我不太喜欢。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19152
+    },
+    "passage:p1-0065:p0": {
+      "hash": "f0dc27de78408cb4d6e1b4a4ae33fc9b",
+      "text": "小明：今天是我上大学的第一天。我的第一课是汉语课，老师很好。第二课是电脑课，我不太喜欢。你呢？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 65520
+    },
+    "passage:p1-0065:q:c1": {
+      "hash": "39854901e41df68a08724465f0b87840",
+      "text": "小明的第二课是什么课？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15840
+    },
+    "passage:p1-0065:title": {
+      "hash": "29c82dbfde7eb14fb7827d37293d9177",
+      "text": "大学的第一天",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
     "passage:p2-0001:c:z1": {
       "hash": "f204ce4fba750f06c63738ab22d45ec9",
       "text": "饭馆在大学旁边，很大。",
@@ -1865,6 +3209,1833 @@
     "passage:p2-0010:title": {
       "hash": "9e8a5614fefe2e15140dae6b98442c84",
       "text": "再睡一会儿",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0011:c:z1": {
+      "hash": "dca86197240ffdb433ca1f4444c47e89",
+      "text": "他不知道怎么走，就问车站的一位女士。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22464
+    },
+    "passage:p2-0011:c:z2": {
+      "hash": "4a6bbd8aca82e14c6931e236381c8864",
+      "text": "你从这儿往前走，到那个门口，再往右走。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 24624
+    },
+    "passage:p2-0011:c:z3": {
+      "hash": "9c637afab2f263b60fdcb4c7bee8a1f6",
+      "text": "朋友很高兴，说：“你来得真快！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20448
+    },
+    "passage:p2-0011:p0": {
+      "hash": "3b83554a83ae834439a956ed20e7d9ed",
+      "text": "小明今天要去机场找朋友。他不知道怎么走，就问车站的一位女士。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 38880
+    },
+    "passage:p2-0011:p1": {
+      "hash": "90f8957962f1cf7f103f4f9f68244568",
+      "text": "“请问，去机场怎么走？”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14976
+    },
+    "passage:p2-0011:p2": {
+      "hash": "6161f9322ce1e6b49a28f08cd6db95f4",
+      "text": "女士说：“你从这儿往前走，到那个门口，再往右走。那儿有地铁。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 39024
+    },
+    "passage:p2-0011:p3": {
+      "hash": "76c7c05890765fcde06f680e68722005",
+      "text": "小明问：“坐地铁要多少分钟？”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20304
+    },
+    "passage:p2-0011:p4": {
+      "hash": "6f7753258feee100f79ffb6cccf932df",
+      "text": "女士说：“从这里到机场要六十分钟。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 23184
+    },
+    "passage:p2-0011:p5": {
+      "hash": "b0cf4ad73b872e7a8ef95d059333387c",
+      "text": "小明说：“谢谢您！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0011:p6": {
+      "hash": "e037c66f83444e27bd60eeacf884b887",
+      "text": "他往前走，找到了地铁。从下午一点到两点，他都在地铁上。两点，朋友在机场门口等他。朋友很高兴，说：“你来得真快！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 75600
+    },
+    "passage:p2-0011:q:c1": {
+      "hash": "66ef56b7788557db0df5daac737eb105",
+      "text": "小明今天为什么要去机场？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16992
+    },
+    "passage:p2-0011:q:c2": {
+      "hash": "ff66e7f440b5966b4787aa4f7825aee7",
+      "text": "从这里到机场要多少分钟？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17712
+    },
+    "passage:p2-0011:q:c3": {
+      "hash": "b011a79a64e42dcd00e6546f34290bab",
+      "text": "小明在哪儿看见朋友？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p2-0011:title": {
+      "hash": "893a218efa14b2e53e39576f75f76651",
+      "text": "去机场",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0012:c:z1": {
+      "hash": "fa2be42c2966edab8a485b56df88dc1c",
+      "text": "哥哥从包里拿出手机，给爸爸打电话。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22464
+    },
+    "passage:p2-0012:c:z2": {
+      "hash": "181cb9ff47871521fa12f07892761dbe",
+      "text": "我和妈妈一起去机场送他。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16416
+    },
+    "passage:p2-0012:c:z3": {
+      "hash": "49f6b65abf880e47618af8b568188302",
+      "text": "妈妈给哥哥一件新衣服，还给他一本书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22464
+    },
+    "passage:p2-0012:p0": {
+      "hash": "962abe1e0103e9adf25b8038e8714da4",
+      "text": "今天是星期天，我哥哥要去中国工作。我和妈妈一起去机场送他。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 38880
+    },
+    "passage:p2-0012:p1": {
+      "hash": "c98ea6704b9ccd14f16a4bcc7ebc6315",
+      "text": "我们从家里坐出租车去机场，路上有点儿慢。哥哥从包里拿出手机，给爸爸打电话。他说：“爸爸，我们快到机场了。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 66240
+    },
+    "passage:p2-0012:p2": {
+      "hash": "e8ffc768cbe366b7d2ec8bfaea566fbd",
+      "text": "到了机场，妈妈给哥哥一件新衣服，还给他一本书。哥哥很高兴，他说：“谢谢妈妈！到了中国，我会给你们打电话。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 65664
+    },
+    "passage:p2-0012:p3": {
+      "hash": "3597c8b4289524b4978439f29a7d7774",
+      "text": "我从门口看着他走进去，我有点儿累，但是也很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 29088
+    },
+    "passage:p2-0012:q:c1": {
+      "hash": "ea6be6826bb5f4148f490489d4e9a3bb",
+      "text": "哥哥要去哪儿工作？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0012:q:c2": {
+      "hash": "1c81c0a842a043b0187daad90ea145d4",
+      "text": "他们怎么去机场？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0012:q:c3": {
+      "hash": "34311f406ddb680206660da6048f760d",
+      "text": "妈妈给哥哥什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0012:title": {
+      "hash": "aaff36b48ace68990b221aaba4c2651b",
+      "text": "去机场送哥哥",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0013:c:z1": {
+      "hash": "a990ee37be1eb73e52fc52a3ba25f18b",
+      "text": "他想买一件新衣服。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13392
+    },
+    "passage:p2-0013:c:z2": {
+      "hash": "787d9f9e586167793277513699353aa3",
+      "text": "我们去饭馆吃饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12096
+    },
+    "passage:p2-0013:c:z3": {
+      "hash": "1e0db9e61b9b27fec7ba62de0fb32388",
+      "text": "饭馆里的面条儿比家里的好吃，米饭也很不错。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 26784
+    },
+    "passage:p2-0013:p0": {
+      "hash": "52efa462af77229459da1e1b68b3d3b2",
+      "text": "今天是星期天，我跟哥哥一起去商场。哥哥比我大三岁，也比我高。他想买一件新衣服。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 53136
+    },
+    "passage:p2-0013:p1": {
+      "hash": "d4c4660c1f4bdc601c0c9e58af1c7efe",
+      "text": "商场里的人很多。红色的衣服比黑色的贵，但是哥哥觉得红色的比黑色的好看。他问我：“你觉得怎么样？”我说：“很好看！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 74448
+    },
+    "passage:p2-0013:p2": {
+      "hash": "746e5299ec6937e2d56fc57927b3897c",
+      "text": "他买了红色的衣服。我们去饭馆吃饭。饭馆里的面条儿比家里的好吃，米饭也很不错。我跟哥哥说：“今天真高兴！”哥哥说：“明天我还想跟你一起去书店。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 89856
+    },
+    "passage:p2-0013:q:c1": {
+      "hash": "dfaadaa626b7397df96229247be60b39",
+      "text": "今天我跟谁一起去商场？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15120
+    },
+    "passage:p2-0013:q:c2": {
+      "hash": "1f394820d7429655697dfedcb91b858b",
+      "text": "哥哥觉得哪个颜色好看？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16416
+    },
+    "passage:p2-0013:q:c3": {
+      "hash": "257a5a4e1915fa3fd2ddb4c1b5ab2dec",
+      "text": "饭馆里的什么比家里的好吃？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16704
+    },
+    "passage:p2-0013:title": {
+      "hash": "3f6e1dbbac23cb573a87d1ccaf6f016f",
+      "text": "跟哥哥去商场",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0014:c:z1": {
+      "hash": "e8394a9884a8c59fdcdf31db022815cd",
+      "text": "我们都喜欢踢足球。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0014:c:z2": {
+      "hash": "47a6f5aceae558163b3a56dd6a097ccd",
+      "text": "早上八点，我在学校外边等他。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19872
+    },
+    "passage:p2-0014:c:z3": {
+      "hash": "70ee6f472903ac945df10eb8f64c2f8a",
+      "text": "我们给他买了一些水果和药。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16128
+    },
+    "passage:p2-0014:p0": {
+      "hash": "e34414c06612f7fb3dc1c6d3be52d19a",
+      "text": "今天是星期天，天气很好。我跟小明是同学，也是好朋友。我们都喜欢踢足球。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 49392
+    },
+    "passage:p2-0014:p1": {
+      "hash": "14e09e50c9f1638821557140fc7996e6",
+      "text": "早上八点，我在学校外边等他。九点了，他还没有来。我给他打电话，他说他不能去踢球，因为他生病了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 63936
+    },
+    "passage:p2-0014:p2": {
+      "hash": "da7ab143db7fab0347e6ce8f1c35a078",
+      "text": "我有点儿不高兴，但是我知道他身体不好。下午，我跟哥哥去看他。我们给他买了一些水果和药。因为小明病了，所以我们没有踢球。他的妈妈说：“谢谢你们。”小明很高兴，我也很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 105408
+    },
+    "passage:p2-0014:q:c1": {
+      "hash": "cef3facc5519cc0624f390b77be239d0",
+      "text": "小明为什么没有来？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p2-0014:q:c2": {
+      "hash": "dde07f0c9eae84f96c3c152a5490ca97",
+      "text": "他们喜欢做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0014:q:c3": {
+      "hash": "88075b5a51f1b7890ad5e6c4d4f41900",
+      "text": "下午我跟谁去看小明？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14544
+    },
+    "passage:p2-0014:title": {
+      "hash": "1d11164a564dc0bb0ff5dcdd9fea6227",
+      "text": "小明生病了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0015:c:z1": {
+      "hash": "472afb188db2ed12a4f219d44f846e71",
+      "text": "因为雨很大，所以我们不能再踢了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21744
+    },
+    "passage:p2-0015:c:z2": {
+      "hash": "76200048f5cbe289b17814d47ecaf035",
+      "text": "小明跑得很快，他踢得最好。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18864
+    },
+    "passage:p2-0015:c:z3": {
+      "hash": "feaf7cbdd31b374902381e1cf834f512",
+      "text": "在饭馆，我们点了面条儿和饺子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18864
+    },
+    "passage:p2-0015:p0": {
+      "hash": "d4357f2e4f9d77e31f8d89a405cb1a7b",
+      "text": "今天是星期天，天气很好。我和朋友小明去踢足球。虽然我踢得不太好，但是我很喜欢踢球。小明跑得很快，他踢得最好。我们高兴地踢了一个小时。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 88848
+    },
+    "passage:p2-0015:p1": {
+      "hash": "98f511c5c379da66cca2c96ee3334042",
+      "text": "一会儿，天阴了，下雨了。因为雨很大，所以我们不能再踢了。小明问我：“我们回家还是去饭馆？”我想了想，说：“那我们去饭馆吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 78480
+    },
+    "passage:p2-0015:p2": {
+      "hash": "42d38c1e39a795e595e6d809e480a223",
+      "text": "在饭馆，我们点了面条儿和饺子。小明吃得很多，他笑着说：“踢完球，饭真好吃！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 48384
+    },
+    "passage:p2-0015:q:c1": {
+      "hash": "ea9ae3c4514e414d1e1777782a3c75cf",
+      "text": "今天他们做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0015:q:c2": {
+      "hash": "11a3b779fe22ff3a226c1149f5c9cea4",
+      "text": "他们为什么不踢了？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11952
+    },
+    "passage:p2-0015:q:c3": {
+      "hash": "3d54ffc76271b23bbbf57b5acbcd8035",
+      "text": "谁踢得最好？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0015:title": {
+      "hash": "9fbd64b51640a970034b00adc47d1bbf",
+      "text": "下雨的足球天",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0016:c:z1": {
+      "hash": "110af1073c9d231ff55943caf02e43c9",
+      "text": "饭馆的门开着，里面坐着很多人。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20592
+    },
+    "passage:p2-0016:c:z2": {
+      "hash": "5d0c0e52e5dd30ae87b2ef52a67c9227",
+      "text": "我没吃过这里的鱼，所以要了一条鱼。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20736
+    },
+    "passage:p2-0016:c:z3": {
+      "hash": "6d6b8ab3e4b67b23105335f7896294f5",
+      "text": "我们明天还想再来。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0016:p0": {
+      "hash": "dded9a36f088f8a410a1e98f9587958f",
+      "text": "昨天我和朋友小明去了一家新饭馆。饭馆的门开着，里面坐着很多人。我没来过这里，但是小明来过。他说这里的饺子非常好吃。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 77904
+    },
+    "passage:p2-0016:p1": {
+      "hash": "513c57cd5d244e388b8246798cb86f9a",
+      "text": "我们坐在桌子旁边。旁边站着一个小孩儿，手里拿着一个包子。他看着我们笑。我没吃过这里的鱼，所以要了一条鱼。小明要了饺子。鱼很好吃，我觉得这家饭馆很不错。我们明天还想再来。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 111168
+    },
+    "passage:p2-0016:q:c1": {
+      "hash": "c78d35513dc6a1ad14cddd2501a67243",
+      "text": "谁来过这个饭馆？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p2-0016:q:c2": {
+      "hash": "5bd4b35b03694efc4acde67bfb19972d",
+      "text": "小孩儿手里拿着什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12528
+    },
+    "passage:p2-0016:q:c3": {
+      "hash": "a722405ea916be6d7fb5341695179c16",
+      "text": "我要了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0016:title": {
+      "hash": "2b23daabc072dcfb1a623169d9c6fa5a",
+      "text": "新饭馆",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0017:c:z1": {
+      "hash": "6c36d2d0d2a6d5eaa4b73063d9b57037",
+      "text": "我想买一本汉语书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13248
+    },
+    "passage:p2-0017:c:z2": {
+      "hash": "cc44457a53754d723ee44c50d1eef922",
+      "text": "喂,小明,你在哪儿啊?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15552
+    },
+    "passage:p2-0017:c:z3": {
+      "hash": "37a5b94177f62bd881de9dcff9373851",
+      "text": "我还看见了一本新的,但是有点儿贵。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20592
+    },
+    "passage:p2-0017:p0": {
+      "hash": "6fa20c136a7634c8b57b7565dbaf3733",
+      "text": "妈妈:喂,小明,你在哪儿啊?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19584
+    },
+    "passage:p2-0017:p1": {
+      "hash": "64a88dbba0cdfaa62d5249fd75aff718",
+      "text": "小明:我在书店呢。我想买一本汉语书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 26928
+    },
+    "passage:p2-0017:p2": {
+      "hash": "d9f5e441ffc8c5bccc24e6dd51b61fd6",
+      "text": "妈妈:你找到了吗?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13248
+    },
+    "passage:p2-0017:p3": {
+      "hash": "a5fe8aed18f3ea7e40dbf04e76069f38",
+      "text": "小明:找到了。这本是红色的,很好看。我还看见了一本新的,但是有点儿贵。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 48240
+    },
+    "passage:p2-0017:p4": {
+      "hash": "5b2dd874b84e67864b7d5c6f7242e843",
+      "text": "妈妈:你买红色的吧。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14832
+    },
+    "passage:p2-0017:p5": {
+      "hash": "9431120aa4c895d20c41d3d080630f53",
+      "text": "小明:好啊。妈妈,你在做什么呢?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 24912
+    },
+    "passage:p2-0017:p6": {
+      "hash": "78315eecc05199f7e907b699fb5290d6",
+      "text": "妈妈:我在做饭呢。你回来吃晚饭吧。你爱吃的饺子做好了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 38592
+    },
+    "passage:p2-0017:p7": {
+      "hash": "8d516767832ea631e1f96fb8bb3abcd2",
+      "text": "小明:太好了!我现在就回去。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19728
+    },
+    "passage:p2-0017:p8": {
+      "hash": "d71245ad12bd9abf577e18404a24baf3",
+      "text": "妈妈:路上慢一点儿。你的手机呢?我打电话,你没听见。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 34992
+    },
+    "passage:p2-0017:p9": {
+      "hash": "695d41a12e15e260913d654894ad04a9",
+      "text": "小明:对不起,我的手机在书包里。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22320
+    },
+    "passage:p2-0017:q:c1": {
+      "hash": "fbd87c822fe14dd44c282aebec6e1d63",
+      "text": "小明现在在哪儿?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0017:q:c2": {
+      "hash": "529d17fd1b3d1e1ff005f7bd53cc1678",
+      "text": "小明想买什么?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p2-0017:q:c3": {
+      "hash": "d58f245bdf1e3e6648f49b6c543e9209",
+      "text": "妈妈做好了什么?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p2-0017:title": {
+      "hash": "8e348d1ae770fd54c76853c5b928752b",
+      "text": "书店里的电话",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p2-0018:c:z1": {
+      "hash": "f2185c200fbf8a8fa885c5efaa1cd046",
+      "text": "小明坐地铁去超市。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14688
+    },
+    "passage:p2-0018:c:z2": {
+      "hash": "ab09ee7787254c876194746b0ffd1237",
+      "text": "妈妈在家做饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0018:c:z3": {
+      "hash": "f207739a03167e7a9a3a75923bba9518",
+      "text": "今天是星期天，天气很好。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18432
+    },
+    "passage:p2-0018:p0": {
+      "hash": "b4e0ba91396c5d2e6cc5efd88bc0aacb",
+      "text": "今天是星期天，天气很好。小明早上起床，想去超市买东西。妈妈说：“你去买吃的和喝的吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 57024
+    },
+    "passage:p2-0018:p1": {
+      "hash": "8ffb01fd2ef296522cd1600978f65a3c",
+      "text": "小明坐地铁去超市。超市里人很多。他买了面包、牛奶和水果。他想买苹果，但是红色的太贵，绿色的便宜，所以他买了绿色的。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 79488
+    },
+    "passage:p2-0018:p2": {
+      "hash": "a339c17d035a8c09b27e1cef0f0c11e6",
+      "text": "小明坐公交车回家。妈妈在家做饭。小明说：“我买的东西都在这儿。”妈妈很高兴，说：“谢谢你！我们一起吃饭吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 73152
+    },
+    "passage:p2-0018:q:c1": {
+      "hash": "b8dc3ba7af018f33e0b409662ae176bf",
+      "text": "小明去超市做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13680
+    },
+    "passage:p2-0018:q:c2": {
+      "hash": "0021728ded690600e895404bc4fdb255",
+      "text": "小明为什么买绿色的？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14256
+    },
+    "passage:p2-0018:q:c3": {
+      "hash": "49d8ce9ee7543e09f2d877a3a7f07dc5",
+      "text": "小明怎么回家？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p2-0018:title": {
+      "hash": "977a5daac878eb140da0627ba3b93df1",
+      "text": "星期天的早上",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0019:c:z1": {
+      "hash": "d6ff9e95c179094b01104e4d4fa5b14c",
+      "text": "早上，妈妈叫我去超市买水果。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19872
+    },
+    "passage:p2-0019:c:z2": {
+      "hash": "17fc98827ac0cad353ff5562ab5cc802",
+      "text": "超市里买东西的人很多。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15984
+    },
+    "passage:p2-0019:c:z3": {
+      "hash": "04adce474926002a392e019cd5a3e7a6",
+      "text": "小明送我一本汉语书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15264
+    },
+    "passage:p2-0019:p0": {
+      "hash": "041d368a7d4862813cb84f130d69858f",
+      "text": "今天是我的生日。早上，妈妈叫我去超市买水果。超市里买东西的人很多。我买了苹果和牛奶，还买了一个白色的杯子。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 69552
+    },
+    "passage:p2-0019:p1": {
+      "hash": "aaa8daf9f9d493abc8057b7dfbe878d4",
+      "text": "下午，朋友们来我家。小明说：“我请你们去饭馆吃饭吧。”妈妈说：“不要去，我来做饭。”晚上，我们吃了妈妈做的饺子，大家都觉得非常好吃。小明送我一本汉语书。我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 105840
+    },
+    "passage:p2-0019:q:c1": {
+      "hash": "5aa2b5436cd68e18a13b04ec8eac7aa7",
+      "text": "谁叫“我”去超市？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0019:q:c2": {
+      "hash": "a14a096eb4ac8e517c24e65f7d8c27a8",
+      "text": "“我”在超市没有买什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0019:q:c3": {
+      "hash": "e630d28a31a90acc11faaba9f02c02e3",
+      "text": "晚上大家吃了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0019:title": {
+      "hash": "8ba155c2647a38b3a07d4fd46a3c5f4b",
+      "text": "我的生日",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0020:c:z1": {
+      "hash": "b24f81d79e57c2a526967e1f08e30afc",
+      "text": "商场里人很多，东西也很便宜。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19728
+    },
+    "passage:p2-0020:c:z2": {
+      "hash": "ba54a8486622d961930d0137f0505560",
+      "text": "中午我们在饭馆吃饭。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0020:c:z3": {
+      "hash": "cec327765bc918a7b49ec525b37be182",
+      "text": "吃完饭，我们走路回家。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15552
+    },
+    "passage:p2-0020:p0": {
+      "hash": "e9a3d36b088b3a31f39b9625f0dfacc0",
+      "text": "今天是星期天，天气很好。我和朋友小明去商场买东西。商场里人很多，东西也很便宜。我们都喜欢这个商场。小明想买一件红色的衣服，我想买一本新书。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 92880
+    },
+    "passage:p2-0020:p1": {
+      "hash": "e2d44623c158d7e8dd756c2e0f9011ca",
+      "text": "中午我们在饭馆吃饭。饭馆不大，但是菜非常好吃。小明喝红茶，我喝牛奶。吃完饭，我们走路回家。路上我有点儿累，但是很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 80640
+    },
+    "passage:p2-0020:q:c1": {
+      "hash": "af5ece15d5b80fc4c211273c665dc523",
+      "text": "今天是星期几？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0020:q:c2": {
+      "hash": "79f08364fc383178dccf496be338279d",
+      "text": "小明想买什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p2-0020:q:c3": {
+      "hash": "201e840097230910cc1f19b117b22869",
+      "text": "饭馆怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0020:title": {
+      "hash": "d58282cbf23d6fb4a47e21aa72863b4f",
+      "text": "星期天去商场",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p2-0022:c:z1": {
+      "hash": "e6fd94ec12e3ddfb3673c0c687a9500b",
+      "text": "打车太贵，开车也很慢。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17280
+    },
+    "passage:p2-0022:p0": {
+      "hash": "03e88466bfb3c647cf979188ac6e0f47",
+      "text": "小明：今天下雨，我们怎么去电影院？小红：打车太贵，开车也很慢。我觉得还是坐地铁吧。小明：好，我们六点在电影院见。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 80064
+    },
+    "passage:p2-0022:q:c1": {
+      "hash": "63ab9601e9dd352ca040a5abd9d75a72",
+      "text": "小红觉得怎么去电影院好？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16992
+    },
+    "passage:p2-0022:title": {
+      "hash": "ee7ea155284293ed30e748b9323be67e",
+      "text": "我们怎么去?",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0023:c:z1": {
+      "hash": "92e1a2b359c8cefab051b3180669845d",
+      "text": "现在天气很冷，快要下雪了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18288
+    },
+    "passage:p2-0023:p0": {
+      "hash": "d3df4e154ae6d8d5e05c1248233af5c8",
+      "text": "小明在车站给妈妈打电话。“妈妈，火车就要开了。我坐火车回家，下午三点就到了。现在天气很冷，快要下雪了。你在家等我吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 79776
+    },
+    "passage:p2-0023:q:c1": {
+      "hash": "d34c315ba3e70381d2fe64da1e12db79",
+      "text": "小明坐什么回家？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12528
+    },
+    "passage:p2-0023:title": {
+      "hash": "4974b3eadf64f9a67895b6379e02522e",
+      "text": "火车就要开了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0024:c:z1": {
+      "hash": "a01d2a7d7076e22223d0b1854c25ee1d",
+      "text": "明天你要上学，别看了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15840
+    },
+    "passage:p2-0024:p0": {
+      "hash": "11943796f616198d7ae62372378d04e8",
+      "text": "妈妈：小明，都十一点了，你怎么还不睡觉？小明：妈妈，这个电影很好看，我想看完。妈妈：明天你要上学，别看了。小明：好，我现在就睡。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 89568
+    },
+    "passage:p2-0024:q:c1": {
+      "hash": "2a11b029a4bf290926a8f95582803cf7",
+      "text": "小明现在在做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p2-0024:title": {
+      "hash": "153c0cf74f97e5069b41ac92746b2151",
+      "text": "都十一点了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0025:c:z1": {
+      "hash": "8b5823a0715fad9d53d5a62b2a77f463",
+      "text": "他的手机找到了，在椅子下面。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19296
+    },
+    "passage:p2-0025:p0": {
+      "hash": "4c27d14c0557a66135d88e35ee1daf28",
+      "text": "小明今天早上起床很晚。他的手机找到了，在椅子下面。衣服已经洗好了，早饭也做好了。但是他的书包还没有找到。妈妈说：“别忙，一会儿再找吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 87984
+    },
+    "passage:p2-0025:q:c1": {
+      "hash": "b5538c4605854ac83b805ced51739760",
+      "text": "小明的什么还没有找到？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15840
+    },
+    "passage:p2-0025:title": {
+      "hash": "db4d26418a68a88b0c6bef4cf674133d",
+      "text": "找书包",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0026:c:z1": {
+      "hash": "1e343128707aec1ede669d9c0b8e666a",
+      "text": "苹果三块一个，很便宜。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16704
+    },
+    "passage:p2-0026:p0": {
+      "hash": "dbb55268feae432c23d3d8a26b672915",
+      "text": "小明是我的新同学。他今年十九岁，大学生。今天星期天，我们去商店买水果。苹果三块一个，很便宜。他买了五个。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 75456
+    },
+    "passage:p2-0026:q:c1": {
+      "hash": "9685bd1af83cf70f8b271a9d9bd9ba98",
+      "text": "小明买了几个苹果？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p2-0026:title": {
+      "hash": "83bc015e23d8e7942e52f4b694567b04",
+      "text": "星期天买水果",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p2-0027:c:z1": {
+      "hash": "4ba780e5fc089acb60d9416238963755",
+      "text": "我希望明天还能看见它。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15840
+    },
+    "passage:p2-0027:p0": {
+      "hash": "4cf885a426cf178f79600e407bcf2245",
+      "text": "今天早上，我在门口看见一只白色的猫。小明说：“这是我昨天看见的猫！”我给它喝了一点儿牛奶。它喝完就跑了。我希望明天还能看见它。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 81648
+    },
+    "passage:p2-0027:q:c1": {
+      "hash": "bf0ace9a9c0b8ab3d259fcf80cf5d232",
+      "text": "我给猫喝了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0027:title": {
+      "hash": "e7698b52a80b3b80c214c0bf81435f14",
+      "text": "门口的猫",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0028:c:z1": {
+      "hash": "b2790ca5630bee3503aa1dec49356c26",
+      "text": "但是有一个汉字，我写错了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17712
+    },
+    "passage:p2-0028:p0": {
+      "hash": "b2f55d7aceec73332452004e7c1b3db3",
+      "text": "今天上午有汉语课。老师说得很慢，我听懂了。但是有一个汉字，我写错了。下课后，我问老师，老师教我，我就写好了。我真高兴！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 83088
+    },
+    "passage:p2-0028:q:c1": {
+      "hash": "78d2925d4a5ea21a5fa0a7de668d8290",
+      "text": "老师说话怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0028:title": {
+      "hash": "09fbac491822986314001296f5f0d19e",
+      "text": "我写错了一个字",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0029:c:z1": {
+      "hash": "e950135faff0dfcda7e1cdf1caec0488",
+      "text": "奶奶说：“我在做饭，你进来吧！”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19440
+    },
+    "passage:p2-0029:p0": {
+      "hash": "0c4b8c1225963e85d0fd087f05b1d29c",
+      "text": "小明在门口给奶奶打电话：“奶奶，我到了，你出来吧。”奶奶说：“我在做饭，你进来吧！”小明说：“好，我进去了。”奶奶说：“你过来看，今天有鱼和饺子！”小明很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 99072
+    },
+    "passage:p2-0029:q:c1": {
+      "hash": "68aa4616b7defb7837a19a70a6a52d6b",
+      "text": "奶奶今天做了什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12528
+    },
+    "passage:p2-0029:title": {
+      "hash": "21516812c56d4379de6a44d9cc3f38e5",
+      "text": "奶奶家的门口",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p2-0031:c:z1": {
+      "hash": "9660acc416bc7fde9788058ee0b1a771",
+      "text": "我们都很高兴，也很累，就坐下来休息。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 23616
+    },
+    "passage:p2-0031:p0": {
+      "hash": "d19d794548c73c34343960d2be72e05e",
+      "text": "今天天气很好，我和小明在学校玩球。他的狗在旁边看我们。球飞出去了，狗很快跑过去。一会儿，它拿着球跑回来了。我们都很高兴，也很累，就坐下来休息。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 93024
+    },
+    "passage:p2-0031:q:c1": {
+      "hash": "e2ba9cc8f348e3b189a3c4ef474f5df9",
+      "text": "球飞出去以后，狗做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16560
+    },
+    "passage:p2-0031:title": {
+      "hash": "f67cab0c58b2fecbcc409bfbdb75b7fa",
+      "text": "小狗拿球",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0032:c:z1": {
+      "hash": "48ee5e8f27a004aa69a8320bfa8f06de",
+      "text": "我游得不好，也游得很慢。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15984
+    },
+    "passage:p2-0032:p0": {
+      "hash": "1e9e804948d2d84d7143cdff9e261521",
+      "text": "我的同学小明很喜欢游泳。他经常早上去游泳，游得很快。我游得不好，也游得很慢。昨天他教我游泳，他说：“你不要太累，慢一点儿。”我今天觉得身体很舒服，明天还想和他一起去。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 105696
+    },
+    "passage:p2-0032:q:c1": {
+      "hash": "67801b897f4aabea9e36b8d6c718c376",
+      "text": "小明游泳游得怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13680
+    },
+    "passage:p2-0032:title": {
+      "hash": "6ac17728f9fbdd85700d261ff9bf8c91",
+      "text": "小明游得很快",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0033:c:z1": {
+      "hash": "1d4261c4eae6fbde1f564cbf7ef49c6b",
+      "text": "我给他打电话，他说路上车很多，他已经在公交车上坐了四十分钟。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 38448
+    },
+    "passage:p2-0033:p0": {
+      "hash": "1cfb4ad863a03a4e903bc23e4f21cea2",
+      "text": "今天我在车站等朋友。我等了一个小时，他还没有来。我给他打电话，他说路上车很多，他已经在公交车上坐了四十分钟。我很累，所以在椅子上坐了一会儿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 89280
+    },
+    "passage:p2-0033:q:c1": {
+      "hash": "c48363b469c6408186269d54dde6155f",
+      "text": "我在车站等了多长时间？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15696
+    },
+    "passage:p2-0033:title": {
+      "hash": "e5debe4ae57e305d2377e0ae588693e9",
+      "text": "在车站等朋友",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0034:c:z1": {
+      "hash": "825278258de9a0ab4a44d8ee2aa72e25",
+      "text": "他比我小三岁，但是他比我高一点儿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20448
+    },
+    "passage:p2-0034:p0": {
+      "hash": "e639feb5e4074cea5ebc69442743ece2",
+      "text": "我有一个弟弟，他叫小明。他比我小三岁，但是他比我高一点儿。他今年十四岁，是中学生。他经常打篮球，我喜欢跑步。昨天他回家早了一个小时，因为他想和我一起看电影。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 100512
+    },
+    "passage:p2-0034:q:c1": {
+      "hash": "17727a4819243540e8c042037ccec7d6",
+      "text": "小明比我小几岁？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p2-0034:title": {
+      "hash": "66429cab09c43261a99b9dbf547596c1",
+      "text": "我的弟弟",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0035:c:z1": {
+      "hash": "12fc31188efaadb6978193e81b175b97",
+      "text": "我身体不太好，今天头很疼。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18576
+    },
+    "passage:p2-0035:p0": {
+      "hash": "b67bcf77aa8b459ab76b4de6a81d4c53",
+      "text": "我的朋友小红是大学生。她个子很高，眼睛很大，身体也很好。她爱运动，每天早上跑步。我身体不太好，今天头很疼。小红说：“我们去医院吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 87840
+    },
+    "passage:p2-0035:q:c1": {
+      "hash": "c019091e3c44551da0eff6ccfaf38206",
+      "text": "今天谁头很疼？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p2-0035:title": {
+      "hash": "45139322ab7b1ab601a3836c2832a6ec",
+      "text": "我的朋友小红",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0036:c:z1": {
+      "hash": "2e929481e2f92b83757cf759c8ad4cb0",
+      "text": "小明问：“你喝咖啡还是喝茶？”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20880
+    },
+    "passage:p2-0036:p0": {
+      "hash": "3bd26cf3aa7a9599a79db94ce5833abb",
+      "text": "今天天气很热。小明和朋友在咖啡店。小明问：“你喝咖啡还是喝茶？”朋友说：“我想喝奶茶。”小明说：“这里没有奶茶，有红茶和绿茶。”朋友说：“那我喝绿茶吧。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 101952
+    },
+    "passage:p2-0036:q:c1": {
+      "hash": "00192cf8948434e02ca8e8a7c7924244",
+      "text": "朋友喝什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0036:title": {
+      "hash": "5d34a0f5a8e0ff5c1422fbc829a9b127",
+      "text": "喝茶还是喝咖啡",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0037:c:z1": {
+      "hash": "4d9c9427c01890bc3354ca7478b8a15e",
+      "text": "小明，明天有汉语考试。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16992
+    },
+    "passage:p2-0037:p0": {
+      "hash": "98cd9ab29119b3ec75a5d45a40caf02b",
+      "text": "妈妈：小明，明天有汉语考试。别玩手机了，早一点儿睡觉吧。小明：好，妈妈。我不玩了。妈妈：别忘了拿笔。明天早上我做早饭，你想吃什么？小明：我想吃鸡蛋和面包。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 110880
+    },
+    "passage:p2-0037:q:c1": {
+      "hash": "0ba80f842ae59cf4e7851a620d393d65",
+      "text": "妈妈想让小明做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13968
+    },
+    "passage:p2-0037:title": {
+      "hash": "a98addd263c1f460ec840b1ff3a72b84",
+      "text": "明天有考试",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0038:c:z1": {
+      "hash": "2abc6df175ca78ed3b73970587928a67",
+      "text": "我想买这块，但是我没有钱。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18288
+    },
+    "passage:p2-0038:p0": {
+      "hash": "dbd37ab57d29887fbaf44639d895a6e6",
+      "text": "今天我在商店看见一块手表。它是白色的，很漂亮，也不贵。我的手表是黑色的，有点儿大。我想买这块，但是我没有钱。明天我再来看看吧。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 85968
+    },
+    "passage:p2-0038:q:c1": {
+      "hash": "00e5694706e71bc2d43590f82e5eeb30",
+      "text": "我今天为什么没有买手表？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15552
+    },
+    "passage:p2-0038:title": {
+      "hash": "67147f5e68c6577c698369ea72395ef9",
+      "text": "一块新手表",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0041:c:z1": {
+      "hash": "ff039a55eea8cf14d22c0207723544ae",
+      "text": "外面下雪了，路上的车很少。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18576
+    },
+    "passage:p2-0041:p0": {
+      "hash": "764d56bb37342ae19fe862de0a930d66",
+      "text": "今天天气不好。昨天有点儿冷，今天比昨天冷。外面下雪了，路上的车很少。我不想出门。妈妈说：“在家喝热茶吧。”我觉得家里比外面舒服。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 89280
+    },
+    "passage:p2-0041:q:c1": {
+      "hash": "8585c4306d77e5fb27e362b2ceb1085a",
+      "text": "今天的天气怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12096
+    },
+    "passage:p2-0041:title": {
+      "hash": "56ac319762a88900c5fd461ebca845c4",
+      "text": "下雪的一天",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0042:c:z1": {
+      "hash": "83d223153f654c286d790cee777edf84",
+      "text": "但是网上的要等三天，商店的今天就可以拿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 24768
+    },
+    "passage:p2-0042:p0": {
+      "hash": "0fead4d116089aa6f76b3fe48baa2a67",
+      "text": "我想买新手机。商店的手机三千块，网上的比商店的便宜两百块。但是网上的要等三天，商店的今天就可以拿。小明说：“你再想一下吧。”我说：“我不忙，可以等。”所以我在网上买了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 108720
+    },
+    "passage:p2-0042:q:c1": {
+      "hash": "2a8039060a70ffb2668fb95bcaa215b4",
+      "text": "我为什么在网上买手机？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14976
+    },
+    "passage:p2-0042:title": {
+      "hash": "531ba44631820c6d3a35723069bae1ca",
+      "text": "在网上买手机",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0043:c:z1": {
+      "hash": "658bdd5e3c31430bc733e24662036bbb",
+      "text": "我这儿没有你那儿那么热，还下雨了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19008
+    },
+    "passage:p2-0043:p0": {
+      "hash": "b58dda7f5a585d1f0be988c31b9c9b4b",
+      "text": "小明：喂，小红，你那儿天气怎么样？小红：很热！去年没有这么热，我不想出门。你那儿呢？小明：我这儿没有你那儿那么热，还下雨了。你可以来我家玩。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 92016
+    },
+    "passage:p2-0043:q:c1": {
+      "hash": "1a2335996bd691cd2233652887272c35",
+      "text": "小明那儿的天气怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13392
+    },
+    "passage:p2-0043:title": {
+      "hash": "877f35b9feb763338563b89f10aaa627",
+      "text": "两个地方的天气",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p2-0044:c:z1": {
+      "hash": "27dcdf87b5366dd1276be2c49a6bd606",
+      "text": "今天下课后，我们一起去学校里玩儿。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20448
+    },
+    "passage:p2-0044:p0": {
+      "hash": "65b3629c01c3c97dbc4c77d073985a68",
+      "text": "小明是我的同学。他唱歌唱得比我好听。但是我写汉字比他写得好，说汉语也说得比他快。今天下课后，我们一起去学校里玩儿。我们都很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 84528
+    },
+    "passage:p2-0044:q:c1": {
+      "hash": "8da7c357be9b8421aa2d2868e4c4e847",
+      "text": "谁唱歌唱得好听？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13248
+    },
+    "passage:p2-0044:title": {
+      "hash": "b5a178ab1faf4bf375680c14ef723342",
+      "text": "我和小明",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0045:c:z1": {
+      "hash": "b25cbfe92c990286cb2532695f122e54",
+      "text": "是谁教你的？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0045:p0": {
+      "hash": "76313e25abecb7235b73d51a0f351a30",
+      "text": "小明：你的汉语真好！你是在哪儿学的？小红：我是在大学学的。小明：是谁教你的？小红：是我的老师。我是去年开始学的，现在我很喜欢汉字。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 93456
+    },
+    "passage:p2-0045:q:c1": {
+      "hash": "0a0b6b2d8faad61b8c22eca14212921f",
+      "text": "小红是什么时候开始学汉语的？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18720
+    },
+    "passage:p2-0045:title": {
+      "hash": "f5a139500f2bd1021328dc0fa54b0641",
+      "text": "你的汉语真好",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p2-0046:c:z1": {
+      "hash": "a1b9a0612ae3daf4f28351727b2c21fa",
+      "text": "超市里的苹果很便宜，我们也买了一些。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 22176
+    },
+    "passage:p2-0046:p0": {
+      "hash": "0f385389cd1c1263c4a38eb0775d378b",
+      "text": "今天是星期天，妈妈让我去超市买东西。她叫我买牛奶、鸡蛋和面包。弟弟也想去，妈妈说：“好，你们一起去吧。”超市里的苹果很便宜，我们也买了一些。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 86832
+    },
+    "passage:p2-0046:q:c1": {
+      "hash": "83a8bd0310aed8786b0c7e49acc8d0c9",
+      "text": "妈妈叫我买什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11808
+    },
+    "passage:p2-0046:title": {
+      "hash": "d8384bf3ccab7b569b6729fa8260a7d3",
+      "text": "妈妈让我去超市",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p2-0047:c:z1": {
+      "hash": "c60380304178e5eed1b5f8e98787b060",
+      "text": "这本书不贵，只有三十块。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17136
+    },
+    "passage:p2-0047:p0": {
+      "hash": "64ec2f227afb70400769cfb401d83e22",
+      "text": "明天是老师的生日。我想送给老师一本汉语书。这本书不贵，只有三十块。哥哥说他要送给老师一些红茶。我觉得很好。老师喜欢喝茶，也喜欢看书。我们都希望老师高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 106128
+    },
+    "passage:p2-0047:q:c1": {
+      "hash": "d52515927ff2f01fcd1870a4fc3583e5",
+      "text": "我想送给老师什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p2-0047:title": {
+      "hash": "dc436b38afff5c7987f19e875fcc23d5",
+      "text": "送老师的生日礼物",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13536
+    },
+    "passage:p2-0049:c:z1": {
+      "hash": "c633bba1d7dc977bfd4b2f70597a40a4",
+      "text": "我跑得不太快，朋友跑得很快。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18720
+    },
+    "passage:p2-0049:p0": {
+      "hash": "830c72f6583bdec2283109107d5701e1",
+      "text": "今天下午，我和朋友去打篮球。虽然天气有点儿热，但是我们都很高兴。我跑得不太快，朋友跑得很快。打完球，我们喝了很多水，还吃了一些水果。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 83520
+    },
+    "passage:p2-0049:q:c1": {
+      "hash": "b3cbe8995b862c3bf2d34a7a2d831f67",
+      "text": "今天天气怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11664
+    },
+    "passage:p2-0049:title": {
+      "hash": "cd83ca40a373de854fd79468b6b82930",
+      "text": "打篮球",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0050:c:z1": {
+      "hash": "81560b7cb475b9111639a0fbc90575c8",
+      "text": "现在我有点儿累，头也很疼。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17712
+    },
+    "passage:p2-0050:p0": {
+      "hash": "4d051a6e8a61ce2f79ee4d4460e90155",
+      "text": "小明，对不起，我今天不能去上课。因为我昨天晚上看电影，睡得很晚，所以今天早上没有起床。现在我有点儿累，头也很疼。你可以告诉老师吗？谢谢你！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 92592
+    },
+    "passage:p2-0050:q:c1": {
+      "hash": "66db9a36f3c6451a945c94fa22a8599d",
+      "text": "我今天为什么不能去上课？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 15840
+    },
+    "passage:p2-0050:title": {
+      "hash": "1c4130cd3a9fb4ab27a75e5555cb7086",
+      "text": "我今天不能去上课",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13248
+    },
+    "passage:p2-0051:c:z1": {
+      "hash": "ef34d31ce5314936219b47405f562174",
+      "text": "小明很爱看书，但是他一看书就想睡觉。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 26496
+    },
+    "passage:p2-0051:p0": {
+      "hash": "9cca5c3c89512016e89e348a0b4f19b8",
+      "text": "小明很爱看书，但是他一看书就想睡觉。昨天晚上，他只看了十分钟，就睡了。今天早上，妈妈问他：“那本书好看吗？”小明说：“很好看，但是我一看就累。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 94176
+    },
+    "passage:p2-0051:q:c1": {
+      "hash": "c80ade320468636cc994feeafb3d4e21",
+      "text": "小明一看书就怎么样？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13680
+    },
+    "passage:p2-0051:title": {
+      "hash": "c171dedaf08f04dda1fb4a2137004c05",
+      "text": "一看书就想睡觉",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12672
+    },
+    "passage:p2-0054:c:z1": {
+      "hash": "4be1ca6899878f01dbc56ec1f4a4452b",
+      "text": "我只学过一点儿汉语，但是认识一些汉字。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 23328
+    },
+    "passage:p2-0054:p0": {
+      "hash": "2634b14a156275a633f874a20985612f",
+      "text": "小明，你去过中国吗？我去年去过一次。我在中国坐过火车，也吃过饺子。我只学过一点儿汉语，但是认识一些汉字。明年我还想去，你想和我一起去吗？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 88560
+    },
+    "passage:p2-0054:q:c1": {
+      "hash": "e390f0eaf1e1f393fef0bdd4f3afe1b7",
+      "text": "说话的人在中国坐过什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17280
+    },
+    "passage:p2-0054:title": {
+      "hash": "ed9670bb3dfaa2ce9e13fbfa07c13b5c",
+      "text": "你去过中国吗？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0055:c:z1": {
+      "hash": "58d917a532bd5a66f1d0b73fad11a86b",
+      "text": "第一个鸡蛋很好吃，第二个不太好看。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21168
+    },
+    "passage:p2-0055:p0": {
+      "hash": "71b0960b157c490df97634e0917ecf17",
+      "text": "今天是我第一次做饭。我做了米饭和两个鸡蛋。第一个鸡蛋很好吃，第二个不太好看。妈妈说：“不错！”我很高兴，明天还要做。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 76752
+    },
+    "passage:p2-0055:q:c1": {
+      "hash": "4e10fccdc3bc2ab48945e5afbc1adb29",
+      "text": "哪个鸡蛋很好吃？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p2-0055:title": {
+      "hash": "1a11f383c443e049538cdab726481aed",
+      "text": "我第一次做饭",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0056:c:z1": {
+      "hash": "fced5f806582aa0492ff664e0227d2b1",
+      "text": "回家的路上，我看见小明。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 17424
+    },
+    "passage:p2-0056:p0": {
+      "hash": "31ec986ea9bb377bffe18914e38f5c07",
+      "text": "今天下午我去商店买东西。我买了几个苹果、几个鸡蛋和一些面包。回家的路上，我看见小明。他说：“你的东西真多！”我说：“明天朋友们要来，我想做饭。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 93888
+    },
+    "passage:p2-0056:q:c1": {
+      "hash": "5bb4ab7ea22a832b81b18463145fe08a",
+      "text": "我为什么买这么多东西？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 14112
+    },
+    "passage:p2-0056:title": {
+      "hash": "7d882996e24e9c1c320954166bc85282",
+      "text": "买东西",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0057:c:z1": {
+      "hash": "8b1b4cdad7859e82a018c8dc2cd9a6d5",
+      "text": "我们点了两个菜和米饭，花了五十多块，不贵。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 27936
+    },
+    "passage:p2-0057:p0": {
+      "hash": "71c57b74f15a5e48dd5e658226863bde",
+      "text": "今天中午，我和同学去饭馆吃饭。饭馆里有三十多个人，很热。我们点了两个菜和米饭，花了五十多块，不贵。饭很好吃，我们很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 81648
+    },
+    "passage:p2-0057:q:c1": {
+      "hash": "7a812df8712962550b2be26f48e9c027",
+      "text": "饭馆里有多少人？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12096
+    },
+    "passage:p2-0057:title": {
+      "hash": "17c18ff82050160e47618c8216cfdabc",
+      "text": "饭馆里的中午",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11520
+    },
+    "passage:p2-0058:c:z1": {
+      "hash": "8255b2f2bf00a189e5698722685afa56",
+      "text": "他的飞机晚了，我在机场等了两个多小时。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 25344
+    },
+    "passage:p2-0058:p0": {
+      "hash": "a45eadd03cb4217180ec0b1d39e11a8b",
+      "text": "今天我去机场找朋友。他的飞机晚了，我在机场等了两个多小时。我有点儿累，就在咖啡店买了咖啡，太贵了！但是朋友来了，我很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 80496
+    },
+    "passage:p2-0058:q:c1": {
+      "hash": "f84a14eccecee04cad706050c46fe3ea",
+      "text": "我在机场等了多少个小时？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16704
+    },
+    "passage:p2-0058:title": {
+      "hash": "33b9468dcda83c2ae8ba34135d048710",
+      "text": "在机场等朋友",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11376
+    },
+    "passage:p2-0059:c:z1": {
+      "hash": "fbde8334ab9410b6f32543a6629b0275",
+      "text": "你有时间就来玩儿吧！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12240
+    },
+    "passage:p2-0059:p0": {
+      "hash": "6e04b1c29b787328d88dee4533576b32",
+      "text": "我的房间不大，但是很舒服。里面有床、桌子、椅子什么的。我喜欢在这里读书、写字、上网什么的。你有时间就来玩儿吧！",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 72576
+    },
+    "passage:p2-0059:q:c1": {
+      "hash": "0bc77ac709fe8c47c018447aaf77c6ce",
+      "text": "我的房间里有什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12384
+    },
+    "passage:p2-0059:title": {
+      "hash": "764c6fcc0ef0178cc6804c80df20959a",
+      "text": "我的小房间",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0060:c:z1": {
+      "hash": "950d698798fb9b7c98e53447a8a606b3",
+      "text": "他跑进教室，老师已经在里面了。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20736
+    },
+    "passage:p2-0060:p0": {
+      "hash": "2ba4dae851867ab9c907b47ae919dedb",
+      "text": "小明今天上课晚了。他跑进教室，老师已经在里面了。老师说：“快坐下吧！”小明从书包里拿出书和本子，打开书。他很不好意思，下课后对老师说：“对不起。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 97632
+    },
+    "passage:p2-0060:q:c1": {
+      "hash": "1033addb0c85d876c583ce89f5657db8",
+      "text": "小明为什么对老师说“对不起”？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 18288
+    },
+    "passage:p2-0060:title": {
+      "hash": "0457afe4013518e3abf8bbb27a51526a",
+      "text": "上课晚了",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0061:c:z1": {
+      "hash": "3faa9ae333d221e483e3c9dde5c91842",
+      "text": "我女儿也八岁，但是她没有那么高。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20016
+    },
+    "passage:p2-0061:p0": {
+      "hash": "572925c3feb8eee179da8318281abc15",
+      "text": "“小明，你儿子今年几岁了？”“他八岁。他的个子很高，已经有我这么高了！”“真的吗？我女儿也八岁，但是她没有那么高。”“你女儿喜欢喝牛奶吗？我儿子每天都喝，还经常跑步。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 102096
+    },
+    "passage:p2-0061:q:c1": {
+      "hash": "103a8fa94f56dd70ac664397a7e6f233",
+      "text": "小明的儿子每天做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16848
+    },
+    "passage:p2-0061:title": {
+      "hash": "b527b95e389c26f61c1a3e713b4064e7",
+      "text": "我的儿子很高",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0062:c:z1": {
+      "hash": "e8979939db9e21148ffad8268fc0282c",
+      "text": "今天我不舒服，所以去医院看病。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 20016
+    },
+    "passage:p2-0062:p0": {
+      "hash": "6387046f4ba27fc6684c296e03ab8f20",
+      "text": "今天我不舒服，所以去医院看病。医院里人很多，椅子上坐着两个小孩儿，门口站着一个医生。医生穿着白色的衣服，手里拿着一个本子。他问我：“你哪里不舒服？”我说：“我头疼。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 102672
+    },
+    "passage:p2-0062:q:c1": {
+      "hash": "b4bdbe13571ef98710816699c154efac",
+      "text": "谁手里拿着一个本子？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0062:title": {
+      "hash": "b0abba74e03a72ff4d71e5b81b5b07aa",
+      "text": "在医院",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0063:c:z1": {
+      "hash": "528d81e2d031ac340c08c48b929c82a8",
+      "text": "我说：“在家吃吧，我来帮你做饭。”",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21024
+    },
+    "passage:p2-0063:p0": {
+      "hash": "ae3404bede914ccc249eb8314d7125bc",
+      "text": "妈妈问我：“晚上你想吃米饭，还是吃面条儿？”我说：“我想吃饺子。”妈妈说：“好，那我们是在家吃，还是去饭馆吃？”我说：“在家吃吧，我来帮你做饭。”妈妈很高兴。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 96912
+    },
+    "passage:p2-0063:q:c1": {
+      "hash": "12e491b7e3fb613213863ec85cdb5559",
+      "text": "他们晚上在哪儿吃饭？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 12816
+    },
+    "passage:p2-0063:title": {
+      "hash": "922e3a9a1b3564321be1ff167b6307f8",
+      "text": "在家吃，还是去饭馆吃",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 16704
+    },
+    "passage:p2-0064:c:z1": {
+      "hash": "714617f3faa0f6a51eb38f8943764cc8",
+      "text": "教室的门开着，她为什么不进来？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 19440
+    },
+    "passage:p2-0064:p0": {
+      "hash": "d9960e70497d45b036b9d305415301c6",
+      "text": "小明，你看，门口站着一个女孩儿。她穿着红色的衣服，手里拿着一本书。你认识她吗？教室的门开着，她为什么不进来？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 70848
+    },
+    "passage:p2-0064:q:c1": {
+      "hash": "521b00e7e9a65d2789f1df8ab529165e",
+      "text": "女孩儿在哪儿？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0064:title": {
+      "hash": "48fd0214db599e389548b457fc28cce1",
+      "text": "门口的女孩儿",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 11232
+    },
+    "passage:p2-0065:c:z1": {
+      "hash": "f2e44e16eb00dc439b70cd986a5d78c8",
+      "text": "我的猫睡在椅子上，眼睛还看着我。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 21168
+    },
+    "passage:p2-0065:p0": {
+      "hash": "f40725d3a05fd79940b26d06980052e3",
+      "text": "今天晚上我在家。外面下着雨，很冷。妈妈在房间里坐着看书，爸爸在做饭。我的猫睡在椅子上，眼睛还看着我。我想喝茶，但是水还没开。",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 85824
+    },
+    "passage:p2-0065:q:c1": {
+      "hash": "74dd1bccc7b265dcef1f96dcb27979f6",
+      "text": "妈妈在房间里做什么？",
+      "pinyin": null,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "bytes": 13824
+    },
+    "passage:p2-0065:title": {
+      "hash": "b30c3236de84659200275a22eff3c5a8",
+      "text": "下雨的晚上",
       "pinyin": null,
       "voice": "zh-CN-XiaoxiaoNeural",
       "bytes": 11232
