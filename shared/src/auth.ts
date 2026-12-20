@@ -34,6 +34,11 @@ export interface SignInRequest {
   password: string;
 }
 
+/** DELETE /api/auth/account: the password confirms it's really the owner. */
+export interface DeleteAccountRequest {
+  password: string;
+}
+
 /** Returned by sign-up, sign-in, and GET /api/auth/me. */
 export interface AuthResponse {
   user: AuthUser;

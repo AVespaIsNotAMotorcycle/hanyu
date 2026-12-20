@@ -183,7 +183,7 @@ HSK does not cover Classical Chinese, so this phase requires its own curriculum.
 Opening the app to everyone, with a paid tier. These come before any app-store submission, since the web app needs them too.
 
 - [ ] Password reset and email verification (needs an email provider)
-- [ ] Account deletion that removes the user's data, in the app and the API (Apple requires it)
+- [x] Account deletion that removes the user's data, in the app and the API (Apple requires it)
 - [ ] Privacy policy and terms of service, linked from sign-up and Settings; say that conversation text is stored and sent to Anthropic
 - [ ] Per-user LLM allowance by plan, with `llmcalls` and `translationgradings` as the ledger, in addition to the global monthly budgets
 - [ ] Plans and entitlements checked on the server: the free/paid split (proposed: SRS, handwriting, reading and listening free; conversation, translation grading, and lesson reports paid)

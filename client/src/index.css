@@ -935,6 +935,17 @@ progress::-moz-progress-bar {
   overflow-wrap: anywhere;
 }
 
+button.danger {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.delete-account {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
 /* Study session ------------------------------------------------------------ */
 
 .session {

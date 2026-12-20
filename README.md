@@ -161,7 +161,7 @@ Every API route requires a session except these:
 | `POST /api/auth/sign-in`  | `{ email, password }` → `{ user }`                   |
 | `POST /api/auth/sign-out` | Ends the current session, if any → 204               |
 
-`GET /api/auth/me` returns the signed-in user. Failed sign-ins (10 per 15 minutes) and failed sign-ups (10 per hour) are rate-limited per IP, in memory, which is enough for one dyno. There is no password reset yet.
+`GET /api/auth/me` returns the signed-in user. `DELETE /api/auth/account` (body `{ password }`) permanently erases the account and its data (`deleteAccount` in `server/src/accountDeletion.ts`; the Settings panel offers it). Only the cost ledgers survive, without text, so the budgets don't shrink. Failed sign-ins (10 per 15 minutes) and failed sign-ups (10 per hour) are rate-limited per IP, in memory, which is enough for one dyno. There is no password reset yet.
 
 ## Offline and Installing
 

@@ -5,7 +5,7 @@ import type {
   ConversationLimits,
   GradingLimits,
 } from '@hanyu/shared';
-import { ApiError, getJson, postJson } from './api';
+import { ApiError, deleteJson, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
 import { Converse } from './Converse';
 import { Grammar } from './Grammar';
@@ -218,6 +218,17 @@ function Home({
     setTimeout(() => void LocalStore.destroy(user.id).catch(() => {}), 0);
   }
 
+  // Resolves only if the account is gone; the server rejects a wrong password.
+  async function deleteAccount(password: string) {
+    await deleteJson('/auth/account', { password });
+    // The server forgot this device's reminders along with the account.
+    await disableReminders().catch(() => {});
+    sync.stop();
+    navigate({ name: 'practice' }, { replace: true });
+    onSignedOut();
+    setTimeout(() => void LocalStore.destroy(user.id).catch(() => {}), 0);
+  }
+
   const streak = activity?.streaks;
   const [theme, toggleTheme] = useTheme();
   return (
@@ -326,6 +337,7 @@ function Home({
             user={user}
             onUserChange={onUserChange}
             onSignOut={() => void signOut()}
+            onDeleteAccount={deleteAccount}
           />
         ) : (
           <Practice

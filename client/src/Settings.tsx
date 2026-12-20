@@ -21,10 +21,13 @@ export function Settings({
   user,
   onUserChange,
   onSignOut,
+  onDeleteAccount,
 }: {
   user: AuthUser;
   onUserChange: (user: AuthUser) => void;
   onSignOut: () => void;
+  /** Deletes the account (rejects with the server's message on failure). */
+  onDeleteAccount: (password: string) => Promise<void>;
 }) {
   const { data } = useStudyData(user.settings);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -172,7 +175,70 @@ export function Settings({
             Sign out
           </button>
         </p>
+        <DeleteAccount onDelete={onDeleteAccount} />
       </fieldset>
     </section>
+  );
+}
+
+/** Permanent deletion, behind a second step and the password. */
+function DeleteAccount({
+  onDelete,
+}: {
+  onDelete: (password: string) => Promise<void>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  if (!open) {
+    return (
+      <p className="hint">
+        <button type="button" onClick={() => setOpen(true)}>
+          Delete account…
+        </button>
+      </p>
+    );
+  }
+  return (
+    <form
+      className="delete-account"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const password = String(new FormData(e.currentTarget).get('password'));
+        setPending(true);
+        setError(null);
+        onDelete(password).catch((err: unknown) => {
+          setError(err instanceof Error ? err.message : 'Couldn’t delete');
+          setPending(false);
+        });
+      }}
+    >
+      <p className="hint">
+        This permanently erases your account, your reviews and progress, and
+        your conversations, on every device. It can’t be undone. Enter your
+        password to confirm.
+      </p>
+      <label>
+        Password
+        <input
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+        />
+      </label>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <button type="submit" className="danger" disabled={pending}>
+        Delete my account
+      </button>
+      <button type="button" onClick={() => setOpen(false)} disabled={pending}>
+        Cancel
+      </button>
+    </form>
   );
 }

@@ -16,6 +16,7 @@ import {
 } from '../auth/password.js';
 import { requireAuth } from '../auth/requireAuth.js';
 import { endSession, startSession } from '../auth/session.js';
+import { deleteAccount } from '../accountDeletion.js';
 import { toAuthUser, UserModel } from '../models/user.js';
 
 const MINUTE_MS = 60 * 1000;
@@ -138,6 +139,33 @@ export function createAuthRouter() {
     await endSession(req, res);
     res.status(204).end();
   });
+
+  // Permanent. Asks for the password again, so a stolen session can't erase
+  // the account; wrong passwords are rate-limited like failed sign-ins.
+  router.delete(
+    '/account',
+    limiter(15 * MINUTE_MS, 10, 'Too many failed attempts; try again later'),
+    requireAuth,
+    async (req, res) => {
+      const { password } = req.body ?? {};
+      if (
+        typeof password !== 'string' ||
+        password.length > PASSWORD_MAX_LENGTH
+      ) {
+        throw badRequest('Your password is required to delete your account');
+      }
+      const user = await UserModel.findById(req.user!._id).select(
+        '+passwordHash',
+      );
+      if (!user || !(await verifyPassword(password, user.passwordHash))) {
+        res.status(401).json({ error: 'Incorrect password' });
+        return;
+      }
+      await deleteAccount(user._id);
+      await endSession(req, res); // clears the cookie
+      res.status(204).end();
+    },
+  );
 
   router.get('/me', requireAuth, (req, res) => {
     const body: AuthResponse = { user: toAuthUser(req.user!) };

@@ -8,3 +8,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | GitHub Actions CI (format, types, build, tests, Mongo integration tests); ignore generated data in Prettier | 62 | 3 |
 | 2026-12-20 | README: features, AI engineering section with eval results, architecture diagram | 80 | 3 |
 | 2026-12-20 | Roadmap sections: Going Public, Mobile Apps, Portfolio Polish | 40 | 1 |
+| 2026-12-20 | Account deletion: route, erasing function, Settings UI, tests, docs | 376 | 2 |

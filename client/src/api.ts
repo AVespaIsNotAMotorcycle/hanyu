@@ -38,8 +38,8 @@ export function putJson<T>(path: string, body: unknown): Promise<T> {
   return request<T>('PUT', path, body);
 }
 
-export function deleteJson<T>(path: string): Promise<T> {
-  return request<T>('DELETE', path);
+export function deleteJson<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>('DELETE', path, body);
 }
 
 /** The browser's IANA time zone, which the server uses to find "today". */
