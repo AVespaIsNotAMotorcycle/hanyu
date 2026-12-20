@@ -5,6 +5,8 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    /** The server's `code` for errors the app reacts to, such as `plus-required`. */
+    readonly code?: string,
   ) {
     super(message);
   }
@@ -21,6 +23,7 @@ async function request<T>(method: string, path: string, body?: unknown) {
     throw new ApiError(
       data?.error ?? `${method} /api${path} failed with ${res.status}`,
       res.status,
+      data?.code,
     );
   }
   return (res.status === 204 ? undefined : await res.json()) as T;

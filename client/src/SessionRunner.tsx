@@ -123,7 +123,7 @@ export function SessionRunner({
       const cardsOnly = focus === 'cards' || mode === 'flagged';
       const { exercises, unavailable } = cardsOnly
         ? { exercises: [], unavailable: [] }
-        : await loadExercises(user.settings.levels, data.summaries);
+        : await loadExercises(user.settings.levels, data.summaries, user.plan);
       const items = buildSession({
         cards: queue.cards,
         exercises,

@@ -7,6 +7,8 @@ import {
   type ExerciseCandidate,
   type ExerciseType,
   type GradingLimits,
+  levelLocked,
+  type AuthUser,
   type HskLevel,
   type ListeningListResponse,
   type PassagesResponse,
@@ -43,6 +45,7 @@ export interface ExerciseOptions {
 export async function loadExercises(
   levels: readonly HskLevel[],
   summaries: ReadonlyMap<string, CardSummary>,
+  plan?: AuthUser['plan'],
 ): Promise<ExerciseOptions> {
   const [passages, listening, translate, limits] = await Promise.all([
     orNull(getJson<PassagesResponse>('/passages')),
@@ -57,7 +60,16 @@ export async function loadExercises(
       ),
       ...(listening?.exercises ?? []).map(listeningCandidate),
       ...(translate?.exercises ?? []).map(translateCandidate),
-    ].filter((exercise) => levels.includes(exercise.level as HskLevel)),
-    unavailable: limits?.unavailable ? ['reading', 'translate'] : [],
+    ].filter(
+      (exercise) =>
+        levels.includes(exercise.level as HskLevel) &&
+        !levelLocked(plan, exercise.level),
+    ),
+    // Used-up AI closes translating, but reading goes on without its translation step.
+    unavailable: !limits?.unavailable
+      ? []
+      : limits.allowanceBlocked
+        ? ['translate']
+        : ['reading', 'translate'],
   };
 }

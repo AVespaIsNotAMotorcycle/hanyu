@@ -15,3 +15,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | Draft privacy policy and terms (placeholders for name, contact, jurisdiction), linked from sign-up and Settings | 112 | 2 |
 | 2026-12-20 | Plans and entitlements: free/paid split by level, per-user AI allowance (trial and monthly) in actual cost, 402 plus-required, plan script; off until PLANS_ENFORCED | 758 | 7 |
 | 2026-12-20 | Password reset and email verification via Resend (mailer interface, hashed link tokens, routes, client pages, tests, checked in a browser) | 1026 | 9 |
+| 2026-12-20 | Client for plans: Plus notice on locked levels, sessions skip them, allowance panel, reading without translation once AI is used up, 402 codes | 261 | 6 |

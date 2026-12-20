@@ -3,6 +3,7 @@ import {
   audioKeys,
   HSK_LEVEL_LABELS,
   HSK_LEVELS,
+  levelLocked,
   type AuthUser,
   type HskLevel,
   type ListeningListResponse,
@@ -10,6 +11,7 @@ import {
   type ListeningSummary,
 } from '@hanyu/shared';
 import { getJson } from './api';
+import { PlusNotice } from './PlusNotice';
 import { Question } from './Reading';
 import { navigate, navigateUp } from './route';
 import { SpeakButton, SpeakSlowlyToggle } from './Speak';
@@ -97,7 +99,9 @@ export function Listening({
           </select>
         </label>
       </h2>
-      {list.length === 0 ? (
+      {levelLocked(user.plan, level) ? (
+        <PlusNotice level={level} />
+      ) : list.length === 0 ? (
         <p className="hint">No listening exercises at this level yet.</p>
       ) : (
         <>

@@ -10,6 +10,7 @@ import {
   type HskLevel,
   type UpdateSettingsRequest,
 } from '@hanyu/shared';
+import { AllowancePanel } from './AllowancePanel';
 import { ConversationUsagePanel } from './ConversationUsagePanel';
 import { postJson, putJson } from './api';
 import { useStudyData } from './local/LocalData';
@@ -161,6 +162,7 @@ export function Settings({
       </fieldset>
       <ReminderSettings />
       <SpeechSettings />
+      <AllowancePanel user={user} />
       <ConversationUsagePanel />
       {saveError && (
         <p className="error" role="alert">

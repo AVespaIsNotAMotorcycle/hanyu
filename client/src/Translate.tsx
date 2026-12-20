@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   HSK_LEVEL_LABELS,
   HSK_LEVELS,
+  levelLocked,
   MAX_TRANSLATION_LENGTH,
   type AuthUser,
   type GradeTranslationResponse,
@@ -12,6 +13,7 @@ import {
 } from '@hanyu/shared';
 import { getJson, postJson } from './api';
 import { useStudyData } from './local/LocalData';
+import { PlusNotice } from './PlusNotice';
 import { navigate, navigateUp } from './route';
 import { GradingView, Highlighted } from './Translation';
 import { useOnComplete } from './useOnComplete';
@@ -102,7 +104,9 @@ export function Translate({
           </select>
         </label>
       </h2>
-      {list.length === 0 ? (
+      {levelLocked(user.plan, level) ? (
+        <PlusNotice level={level} />
+      ) : list.length === 0 ? (
         <p className="hint">No translation exercises at this level yet.</p>
       ) : (
         <>

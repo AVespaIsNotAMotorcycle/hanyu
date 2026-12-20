@@ -8,6 +8,7 @@ import {
   filledCloze,
   HSK_LEVEL_LABELS,
   HSK_LEVELS,
+  levelLocked,
   isHanziToken,
   paragraphs,
   translationCount,
@@ -38,6 +39,7 @@ import {
 import { deleteJson, getJson, postJson } from './api';
 import { formatInterval } from './format';
 import { HandwritingQuiz } from './HandwritingQuiz';
+import { PlusNotice } from './PlusNotice';
 import { loadCharacters } from './local/content';
 import { useLocalData, useStudyData } from './local/LocalData';
 import type { LocalStore } from './local/store';
@@ -112,7 +114,13 @@ export function Reading({
   if (error) return <p className="error">Couldn’t load passages: {error}</p>;
   if (!all) return <p className="status">Loading passages…</p>;
 
-  const recommended = data ? recommendPassages(all, summaries, read) : [];
+  const recommended = data
+    ? recommendPassages(
+        all.filter((p) => !levelLocked(user.plan, p.level)),
+        summaries,
+        read,
+      )
+    : [];
   const list = all.filter((p) => p.level === level);
   const item = (passage: PassageSummary) => (
     <li key={passage._id}>
@@ -156,7 +164,9 @@ export function Reading({
           </select>
         </label>
       </h2>
-      {list.length === 0 ? (
+      {levelLocked(user.plan, level) ? (
+        <PlusNotice level={level} />
+      ) : list.length === 0 ? (
         <p className="hint">No passages at this level yet.</p>
       ) : (
         <ul className="passage-list">{list.map(item)}</ul>
@@ -248,6 +258,8 @@ export function PassageView({
   const [english, setEnglish] = useState(false);
   // Paragraphs with a graded translation; null until known.
   const [translated, setTranslated] = useState<number | null>(null);
+  // Translating needs a grading, so it's left out once the AI allowance is used up.
+  const [gradingClosed, setGradingClosed] = useState(false);
   // The tapped token, by paragraph and position.
   const [selected, setSelected] = useState<{
     text: string;
@@ -269,7 +281,8 @@ export function PassageView({
       ? null
       : data.passage.questions.every((q) =>
           data.progress.some((p) => p.questionId === q.id),
-        ) && (translated ?? 0) >= translationCount(data.passage);
+        ) &&
+        ((translated ?? 0) >= translationCount(data.passage) || gradingClosed);
   useOnComplete(finished, onComplete);
 
   if (error) return <p className="error">{error}</p>;
@@ -442,6 +455,7 @@ export function PassageView({
         words={words}
         onUserChange={onUserChange}
         onTranslated={setTranslated}
+        onGradingClosed={setGradingClosed}
       />
     </article>
   );

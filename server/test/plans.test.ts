@@ -14,6 +14,8 @@ import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import {
   LlmCallModel,
+  PassageModel,
+  QuestionAnswerModel,
   SessionModel,
   TranslationGradingModel,
   UserModel,
@@ -227,6 +229,38 @@ describe.skipIf(!uri)('plans', () => {
 
       expect(limits.body.allowanceBlocked).toBe(true);
       expect(limits.body.unavailable).toMatch(/free AI trial/);
+    });
+
+    it('stops asking for translations once the allowance is used up', async () => {
+      const { agent, user } = await signUp();
+      await PassageModel.collection.insertOne({
+        _id: 'p1-0001' as never,
+        questions: [{ id: 'q1' }],
+        text: '第一段。\n\n第二段。',
+        translation: ['One.', 'Two.'],
+      });
+      // Counts are only given for passages the learner has worked on.
+      await QuestionAnswerModel.create({
+        userId: user._id,
+        passageId: 'p1-0001',
+        questionId: 'q1',
+        method: 'choice',
+        correct: true,
+      });
+
+      // Not verified: the trial is closed, so translating isn't asked.
+      expect((await agent.get('/api/activity')).body.translationCounts).toEqual(
+        {},
+      );
+      user.emailVerifiedAt = new Date();
+      await user.save();
+      expect((await agent.get('/api/activity')).body.translationCounts).toEqual(
+        { 'p1-0001': 2 },
+      );
+      await spend(user._id, 0.2);
+      expect((await agent.get('/api/activity')).body.translationCounts).toEqual(
+        {},
+      );
     });
 
     it('is unlimited while plans are not enforced', async () => {

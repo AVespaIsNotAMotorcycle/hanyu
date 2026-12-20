@@ -5,6 +5,7 @@ import {
   type ListeningExercise,
   type Passage,
 } from '@hanyu/shared';
+import { aiAllowance } from '../allowance.js';
 import {
   ListeningExerciseModel,
   PassageModel,
@@ -19,6 +20,7 @@ export const activityRouter = Router();
 
 activityRouter.get('/', async (req, res) => {
   const userId = req.user!._id;
+  const allowance = await aiAllowance(req.user!);
   const [answers, gradings] = await Promise.all([
     QuestionAnswerModel.find(
       { userId },
@@ -70,9 +72,10 @@ activityRouter.get('/', async (req, res) => {
     questionCounts: Object.fromEntries(
       [...passages, ...exercises].map((e) => [e._id, e.questions.length]),
     ),
-    translationCounts: Object.fromEntries(
-      passages.map((p) => [p._id, translationCount(p)]),
-    ),
+    // Translating needs a grading; with the AI allowance used up it isn't asked of anyone.
+    translationCounts: allowance.blocked
+      ? {}
+      : Object.fromEntries(passages.map((p) => [p._id, translationCount(p)])),
   };
   res.json(body);
 });

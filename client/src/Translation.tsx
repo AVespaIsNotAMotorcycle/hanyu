@@ -29,12 +29,15 @@ export function TranslationExercises({
   words,
   onUserChange,
   onTranslated,
+  onGradingClosed,
 }: {
   passage: Passage;
   words: WordNote[];
   onUserChange: (user: AuthUser) => void;
   /** Told how many paragraphs have a graded translation, once loaded and after each grading. */
   onTranslated?: (count: number) => void;
+  /** Told whether grading is closed to this learner by their AI allowance (not by a daily limit, which lifts). */
+  onGradingClosed?: (closed: boolean) => void;
 }) {
   const [gradings, setGradings] = useState<TranslationGrading[] | null>(null);
   const [limits, setLimits] = useState<GradingLimits | null>(null);
@@ -58,6 +61,10 @@ export function TranslationExercises({
       new Set(gradings.map((g) => g.paragraph).filter((n) => n < total)).size,
     );
   }, [gradings, passage, onTranslated]);
+
+  useEffect(() => {
+    if (limits) onGradingClosed?.(limits.allowanceBlocked === true);
+  }, [limits, onGradingClosed]);
 
   if (!passage.translation?.length) return null;
   if (error)
