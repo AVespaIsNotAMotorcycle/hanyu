@@ -1,0 +1,266 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  MAX_CONVERSATION_TURNS,
+  MAX_LEARNER_MESSAGE_LENGTH,
+  type ConversationLimits,
+  type ConversationResponse,
+  type ConversationTurn,
+  type ToolCallRecord,
+} from '@hanyu/shared';
+import { ApiError, deleteJson, getJson } from './api';
+import { streamTurn } from './conversationStream';
+
+/** The exchange being sent: the learner's message until it's saved, and the reply so far. */
+interface Draft {
+  learner: string | null;
+  reply: string;
+  tools: ToolCallRecord[];
+}
+
+function Tools({ tools }: { tools: readonly ToolCallRecord[] }) {
+  if (tools.length === 0) return null;
+  return (
+    <div className="chat-tools">
+      {tools.map((t, i) => (
+        <span key={i} className={t.ok ? undefined : 'failed'}>
+          {t.summary}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Message({
+  role,
+  text,
+  tools = [],
+  pending = false,
+}: {
+  role: 'learner' | 'partner';
+  text: string;
+  tools?: readonly ToolCallRecord[];
+  pending?: boolean;
+}) {
+  return (
+    <li className={`chat-message ${role} ${pending ? 'pending' : ''}`}>
+      <p lang="zh-Hans">
+        {text}
+        {pending && <span className="visually-hidden"> (writing…)</span>}
+      </p>
+      <Tools tools={tools} />
+    </li>
+  );
+}
+
+/** One conversation: the messages so far, and a box to write the next. */
+export function Conversation({
+  id,
+  onBack,
+  onDeleted,
+}: {
+  id: string;
+  onBack: () => void;
+  onDeleted: () => void;
+}) {
+  const [data, setData] = useState<ConversationResponse | null>(null);
+  const [turns, setTurns] = useState<ConversationTurn[]>([]);
+  const [limits, setLimits] = useState<ConversationLimits | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [text, setText] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const end = useRef<HTMLDivElement>(null);
+  const abort = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    getJson<ConversationResponse>(`/conversations/${encodeURIComponent(id)}`)
+      .then((response) => {
+        setData(response);
+        setTurns(response.turns);
+        setLimits(response.limits);
+      })
+      .catch((err: unknown) =>
+        setLoadError(
+          err instanceof ApiError && err.status === 404
+            ? 'That conversation doesn’t exist any more.'
+            : String(err),
+        ),
+      );
+    // Leaving mid-reply stops it.
+    return () => abort.current?.abort();
+  }, [id]);
+
+  // Keep the newest words in view as the reply streams in.
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' });
+  }, [turns, draft]);
+
+  if (loadError) {
+    return (
+      <>
+        <p className="error">{loadError}</p>
+        <button type="button" className="link" onClick={onBack}>
+          ← Conversations
+        </button>
+      </>
+    );
+  }
+  if (!data) return <p className="status">Loading conversation…</p>;
+
+  const sending = draft !== null;
+  const sent = turns.filter((t) => t.role === 'learner').length;
+  const full = sent >= MAX_CONVERSATION_TURNS;
+  const blocked = limits?.unavailable ?? null;
+
+  async function send() {
+    const message = text.trim();
+    if (!message || sending || full || blocked) return;
+    const controller = new AbortController();
+    abort.current = controller;
+    setError(null);
+    setText('');
+    setDraft({ learner: message, reply: '', tools: [] });
+    let saved: string | null = null;
+    try {
+      await streamTurn(
+        id,
+        message,
+        (event) => {
+          switch (event.type) {
+            case 'turn':
+              saved = event.turn._id;
+              setTurns((all) => [...all, event.turn]);
+              setDraft((d) => d && { ...d, learner: null });
+              break;
+            case 'delta':
+              setDraft((d) => d && { ...d, reply: d.reply + event.text });
+              break;
+            case 'tool':
+              setDraft((d) => d && { ...d, tools: [...d.tools, event.tool] });
+              break;
+            case 'done':
+              setTurns((all) => [...all, event.turn]);
+              setLimits(event.limits);
+              setDraft(null);
+              break;
+            case 'error':
+              throw new Error(event.error);
+          }
+        },
+        controller.signal,
+      );
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      // The server dropped the exchange, so the message goes back in the box.
+      setTurns((all) => all.filter((t) => t._id !== saved));
+      setDraft(null);
+      setText(message);
+      setError(err instanceof Error ? err.message : String(err));
+      if (err instanceof ApiError && err.status === 429) {
+        getJson<ConversationLimits>('/conversations/limits')
+          .then(setLimits)
+          .catch(() => {});
+      }
+    }
+  }
+
+  async function remove() {
+    if (!window.confirm('Delete this conversation?')) return;
+    try {
+      await deleteJson(`/conversations/${encodeURIComponent(id)}`);
+      onDeleted();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    void send();
+  }
+
+  const left = limits ? Math.max(0, limits.dailyLimit - limits.used) : null;
+  return (
+    <section className="chat">
+      <p className="session-bar">
+        <button type="button" className="link" onClick={onBack}>
+          ← Conversations
+        </button>
+        <span>{data.scenario.title}</span>
+        <button type="button" className="link" onClick={() => void remove()}>
+          Delete
+        </button>
+      </p>
+      <ol className="chat-log" aria-live="polite">
+        {turns.map((turn) => (
+          <Message
+            key={turn._id}
+            role={turn.role}
+            text={turn.text}
+            tools={turn.toolCalls}
+          />
+        ))}
+        {draft?.learner && <Message role="learner" text={draft.learner} />}
+        {draft && (
+          <Message
+            role="partner"
+            text={draft.reply || '…'}
+            tools={draft.tools}
+            pending
+          />
+        )}
+      </ol>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      {full ? (
+        <p className="notice">
+          That’s {MAX_CONVERSATION_TURNS} messages. Start a new conversation to
+          keep practicing.
+        </p>
+      ) : blocked ? (
+        <p className="notice">{blocked}</p>
+      ) : (
+        <form className="chat-form" onSubmit={submit}>
+          <textarea
+            lang="zh-Hans"
+            rows={2}
+            value={text}
+            maxLength={MAX_LEARNER_MESSAGE_LENGTH}
+            placeholder="用中文写…"
+            aria-label="Your message, in Chinese"
+            disabled={sending}
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={(event) => {
+              // Enter sends; Shift+Enter breaks the line. Enter that confirms
+              // an input method's candidate (keyCode 229 on Safari) doesn't.
+              if (
+                event.key === 'Enter' &&
+                !event.shiftKey &&
+                !event.nativeEvent.isComposing &&
+                event.keyCode !== 229
+              ) {
+                event.preventDefault();
+                void send();
+              }
+            }}
+          />
+          <button
+            type="submit"
+            className="primary"
+            disabled={sending || !text.trim()}
+          >
+            Send
+          </button>
+        </form>
+      )}
+      <p className="hint chat-meta">
+        {sent} of {MAX_CONVERSATION_TURNS} messages
+        {left !== null && ` · ${left} left in the last 24 hours`}
+      </p>
+      <div ref={end} className="chat-end" aria-hidden="true" />
+    </section>
+  );
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { AuthResponse, AuthUser, GradingLimits } from '@hanyu/shared';
 import { ApiError, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
+import { Converse } from './Converse';
 import { Grammar } from './Grammar';
 import { GearIcon, HourglassIcon, ThemeIcon } from './icons';
 import { Listening } from './Listening';
@@ -41,7 +42,7 @@ function cacheUser(user: AuthUser | null) {
   }
 }
 
-type Section = 'practice' | 'grammar' | 'progress' | 'settings';
+type Section = 'practice' | 'converse' | 'grammar' | 'progress' | 'settings';
 
 // Each section's icon is the character for it.
 const TABS: readonly {
@@ -50,6 +51,7 @@ const TABS: readonly {
   glyph: string;
 }[] = [
   { id: 'practice', label: 'Practice', glyph: '练' },
+  { id: 'converse', label: 'Converse', glyph: '会' },
   { id: 'grammar', label: 'Grammar', glyph: '语' },
   { id: 'progress', label: 'Progress', glyph: '进' },
 ];
@@ -276,6 +278,8 @@ function Home({
             exercise={route.exercise ?? null}
             onUserChange={onUserChange}
           />
+        ) : route.name === 'converse' ? (
+          <Converse user={user} conversation={route.conversation ?? null} />
         ) : route.name === 'grammar' ? (
           <Grammar
             user={user}

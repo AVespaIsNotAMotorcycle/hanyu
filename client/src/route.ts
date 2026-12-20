@@ -14,6 +14,7 @@ export type Route =
   | { name: 'read'; passage?: string }
   | { name: 'listen'; exercise?: string }
   | { name: 'translate'; exercise?: string }
+  | { name: 'converse'; conversation?: string }
   | { name: 'grammar'; passage?: string }
   | { name: 'progress' }
   | { name: 'settings' }
@@ -57,6 +58,10 @@ export function parseRoute(pathname: string): Route {
       return id === undefined
         ? { name: 'grammar' }
         : { name: 'grammar', passage: id };
+    case 'converse':
+      return id === undefined
+        ? { name: 'converse' }
+        : { name: 'converse', conversation: id };
     case 'progress':
     case 'settings':
       return id === undefined ? { name: section } : { name: 'practice' };
@@ -84,6 +89,8 @@ export function routePath(route: Route): string {
     case 'listen':
     case 'translate':
       return under(route.name, route.exercise);
+    case 'converse':
+      return under(route.name, route.conversation);
     case 'study':
       return route.lead
         ? `${under(route.name, route.mode)}/${route.lead}`
