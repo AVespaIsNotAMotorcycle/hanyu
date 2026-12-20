@@ -16,6 +16,7 @@
     "passages:coverage": "tsx src/passages/cli.ts coverage",
     "grader:learner-set": "tsx --env-file-if-exists=../.env src/grader/cli.ts learner-set",
     "grader:eval": "tsx --env-file-if-exists=../.env src/grader/cli.ts eval",
+    "conversations:eval-corrector": "tsx --env-file-if-exists=../.env src/conversations/cli.ts eval-corrector",
     "grader:consistency": "tsx --env-file-if-exists=../.env src/grader/cli.ts consistency",
     "listening:generate": "tsx --env-file-if-exists=../.env src/listening/cli.ts generate",
     "listening:check": "tsx --env-file-if-exists=../.env src/listening/cli.ts check",

@@ -1,0 +1,490 @@
+[
+  {
+    "id": "time-after-verb",
+    "level": 1,
+    "partner": "你昨天做什么了？",
+    "message": "我去学校昨天。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "昨天",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "shi-before-adjective",
+    "level": 1,
+    "partner": "你的朋友高吗？",
+    "message": "他是很高。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "是很",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "wrong-measure-word",
+    "level": 1,
+    "partner": "你想买什么？",
+    "message": "我想买三个书。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "个",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "bu-you",
+    "level": 1,
+    "partner": "你有钱吗？",
+    "message": "我不有钱。",
+    "grammarPoints": [
+      {
+        "id": "g1-020",
+        "title": "Negation: 不, 没(有), 不要"
+      }
+    ],
+    "injected": [
+      {
+        "span": "不有",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "habitual-le",
+    "level": 1,
+    "partner": "你每天喝什么？",
+    "message": "我每天都喝了茶。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "喝了",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "ma-with-question-word",
+    "level": 1,
+    "partner": "你好！",
+    "message": "你喜欢什么吗？",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "吗",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "bi-with-hen",
+    "level": 2,
+    "partner": "这两个手机怎么样？",
+    "message": "这个手机比那个很贵。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "很",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "place-after-verb",
+    "level": 1,
+    "partner": "你想去哪儿？",
+    "message": "我想买东西在商店。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "在商店",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "buy-sell",
+    "level": 1,
+    "partner": "你想买什么？",
+    "message": "我想卖一本书。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "卖",
+        "category": "word-choice"
+      }
+    ]
+  },
+  {
+    "id": "wrong-character",
+    "level": 1,
+    "partner": "你是哪国人？",
+    "message": "我是中过人。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "中过",
+        "category": "characters"
+      }
+    ]
+  },
+  {
+    "id": "hui-then-adjective",
+    "level": 2,
+    "partner": "你会说汉语吗？",
+    "message": "我会说汉语很好。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "说汉语很好",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "mei-you-xihuan",
+    "level": 1,
+    "partner": "你喜欢咖啡吗？",
+    "message": "我没有喜欢咖啡。",
+    "grammarPoints": [
+      {
+        "id": "g1-020",
+        "title": "Negation: 不, 没(有), 不要"
+      }
+    ],
+    "injected": [
+      {
+        "span": "没有喜欢",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "missing-de",
+    "level": 1,
+    "partner": "你有朋友吗？",
+    "message": "我有一个很好朋友。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "很好朋友",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "ba-le",
+    "level": 1,
+    "partner": "我们今天做什么？",
+    "message": "我们去公园玩吧了。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "吧了",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "two-mistakes",
+    "level": 1,
+    "partner": "你想买什么？",
+    "message": "我不有钱，我想买三个书。",
+    "grammarPoints": [
+      {
+        "id": "g1-020",
+        "title": "Negation: 不, 没(有), 不要"
+      }
+    ],
+    "injected": [
+      {
+        "span": "不有",
+        "category": "grammar"
+      },
+      {
+        "span": "个",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "tea-please",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "我想喝茶，谢谢。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "went-to-school",
+    "level": 1,
+    "partner": "你昨天做什么了？",
+    "message": "我昨天去学校了。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "bi-comparison",
+    "level": 2,
+    "partner": "这两个手机怎么样？",
+    "message": "这个手机比那个贵。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "bu-xihuan",
+    "level": 1,
+    "partner": "你喜欢咖啡吗？",
+    "message": "我不喜欢咖啡，我喜欢茶。",
+    "grammarPoints": [
+      {
+        "id": "g1-020",
+        "title": "Negation: 不, 没(有), 不要"
+      }
+    ],
+    "injected": []
+  },
+  {
+    "id": "introduction",
+    "level": 1,
+    "partner": "你好！",
+    "message": "你好！我叫小明，我是学生。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "no-punctuation",
+    "level": 1,
+    "partner": "我们今天做什么？",
+    "message": "我们去看电影吧",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "traditional",
+    "level": 2,
+    "partner": "你觉得这个手机怎么样？",
+    "message": "我覺得這個手機很便宜。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "too-expensive",
+    "level": 1,
+    "partner": "你想买新手机吗？",
+    "message": "我也想买一个新手机，可是太贵了。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "habit",
+    "level": 1,
+    "partner": "你每天喝什么？",
+    "message": "我每天都喝茶。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "but",
+    "level": 2,
+    "partner": "你有钱吗？",
+    "message": "我没有钱，但是我有时间。",
+    "grammarPoints": [
+      {
+        "id": "g1-020",
+        "title": "Negation: 不, 没(有), 不要"
+      }
+    ],
+    "injected": []
+  },
+  {
+    "id": "fragment-tea",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "茶。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "fragment-hot-tea",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "热茶，谢谢",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "likes",
+    "level": 1,
+    "partner": "你喜欢什么？",
+    "message": "我喜欢看电影和听音乐。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "de-for-de-complement",
+    "level": 2,
+    "partner": "她唱歌唱得怎么样？",
+    "message": "她唱歌唱的很好听。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "唱的",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "dou-after-verb",
+    "level": 1,
+    "partner": "你们喜欢茶吗？",
+    "message": "我们喜欢都茶。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "喜欢都",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "ye-at-end",
+    "level": 1,
+    "partner": "你喝茶吗？",
+    "message": "我喝茶也。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "也",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "geng-hen",
+    "level": 2,
+    "partner": "这两个手机怎么样？",
+    "message": "这个比那个更很好。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "更很",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "homophone-gaoxing",
+    "level": 1,
+    "partner": "你今天好吗？",
+    "message": "我今天很高心。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "高心",
+        "category": "characters"
+      }
+    ]
+  },
+  {
+    "id": "yao-and-le",
+    "level": 1,
+    "partner": "你周末做什么？",
+    "message": "我周末要去了公园。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "去了",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "mei-with-adjective",
+    "level": 1,
+    "partner": "今天天气好吗？",
+    "message": "今天天气没好。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "没好",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "missing-zai",
+    "level": 1,
+    "partner": "你在哪儿？",
+    "message": "我学校。",
+    "grammarPoints": [],
+    "injected": [
+      {
+        "span": "我学校",
+        "category": "grammar"
+      }
+    ]
+  },
+  {
+    "id": "colloquial-guess",
+    "level": 2,
+    "partner": "你喜欢什么颜色？",
+    "message": "红色的吧，我也不太确定。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "ba-sentence",
+    "level": 2,
+    "partner": "你的书呢？",
+    "message": "我把书放在桌子上了。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "pro-drop",
+    "level": 1,
+    "partner": "你去公园了吗？",
+    "message": "去了，很好玩！",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "already-le",
+    "level": 2,
+    "partner": "你吃饭了吗？",
+    "message": "我已经吃饭了。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "verb-copy",
+    "level": 2,
+    "partner": "你汉语说得怎么样？",
+    "message": "我说汉语说得不太好。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "above-level-word",
+    "level": 2,
+    "partner": "你周末做什么？",
+    "message": "我周末打算去博物馆参观。",
+    "grammarPoints": [],
+    "injected": []
+  },
+  {
+    "id": "self-correction",
+    "level": 1,
+    "partner": "你想喝什么？",
+    "message": "我想喝茶，不对，我想喝水。",
+    "grammarPoints": [],
+    "injected": []
+  }
+]

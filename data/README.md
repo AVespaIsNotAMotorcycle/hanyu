@@ -125,6 +125,10 @@ Each exercise targets the level's least-covered grammar point (`--grammar` picks
 
 [`conversations/`](conversations) holds the scenarios for the Converse tab (`ConversationScenario` in `shared/src/conversation.ts`), one JSON file per scenario in `hsk<level>/`: a theme, a setup for the AI partner (English, never sent to learners), the grammar points and words it should draw the learner into, and the partner's Chinese opening line. The opening must pass the level check (`verification` is recomputed in `test/conversations.test.ts`). The first few are written by hand; a generator comes later and will write the same shape. `npm run db:seed` loads them (no answer key: nothing is graded against a scenario).
 
+### Corrector eval
+
+`npm run conversations:eval-corrector [-- --model ID]` runs the corrector (`correctMessage` in `shared/src/correction.ts`) over [`conversation-evals/corrector-set.json`](conversation-evals/corrector-set.json): hand-written learner messages with known mistakes (`injected`, quoted from the message) and messages that are correct. It reports recall of the injected mistakes, category accuracy, precision, false positives on correct messages, latency, and cost, and writes `conversation-evals/results/corrector-<model>-v<version>.json`. Run it after changing `CORRECTOR_MODEL` or `CORRECTOR_PROMPT_VERSION`; `test/conversations.test.ts` fails until results exist. Both Haiku 5.5 and Sonnet 5.5 caught every injected mistake on the first set, so it separates them only on cost (about $0.0002 against $0.003 a message); add harder cases when changing the prompt.
+
 ## Translation Grader Evals
 
 The web app grades learners' Chinese → English translations with `gradeTranslation` (`shared/src/grading.ts`, Sonnet 5.5): per-criterion scores (accuracy, completeness, grammar handling, naturalness), errors with quoted spans, and the source words the learner misunderstood. `src/grader/` checks that grader against two sets:

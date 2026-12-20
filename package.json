@@ -43,6 +43,7 @@
     "translate:coverage": "npm run build -w shared && npm run translate:coverage -w data --",
     "grader:learner-set": "npm run build -w shared && npm run grader:learner-set -w data --",
     "grader:eval": "npm run build -w shared && npm run grader:eval -w data --",
+    "conversations:eval-corrector": "npm run build -w shared && npm run conversations:eval-corrector -w data --",
     "grader:consistency": "npm run build -w shared && npm run grader:consistency -w data --",
     "grammar:translate": "npm run build -w shared && npm run grammar:translate -w data --",
     "audio:generate": "npm run build -w shared && npm run audio:generate -w data --",

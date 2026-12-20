@@ -1,0 +1,842 @@
+{
+  "model": "claude-sonnet-5-5",
+  "promptVersion": "1",
+  "ranAt": "2026-12-20T01:35:36.324Z",
+  "costUsd": 0.1351,
+  "metrics": {
+    "items": 43,
+    "failed": 0,
+    "recall": 1,
+    "categoryAccuracy": 1,
+    "precision": 1,
+    "falsePositiveRate": 0,
+    "majorFalsePositiveRate": 0,
+    "droppedCorrections": 0,
+    "meanLatencyMs": 1646,
+    "costPerMessageUsd": 0.00314,
+    "meanInputTokens": 1264,
+    "meanOutputTokens": 61
+  },
+  "outcomes": [
+    {
+      "id": "time-after-verb",
+      "latencyMs": 2652,
+      "inputTokens": 1261,
+      "outputTokens": 107,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "我去学校昨天",
+          "suggestion": "我昨天去学校了"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003592
+    },
+    {
+      "id": "shi-before-adjective",
+      "latencyMs": 1837,
+      "inputTokens": 1258,
+      "outputTokens": 104,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "他是很高",
+          "suggestion": "他很高"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003556
+    },
+    {
+      "id": "wrong-measure-word",
+      "latencyMs": 1332,
+      "inputTokens": 1257,
+      "outputTokens": 86,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "minor",
+          "span": "三个书",
+          "suggestion": "三本书"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003374
+    },
+    {
+      "id": "bu-you",
+      "latencyMs": 1424,
+      "inputTokens": 1274,
+      "outputTokens": 91,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "不有",
+          "suggestion": "没有"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003458
+    },
+    {
+      "id": "habitual-le",
+      "latencyMs": 1438,
+      "inputTokens": 1262,
+      "outputTokens": 92,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "喝了茶",
+          "suggestion": "喝茶"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003444
+    },
+    {
+      "id": "ma-with-question-word",
+      "latencyMs": 1647,
+      "inputTokens": 1257,
+      "outputTokens": 106,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "你喜欢什么吗",
+          "suggestion": "你喜欢什么"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003574
+    },
+    {
+      "id": "bi-with-hen",
+      "latencyMs": 2063,
+      "inputTokens": 1265,
+      "outputTokens": 115,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "比那个很贵",
+          "suggestion": "比那个贵"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00368
+    },
+    {
+      "id": "place-after-verb",
+      "latencyMs": 1727,
+      "inputTokens": 1261,
+      "outputTokens": 93,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "买东西在商店",
+          "suggestion": "在商店买东西"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003452
+    },
+    {
+      "id": "buy-sell",
+      "latencyMs": 2010,
+      "inputTokens": 1258,
+      "outputTokens": 110,
+      "corrections": [
+        {
+          "category": "word-choice",
+          "severity": "major",
+          "span": "卖",
+          "suggestion": "买"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003616
+    },
+    {
+      "id": "wrong-character",
+      "latencyMs": 2166,
+      "inputTokens": 1257,
+      "outputTokens": 105,
+      "corrections": [
+        {
+          "category": "characters",
+          "severity": "major",
+          "span": "中过人",
+          "suggestion": "中国人"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003564
+    },
+    {
+      "id": "hui-then-adjective",
+      "latencyMs": 2399,
+      "inputTokens": 1262,
+      "outputTokens": 130,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "我会说汉语很好",
+          "suggestion": "我汉语说得很好"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003824
+    },
+    {
+      "id": "mei-you-xihuan",
+      "latencyMs": 2020,
+      "inputTokens": 1285,
+      "outputTokens": 123,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "我没有喜欢咖啡",
+          "suggestion": "我不喜欢咖啡"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.0038
+    },
+    {
+      "id": "missing-de",
+      "latencyMs": 2032,
+      "inputTokens": 1262,
+      "outputTokens": 127,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "minor",
+          "span": "很好朋友",
+          "suggestion": "很好的朋友"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003794
+    },
+    {
+      "id": "ba-le",
+      "latencyMs": 1724,
+      "inputTokens": 1263,
+      "outputTokens": 107,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "玩吧了",
+          "suggestion": "玩吧"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003596
+    },
+    {
+      "id": "two-mistakes",
+      "latencyMs": 1987,
+      "inputTokens": 1280,
+      "outputTokens": 155,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "不有",
+          "suggestion": "没有"
+        },
+        {
+          "category": "grammar",
+          "severity": "minor",
+          "span": "三个书",
+          "suggestion": "三本书"
+        }
+      ],
+      "caught": [
+        true,
+        true
+      ],
+      "categoryRight": [
+        true,
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00411
+    },
+    {
+      "id": "tea-please",
+      "latencyMs": 1405,
+      "inputTokens": 1263,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002636
+    },
+    {
+      "id": "went-to-school",
+      "latencyMs": 1224,
+      "inputTokens": 1262,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002634
+    },
+    {
+      "id": "bi-comparison",
+      "latencyMs": 1152,
+      "inputTokens": 1264,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002638
+    },
+    {
+      "id": "bu-xihuan",
+      "latencyMs": 1400,
+      "inputTokens": 1292,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002694
+    },
+    {
+      "id": "introduction",
+      "latencyMs": 1346,
+      "inputTokens": 1261,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002632
+    },
+    {
+      "id": "no-punctuation",
+      "latencyMs": 1733,
+      "inputTokens": 1260,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00263
+    },
+    {
+      "id": "traditional",
+      "latencyMs": 1340,
+      "inputTokens": 1270,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00265
+    },
+    {
+      "id": "too-expensive",
+      "latencyMs": 1663,
+      "inputTokens": 1270,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00265
+    },
+    {
+      "id": "habit",
+      "latencyMs": 1086,
+      "inputTokens": 1261,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002632
+    },
+    {
+      "id": "but",
+      "latencyMs": 1344,
+      "inputTokens": 1281,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002672
+    },
+    {
+      "id": "fragment-tea",
+      "latencyMs": 1668,
+      "inputTokens": 1254,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002618
+    },
+    {
+      "id": "fragment-hot-tea",
+      "latencyMs": 1339,
+      "inputTokens": 1259,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002628
+    },
+    {
+      "id": "likes",
+      "latencyMs": 1202,
+      "inputTokens": 1266,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002642
+    },
+    {
+      "id": "de-for-de-complement",
+      "latencyMs": 2152,
+      "inputTokens": 1269,
+      "outputTokens": 99,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "minor",
+          "span": "唱的很好听",
+          "suggestion": "唱得很好听"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003528
+    },
+    {
+      "id": "dou-after-verb",
+      "latencyMs": 1512,
+      "inputTokens": 1265,
+      "outputTokens": 106,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "喜欢都茶",
+          "suggestion": "都喜欢茶"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00359
+    },
+    {
+      "id": "ye-at-end",
+      "latencyMs": 1588,
+      "inputTokens": 1259,
+      "outputTokens": 104,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "我喝茶也。",
+          "suggestion": "我也喝茶。"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003558
+    },
+    {
+      "id": "geng-hen",
+      "latencyMs": 1504,
+      "inputTokens": 1263,
+      "outputTokens": 103,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "更很好",
+          "suggestion": "更好"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003556
+    },
+    {
+      "id": "homophone-gaoxing",
+      "latencyMs": 1579,
+      "inputTokens": 1258,
+      "outputTokens": 91,
+      "corrections": [
+        {
+          "category": "characters",
+          "severity": "minor",
+          "span": "高心",
+          "suggestion": "高兴"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003426
+    },
+    {
+      "id": "yao-and-le",
+      "latencyMs": 2496,
+      "inputTokens": 1260,
+      "outputTokens": 97,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "要去了公园",
+          "suggestion": "要去公园"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00349
+    },
+    {
+      "id": "mei-with-adjective",
+      "latencyMs": 1696,
+      "inputTokens": 1259,
+      "outputTokens": 91,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "没好",
+          "suggestion": "不好"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.003428
+    },
+    {
+      "id": "missing-zai",
+      "latencyMs": 1631,
+      "inputTokens": 1255,
+      "outputTokens": 80,
+      "corrections": [
+        {
+          "category": "grammar",
+          "severity": "major",
+          "span": "我学校",
+          "suggestion": "我在学校"
+        }
+      ],
+      "caught": [
+        true
+      ],
+      "categoryRight": [
+        true
+      ],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00331
+    },
+    {
+      "id": "colloquial-guess",
+      "latencyMs": 1399,
+      "inputTokens": 1268,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002646
+    },
+    {
+      "id": "ba-sentence",
+      "latencyMs": 1674,
+      "inputTokens": 1261,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002632
+    },
+    {
+      "id": "pro-drop",
+      "latencyMs": 1600,
+      "inputTokens": 1260,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.00263
+    },
+    {
+      "id": "already-le",
+      "latencyMs": 1474,
+      "inputTokens": 1262,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002634
+    },
+    {
+      "id": "verb-copy",
+      "latencyMs": 1423,
+      "inputTokens": 1266,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002642
+    },
+    {
+      "id": "above-level-word",
+      "latencyMs": 1202,
+      "inputTokens": 1264,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002638
+    },
+    {
+      "id": "self-correction",
+      "latencyMs": 1470,
+      "inputTokens": 1267,
+      "outputTokens": 11,
+      "corrections": [],
+      "caught": [],
+      "categoryRight": [],
+      "spurious": 0,
+      "dropped": 0,
+      "failed": null,
+      "costUsd": 0.002644
+    }
+  ]
+}

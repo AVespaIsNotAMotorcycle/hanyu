@@ -1,10 +1,24 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { checkLevel, MIN_LEVEL_SHARE } from '@hanyu/shared';
-import type { ConversationScenario } from '@hanyu/shared';
+import {
+  checkLevel,
+  CORRECTOR_MODEL,
+  CORRECTOR_PROMPT_VERSION,
+  MIN_LEVEL_SHARE,
+  type ConversationScenario,
+  type Correction,
+} from '@hanyu/shared';
 import { createSegmenter } from '@hanyu/shared/segmenter';
 import { describe, expect, it } from 'vitest';
 import { loadSeedContent } from '../src/passages/content.js';
+import {
+  correctorMetrics,
+  hasCorrectorResults,
+  readCorrectorSet,
+  scoreItem,
+  type CorrectorEvalItem,
+  type CorrectorOutcome,
+} from '../src/conversations/correctorEval.js';
 import { dataDir } from '../src/paths.js';
 
 const dir = path.join(dataDir, 'conversations');
@@ -61,6 +75,153 @@ describe('conversation scenarios', () => {
       });
       expect(check.share).toBeGreaterThanOrEqual(MIN_LEVEL_SHARE);
       expect(scenario.verification).toEqual(check);
+    });
+  });
+});
+
+describe('corrector evals', () => {
+  const set = readCorrectorSet();
+
+  it('have results for the current corrector model and prompt version', () => {
+    // Changed the corrector prompt or model? Run `npm run conversations:eval-corrector`.
+    expect(hasCorrectorResults(CORRECTOR_MODEL, CORRECTOR_PROMPT_VERSION)).toBe(
+      true,
+    );
+  });
+
+  it('have a set whose injected mistakes quote their messages', () => {
+    expect(set.length).toBeGreaterThan(0);
+    expect(new Set(set.map((i) => i.id)).size).toBe(set.length);
+    for (const item of set) {
+      for (const { span } of item.injected) {
+        expect(item.message, item.id).toContain(span);
+      }
+    }
+    // Messages with and without mistakes.
+    expect(set.some((i) => i.injected.length === 0)).toBe(true);
+    expect(set.some((i) => i.injected.length > 1)).toBe(true);
+  });
+
+  describe('scoreItem', () => {
+    const item: CorrectorEvalItem = {
+      id: 'x',
+      level: 1,
+      partner: '你好',
+      message: '我不有钱，我想买三个书。',
+      grammarPoints: [],
+      injected: [
+        { span: '不有', category: 'grammar' },
+        { span: '个', category: 'grammar' },
+      ],
+    };
+    const correction = (
+      span: string,
+      category: Correction['category'],
+    ): Correction => ({
+      category,
+      severity: 'major',
+      span,
+      start: item.message.indexOf(span),
+      explanation: 'x',
+      suggestion: 'y',
+      grammarPoint: null,
+    });
+
+    it('counts overlapping corrections as catching a mistake, however much they quote', () => {
+      expect(
+        scoreItem(item, [
+          correction('我不有钱', 'grammar'),
+          correction('三个书', 'word-choice'),
+        ]),
+      ).toEqual({
+        caught: [true, true],
+        categoryRight: [true, false],
+        spurious: 0,
+      });
+    });
+
+    it('reports misses and corrections pointing elsewhere', () => {
+      expect(scoreItem(item, [correction('想买', 'grammar')])).toEqual({
+        caught: [false, false],
+        categoryRight: [false, false],
+        spurious: 1,
+      });
+    });
+  });
+
+  it('computes metrics', () => {
+    const items: CorrectorEvalItem[] = [
+      {
+        id: 'a',
+        level: 1,
+        partner: '',
+        message: '我不有钱。',
+        grammarPoints: [],
+        injected: [{ span: '不有', category: 'grammar' }],
+      },
+      {
+        id: 'b',
+        level: 1,
+        partner: '',
+        message: '你好。',
+        grammarPoints: [],
+        injected: [],
+      },
+    ];
+    const outcome = (over: Partial<CorrectorOutcome>): CorrectorOutcome => ({
+      id: 'a',
+      corrections: [],
+      caught: [],
+      categoryRight: [],
+      spurious: 0,
+      dropped: 0,
+      failed: null,
+      costUsd: 0.001,
+      latencyMs: 1000,
+      inputTokens: 100,
+      outputTokens: 10,
+      ...over,
+    });
+    const metrics = correctorMetrics(items, [
+      outcome({
+        id: 'a',
+        corrections: [
+          {
+            category: 'grammar',
+            severity: 'major',
+            span: '不有',
+            suggestion: '没有',
+          },
+          {
+            category: 'naturalness',
+            severity: 'minor',
+            span: '钱',
+            suggestion: '钱',
+          },
+        ],
+        caught: [true],
+        categoryRight: [true],
+        spurious: 1,
+      }),
+      outcome({
+        id: 'b',
+        corrections: [
+          {
+            category: 'grammar',
+            severity: 'major',
+            span: '你',
+            suggestion: '您',
+          },
+        ],
+      }),
+    ]);
+    expect(metrics).toMatchObject({
+      recall: 1,
+      categoryAccuracy: 1,
+      precision: 0.5,
+      falsePositiveRate: 1,
+      majorFalsePositiveRate: 1,
+      costPerMessageUsd: 0.001,
     });
   });
 });
