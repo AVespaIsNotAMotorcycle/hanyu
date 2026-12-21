@@ -196,4 +196,4 @@ A Capacitor shell for trying the app on an Android phone (iOS needs a Mac). It l
 
 ## Licensing of Data Sources
 
-The seed dataset combines the HSK 3.0 syllabus lists, CC-CEDICT (CC BY-SA 4.0), wordfreq (CC BY-SA 4.0, including SUBTLEX-CH), and Make Me a Hanzi (LGPL-3.0-or-later and Arphic Public License). See [data/seed/README.md](data/seed/README.md) for attribution, and the Licensing section of [ROADMAP.md](ROADMAP.md) for obligations.
+The seed dataset combines the HSK 3.0 syllabus lists, CC-CEDICT (CC BY-SA 4.0), wordfreq (CC BY-SA 4.0, including SUBTLEX-CH), and Make Me a Hanzi (LGPL-3.0-or-later and Arphic Public License). See [data/seed/README.md](data/seed/README.md) for attribution, and the Licensing section of [ROADMAP.md](ROADMAP.md) for obligations. The code is MIT-licensed (see [LICENSE](LICENSE.md)). Everything under data/ keeps its original license, listed above.
