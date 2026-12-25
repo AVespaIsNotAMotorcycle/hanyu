@@ -22,3 +22,4 @@ One row per logical change, newest last. "Lines" is insertions plus deletions (l
 | 2026-12-20 | MAIL_REPLY_TO, and MAIL_FROM validation (a missing-bracket sender turns email off with an error)                                                                             | 60         | 2       |
 | 2026-12-20 | Playwright smoke test (7 tests, CI job) and a fix for the message-box crash it found (stale caret after sending)                                                             | 420        | 35      |
 | 2026-12-20 | Capacitor Android dev shell (config, scripts, generated project, README section)                                                                                             | 150        | 6       |
+| 2026-12-25 | Split out what the embeds reuse (chat messages, reply streaming, handwriting prompt, event stream, synthetic learner); fix an order-dependent corrector test                 | 600        | 3       |

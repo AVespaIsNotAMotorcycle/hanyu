@@ -5,23 +5,37 @@ import {
 } from '@hanyu/shared';
 import { ApiError } from './api';
 
-/**
- * Sends a message and reads the reply as it streams. (EventSource can't POST,
- * so this reads the response body itself.) Calls `onEvent` for each event;
- * throws an ApiError if the server refuses the message, and an Error if the
- * stream ends before the reply is done.
- */
-export async function streamTurn(
+/** Sends a message in a signed-in user's conversation; see streamReply. */
+export function streamTurn(
   conversationId: string,
   text: string,
   onEvent: (event: ConversationStreamEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {
-  const path = `/api/conversations/${encodeURIComponent(conversationId)}/turns`;
+  return streamReply(
+    `/api/conversations/${encodeURIComponent(conversationId)}/turns`,
+    { text },
+    onEvent,
+    signal,
+  );
+}
+
+/**
+ * Posts a message and reads the reply as it streams. (EventSource can't POST,
+ * so this reads the response body itself.) Calls `onEvent` for each event;
+ * throws an ApiError if the server refuses the message, and an Error if the
+ * stream ends before the reply is done.
+ */
+export async function streamReply(
+  path: string,
+  body: object,
+  onEvent: (event: ConversationStreamEvent) => void,
+  signal?: AbortSignal,
+): Promise<void> {
   const res = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(body),
     signal,
   });
   if (!res.ok) {

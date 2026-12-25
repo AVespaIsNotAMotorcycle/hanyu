@@ -5,9 +5,9 @@ import {
   runScenario,
   scoreReply,
   simulateLearner,
-  syntheticLearner,
   type ScenarioOutcome,
 } from '../src/eval/partnerEval.js';
+import { syntheticLearner } from '../src/conversation/learner.js';
 import { content } from './conversationFixtures.js';
 import { fakeChatLlm } from './fakeChatLlm.js';
 

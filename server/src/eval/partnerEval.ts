@@ -25,7 +25,6 @@ import {
   HAIKU,
   MIN_LEVEL_SHARE,
   replyJson,
-  type CardSummary,
   type ChatLlm,
   type ConversationScenario,
   type GrammarOutcome,
@@ -38,7 +37,10 @@ import {
   buildContentIndex,
   type ContentIndex,
 } from '../conversation/content.js';
-import type { LearnerState } from '../conversation/learner.js';
+import {
+  syntheticLearner,
+  type LearnerState,
+} from '../conversation/learner.js';
 import { runPartner } from '../conversation/partner.js';
 
 export const dataDir = path.resolve(
@@ -81,46 +83,6 @@ export function loadEvalContent(): {
         ) as ConversationScenario,
     );
   return { content, scenarios };
-}
-
-/**
- * A learner who has finished the levels below `level` and the first
- * `share` of this one (in the order the app introduces words).
- */
-export function syntheticLearner(
-  content: ContentIndex,
-  level: HskLevel,
-  share = 0.7,
-): LearnerState {
-  const here = content.words.filter((w) => w.level === level);
-  here.sort((a, b) => a.levelOrder - b.levelOrder);
-  const started = [
-    ...content.words.filter((w) => w.level < level),
-    ...here.slice(0, Math.round(here.length * share)),
-  ];
-  const day = new Date('2026-12-01T10:00:00Z');
-  const wordCards = new Map<string, CardSummary>(
-    started.map((w) => [
-      w._id,
-      {
-        key: `word:${w._id}:pinyin`,
-        introducedAt: day,
-        leech: false,
-        schedule: {
-          phase: 'review',
-          due: day,
-          stability: 5,
-          difficulty: 5,
-          scheduledDays: 3,
-          learningStep: 0,
-          reps: 3,
-          lapses: 0,
-          lastReview: day,
-        } as CardSummary['schedule'],
-      },
-    ]),
-  );
-  return { levels: [level], addedWords: [], wordCards, errors: [] };
 }
 
 const startedForms = (content: ContentIndex, learner: LearnerState) =>

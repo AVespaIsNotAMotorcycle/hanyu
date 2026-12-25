@@ -614,7 +614,8 @@ describe.skipIf(!uri)('conversations', () => {
         status: 'failed',
         corrections: [],
       });
-      expect(events.at(-1)).toMatchObject({ type: 'done' });
+      // The verdict may come before or after the reply.
+      expect(events.map((e) => e.type)).toContain('done');
       const read = await corrected.get(
         `/api/conversations/${conversation._id}`,
       );

@@ -1,6 +1,5 @@
-import { Router, type Response } from 'express';
+import { Router } from 'express';
 import {
-  encodeStreamEvent,
   MAX_CONVERSATION_TURNS,
   MAX_LEARNER_MESSAGE_LENGTH,
   PLUS_REQUIRED,
@@ -9,7 +8,6 @@ import {
   type ConversationScenario,
   type ConversationScenariosResponse,
   type ConversationScenarioSummary,
-  type ConversationStreamEvent,
   type ConversationSummary,
   type ConversationTurn,
   type ConversationLimits,
@@ -37,6 +35,7 @@ import {
   type PartnerReply,
 } from '../conversation/partner.js';
 import { runAnalyst } from '../conversation/report.js';
+import { openStream } from '../conversation/stream.js';
 import {
   ConversationModel,
   ConversationScenarioModel,
@@ -48,8 +47,6 @@ import type { ConversationTurnDoc } from '../models/conversationTurn.js';
 
 export type { ConversationOptions } from '../conversation/limits.js';
 
-/** Keeps idle connections open through Heroku's 55-second timeout. */
-const HEARTBEAT_MS = 15_000;
 /** A report call this old with no result is taken to have died with its server. */
 const REPORT_STALE_MS = 2 * 60 * 1000;
 
@@ -468,11 +465,7 @@ export function createConversationsRouter(options: ConversationOptions) {
     res.on('close', () => {
       if (!res.writableFinished) controller.abort();
     });
-    startStream(res);
-    const heartbeat = setInterval(() => res.write(': ping\n\n'), HEARTBEAT_MS);
-    const send = (event: ConversationStreamEvent) => {
-      if (!res.writableEnded) res.write(encodeStreamEvent(event));
-    };
+    const { send, end } = openStream(res);
     send({ type: 'turn', turn: toTurn(learnerTurn.toObject()) });
 
     // Corrected alongside the partner's reply; never fails the exchange.
@@ -569,25 +562,11 @@ export function createConversationsRouter(options: ConversationOptions) {
         });
       }
     } finally {
-      clearInterval(heartbeat);
       // The correction may still be on its way; a client that left doesn't wait.
       if (!controller.signal.aborted) await corrected?.catch(() => {});
-      res.end();
+      end();
     }
   });
 
   return router;
-}
-
-/** Switches the response to a server-sent event stream. */
-function startStream(res: Response) {
-  res.status(200).set({
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    // no-transform keeps compression from buffering the events.
-    'Cache-Control': 'no-cache, no-transform',
-    Connection: 'keep-alive',
-    // Tells nginx-style proxies not to buffer.
-    'X-Accel-Buffering': 'no',
-  });
-  res.flushHeaders();
 }

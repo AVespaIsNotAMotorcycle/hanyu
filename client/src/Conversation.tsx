@@ -7,27 +7,22 @@ import {
 } from 'react';
 import {
   MAX_CONVERSATION_TURNS,
-  isHanziToken,
   MAX_LEARNER_MESSAGE_LENGTH,
   type AuthUser,
   type ConversationLimits,
   type ConversationReport,
   type ConversationResponse,
   type ConversationStatus,
-  type CardSummary,
   type ConversationTurn,
-  type Correction,
-  type CorrectionStatus,
   type ToolCallRecord,
-  type TurnLookup,
 } from '@hanyu/shared';
 import { ApiError, deleteJson, getJson, postJson } from './api';
+import { Message } from './ChatMessage';
 import { Report } from './ConversationReport';
 import { useStudyData } from './local/LocalData';
 import { PinyinSuggestions } from './PinyinSuggestions';
 import { WordLookup } from './Reading';
 import { announceConversationLimits } from './local/conversationLimits';
-import { segmentMessage } from './corrections';
 import { streamTurn } from './conversationStream';
 
 /** The exchange being sent: the learner's message until it's saved, and the reply so far. */
@@ -35,132 +30,6 @@ interface Draft {
   learner: string | null;
   reply: string;
   tools: ToolCallRecord[];
-}
-
-function Tools({ tools }: { tools: readonly ToolCallRecord[] }) {
-  if (tools.length === 0) return null;
-  return (
-    <div className="chat-tools">
-      {tools.map((t, i) => (
-        <span key={i} className={t.ok ? undefined : 'failed'}>
-          {t.summary}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-const CATEGORY_LABELS: Record<Correction['category'], string> = {
-  grammar: 'Grammar',
-  'word-choice': 'Word choice',
-  characters: 'Characters',
-  naturalness: 'Naturalness',
-};
-
-/** What was wrong in a message, each mistake with its fix and why. */
-function Corrections({ corrections }: { corrections: readonly Correction[] }) {
-  return (
-    <ul className="chat-corrections">
-      {corrections.map((c, i) => (
-        <li key={i} className={c.severity}>
-          <span lang="zh-Hans">
-            <del>{c.span}</del> → <ins>{c.suggestion}</ins>
-          </span>
-          <span className="why">
-            {CATEGORY_LABELS[c.category]}: {c.explanation}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Message({
-  role,
-  text,
-  tools = [],
-  corrections = [],
-  correctionStatus = null,
-  pending = false,
-  lookup,
-}: {
-  role: 'learner' | 'partner';
-  text: string;
-  tools?: readonly ToolCallRecord[];
-  /** Shown only when given: the learner's own messages, if corrections are on. */
-  corrections?: readonly Correction[];
-  /** For a learner message, whether the check ran; shown only with corrections on. */
-  correctionStatus?: CorrectionStatus | null;
-  pending?: boolean;
-  /** For a saved partner message: its words, to tap for a look-up. */
-  lookup?: {
-    parts: TurnLookup;
-    user: AuthUser;
-    summaries: ReadonlyMap<string, CardSummary>;
-    onUserChange: (user: AuthUser) => void;
-  };
-}) {
-  const [selected, setSelected] = useState<{ at: number; text: string } | null>(
-    null,
-  );
-  return (
-    <li className={`chat-message ${role} ${pending ? 'pending' : ''}`}>
-      <p lang="zh-Hans">
-        {lookup
-          ? lookup.parts.tokens.map((token, i) =>
-              isHanziToken(token) ? (
-                <button
-                  key={i}
-                  type="button"
-                  className="token"
-                  aria-pressed={selected?.at === i}
-                  onClick={() =>
-                    setSelected(
-                      selected?.at === i ? null : { at: i, text: token },
-                    )
-                  }
-                >
-                  {token}
-                </button>
-              ) : (
-                <span key={i}>{token}</span>
-              ),
-            )
-          : segmentMessage(text, corrections).map((segment, i) =>
-              segment.correction ? (
-                <mark key={i} className={segment.correction.severity}>
-                  {segment.text}
-                </mark>
-              ) : (
-                segment.text
-              ),
-            )}
-        {pending && <span className="visually-hidden"> (writing…)</span>}
-      </p>
-      {lookup && selected && (
-        <WordLookup
-          key={selected.at}
-          token={selected.text}
-          isName={lookup.parts.names.includes(selected.text)}
-          entries={lookup.parts.words.filter(
-            (w) => w.simplified === selected.text,
-          )}
-          user={lookup.user}
-          summaries={lookup.summaries}
-          onUserChange={lookup.onUserChange}
-          onClose={() => setSelected(null)}
-        />
-      )}
-      {corrections.length > 0 ? (
-        <Corrections corrections={corrections} />
-      ) : correctionStatus === 'checked' ? (
-        <p className="chat-check ok">No mistakes found</p>
-      ) : correctionStatus === 'failed' ? (
-        <p className="chat-check failed">Couldn’t check this message</p>
-      ) : null}
-      <Tools tools={tools} />
-    </li>
-  );
 }
 
 const SHOW_CORRECTIONS_KEY = 'hanyu.conversation.corrections';
@@ -469,9 +338,14 @@ export function Conversation({
               turn.lookup && study
                 ? {
                     parts: turn.lookup,
-                    user,
-                    summaries: study.summaries,
-                    onUserChange,
+                    render: (word) => (
+                      <WordLookup
+                        {...word}
+                        user={user}
+                        summaries={study.summaries}
+                        onUserChange={onUserChange}
+                      />
+                    ),
                   }
                 : undefined
             }

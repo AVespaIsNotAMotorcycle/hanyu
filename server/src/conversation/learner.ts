@@ -14,6 +14,7 @@ import {
   TranslationGradingModel,
 } from '../models/index.js';
 import type { UserDocument } from '../models/user.js';
+import type { ContentIndex } from './content.js';
 
 export interface LearnerError {
   /** Where it was caught: a graded translation or an earlier conversation. */
@@ -120,4 +121,45 @@ export async function loadLearnerState(
     wordCards: wordCardsById(cards),
     errors,
   };
+}
+
+/**
+ * A learner who has finished the levels below `level` and the first
+ * `share` of this one (in the order the app introduces words). Stands in for
+ * a real learner in the partner's eval and for anonymous visitors to the embeds.
+ */
+export function syntheticLearner(
+  content: ContentIndex,
+  level: HskLevel,
+  share = 0.7,
+): LearnerState {
+  const here = content.words.filter((w) => w.level === level);
+  here.sort((a, b) => a.levelOrder - b.levelOrder);
+  const started = [
+    ...content.words.filter((w) => w.level < level),
+    ...here.slice(0, Math.round(here.length * share)),
+  ];
+  const day = new Date('2026-12-01T10:00:00Z');
+  const wordCards = new Map<string, CardSummary>(
+    started.map((w) => [
+      w._id,
+      {
+        key: `word:${w._id}:pinyin`,
+        introducedAt: day,
+        leech: false,
+        schedule: {
+          phase: 'review',
+          due: day,
+          stability: 5,
+          difficulty: 5,
+          scheduledDays: 3,
+          learningStep: 0,
+          reps: 3,
+          lapses: 0,
+          lastReview: day,
+        } as CardSummary['schedule'],
+      },
+    ]),
+  );
+  return { levels: [level], addedWords: [], wordCards, errors: [] };
 }

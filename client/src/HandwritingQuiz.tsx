@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
 import {
+  displayPinyin,
   isStrokeOrderMistake,
   QUIZ_OPTIONS,
   type CharacterContent,
   type HandwritingResult,
+  type WordNote,
 } from '@hanyu/shared';
 
 const MAX_SIZE = 320;
@@ -134,5 +136,38 @@ export function HandwritingQuiz({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * What a handwriting card asks for: the word with a blank where the
+ * character goes (学_ for 学生), its pinyin, and its gloss.
+ */
+export function HandwritingPrompt({
+  word,
+  character,
+  revealed,
+}: {
+  word: Pick<WordNote, 'simplified' | 'citationPinyin' | 'definitions'>;
+  character: string;
+  revealed: boolean;
+}) {
+  const blanked = [...word.simplified].map((c, i) =>
+    c === character && !revealed ? (
+      <span key={i} className="blank" aria-label="blank">
+        ＿
+      </span>
+    ) : (
+      <span key={i}>{c}</span>
+    ),
+  );
+  return (
+    <>
+      <p className="card-word prompt" lang="zh-Hans">
+        {blanked}
+      </p>
+      <p lang="zh-Latn-pinyin">{displayPinyin(word.citationPinyin)}</p>
+      <p className="hint">{word.definitions[0]}</p>
+    </>
   );
 }

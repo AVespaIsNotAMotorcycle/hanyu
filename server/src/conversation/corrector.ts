@@ -8,6 +8,7 @@ import {
   correctMessage,
   CorrectorError,
   type Correction,
+  type CorrectionInput,
   type ConversationScenario,
   type JsonLlm,
   type TurnUsage,
@@ -25,6 +26,24 @@ export interface CorrectorRequest {
   message: string;
   /** What the partner said last. */
   partnerMessage: string | null;
+}
+
+/** What the corrector is told about a message in a scenario. */
+export function correctorInput(
+  scenario: Pick<ConversationScenario, 'level' | 'grammarTargets'>,
+  content: Pick<ContentIndex, 'grammarById'>,
+  message: string,
+  partnerMessage: string | null,
+): CorrectionInput {
+  return {
+    message,
+    partnerMessage,
+    level: scenario.level,
+    grammarPoints: scenario.grammarTargets.flatMap((id) => {
+      const point = content.grammarById.get(id);
+      return point ? [{ id, title: point.title }] : [];
+    }),
+  };
 }
 
 /**
@@ -51,15 +70,7 @@ export async function runCorrector({
   const started = Date.now();
   try {
     const out = await correctMessage(
-      {
-        message,
-        partnerMessage,
-        level: scenario.level,
-        grammarPoints: scenario.grammarTargets.flatMap((id) => {
-          const point = content.grammarById.get(id);
-          return point ? [{ id, title: point.title }] : [];
-        }),
-      },
+      correctorInput(scenario, content, message, partnerMessage),
       llm,
     );
     const usage: TurnUsage = {

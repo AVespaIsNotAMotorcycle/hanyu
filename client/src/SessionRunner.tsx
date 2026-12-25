@@ -29,7 +29,7 @@ import { timeZone } from './api';
 import { deviceId } from './device';
 import { ExerciseItem } from './ExerciseItem';
 import { formatInterval } from './format';
-import { HandwritingQuiz } from './HandwritingQuiz';
+import { HandwritingPrompt, HandwritingQuiz } from './HandwritingQuiz';
 import type { Activity } from './local/activity';
 import { loadExercises } from './local/exercises';
 import { useLocalData, useStudyData } from './local/LocalData';
@@ -306,7 +306,11 @@ export function SessionRunner({
           </span>
           {card.kind === 'handwriting' ? (
             <>
-              <HandwritingPrompt item={card} revealed={answered !== null} />
+              <HandwritingPrompt
+                word={card.word}
+                character={card.character!._id}
+                revealed={answered !== null}
+              />
               <HandwritingQuiz
                 key={`${card.key}-${turn}`}
                 character={card.character!}
@@ -360,37 +364,6 @@ export function SessionRunner({
         </div>
       )}
     </section>
-  );
-}
-
-/**
- * What a handwriting card asks for: the word with a blank where the
- * character goes (学_ for 学生), its pinyin, and its gloss.
- */
-function HandwritingPrompt({
-  item: { word, character },
-  revealed,
-}: {
-  item: QueueItem;
-  revealed: boolean;
-}) {
-  const blanked = [...word.simplified].map((c, i) =>
-    c === character!._id && !revealed ? (
-      <span key={i} className="blank" aria-label="blank">
-        ＿
-      </span>
-    ) : (
-      <span key={i}>{c}</span>
-    ),
-  );
-  return (
-    <>
-      <p className="card-word prompt" lang="zh-Hans">
-        {blanked}
-      </p>
-      <p lang="zh-Latn-pinyin">{displayPinyin(word.citationPinyin)}</p>
-      <p className="hint">{word.definitions[0]}</p>
-    </>
   );
 }
 

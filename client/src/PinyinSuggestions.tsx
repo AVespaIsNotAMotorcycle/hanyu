@@ -12,13 +12,13 @@ import {
 } from '@hanyu/shared';
 import { getJson } from './api';
 
-// The HSK words up to a level, fetched once per page load and shared.
+// The HSK words of each level, fetched once per page load and shared.
 const levels = new Map<HskLevel, Promise<WordNote[]>>();
 
-function wordsOfLevel(level: HskLevel): Promise<WordNote[]> {
+function wordsOfLevel(level: HskLevel, path: string): Promise<WordNote[]> {
   let loading = levels.get(level);
   if (!loading) {
-    loading = getJson<WordsResponse>(`/words?level=${level}`).then(
+    loading = getJson<WordsResponse>(`${path}?level=${level}`).then(
       (page) => page.words,
     );
     // A failed fetch is tried again next time.
@@ -29,14 +29,18 @@ function wordsOfLevel(level: HskLevel): Promise<WordNote[]> {
 }
 
 /** An index of the HSK words up to `level`, loaded once `wanted`; null until then. */
-function usePinyinIndex(level: HskLevel, wanted: boolean): PinyinIndex | null {
+function usePinyinIndex(
+  level: HskLevel,
+  wanted: boolean,
+  path: string,
+): PinyinIndex | null {
   const [index, setIndex] = useState<PinyinIndex | null>(null);
   useEffect(() => {
     if (!wanted || index) return;
     let cancelled = false;
     Promise.all(
       Array.from({ length: level }, (_, i) =>
-        wordsOfLevel((i + 1) as HskLevel),
+        wordsOfLevel((i + 1) as HskLevel, path),
       ),
     )
       .then((lists) => {
@@ -46,7 +50,7 @@ function usePinyinIndex(level: HskLevel, wanted: boolean): PinyinIndex | null {
     return () => {
       cancelled = true;
     };
-  }, [level, wanted, index]);
+  }, [level, wanted, index, path]);
   return index;
 }
 
@@ -62,6 +66,7 @@ export function PinyinSuggestions({
   level,
   disabled,
   onReplace,
+  wordsPath = '/words',
 }: {
   text: string;
   caret: number;
@@ -70,8 +75,14 @@ export function PinyinSuggestions({
   /** An input method is composing; it offers its own candidates. */
   disabled: boolean;
   onReplace: (next: { text: string; caret: number }) => void;
+  /** Where the words come from; the embeds can't use the signed-in route. */
+  wordsPath?: string;
 }) {
-  const index = usePinyinIndex(level, !disabled && /[a-z]/i.test(text));
+  const index = usePinyinIndex(
+    level,
+    !disabled && /[a-z]/i.test(text),
+    wordsPath,
+  );
   const composition = useMemo(
     () => (disabled ? null : compositionBefore(text, caret)),
     [text, caret, disabled],
