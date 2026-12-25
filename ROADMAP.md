@@ -217,6 +217,7 @@ Capacitor around the existing web build, not React Native: the client is DOM-bas
 - [ ] Screenshots or a short GIF in the README (handwriting quiz, a streamed conversation with corrections) and a live demo link with a demo account
 - [ ] `docs/ARCHITECTURE.md` and an `EVALS.md` explaining the eval method
 - [ ] A LICENSE for the code, stating that `data/seed` carries its own licenses
+- [x] Embeds for another site (handwriting, graded translation, conversation), without an account: `/embed/...` in an iframe, allowed only on the sites in `EMBED_ORIGINS`, with their own limits (5 gradings and 10 messages per visitor per 24 hours, $10 a month across visitors)
 - [x] A Playwright smoke test (sign up, answer a card, open a conversation with a stubbed LLM) in CI
 - [ ] Dependabot
 - [ ] A 2-minute demo video linked from the README

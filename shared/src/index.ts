@@ -9,6 +9,7 @@ export * from './content.js';
 export * from './conversation.js';
 export * from './correction.js';
 export * from './dataset.js';
+export * from './embed.js';
 export * from './grading.js';
 export * from './handwriting.js';
 export * from './level.js';

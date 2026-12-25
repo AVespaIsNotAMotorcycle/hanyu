@@ -7,9 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import mongoose from 'mongoose';
-import type { ChatLlm } from '@hanyu/shared';
+import type { ChatLlm, JsonLlm } from '@hanyu/shared';
 import { createApp } from '../server/src/app.js';
-import { seedConversations } from '../server/src/passages.js';
+import { seedConversations, seedTranslate } from '../server/src/passages.js';
 import { seedDatabase } from '../server/src/seed.js';
 import type { Mail } from '../server/src/mail/mailer.js';
 
@@ -31,6 +31,7 @@ await seedDatabase({
   log: quiet,
 });
 await seedConversations({ dir: path.join(data, 'conversations'), log: quiet });
+await seedTranslate({ dir: path.join(data, 'translate'), log: quiet });
 
 /** The partner's reply, whatever the learner says. */
 export const STUB_REPLY = '你好！你今天想喝茶吗？';
@@ -48,10 +49,42 @@ const llm: ChatLlm = {
   },
 };
 
+/** The grader's verdict, whatever the translation. */
+const score = { score: 4, comment: '' };
+const grader: JsonLlm = {
+  async create() {
+    const reply = {
+      scores: {
+        accuracy: score,
+        completeness: score,
+        grammar: score,
+        naturalness: score,
+      },
+      errors: [],
+      mistranslatedWords: [],
+      summary: 'A stub’s verdict.',
+    };
+    return {
+      content: [{ type: 'text', text: JSON.stringify(reply) }],
+      stop_reason: 'end_turn',
+      usage: { input_tokens: 1000, output_tokens: 20 },
+    };
+  },
+};
+
 const mails: Mail[] = [];
 const app = createApp({
   serveClient: true,
   conversations: { llm, dailyLimit: 15, monthlyBudgetUsd: 15 },
+  embed: {
+    // The host page below, opened by IP: another origin than localhost.
+    origins: [`http://127.0.0.1:${port}`],
+    grader,
+    partner: llm,
+    gradingDailyLimit: 5,
+    messageDailyLimit: 10,
+    monthlyBudgetUsd: 10,
+  },
   mail: {
     appUrl: `http://localhost:${port}`,
     mailer: { send: async (mail) => void mails.push(mail) },
@@ -62,6 +95,13 @@ const outer = express();
 // Test-only: what the app has emailed so far.
 outer.get('/__e2e/mails', (_req, res) => {
   res.json(mails);
+});
+// Test-only: another site's page, with an embed in a frame.
+outer.get('/__e2e/host', (req, res) => {
+  const src = `http://localhost:${port}/embed/${encodeURI(String(req.query.embed))}`;
+  res.send(
+    `<!doctype html><title>Host</title><iframe src="${src}" width="420" height="560"></iframe>`,
+  );
 });
 outer.use(app);
 outer.listen(port, () => console.log(`e2e server on http://localhost:${port}`));

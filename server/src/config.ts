@@ -1,5 +1,23 @@
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 
+/**
+ * The sites in EMBED_ORIGINS (comma-separated). Anything but a plain origin is
+ * dropped with an error, since it would end up in a security header.
+ */
+export function parseOrigins(value: string | undefined): string[] {
+  return (value ?? '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter((origin) => {
+      if (!origin) return false;
+      if (/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin)) return true;
+      console.error(
+        `EMBED_ORIGINS must list origins like https://example.com; ignoring ${JSON.stringify(origin)}.`,
+      );
+      return false;
+    });
+}
+
 export const config = {
   nodeEnv,
   isProduction: nodeEnv === 'production',
@@ -50,5 +68,14 @@ export const config = {
     dailyLimit: Number(process.env.CONVERSATION_DAILY_LIMIT ?? 15),
     /** Spending cap across all users per calendar month (UTC). */
     monthlyBudgetUsd: Number(process.env.CONVERSATION_MONTHLY_BUDGET_USD ?? 15),
+  },
+  embed: {
+    /** Sites that may frame the /embed pages. Without any, production has no embeds. */
+    origins: parseOrigins(process.env.EMBED_ORIGINS),
+    /** Per visitor (by IP address) in any 24 hours. */
+    gradingDailyLimit: Number(process.env.EMBED_GRADING_DAILY_LIMIT ?? 5),
+    messageDailyLimit: Number(process.env.EMBED_MESSAGE_DAILY_LIMIT ?? 10),
+    /** Spending cap across all visitors per calendar month (UTC), apart from the budgets above. */
+    monthlyBudgetUsd: Number(process.env.EMBED_MONTHLY_BUDGET_USD ?? 10),
   },
 };

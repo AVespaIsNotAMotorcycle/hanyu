@@ -1,0 +1,54 @@
+/* The embeds, on top of the app's own styles (index.css). */
+
+.embed main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0.75rem;
+}
+
+.embed-footer {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.embed-footer a {
+  color: var(--muted);
+}
+
+.embed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.chinese-input textarea {
+  display: block;
+  width: 100%;
+}
+
+/* The chat fills the frame, and only its messages scroll. */
+.embed main:has(.embed-chat) {
+  height: 100dvh;
+}
+
+.embed-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.embed-chat .session-bar span {
+  text-align: left;
+}
+
+.embed-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}

@@ -1,10 +1,47 @@
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const local = (file: string) => fileURLToPath(new URL(file, import.meta.url));
+
+// The embeds (/embed/...) are their own small page. In production Express
+// serves it (server/src/app.ts); this does the same in development.
+const embedPages: Plugin = {
+  name: 'embed-pages',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      if (req.url?.startsWith('/embed/')) req.url = '/embed.html';
+      next();
+    });
+  },
+};
+
+// The embeds run on other sites, where they must not install the app or its
+// service worker, so the PWA plugin's tags come back out of their page.
+const embedWithoutPwa: Plugin = {
+  name: 'embed-without-pwa',
+  enforce: 'post',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html, { filename }) =>
+      filename.endsWith('embed.html')
+        ? html
+            .replace(/<link rel="manifest"[^>]*>/, '')
+            .replace(/<script id="vite-plugin-pwa[^>]*><\/script>/, '')
+        : html,
+  },
+};
+
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: { index: local('index.html'), embed: local('embed.html') },
+    },
+  },
   plugins: [
     react(),
+    embedPages,
     // Installable app whose shell starts offline. Data never goes through
     // the service worker: reviews and word lists live in IndexedDB.
     VitePWA({
@@ -36,14 +73,17 @@ export default defineConfig({
         // Shows the daily reminders.
         importScripts: ['push-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globIgnores: ['embed.html', 'assets/embed-*'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [
           /^\/api\//,
           /^\/licenses/,
+          /^\/embed\//,
           /^\/(credits|privacy|terms)$/,
         ],
       },
     }),
+    embedWithoutPwa,
   ],
   server: {
     port: 5173,

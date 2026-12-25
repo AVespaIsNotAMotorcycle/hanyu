@@ -150,14 +150,39 @@ Environment variables, read from `.env` locally (see `.env.example`) or Heroku c
 | `ANTHROPIC_API_KEY`                                          | (unset)                                            | Translation grading (off without it) and the offline passage and eval scripts                                                                |
 | `GRADING_DAILY_LIMIT`                                        | `20`                                               | Gradings per user in any 24 hours                                                                                                            |
 | `GRADING_MONTHLY_BUDGET_USD`                                 | `10`                                               | Grading spend across all users per calendar month (UTC)                                                                                      |
+| `EMBED_ORIGINS`                                              | (unset)                                            | Sites that may frame the embeds, comma-separated (`https://example.com`); production has no embeds without it                                |
+| `EMBED_GRADING_DAILY_LIMIT`, `EMBED_MESSAGE_DAILY_LIMIT`     | `5`, `10`                                          | Gradings and conversation messages per embed visitor in any 24 hours                                                                         |
+| `EMBED_MONTHLY_BUDGET_USD`                                   | `10`                                               | AI spend across all embed visitors per calendar month (UTC)                                                                                  |
 | `AZURE_SPEECH_KEY`                                           | (unset)                                            | Recording audio offline (`audio:generate`); not needed on Heroku                                                                             |
 | `AZURE_SPEECH_REGION`                                        | (unset)                                            | The Azure Speech resource's region, e.g. `eastus`                                                                                            |
+
+## Embedding in Another Site
+
+Three parts of the app can be put on another site, for visitors without an account. The other site only needs an iframe, so a static host such as GitHub Pages works:
+
+```html
+<iframe
+  src="https://hanyu.quellen.io/embed/draw/学"
+  title="Draw a Chinese character"
+  style="width: 100%; max-width: 28rem; height: 44rem; border: 0"
+></iframe>
+```
+
+| Address                       | Shows                                                   | Without the last part     |
+| ----------------------------- | ------------------------------------------------------- | ------------------------- |
+| `/embed/draw/<character>`     | Handwriting, checked stroke by stroke                   | A dozen common characters |
+| `/embed/translate/<exercise>` | An English → Chinese exercise (`t1-0001`), graded by AI | The first at HSK 1        |
+| `/embed/converse/<scenario>`  | A conversation with the AI partner (`c1-0001`)          | The first at HSK 1        |
+
+Add `?theme=light` or `?theme=dark` to match the page; otherwise the visitor's system decides. Exercise and scenario IDs are the file names in `data/translate` (HSK 1 and 2 only) and `data/conversations`.
+
+List the site in `EMBED_ORIGINS`, or browsers refuse to show the frame. A site that also answers on plain `http://` without redirecting needs both addresses listed. The AI embeds have their own limits (see Configuration), apart from the signed-in ones: per visitor, counted by IP address in memory (a restart resets the counts), and a monthly budget across all visitors.
 
 ## Authentication
 
 Accounts use an email and password. Passwords are hashed with scrypt (`node:crypto`). Signing in creates a session: the browser gets a random token in an `HttpOnly`, `SameSite=Strict` cookie, and MongoDB stores only the token's SHA-256 (the `sessions` collection, with a TTL index). Sessions last 30 days from their last use.
 
-Every API route requires a session except these:
+Every API route requires a session except the embeds' (`/api/embed/...`, above) and these:
 
 | Route                                                              | Purpose                                              |
 | ------------------------------------------------------------------ | ---------------------------------------------------- |

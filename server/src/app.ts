@@ -4,12 +4,14 @@ import compression from 'compression';
 import express, { type ErrorRequestHandler } from 'express';
 import { requireAuth } from './auth/requireAuth.js';
 import type { ConversationOptions } from './conversation/limits.js';
+import type { EmbedOptions } from './embed/limits.js';
 import type { PushOptions } from './reminders.js';
 import { activityRouter } from './routes/activity.js';
 import type { MailSettings } from './mail/mailer.js';
 import { allowanceRouter } from './routes/allowance.js';
 import { audioRouter } from './routes/audio.js';
 import { createAuthRouter } from './routes/auth.js';
+import { createEmbedRouter } from './routes/embed.js';
 import { grammarRouter } from './routes/grammar.js';
 import { healthRouter } from './routes/health.js';
 import { listeningRouter } from './routes/listening.js';
@@ -50,6 +52,8 @@ export interface AppOptions {
   push?: PushOptions | null;
   /** Verification and password-reset emails. Off (no mailer) unless given. */
   mail?: MailSettings;
+  /** The /embed pages and their public API. Off unless given. */
+  embed?: EmbedOptions | null;
   /** Send unexpected (5xx) route errors to Sentry; see initMonitoring. */
   reportErrors?: boolean;
 }
@@ -60,6 +64,7 @@ export function createApp({
   grading = { llm: null, dailyLimit: 20, monthlyBudgetUsd: 10 },
   conversations = { llm: null, dailyLimit: 15, monthlyBudgetUsd: 15 },
   push = null,
+  embed = null,
   reportErrors = false,
   mail = { mailer: null, appUrl: '' },
 }: AppOptions = {}) {
@@ -72,6 +77,7 @@ export function createApp({
         ? path.join(clientDist, 'index.html')
         : undefined,
       production: serveClient,
+      embedOrigins: embed?.origins,
     }),
   );
   // Word lists for the offline cache compress about 6×.
@@ -81,6 +87,8 @@ export function createApp({
 
   const api = express.Router();
   api.use('/auth', createAuthRouter(mail));
+  // Public: other sites' visitors have no accounts.
+  if (embed) api.use('/embed', createEmbedRouter(embed));
   // Everything below requires a signed-in user.
   api.use(requireAuth);
   api.use('/health', healthRouter);
@@ -107,6 +115,11 @@ export function createApp({
   // In production, one dyno serves both the API and the React build.
   if (serveClient) {
     app.use(express.static(clientDist));
+    if (embed) {
+      app.get('/embed/{*splat}', (_req, res) => {
+        res.sendFile(path.join(clientDist, 'embed.html'));
+      });
+    }
     app.get('/{*splat}', (_req, res) => {
       res.sendFile(path.join(clientDist, 'index.html'));
     });

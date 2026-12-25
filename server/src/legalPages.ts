@@ -22,6 +22,9 @@ export const PRIVACY = `
 <li><strong>On your device:</strong> the app stores your reviews, word lists, and audio in your browser's storage so it works offline. Signing out deletes the local copy.</li>
 </ul>
 
+<h2>Exercises on other sites</h2>
+<p>Some other sites show Hanyu exercises (drawing a character, translating, or chatting) inside their own pages. These need no account, set no cookies, and are not linked to one if you have it. A translation you submit there is sent to Anthropic for grading and we don't keep it. Conversation messages are sent to Anthropic too, and are stored without anything that identifies you so the partner can follow the chat, then deleted a day after the last message. We count uses per IP address, in memory only, to limit them, and keep usage records (described above) that are not tied to anyone.</p>
+
 <h2>How we use it</h2>
 <p>To run the app: to schedule your reviews, build your sessions, grade your translations, hold conversations, send the reminders you asked for, keep the service secure, and keep AI costs within limits. We don't use your data for advertising and we don't sell it.</p>
 

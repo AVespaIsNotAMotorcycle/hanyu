@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import type { JsonCall } from '@hanyu/shared';
 import { createApp } from './app.js';
 import { config } from './config.js';
 import { anthropicChat } from './conversation/anthropicChat.js';
@@ -47,24 +48,37 @@ if (!mailer) {
   );
 }
 
+const jsonLlm = anthropic && {
+  create: (params: JsonCall) => anthropic.messages.create(params),
+};
+const chatLlm = anthropic && anthropicChat(anthropic);
+
+// Development always has the embeds, to work on them without a second site.
+const embedsOn = config.embed.origins.length > 0 || !config.isProduction;
+if (!embedsOn) console.warn('EMBED_ORIGINS is not set: embeds are off.');
+
 const app = createApp({
   mail: { mailer, appUrl: config.appUrl },
   serveClient: config.isProduction,
   trustProxy: config.isProduction,
   grading: {
-    llm: anthropic && { create: (params) => anthropic.messages.create(params) },
+    llm: jsonLlm,
     ...config.grading,
   },
   conversations: {
-    llm: anthropic && anthropicChat(anthropic),
-    corrector: anthropic && {
-      create: (params) => anthropic.messages.create(params),
-    },
-    analyst: anthropic && {
-      create: (params) => anthropic.messages.create(params),
-    },
+    llm: chatLlm,
+    corrector: jsonLlm,
+    analyst: jsonLlm,
     ...config.conversation,
   },
+  embed: embedsOn
+    ? {
+        grader: jsonLlm,
+        partner: chatLlm,
+        corrector: jsonLlm,
+        ...config.embed,
+      }
+    : null,
   push,
   reportErrors: monitoring,
 });
