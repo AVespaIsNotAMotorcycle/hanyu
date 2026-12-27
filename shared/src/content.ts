@@ -98,6 +98,11 @@ export interface CharacterDetails {
   } | null;
   /** The parts in `decomposition`, in order, then any `outside` ones. */
   components: CharacterComponent[];
+  /**
+   * For each stroke, the index in `components` of the part it belongs to, or
+   * null when the dictionary doesn't say.
+   */
+  strokeParts: (number | null)[];
 }
 
 /** Make Me a Hanzi's placeholder for a part it can't name. */

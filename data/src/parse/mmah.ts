@@ -12,6 +12,8 @@ interface RawDictionaryEntry {
   radical?: string;
   decomposition?: string;
   etymology?: CharacterDetails['etymology'];
+  /** Per stroke, the path to its part in the decomposition tree, or null. */
+  matches?: (number[] | null)[];
 }
 
 interface RawGraphicsEntry {
@@ -86,6 +88,36 @@ export function characterComponents(
   });
 }
 
+type Layout = string | Layout[];
+
+/** A decomposition as a tree: ⿱⿱⺍冖子 is [[⺍, 冖], 子]. */
+function layoutTree(decomposition: string): Layout {
+  const symbols = [...decomposition];
+  const next = (): Layout => {
+    const symbol = symbols.shift() ?? UNKNOWN_COMPONENT;
+    if (!LAYOUT.test(symbol)) return symbol;
+    // ⿲ and ⿳ take three parts, the rest two.
+    const parts = symbol === '⿲' || symbol === '⿳' ? 3 : 2;
+    return Array.from({ length: parts }, next);
+  };
+  return next();
+}
+
+/** Which of `components` each stroke belongs to, by index. */
+export function strokeParts(
+  { decomposition, matches }: RawDictionaryEntry,
+  components: readonly CharacterComponent[],
+): (number | null)[] {
+  const tree = layoutTree(decomposition ?? '');
+  return (matches ?? []).map((path) => {
+    if (!path) return null;
+    let node: Layout | undefined = tree;
+    for (const i of path) node = Array.isArray(node) ? node[i] : undefined;
+    const index = components.findIndex((c) => !c.outside && c.char === node);
+    return index < 0 ? null : index;
+  });
+}
+
 /** One entry has stray newlines around its phonetic component. */
 function trimEtymology(
   etymology: CharacterDetails['etymology'] | undefined,
@@ -110,6 +142,7 @@ export function parseMmahDictionary(
   for (const e of dictionary.values()) {
     if (!wanted.has(e.character)) continue;
     const etymology = trimEtymology(e.etymology);
+    const components = characterComponents({ ...e, etymology }, dictionary);
     result.set(e.character, {
       _id: e.character,
       definition: e.definition ?? null,
@@ -119,7 +152,8 @@ export function parseMmahDictionary(
           ? e.decomposition
           : null,
       etymology,
-      components: characterComponents({ ...e, etymology }, dictionary),
+      components,
+      strokeParts: strokeParts(e, components),
     });
   }
   return result;

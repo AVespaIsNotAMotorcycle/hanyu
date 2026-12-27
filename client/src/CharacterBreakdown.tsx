@@ -8,6 +8,7 @@ import {
 } from '@hanyu/shared';
 import { loadCharacters } from './local/content';
 import { useLocalData } from './local/LocalData';
+import { partColor } from './partColor';
 
 const ROLES: Record<ComponentRole, string> = {
   meaning: 'meaning',
@@ -25,8 +26,11 @@ const gloss = (definition: string | null) => definition?.split(';')[0];
  */
 export function CharacterBreakdown({
   characters,
+  onToggle,
 }: {
   characters: readonly string[];
+  /** Told when the section opens or closes. */
+  onToggle?: (open: boolean) => void;
 }) {
   const { store } = useLocalData();
   const [open, setOpen] = useState(false);
@@ -57,7 +61,10 @@ export function CharacterBreakdown({
   return (
     <details
       className="breakdown"
-      onToggle={(event) => setOpen(event.currentTarget.open)}
+      onToggle={(event) => {
+        setOpen(event.currentTarget.open);
+        onToggle?.(event.currentTarget.open);
+      }}
     >
       <summary>
         {characters.length === 1 ? 'Character parts' : 'Characters and parts'}
@@ -71,7 +78,12 @@ export function CharacterBreakdown({
       ) : (
         <>
           {characters.map((id) => (
-            <Character key={id} id={id} character={loaded.get(id)} />
+            <Character
+              key={id}
+              id={id}
+              character={loaded.get(id)}
+              heading={characters.length > 1}
+            />
           ))}
           <p className="credit">
             Parts:{' '}
@@ -89,9 +101,12 @@ export function CharacterBreakdown({
 function Character({
   id,
   character,
+  heading,
 }: {
   id: string;
   character: CharacterContent | undefined;
+  /** Name the character: only needed to tell several apart. */
+  heading: boolean;
 }) {
   // Not downloaded (offline), or cached before parts existed.
   if (!character?.components) {
@@ -115,19 +130,23 @@ function Character({
   const hint = etymology?.type !== 'pictophonetic' && etymology?.hint;
   return (
     <section>
-      <p>
-        <span lang="zh-Hans" className="breakdown-char">
-          {id}
-        </span>{' '}
-        <span lang="zh-Latn-pinyin">
-          {(toned.length > 0 ? toned : readings).map(displayPinyin).join(', ')}
-        </span>{' '}
-        {definition && `· ${definition}`}
-      </p>
+      {heading && (
+        <p>
+          <span lang="zh-Hans" className="breakdown-char">
+            {id}
+          </span>{' '}
+          <span lang="zh-Latn-pinyin">
+            {(toned.length > 0 ? toned : readings)
+              .map(displayPinyin)
+              .join(', ')}
+          </span>{' '}
+          {definition && `· ${definition}`}
+        </p>
+      )}
       {parts.length > 0 ? (
         <ul>
-          {parts.map((part) => (
-            <Part key={part.char} part={part} />
+          {parts.map((part, i) => (
+            <Part key={part.char} part={part} color={partColor(i)} />
           ))}
         </ul>
       ) : (
@@ -156,10 +175,10 @@ function Character({
   );
 }
 
-function Part({ part }: { part: CharacterComponent }) {
+function Part({ part, color }: { part: CharacterComponent; color?: string }) {
   return (
     <li>
-      <span lang="zh-Hans" className="breakdown-part">
+      <span lang="zh-Hans" className="breakdown-part" style={{ color }}>
         {part.char}
         {part.count && ` ×${part.count}`}
       </span>

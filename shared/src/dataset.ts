@@ -37,7 +37,7 @@ export const MAX_CHARACTER_LOOKUP = 500;
 export interface CharacterContent extends Partial<
   Pick<
     CharacterDetails,
-    'radical' | 'decomposition' | 'etymology' | 'components'
+    'radical' | 'decomposition' | 'etymology' | 'components' | 'strokeParts'
   >
 > {
   _id: string;

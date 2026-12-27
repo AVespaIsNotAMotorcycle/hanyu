@@ -109,6 +109,7 @@ export async function seedDatabase({
       decomposition: d?.decomposition ?? null,
       etymology: d?.etymology ?? null,
       components: d?.components ?? [],
+      strokeParts: d?.strokeParts ?? [],
       strokes: s?.strokes ?? [],
       medians: s?.medians ?? [],
     };

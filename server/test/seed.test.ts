@@ -84,6 +84,7 @@ async function writeDataset(
           { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
           { char: '友', pinyin: 'yǒu', definition: 'friend', role: 'sound' },
         ],
+        strokeParts: [1],
       },
     ],
     'strokes.json': [
@@ -143,6 +144,7 @@ describe.skipIf(!uri)('seedDatabase', () => {
         { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
         { char: '友', role: 'sound' },
       ],
+      strokeParts: [1],
       strokes: ['M 1 2 L 3 4'],
     });
   });

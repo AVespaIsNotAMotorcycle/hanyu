@@ -13,8 +13,12 @@ const entries = [
     decomposition: '⿰女马',
     etymology: { type: 'pictophonetic', semantic: '女', phonetic: '\n马' },
   },
-  { character: '林', decomposition: '⿰木木' },
-  { character: '学', decomposition: '⿱⿱⺍冖子' },
+  { character: '林', decomposition: '⿰木木', matches: [[0], [1]] },
+  {
+    character: '学',
+    decomposition: '⿱⿱⺍冖子',
+    matches: [[0, 0], [0, 1], [1], null],
+  },
   {
     character: '标',
     decomposition: '⿰木？',
@@ -62,5 +66,11 @@ describe('character components', () => {
       },
     ]);
     expect(parse('木').components).toEqual([]);
+  });
+
+  it('says which part each stroke belongs to', () => {
+    expect(parse('学').strokeParts).toEqual([0, 1, 2, null]);
+    // Both trees are the same part.
+    expect(parse('林').strokeParts).toEqual([0, 0]);
   });
 });

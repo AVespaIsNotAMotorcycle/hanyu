@@ -109,6 +109,7 @@ contentRouter.post('/characters/lookup', async (req, res) => {
       decomposition: 1,
       etymology: 1,
       components: 1,
+      strokeParts: 1,
       strokes: 1,
       medians: 1,
     },

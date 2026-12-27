@@ -32,6 +32,43 @@ test('signs up, studies a card, and the review reaches the server', async ({
     .toBe(1);
 });
 
+test('colors a drawn character by its parts', async ({ page }) => {
+  await signUp(page, uniqueEmail('parts'));
+  // Starting words makes their characters available to write next session.
+  await page.getByRole('button', { name: 'Start practice' }).click();
+  for (let i = 0; i < 4; i++) {
+    await page.getByLabel('Pinyin').fill('zzz');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await page.getByRole('button', { name: '← Practice' }).click();
+  await page.getByRole('button', { name: 'Start practice' }).click();
+
+  // The first characters may not divide into parts; draw until one does.
+  const canvas = page.getByRole('img', { name: /Drawing area/ });
+  const pinyin = page.getByLabel('Pinyin');
+  const colored = page.locator('.part-strokes path[style*="--part-2"]');
+  await expect(async () => {
+    await expect(canvas.or(pinyin)).toBeVisible();
+    if (await pinyin.isVisible()) {
+      await pinyin.fill('zzz');
+      await page.getByRole('button', { name: 'Check' }).click();
+    } else {
+      await page.getByRole('button', { name: 'Show answer' }).click();
+      const parts = page.getByText('Character parts');
+      await parts.click({ timeout: 15_000 });
+      await expect(page.locator('.breakdown section')).toBeVisible();
+      if ((await colored.count()) > 0) return;
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+    throw new Error('Not this card');
+  }).toPass({ timeout: 60_000, intervals: [0] });
+
+  // Closing the section gives the plain character back.
+  await page.getByText('Character parts').click();
+  await expect(page.locator('.part-strokes')).toHaveCount(0);
+});
+
 test('talks with the conversation partner', async ({ page }) => {
   await signUp(page, uniqueEmail('chat'));
 

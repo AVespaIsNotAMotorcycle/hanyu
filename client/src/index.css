@@ -22,6 +22,12 @@
   --heat-2: #e08e78;
   --heat-3: #c7503f;
   --heat-4: #8f1f18;
+  /* Parts of a character. */
+  --part-1: #1f6fb2;
+  --part-2: #b8500b;
+  --part-3: #7d3fa8;
+  --part-4: #2c7a3f;
+  --part-5: #b0246e;
   --nav-height: 3.25rem;
   font-family:
     system-ui,
@@ -56,6 +62,11 @@
     --heat-2: #8f3b30;
     --heat-3: #c9594a;
     --heat-4: #f39281;
+    --part-1: #6db3f0;
+    --part-2: #f0a050;
+    --part-3: #c79bf0;
+    --part-4: #7fcf8a;
+    --part-5: #f08bbd;
   }
 }
 
@@ -85,6 +96,11 @@
   --heat-2: #8f3b30;
   --heat-3: #c9594a;
   --heat-4: #f39281;
+  --part-1: #6db3f0;
+  --part-2: #f0a050;
+  --part-3: #c79bf0;
+  --part-4: #7fcf8a;
+  --part-5: #f08bbd;
 }
 
 *,
@@ -1086,6 +1102,7 @@ button.danger {
 
 /* A 田字格 practice grid: border plus dashed center lines. */
 .writing-grid {
+  position: relative;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   background:
     linear-gradient(
@@ -1121,6 +1138,15 @@ button.danger {
 
 .credit a {
   color: inherit;
+}
+
+/* The character colored by part, in place of the drawn one. */
+.part-strokes {
+  position: absolute;
+}
+
+.writing-grid:has(.part-strokes) > svg:not(.part-strokes) {
+  visibility: hidden;
 }
 
 /* What characters are made of, on answered cards and in the lookup card. */

@@ -67,6 +67,7 @@ describe.skipIf(!uri)('content routes', () => {
         { char: '一', pinyin: 'yī', definition: 'one' },
         { char: '丨', pinyin: 'shù', definition: 'line' },
       ],
+      strokeParts: [0, null],
       strokes: ['M 1 2 L 3 4', 'M 5 6 L 7 8'],
       medians: [
         [
@@ -148,6 +149,7 @@ describe.skipIf(!uri)('content routes', () => {
           { char: '一', pinyin: 'yī', definition: 'one' },
           { char: '丨', pinyin: 'shù', definition: 'line' },
         ],
+        strokeParts: [0, null],
         strokes: ['M 1 2 L 3 4', 'M 5 6 L 7 8'],
         medians: [
           [

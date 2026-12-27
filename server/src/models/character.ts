@@ -52,6 +52,7 @@ const characterSchema = new Schema<CharacterDoc>(
     decomposition: { type: String, default: null },
     etymology: { type: etymologySchema, default: null },
     components: [componentSchema],
+    strokeParts: [Number],
     strokes: [String],
     medians: [[[Number]]],
   },

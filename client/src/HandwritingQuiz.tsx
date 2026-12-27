@@ -8,8 +8,11 @@ import {
   type HandwritingResult,
   type WordNote,
 } from '@hanyu/shared';
+import { partColor } from './partColor';
 
 const MAX_SIZE = 320;
+const PADDING = 12;
+const SVG = 'http://www.w3.org/2000/svg';
 
 /**
  * Draw a character from memory with hanzi-writer's quiz: each stroke is
@@ -18,9 +21,12 @@ const MAX_SIZE = 320;
  */
 export function HandwritingQuiz({
   character,
+  showParts = false,
   onDone,
 }: {
   character: CharacterContent;
+  /** Once finished, color the strokes by the part they belong to. */
+  showParts?: boolean;
   onDone: (result: HandwritingResult) => void;
 }) {
   const target = useRef<HTMLDivElement>(null);
@@ -51,7 +57,7 @@ export function HandwritingQuiz({
     const hw = HanziWriter.create(div, character._id, {
       width: size,
       height: size,
-      padding: 12,
+      padding: PADDING,
       showCharacter: false,
       showOutline: false,
       strokeColor: ink,
@@ -95,6 +101,33 @@ export function HandwritingQuiz({
       writer.current = null;
     };
   }, [character]);
+
+  // hanzi-writer draws every stroke in one color, so the colored character is
+  // our own drawing, in the same place, shown instead of its.
+  useEffect(() => {
+    const { strokes, strokeParts } = character;
+    if (!showParts || !finished || !strokeParts?.length) return;
+    const div = target.current!;
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('class', 'part-strokes');
+    svg.setAttribute('viewBox', '0 0 1024 1024');
+    svg.style.inset = `${PADDING}px`;
+    const size = parseFloat(div.style.width) - 2 * PADDING;
+    svg.style.width = svg.style.height = `${size}px`;
+    const group = document.createElementNS(SVG, 'g');
+    // Make Me a Hanzi's y-axis points up, with the top edge at 900.
+    group.setAttribute('transform', 'translate(0 900) scale(1 -1)');
+    strokes.forEach((d, i) => {
+      const path = document.createElementNS(SVG, 'path');
+      path.setAttribute('d', d);
+      const part = strokeParts[i];
+      path.style.fill = part == null ? 'currentColor' : partColor(part);
+      group.append(path);
+    });
+    svg.append(group);
+    div.append(svg);
+    return () => svg.remove();
+  }, [character, showParts, finished]);
 
   function hint() {
     result.current.hinted = true;

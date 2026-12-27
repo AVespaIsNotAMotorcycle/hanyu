@@ -90,6 +90,7 @@ export function SessionRunner({
   const [answer, setAnswer] = useState('');
   const [answered, setAnswered] = useState<Answered | null>(null);
   const [exerciseDone, setExerciseDone] = useState(false);
+  const [partsOpen, setPartsOpen] = useState(false);
   const [done, setDone] = useState(0);
   // Bumped each time a card is shown, so inputs reset between cards (and
   // not when an answer is recorded).
@@ -168,6 +169,7 @@ export function SessionRunner({
     setAnswer('');
     setAnswered(null);
     setExerciseDone(false);
+    setPartsOpen(false);
     setTurn((n) => n + 1);
     shownAt.current = Date.now();
   }
@@ -315,6 +317,7 @@ export function SessionRunner({
               <HandwritingQuiz
                 key={`${card.key}-${turn}`}
                 character={card.character!}
+                showParts={partsOpen}
                 onDone={(result) => void drawn(result)}
               />
             </>
@@ -350,6 +353,7 @@ export function SessionRunner({
           {answered && (
             <CharacterBreakdown
               key={turn}
+              onToggle={setPartsOpen}
               characters={
                 card.kind === 'handwriting'
                   ? [card.character!._id]
