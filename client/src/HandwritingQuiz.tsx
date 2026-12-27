@@ -64,6 +64,9 @@ export function HandwritingQuiz({
       drawingColor: ink,
       highlightColor: '#d97706',
       drawingWidth: 8,
+      // “Show answer” draws at twice hanzi-writer's default pace.
+      strokeAnimationSpeed: 2,
+      delayBetweenStrokes: 500,
       charDataLoader: (_char, onLoad) =>
         onLoad({ strokes: character.strokes, medians: character.medians }),
     });
