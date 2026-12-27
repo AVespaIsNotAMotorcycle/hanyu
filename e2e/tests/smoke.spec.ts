@@ -55,9 +55,10 @@ test('colors a drawn character by its parts', async ({ page }) => {
       await page.getByRole('button', { name: 'Check' }).click();
     } else {
       await page.getByRole('button', { name: 'Show answer' }).click();
-      const parts = page.getByText('Character parts');
-      await parts.click({ timeout: 15_000 });
-      await expect(page.locator('.breakdown section')).toBeVisible();
+      // The parts open by themselves once the answer has been drawn.
+      await expect(page.locator('.breakdown section')).toBeVisible({
+        timeout: 15_000,
+      });
       if ((await colored.count()) > 0) return;
     }
     await page.getByRole('button', { name: 'Continue' }).click();

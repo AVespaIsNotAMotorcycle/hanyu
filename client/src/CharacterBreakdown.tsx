@@ -21,19 +21,22 @@ const gloss = (definition: string | null) => definition?.split(';')[0];
 
 /**
  * What each character is made of: its parts, which of them hint at the
- * meaning or the sound, and how they fit together. Closed until asked for,
- * and loaded (then cached on the device) when first opened.
+ * meaning or the sound, and how they fit together. Closed until asked for
+ * unless `defaultOpen`, and loaded (then cached on the device) when first
+ * opened.
  */
 export function CharacterBreakdown({
   characters,
+  defaultOpen = false,
   onToggle,
 }: {
   characters: readonly string[];
-  /** Told when the section opens or closes. */
+  defaultOpen?: boolean;
+  /** Told when the section opens (also when it starts open) or closes. */
   onToggle?: (open: boolean) => void;
 }) {
   const { store } = useLocalData();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [loaded, setLoaded] = useState<Map<string, CharacterContent> | null>(
     null,
   );
@@ -61,6 +64,7 @@ export function CharacterBreakdown({
   return (
     <details
       className="breakdown"
+      open={open}
       onToggle={(event) => {
         setOpen(event.currentTarget.open);
         onToggle?.(event.currentTarget.open);

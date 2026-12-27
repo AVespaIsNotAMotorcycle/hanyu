@@ -353,6 +353,7 @@ export function SessionRunner({
           {answered && (
             <CharacterBreakdown
               key={turn}
+              defaultOpen={card.kind === 'handwriting'}
               onToggle={setPartsOpen}
               characters={
                 card.kind === 'handwriting'
