@@ -26,6 +26,7 @@ import {
   type StudyMode,
 } from '@hanyu/shared';
 import { timeZone } from './api';
+import { CharacterBreakdown } from './CharacterBreakdown';
 import { deviceId } from './device';
 import { ExerciseItem } from './ExerciseItem';
 import { formatInterval } from './format';
@@ -345,6 +346,17 @@ export function SessionRunner({
             </>
           )}
           {answered && <Feedback answered={answered} />}
+          {/* Only after answering: the parts give the character away. */}
+          {answered && (
+            <CharacterBreakdown
+              key={turn}
+              characters={
+                card.kind === 'handwriting'
+                  ? [card.character!._id]
+                  : card.word.characters
+              }
+            />
+          )}
           {(answered || card.kind === 'pinyin') && (
             <button type="submit" autoFocus={answered !== null}>
               {answered ? 'Continue' : 'Check'}

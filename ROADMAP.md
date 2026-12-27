@@ -96,6 +96,7 @@ Estimated time: 1–2 weeks
 - [x] Add a daily checklist: review, new words, reading, listening
 - [x] Estimate readiness for each HSK exam from vocabulary, recall, and recent exercises
 - [x] Send a daily practice reminder by web push
+- [x] Show what characters are made of (parts, sound and meaning roles, origin) on answered cards and looked-up words
 - [x] Begin daily use and log UX friction
 
 **Milestone:** usable daily for HSK 1 vocabulary review.

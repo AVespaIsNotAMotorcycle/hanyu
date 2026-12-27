@@ -1,0 +1,171 @@
+import { useEffect, useState } from 'react';
+import {
+  displayPinyin,
+  UNKNOWN_COMPONENT,
+  type CharacterComponent,
+  type CharacterContent,
+  type ComponentRole,
+} from '@hanyu/shared';
+import { loadCharacters } from './local/content';
+import { useLocalData } from './local/LocalData';
+
+const ROLES: Record<ComponentRole, string> = {
+  meaning: 'meaning',
+  sound: 'sound',
+  both: 'meaning and sound',
+};
+
+/** The first sense is enough to recognize a part by. */
+const gloss = (definition: string | null) => definition?.split(';')[0];
+
+/**
+ * What each character is made of: its parts, which of them hint at the
+ * meaning or the sound, and how they fit together. Closed until asked for,
+ * and loaded (then cached on the device) when first opened.
+ */
+export function CharacterBreakdown({
+  characters,
+}: {
+  characters: readonly string[];
+}) {
+  const { store } = useLocalData();
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState<Map<string, CharacterContent> | null>(
+    null,
+  );
+  const [error, setError] = useState<string | null>(null);
+  const ids = characters.join('');
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setError(null);
+    loadCharacters(store, [...ids])
+      .then((map) => {
+        if (!cancelled) setLoaded(map);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, store, ids]);
+
+  if (characters.length === 0) return null;
+  return (
+    <details
+      className="breakdown"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        {characters.length === 1 ? 'Character parts' : 'Characters and parts'}
+      </summary>
+      {error ? (
+        <p className="error" role="alert">
+          Couldn’t load the parts: {error}
+        </p>
+      ) : !loaded ? (
+        <p className="hint">Loading…</p>
+      ) : (
+        <>
+          {characters.map((id) => (
+            <Character key={id} id={id} character={loaded.get(id)} />
+          ))}
+          <p className="credit">
+            Parts:{' '}
+            <a href="https://github.com/skishore/makemeahanzi">
+              Make Me a Hanzi
+            </a>
+            , <a href="/licenses/MAKEMEAHANZI-LGPL.txt">LGPL</a>
+          </p>
+        </>
+      )}
+    </details>
+  );
+}
+
+function Character({
+  id,
+  character,
+}: {
+  id: string;
+  character: CharacterContent | undefined;
+}) {
+  // Not downloaded (offline), or cached before parts existed.
+  if (!character?.components) {
+    return (
+      <section>
+        <p>
+          <span lang="zh-Hans" className="breakdown-char">
+            {id}
+          </span>{' '}
+          <span className="hint">Not on this device yet. Try online.</span>
+        </p>
+      </section>
+    );
+  }
+  const { readings, definition, radical, decomposition, etymology } = character;
+  // Neutral-tone readings come from particular words (是 in 但是).
+  const toned = readings.filter((r) => !r.endsWith('5'));
+  const parts = character.components.filter((c) => !c.outside);
+  const outside = character.components.filter((c) => c.outside);
+  // A sound-and-meaning character's hint only repeats the meaning part's gloss.
+  const hint = etymology?.type !== 'pictophonetic' && etymology?.hint;
+  return (
+    <section>
+      <p>
+        <span lang="zh-Hans" className="breakdown-char">
+          {id}
+        </span>{' '}
+        <span lang="zh-Latn-pinyin">
+          {(toned.length > 0 ? toned : readings).map(displayPinyin).join(', ')}
+        </span>{' '}
+        {definition && `· ${definition}`}
+      </p>
+      {parts.length > 0 ? (
+        <ul>
+          {parts.map((part) => (
+            <Part key={part.char} part={part} />
+          ))}
+        </ul>
+      ) : (
+        <p className="hint">No smaller parts listed.</p>
+      )}
+      {parts.length > 0 && decomposition?.includes(UNKNOWN_COMPONENT) && (
+        <p className="hint">Plus a part the dictionary doesn’t name.</p>
+      )}
+      {outside.length > 0 && (
+        <>
+          <p className="hint">Also named in its origin:</p>
+          <ul>
+            {outside.map((part) => (
+              <Part key={part.char} part={part} />
+            ))}
+          </ul>
+        </>
+      )}
+      {hint && <p>{hint}</p>}
+      {radical && radical !== id && (
+        <p className="hint">
+          Radical: <span lang="zh-Hans">{radical}</span>
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Part({ part }: { part: CharacterComponent }) {
+  return (
+    <li>
+      <span lang="zh-Hans" className="breakdown-part">
+        {part.char}
+        {part.count && ` ×${part.count}`}
+      </span>
+      {part.pinyin && <span lang="zh-Latn-pinyin">{part.pinyin}</span>}
+      {part.definition && <span>{gloss(part.definition)}</span>}
+      {part.role && <span className="badge">{ROLES[part.role]}</span>}
+    </li>
+  );
+}

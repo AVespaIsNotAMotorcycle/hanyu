@@ -1123,6 +1123,57 @@ button.danger {
   color: inherit;
 }
 
+/* What characters are made of, on answered cards and in the lookup card. */
+.breakdown {
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.breakdown > summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.breakdown section {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.breakdown p {
+  margin: 0;
+}
+
+.breakdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breakdown li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+.breakdown-char {
+  font-size: 1.5rem;
+}
+
+.breakdown-part {
+  min-width: 1.5em;
+  font-size: 1.25rem;
+}
+
+/* The lookup card is pinned to the bottom, so a long word scrolls inside it. */
+.lookup .breakdown[open] {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
 /* Reading and listening ----------------------------------------------------- */
 
 .passage-list {

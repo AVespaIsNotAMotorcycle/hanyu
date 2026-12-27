@@ -37,6 +37,7 @@ import {
   type WordNote,
 } from '@hanyu/shared';
 import { deleteJson, getJson, postJson } from './api';
+import { CharacterBreakdown } from './CharacterBreakdown';
 import { formatInterval } from './format';
 import { HandwritingQuiz } from './HandwritingQuiz';
 import { PlusNotice } from './PlusNotice';
@@ -595,6 +596,7 @@ export function WordLookup({
               <p>{word.definitions.slice(0, 3).join('; ')}</p>
             )}
             <p className="lookup-status">{status(word)}</p>
+            <CharacterBreakdown characters={word.characters} />
           </div>
         ))
       )}

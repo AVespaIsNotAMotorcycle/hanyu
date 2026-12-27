@@ -16,6 +16,10 @@ test('signs up, studies a card, and the review reaches the server', async ({
   await page.getByRole('button', { name: 'Check' }).click();
   await expect(page.getByText(/Wrong syllable/)).toBeVisible();
   await expect(page.getByText(/Again/)).toBeVisible();
+  // The answered card can show what its characters are made of.
+  await page.getByText(/^Characters? (and )?parts$/).click();
+  await expect(page.locator('.breakdown section').first()).toBeVisible();
+  await expect(page.locator('.breakdown .error')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText(/1 done/)).toBeVisible();
 
