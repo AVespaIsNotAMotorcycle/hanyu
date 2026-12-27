@@ -126,6 +126,7 @@ function Character({
   const toned = readings.filter((r) => !r.endsWith('5'));
   const parts = character.components.filter((c) => !c.outside);
   const outside = character.components.filter((c) => c.outside);
+  const listed = character.components.some((c) => c.char === radical);
   // A sound-and-meaning character's hint only repeats the meaning part's gloss.
   const hint = etymology?.type !== 'pictophonetic' && etymology?.hint;
   return (
@@ -146,7 +147,12 @@ function Character({
       {parts.length > 0 ? (
         <ul>
           {parts.map((part, i) => (
-            <Part key={part.char} part={part} color={partColor(i)} />
+            <Part
+              key={part.char}
+              part={part}
+              color={partColor(i)}
+              radical={part.char === radical}
+            />
           ))}
         </ul>
       ) : (
@@ -160,13 +166,18 @@ function Character({
           <p className="hint">Also named in its origin:</p>
           <ul>
             {outside.map((part) => (
-              <Part key={part.char} part={part} />
+              <Part
+                key={part.char}
+                part={part}
+                radical={part.char === radical}
+              />
             ))}
           </ul>
         </>
       )}
       {hint && <p>{hint}</p>}
-      {radical && radical !== id && (
+      {/* Tagged in the list when it's there; a few radicals aren't (丶 in 举). */}
+      {radical && radical !== id && !listed && (
         <p className="hint">
           Radical: <span lang="zh-Hans">{radical}</span>
         </p>
@@ -175,7 +186,15 @@ function Character({
   );
 }
 
-function Part({ part, color }: { part: CharacterComponent; color?: string }) {
+function Part({
+  part,
+  color,
+  radical,
+}: {
+  part: CharacterComponent;
+  color?: string;
+  radical: boolean;
+}) {
   return (
     <li>
       <span lang="zh-Hans" className="breakdown-part" style={{ color }}>
@@ -185,6 +204,7 @@ function Part({ part, color }: { part: CharacterComponent; color?: string }) {
       {part.pinyin && <span lang="zh-Latn-pinyin">{part.pinyin}</span>}
       {part.definition && <span>{gloss(part.definition)}</span>}
       {part.role && <span className="badge">{ROLES[part.role]}</span>}
+      {radical && <span className="badge">radical</span>}
     </li>
   );
 }
