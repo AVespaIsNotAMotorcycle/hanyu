@@ -91,8 +91,8 @@ export async function loadContent(
 }
 
 /**
- * Makes sure the given characters' stroke data is cached, downloading what's
- * missing. Offline, returns whatever is cached.
+ * Makes sure the given characters' strokes and parts are cached, downloading
+ * what's missing (or was cached before parts existed). Offline, returns whatever is cached.
  */
 export async function loadCharacters(
   store: LocalStore,
@@ -100,7 +100,9 @@ export async function loadCharacters(
   api: ContentApi = { get: getJson, post: postJson },
 ): Promise<Map<string, CharacterContent>> {
   const characters = await store.allCharacters();
-  const missing = [...new Set(ids)].filter((id) => !characters.has(id));
+  const missing = [...new Set(ids)].filter(
+    (id) => !characters.get(id)?.components,
+  );
   try {
     for (let i = 0; i < missing.length; i += MAX_CHARACTER_LOOKUP) {
       const page = await api.post<CharactersResponse>('/characters/lookup', {

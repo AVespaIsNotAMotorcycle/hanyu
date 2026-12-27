@@ -85,7 +85,8 @@ contentRouter.post('/words/lookup', async (req, res) => {
   res.json(body);
 });
 
-// What handwriting cards need: readings, gloss, stroke paths and medians.
+// What handwriting cards and character breakdowns need: readings, gloss,
+// parts, stroke paths and medians.
 contentRouter.post('/characters/lookup', async (req, res) => {
   const ids: unknown = req.body?.ids;
   if (
@@ -104,10 +105,21 @@ contentRouter.post('/characters/lookup', async (req, res) => {
       readings: 1,
       introLevel: 1,
       definition: 1,
+      radical: 1,
+      decomposition: 1,
+      etymology: 1,
+      components: 1,
       strokes: 1,
       medians: 1,
     },
   ).lean<CharacterContent[]>();
-  const body: CharactersResponse = { characters };
+  const body: CharactersResponse = {
+    // Always a list, even before a reseed adds it: clients download characters
+    // without one again.
+    characters: characters.map((c) => ({
+      ...c,
+      components: c.components ?? [],
+    })),
+  };
   res.json(body);
 });

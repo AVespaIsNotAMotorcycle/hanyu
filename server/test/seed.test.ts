@@ -80,6 +80,10 @@ async function writeDataset(
         radical: '爫',
         decomposition: '⿱爫友',
         etymology: null,
+        components: [
+          { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
+          { char: '友', pinyin: 'yǒu', definition: 'friend', role: 'sound' },
+        ],
       },
     ],
     'strokes.json': [
@@ -135,6 +139,10 @@ describe.skipIf(!uri)('seedDatabase', () => {
     expect(ai).toMatchObject({
       traditional: ['愛'],
       radical: '爫',
+      components: [
+        { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
+        { char: '友', role: 'sound' },
+      ],
       strokes: ['M 1 2 L 3 4'],
     });
   });

@@ -65,6 +65,25 @@ export interface CharacterNote {
   hskWriteLevel: HskLevel | null;
 }
 
+/** What a component contributes to a character (形声字). */
+export type ComponentRole = 'meaning' | 'sound' | 'both';
+
+/** One part of a character, glossed for learners. */
+export interface CharacterComponent {
+  char: string;
+  /** Pinyin with tone marks, or null for parts without a reading. */
+  pinyin: string | null;
+  definition: string | null;
+  role?: ComponentRole;
+  /** Times the part appears, when more than once (木 in 林). */
+  count?: number;
+  /**
+   * The etymology names it, but it isn't one of the listed parts: often a
+   * traditional or older form (舉 for 举).
+   */
+  outside?: true;
+}
+
 /** Make Me a Hanzi dictionary.txt fields (LGPL-3.0-or-later). */
 export interface CharacterDetails {
   _id: string;
@@ -77,7 +96,12 @@ export interface CharacterDetails {
     phonetic?: string;
     semantic?: string;
   } | null;
+  /** The parts in `decomposition`, in order, then any `outside` ones. */
+  components: CharacterComponent[];
 }
+
+/** Make Me a Hanzi's placeholder for a part it can't name. */
+export const UNKNOWN_COMPONENT = '？';
 
 /** Make Me a Hanzi graphics.txt fields (Arphic Public License). */
 export interface CharacterStrokes {

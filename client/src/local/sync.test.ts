@@ -362,7 +362,12 @@ describe('loadCharacters', () => {
         return {
           characters: ids
             .filter((id) => id !== '鬱')
-            .map((id) => ({ _id: id, strokes: [], medians: [] })),
+            .map((id) => ({
+              _id: id,
+              strokes: [],
+              medians: [],
+              components: [],
+            })),
         } as T;
       },
     };
@@ -377,5 +382,25 @@ describe('loadCharacters', () => {
     offline = true;
     const cached = await loadCharacters(store, ['十', '人'], api);
     expect([...cached.keys()].sort()).toEqual(['十', '口']);
+  });
+
+  it('downloads again characters cached before they had components', async () => {
+    const store = await device();
+    const old = { _id: '好', strokes: [], medians: [] };
+    await store.putCharacters([old as unknown as CharacterContent]);
+    const api = (fail: boolean) => ({
+      get: async () => {
+        throw new Error('unused');
+      },
+      async post<T>(): Promise<T> {
+        if (fail) throw new TypeError('Failed to fetch');
+        return { characters: [{ ...old, components: [] }] } as T;
+      },
+    });
+    // Offline, the old copy still works for handwriting.
+    const offline = await loadCharacters(store, ['好'], api(true));
+    expect(offline.get('好')).toEqual(old);
+    const online = await loadCharacters(store, ['好'], api(false));
+    expect(online.get('好')?.components).toEqual([]);
   });
 });

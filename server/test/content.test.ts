@@ -61,6 +61,12 @@ describe.skipIf(!uri)('content routes', () => {
       introOrder: 1,
       definition: 'ten',
       radical: '十',
+      decomposition: '⿻一丨',
+      etymology: { type: 'ideographic', hint: 'A needle' },
+      components: [
+        { char: '一', pinyin: 'yī', definition: 'one' },
+        { char: '丨', pinyin: 'shù', definition: 'line' },
+      ],
       strokes: ['M 1 2 L 3 4', 'M 5 6 L 7 8'],
       medians: [
         [
@@ -124,7 +130,7 @@ describe.skipIf(!uri)('content routes', () => {
     ).toBe(400);
   });
 
-  it('looks up characters with what handwriting cards need', async () => {
+  it('looks up characters with strokes and parts', async () => {
     const res = await agent
       .post('/api/characters/lookup')
       .send({ ids: ['十', '鬱'] });
@@ -135,6 +141,13 @@ describe.skipIf(!uri)('content routes', () => {
         readings: ['shi2'],
         introLevel: 1,
         definition: 'ten',
+        radical: '十',
+        decomposition: '⿻一丨',
+        etymology: { type: 'ideographic', hint: 'A needle' },
+        components: [
+          { char: '一', pinyin: 'yī', definition: 'one' },
+          { char: '丨', pinyin: 'shù', definition: 'line' },
+        ],
         strokes: ['M 1 2 L 3 4', 'M 5 6 L 7 8'],
         medians: [
           [

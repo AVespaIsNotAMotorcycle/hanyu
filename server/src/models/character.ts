@@ -1,4 +1,5 @@
 import type {
+  CharacterComponent,
   CharacterDetails,
   CharacterNote,
   CharacterStrokes,
@@ -21,6 +22,18 @@ const etymologySchema = new Schema(
   { _id: false, typeKey: '$type' },
 );
 
+const componentSchema = new Schema<CharacterComponent>(
+  {
+    char: { type: String, required: true },
+    pinyin: { type: String, default: null },
+    definition: { type: String, default: null },
+    role: { type: String, enum: ['meaning', 'sound', 'both'] },
+    count: Number,
+    outside: Boolean,
+  },
+  { _id: false },
+);
+
 // Merged from data/seed/characters.json, character-details.json (Make Me a
 // Hanzi, LGPL), and strokes.json (Make Me a Hanzi, Arphic PL). _id is the
 // simplified character.
@@ -38,6 +51,7 @@ const characterSchema = new Schema<CharacterDoc>(
     radical: { type: String, default: null },
     decomposition: { type: String, default: null },
     etymology: { type: etymologySchema, default: null },
+    components: [componentSchema],
     strokes: [String],
     medians: [[[Number]]],
   },

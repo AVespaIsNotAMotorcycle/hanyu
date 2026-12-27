@@ -1,6 +1,6 @@
 // Word content for the client's offline cache.
 
-import type { HskLevel, WordNote } from './content.js';
+import type { CharacterDetails, HskLevel, WordNote } from './content.js';
 
 /** Most IDs per POST /api/words/lookup. */
 export const MAX_WORD_LOOKUP = 1000;
@@ -29,10 +29,17 @@ export interface WordLookupRequest {
 export const MAX_CHARACTER_LOOKUP = 500;
 
 /**
- * What a handwriting card needs about a character. `strokes` and `medians`
- * come from Make Me a Hanzi's graphics.txt (Arphic Public License).
+ * What handwriting cards and character breakdowns need. `strokes` and
+ * `medians` come from Make Me a Hanzi's graphics.txt (Arphic Public License),
+ * the breakdown from its dictionary.txt (LGPL). The breakdown is missing from
+ * the embeds' responses and from copies cached before it existed.
  */
-export interface CharacterContent {
+export interface CharacterContent extends Partial<
+  Pick<
+    CharacterDetails,
+    'radical' | 'decomposition' | 'etymology' | 'components'
+  >
+> {
   _id: string;
   traditional: string[];
   /** Citation readings with tone numbers (`xue2`). */
