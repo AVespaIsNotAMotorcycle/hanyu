@@ -73,7 +73,8 @@ export default defineConfig({
         // Shows the daily reminders.
         importScripts: ['push-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        globIgnores: ['embed.html', 'assets/embed-*'],
+        // og.png is only for link previews on other sites.
+        globIgnores: ['embed.html', 'assets/embed-*', 'og.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [
           /^\/api\//,
