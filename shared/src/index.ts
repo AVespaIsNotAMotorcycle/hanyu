@@ -5,6 +5,7 @@ export * from './analysis.js';
 export * from './audio.js';
 export * from './auth.js';
 export * from './chat.js';
+export * from './components.js';
 export * from './content.js';
 export * from './conversation.js';
 export * from './correction.js';

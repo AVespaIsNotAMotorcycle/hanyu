@@ -70,6 +70,44 @@ test('colors a drawn character by its parts', async ({ page }) => {
   await expect(page.locator('.part-strokes')).toHaveCount(0);
 });
 
+test('practices a component from the library', async ({ page }) => {
+  await signUp(page, uniqueEmail('components'));
+  const library = page.getByRole('button', { name: 'Character components' });
+  await library.click();
+  await expect(page.getByText(/Nothing here yet/)).toBeVisible();
+  await page.getByRole('button', { name: '← Practice' }).click();
+
+  await page.getByRole('button', { name: 'Start practice' }).click();
+  for (let i = 0; i < 6; i++) {
+    await page.getByLabel('Pinyin').fill('zzz');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await page.getByRole('button', { name: '← Practice' }).click();
+  await library.click();
+
+  await expect(page.locator('.component-grid').first()).toBeVisible();
+  // Fewest strokes first.
+  const headings = await page
+    .getByRole('heading', { name: /^\d+ strokes?$/ })
+    .allTextContents();
+  const counts = headings.map((text) => parseInt(text, 10));
+  expect(counts.length).toBeGreaterThan(1);
+  expect(counts).toEqual([...counts].sort((a, b) => a - b));
+
+  await page.locator('.component-grid button').first().click();
+  const found = page.getByText('Found in');
+  await expect(found).toBeHidden();
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await expect(found).toBeVisible({ timeout: 15_000 });
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(found).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Hint' })).toBeVisible();
+  // Next replaces the view, so this goes back to the list.
+  await page.getByRole('button', { name: '← Components' }).click();
+  await expect(page.locator('.component-grid').first()).toBeVisible();
+});
+
 test('talks with the conversation partner', async ({ page }) => {
   await signUp(page, uniqueEmail('chat'));
 

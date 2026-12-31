@@ -9,7 +9,7 @@ import type {
 } from '@hanyu/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ApiError } from '../api';
-import { loadCharacters, loadContent } from './content';
+import { loadCharacters, loadComponents, loadContent } from './content';
 import { LocalStore } from './store';
 import { Sync, type SyncApi } from './sync';
 
@@ -402,5 +402,37 @@ describe('loadCharacters', () => {
     expect(offline.get('好')).toEqual(old);
     const online = await loadCharacters(store, ['好'], api(false));
     expect(online.get('好')?.components).toEqual([]);
+  });
+});
+
+describe('loadComponents', () => {
+  it('downloads missing strokes once, and again after a new dataset', async () => {
+    const store = await device();
+    const requested: string[][] = [];
+    let offline = false;
+    const api = {
+      get: async () => {
+        throw new Error('unused');
+      },
+      async post<T>(path: string, body: unknown): Promise<T> {
+        if (offline) throw new TypeError('Failed to fetch');
+        expect(path).toBe('/components/lookup');
+        const { ids } = body as { ids: string[] };
+        requested.push(ids);
+        return {
+          components: ids.map((_id) => ({ _id, strokes: [], medians: [] })),
+        } as T;
+      },
+    };
+    await loadComponents(store, ['亻', '日'], api);
+    await loadComponents(store, ['日', '一'], api);
+    expect(requested).toEqual([['亻', '日'], ['一']]);
+
+    offline = true;
+    const cached = await loadComponents(store, ['日', '月'], api);
+    expect([...cached.keys()].sort()).toEqual(['一', '亻', '日'].sort());
+
+    await store.clearContent();
+    expect((await store.allComponents()).size).toBe(0);
   });
 });

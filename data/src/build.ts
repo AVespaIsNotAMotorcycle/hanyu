@@ -8,6 +8,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import {
   comparablePinyin,
+  flattenComponents,
   normalizeUmlaut,
   numberedToMarked,
   stripTones,
@@ -354,7 +355,16 @@ const details = parseMmahDictionary(
   wanted,
   parseMmahStrokeCounts(graphics),
 );
-const strokes = parseMmahGraphics(graphics, wanted);
+// Learners practice writing the parts too, and many aren't HSK characters (亻).
+const componentIds = new Set(
+  [...details.values()].flatMap((d) =>
+    flattenComponents(d.components).map((c) => c.char),
+  ),
+);
+const strokes = parseMmahGraphics(
+  graphics,
+  new Set([...wanted, ...componentIds]),
+);
 const listedOnly = unique([...readLevels.keys(), ...writeLevels.keys()]).filter(
   (c) => !characters.has(c),
 );
@@ -451,7 +461,10 @@ console.log(
 console.log(`  characters: ${characters.size}`);
 console.log(`    missing MMAH details: ${characters.size - details.size}`);
 console.log(
-  `    missing MMAH strokes: ${characters.size - strokes.size}${sample([...wanted].filter((c) => !strokes.has(c)))}`,
+  `    missing MMAH strokes: ${[...wanted].filter((c) => !strokes.has(c)).length}${sample([...wanted].filter((c) => !strokes.has(c)))}`,
+);
+console.log(
+  `    components: ${componentIds.size}, missing strokes: ${[...componentIds].filter((c) => !strokes.has(c)).length}`,
 );
 console.log(
   `    in syllabus character lists but no HSK word: ${listedOnly.length}${sample(listedOnly)}`,

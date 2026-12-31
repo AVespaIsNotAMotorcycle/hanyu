@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import {
   CharacterModel,
+  ComponentModel,
   DatasetMetaModel,
   WordModel,
 } from '../src/models/index.js';
@@ -15,6 +16,7 @@ describe('content routes without a session', () => {
     ['get', '/api/words?level=1'],
     ['post', '/api/words/lookup'],
     ['post', '/api/characters/lookup'],
+    ['post', '/api/components/lookup'],
   ] as const)('%s %s requires a session', async (method, path) => {
     expect((await request(createApp())[method](path)).status).toBe(401);
   });
@@ -165,6 +167,27 @@ describe.skipIf(!uri)('content routes', () => {
     ]);
     expect(
       (await agent.post('/api/characters/lookup').send({ ids: [1] })).status,
+    ).toBe(400);
+  });
+
+  it('looks up how components are written', async () => {
+    const component = {
+      _id: '亻',
+      strokes: ['M 1 2 L 3 4'],
+      medians: [
+        [
+          [1, 2],
+          [3, 4],
+        ],
+      ],
+    };
+    await ComponentModel.create(component);
+    const res = await agent
+      .post('/api/components/lookup')
+      .send({ ids: ['亻', '鬱'] });
+    expect(res.body).toEqual({ components: [component] });
+    expect(
+      (await agent.post('/api/components/lookup').send({ ids: '亻' })).status,
     ).toBe(400);
   });
 

@@ -24,7 +24,10 @@ export function HandwritingQuiz({
   showParts = false,
   onDone,
 }: {
-  character: CharacterContent;
+  character: Pick<
+    CharacterContent,
+    '_id' | 'strokes' | 'medians' | 'strokeParts'
+  >;
   /** Once finished, color the strokes by the part they belong to. */
   showParts?: boolean;
   onDone: (result: HandwritingResult) => void;
@@ -173,6 +176,19 @@ export function HandwritingQuiz({
       )}
     </div>
   );
+}
+
+/** How a drawing that isn't graded went. */
+export function drawingVerdict({
+  revealed,
+  hinted,
+  misses,
+}: HandwritingResult): string {
+  if (revealed) return 'Now try it yourself.';
+  const count = `${misses} missed ${misses === 1 ? 'stroke' : 'strokes'}`;
+  if (hinted)
+    return misses ? `Done, with a hint and ${count}.` : 'Done, with a hint.';
+  return misses ? `Done, with ${count}.` : 'Every stroke right!';
 }
 
 /**

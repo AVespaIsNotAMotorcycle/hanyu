@@ -1,5 +1,6 @@
 export { CardModel } from './card.js';
 export { CharacterModel } from './character.js';
+export { ComponentModel } from './component.js';
 export { DatasetMetaModel } from './datasetMeta.js';
 export { GrammarPointModel } from './grammarPoint.js';
 export { PassageModel } from './passage.js';

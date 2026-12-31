@@ -10,6 +10,8 @@ describe('routes', () => {
     ['/listen/l1-0001', { name: 'listen', exercise: 'l1-0001' }],
     ['/translate', { name: 'translate' }],
     ['/translate/t1-0001', { name: 'translate', exercise: 't1-0001' }],
+    ['/components', { name: 'components' }],
+    ['/components/%E6%97%A5', { name: 'components', component: '日' }],
     ['/converse', { name: 'converse' }],
     ['/converse/65a1b2c3', { name: 'converse', conversation: '65a1b2c3' }],
     ['/grammar', { name: 'grammar' }],

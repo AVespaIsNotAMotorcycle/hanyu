@@ -9,6 +9,7 @@ import { ApiError, deleteJson, getJson, postJson } from './api';
 import { AuthForm } from './AuthForm';
 import { EmailLinkPage } from './EmailLinkPage';
 import { parseEmailLink } from './emailLinks';
+import { ComponentLibrary } from './ComponentLibrary';
 import { Converse } from './Converse';
 import { Grammar } from './Grammar';
 import { GearIcon, HourglassIcon, ThemeIcon } from './icons';
@@ -70,6 +71,7 @@ function sectionOf(route: Route): Section {
     case 'read':
     case 'listen':
     case 'translate':
+    case 'components':
     case 'study':
       return 'practice';
     default:
@@ -326,6 +328,8 @@ function Home({
             exercise={route.exercise ?? null}
             onUserChange={onUserChange}
           />
+        ) : route.name === 'components' ? (
+          <ComponentLibrary user={user} component={route.component ?? null} />
         ) : route.name === 'converse' ? (
           <Converse
             user={user}

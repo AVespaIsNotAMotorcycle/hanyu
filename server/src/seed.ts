@@ -1,16 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import type {
-  CharacterDetails,
-  CharacterNote,
-  CharacterStrokes,
-  DatasetManifest,
-  GrammarPoint,
-  WordNote,
+import {
+  flattenComponents,
+  type CharacterDetails,
+  type CharacterNote,
+  type CharacterStrokes,
+  type DatasetManifest,
+  type GrammarPoint,
+  type WordNote,
 } from '@hanyu/shared';
 import type { Model } from 'mongoose';
 import {
   CharacterModel,
+  ComponentModel,
   DatasetMetaModel,
   GrammarPointModel,
   WordModel,
@@ -115,8 +117,17 @@ export async function seedDatabase({
     };
   });
 
+  const componentIds = new Set(
+    details.flatMap((d) => flattenComponents(d.components).map((c) => c.char)),
+  );
+  const components = [...componentIds].flatMap(
+    (id) => strokesById.get(id) ?? [],
+  );
+
   await Promise.all(
-    [WordModel, CharacterModel, GrammarPointModel].map((m) => m.syncIndexes()),
+    [WordModel, CharacterModel, ComponentModel, GrammarPointModel].map((m) =>
+      m.syncIndexes(),
+    ),
   );
 
   const result: SeedResult = { skipped: false, upserted: {}, stale: {} };
@@ -124,6 +135,7 @@ export async function seedDatabase({
     [
       ['words', () => sync(WordModel, words, prune)],
       ['characters', () => sync(CharacterModel, characters, prune)],
+      ['components', () => sync(ComponentModel, components, prune)],
       ['grammar points', () => sync(GrammarPointModel, grammar, prune)],
     ];
   for (const [name, run] of steps) {

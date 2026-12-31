@@ -14,6 +14,8 @@ export type Route =
   | { name: 'read'; passage?: string }
   | { name: 'listen'; exercise?: string }
   | { name: 'translate'; exercise?: string }
+  /** The component library, or one component to practice (`亻`). */
+  | { name: 'components'; component?: string }
   | { name: 'converse'; conversation?: string }
   /** The list, a passage opened from it, or one grammar point (`g1-001`). */
   | { name: 'grammar'; passage?: string; point?: string }
@@ -58,6 +60,10 @@ export function parseRoute(pathname: string): Route {
       return id === undefined
         ? { name: section }
         : { name: section, exercise: id };
+    case 'components':
+      return id === undefined
+        ? { name: 'components' }
+        : { name: 'components', component: id };
     case 'grammar':
       if (id === undefined) return { name: 'grammar' };
       return GRAMMAR_POINT_ID.test(id)
@@ -95,6 +101,8 @@ export function routePath(route: Route): string {
     case 'listen':
     case 'translate':
       return under(route.name, route.exercise);
+    case 'components':
+      return under(route.name, route.component);
     case 'converse':
       return under(route.name, route.conversation);
     case 'study':

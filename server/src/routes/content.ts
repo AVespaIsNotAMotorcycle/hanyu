@@ -6,6 +6,8 @@ import {
   MAX_WORD_LOOKUP,
   type CharacterContent,
   type CharactersResponse,
+  type CharacterStrokes,
+  type ComponentsResponse,
   type DatasetResponse,
   type HskLevel,
   type WordNote,
@@ -13,6 +15,7 @@ import {
 } from '@hanyu/shared';
 import {
   CharacterModel,
+  ComponentModel,
   DatasetMetaModel,
   WordModel,
 } from '../models/index.js';
@@ -85,19 +88,24 @@ contentRouter.post('/words/lookup', async (req, res) => {
   res.json(body);
 });
 
-// What handwriting cards and character breakdowns need: readings, gloss,
-// parts, stroke paths and medians.
-contentRouter.post('/characters/lookup', async (req, res) => {
-  const ids: unknown = req.body?.ids;
+/** The characters or components asked for in a lookup's body. */
+function lookupIds(ids: unknown, what: string): string[] {
   if (
     !Array.isArray(ids) ||
     ids.length > MAX_CHARACTER_LOOKUP ||
     !ids.every((id) => typeof id === 'string')
   ) {
     throw badRequest(
-      `ids must be a list of at most ${MAX_CHARACTER_LOOKUP} characters`,
+      `ids must be a list of at most ${MAX_CHARACTER_LOOKUP} ${what}`,
     );
   }
+  return ids;
+}
+
+// What handwriting cards and character breakdowns need: readings, gloss,
+// parts, stroke paths and medians.
+contentRouter.post('/characters/lookup', async (req, res) => {
+  const ids = lookupIds(req.body?.ids, 'characters');
   const characters = await CharacterModel.find(
     { _id: { $in: ids } },
     {
@@ -121,6 +129,17 @@ contentRouter.post('/characters/lookup', async (req, res) => {
       ...c,
       components: c.components ?? [],
     })),
+  };
+  res.json(body);
+});
+
+// How to write the parts of characters, for the component library.
+contentRouter.post('/components/lookup', async (req, res) => {
+  const ids = lookupIds(req.body?.ids, 'components');
+  const body: ComponentsResponse = {
+    components: await ComponentModel.find({ _id: { $in: ids } }).lean<
+      CharacterStrokes[]
+    >(),
   };
   res.json(body);
 });

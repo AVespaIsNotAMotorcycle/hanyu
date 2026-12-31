@@ -1212,6 +1212,48 @@ button.danger {
   overflow-y: auto;
 }
 
+/* The component library: tiles by stroke count. */
+.component-grid {
+  list-style: none;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.component-grid button {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 0.5rem 0.25rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.component-grid [lang='zh-Hans'] {
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+.component-grid .hint {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.component-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
 /* Reading and listening ----------------------------------------------------- */
 
 .passage-list {

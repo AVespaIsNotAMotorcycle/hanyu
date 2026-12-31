@@ -7,6 +7,8 @@ import {
   MAX_WORD_LOOKUP,
   type CharacterContent,
   type CharactersResponse,
+  type CharacterStrokes,
+  type ComponentsResponse,
   type DatasetResponse,
   type HskLevel,
   type WordNote,
@@ -116,4 +118,30 @@ export async function loadCharacters(
     // Offline: study with whatever is cached.
   }
   return characters;
+}
+
+/**
+ * Makes sure the strokes of the given components are cached, downloading
+ * what's missing. Offline, returns whatever is cached.
+ */
+export async function loadComponents(
+  store: LocalStore,
+  ids: Iterable<string>,
+  api: ContentApi = { get: getJson, post: postJson },
+): Promise<Map<string, CharacterStrokes>> {
+  const components = await store.allComponents();
+  const missing = [...new Set(ids)].filter((id) => !components.has(id));
+  try {
+    for (let i = 0; i < missing.length; i += MAX_CHARACTER_LOOKUP) {
+      const page = await api.post<ComponentsResponse>('/components/lookup', {
+        ids: missing.slice(i, i + MAX_CHARACTER_LOOKUP),
+      });
+      await store.putComponents(page.components);
+      for (const c of page.components) components.set(c._id, c);
+    }
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    // Offline: practice with whatever is cached.
+  }
+  return components;
 }

@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "contentHash": "8dd161823617c17d2b307652753fd4011ecbbc29a91c15c39912fe07872032a5",
+  "contentHash": "86bc9324f3f4c923d93ee0b2c33d27da2f4898602a5c48ad186b66628351c266",
   "cedictDate": "2026-10-14T21:50:50Z",
   "sources": [
     {
@@ -164,7 +164,7 @@
     "words.json": 11000,
     "characters.json": 3088,
     "character-details.json": 3088,
-    "strokes.json": 3088,
+    "strokes.json": 3457,
     "grammar.json": 593
   }
 }

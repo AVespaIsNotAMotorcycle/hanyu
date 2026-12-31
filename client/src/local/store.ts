@@ -4,6 +4,7 @@
 
 import type {
   CharacterContent,
+  CharacterStrokes,
   ReviewInput,
   StoredReview,
   WordNote,
@@ -14,8 +15,8 @@ export interface LocalLog extends ReviewInput {
   synced: 0 | 1;
 }
 
-// 1: logs, words, meta. 2: characters.
-const VERSION = 2;
+// 1: logs, words, meta. 2: characters. 3: components.
+const VERSION = 3;
 
 function promisify<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -50,6 +51,9 @@ export class LocalStore {
       }
       if (event.oldVersion < 2) {
         db.createObjectStore('characters', { keyPath: '_id' });
+      }
+      if (event.oldVersion < 3) {
+        db.createObjectStore('components', { keyPath: '_id' });
       }
     };
     return new LocalStore(await promisify(request));
@@ -155,11 +159,31 @@ export class LocalStore {
     return new Map(characters.map((c) => [c._id, c]));
   }
 
-  /** Drops cached words and characters (the dataset changed). */
+  // --- Components (stroke data for the component library) -------------------
+
+  async putComponents(components: readonly CharacterStrokes[]): Promise<void> {
+    const tx = this.db.transaction('components', 'readwrite');
+    const store = tx.objectStore('components');
+    for (const component of components) store.put(component);
+    await done(tx);
+  }
+
+  async allComponents(): Promise<Map<string, CharacterStrokes>> {
+    const components = (await promisify(
+      this.db.transaction('components').objectStore('components').getAll(),
+    )) as CharacterStrokes[];
+    return new Map(components.map((c) => [c._id, c]));
+  }
+
+  /** Drops cached words, characters, and components (the dataset changed). */
   async clearContent(): Promise<void> {
-    const tx = this.db.transaction(['words', 'characters'], 'readwrite');
+    const tx = this.db.transaction(
+      ['words', 'characters', 'components'],
+      'readwrite',
+    );
     tx.objectStore('words').clear();
     tx.objectStore('characters').clear();
+    tx.objectStore('components').clear();
     await done(tx);
   }
 

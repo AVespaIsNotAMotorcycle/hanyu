@@ -45,14 +45,17 @@ const MODE_HINTS: Record<StudyMode, string> = {
   flagged: 'Only the cards you keep missing, with no exercises.',
 };
 
-/** The library pages, for picking an exercise yourself. */
+type LibraryPage = 'read' | 'listen' | 'translate' | 'components';
+
+/** The library pages, for picking what to practice yourself. */
 const LIBRARY: readonly {
-  name: 'read' | 'listen' | 'translate';
+  name: LibraryPage;
   label: string;
 }[] = [
   { name: 'read', label: 'Reading passages' },
   { name: 'listen', label: 'Listening exercises' },
   { name: 'translate', label: 'Translation exercises' },
+  { name: 'components', label: 'Character components' },
 ];
 
 /**
@@ -70,7 +73,7 @@ export function Practice({
   activity: Activity | null;
   /** Starts a session; `lead` is an exercise type to open with. */
   onStudy: (mode: StudyMode, lead?: ExerciseType) => void;
-  onOpen: (page: 'read' | 'listen' | 'translate') => void;
+  onOpen: (page: LibraryPage) => void;
 }) {
   const { data, error } = useStudyData(user.settings);
   const [mode, setMode] = useState<StudyMode>('regular');

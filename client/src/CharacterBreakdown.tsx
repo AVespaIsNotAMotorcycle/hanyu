@@ -17,7 +17,7 @@ const ROLES: Record<ComponentRole, string> = {
 };
 
 /** The first sense is enough to recognize a part by. */
-const gloss = (definition: string | null) => definition?.split(';')[0];
+export const gloss = (definition: string | null) => definition?.split(';')[0];
 
 /**
  * What each character is made of: its parts (and theirs), which of them hint at the
@@ -89,16 +89,20 @@ export function CharacterBreakdown({
               heading={characters.length > 1}
             />
           ))}
-          <p className="credit">
-            Parts:{' '}
-            <a href="https://github.com/skishore/makemeahanzi">
-              Make Me a Hanzi
-            </a>
-            , <a href="/licenses/MAKEMEAHANZI-LGPL.txt">LGPL</a>
-          </p>
+          <PartsCredit />
         </>
       )}
     </details>
+  );
+}
+
+export function PartsCredit() {
+  return (
+    <p className="credit">
+      Parts:{' '}
+      <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>,{' '}
+      <a href="/licenses/MAKEMEAHANZI-LGPL.txt">LGPL</a>
+    </p>
   );
 }
 
@@ -191,7 +195,7 @@ function Character({
 }
 
 /** A part with its gloss, and under it the smaller parts it's made of. */
-function Part({
+export function Part({
   part,
   color,
   radical = false,

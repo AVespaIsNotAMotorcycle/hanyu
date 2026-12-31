@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   CharacterModel,
+  ComponentModel,
   GrammarPointModel,
   ReviewLogModel,
   WordModel,
@@ -111,6 +112,8 @@ async function writeDataset(
           ],
         ],
       },
+      // A part of a part, which is no word's character.
+      { _id: '又', strokes: ['M 5 6 L 7 8'], medians: [] },
     ],
     'grammar.json': [grammar],
   };
@@ -145,6 +148,7 @@ describe.skipIf(!uri)('seedDatabase', () => {
     expect(result.upserted).toEqual({
       words: 2,
       characters: 1,
+      components: 1,
       'grammar points': 1,
     });
     expect(await WordModel.countDocuments()).toBe(2);
@@ -164,6 +168,9 @@ describe.skipIf(!uri)('seedDatabase', () => {
       strokeParts: [1],
       strokes: ['M 1 2 L 3 4'],
     });
+    expect(await ComponentModel.find().lean()).toEqual([
+      { _id: '又', strokes: ['M 5 6 L 7 8'], medians: [] },
+    ]);
     expect(ai!.components[0]).not.toHaveProperty('parts');
   });
 
