@@ -13,6 +13,7 @@ import {
   WordModel,
 } from '../src/models/index.js';
 import { seedPassages } from '../src/passages.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('passage routes without a session', () => {
   it.each(['/api/passages?level=1', '/api/passages/p1-0001', '/api/grammar'])(
@@ -103,8 +104,7 @@ describe.skipIf(!uri)('passages', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

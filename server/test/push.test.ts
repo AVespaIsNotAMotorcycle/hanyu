@@ -9,6 +9,7 @@ import {
   ReviewLogModel,
 } from '../src/models/index.js';
 import { sendReminders, type PushSender } from '../src/reminders.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('push routes without a session', () => {
   it.each([
@@ -61,8 +62,7 @@ describe.skipIf(!uri)('daily reminders', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

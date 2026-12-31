@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ReviewLogModel } from '../src/models/index.js';
 import { loadCardSummaries } from '../src/scheduling.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 // Integration tests: set MONGODB_TEST_URI (e.g. mongodb://localhost:27017) to run.
 const uri = process.env.MONGODB_TEST_URI;
@@ -47,8 +48,7 @@ describe.skipIf(!uri)('loadCardSummaries', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it("replays only the user's own logs, per card", async () => {

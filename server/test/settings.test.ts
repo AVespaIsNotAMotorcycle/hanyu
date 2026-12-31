@@ -3,6 +3,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { ReviewLogModel, WordModel } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('PUT /api/settings without a session', () => {
   it('requires a session', async () => {
@@ -28,8 +29,7 @@ describe.skipIf(!uri)('PUT /api/settings', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it('defaults to HSK 1 and 10 new cards a day', async () => {
@@ -139,8 +139,7 @@ describe.skipIf(!uri)('added words', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it('adds words in order, once each, and removes them', async () => {

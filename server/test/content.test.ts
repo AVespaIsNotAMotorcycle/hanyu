@@ -9,6 +9,7 @@ import {
   DatasetMetaModel,
   WordModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('content routes without a session', () => {
   it.each([
@@ -88,8 +89,7 @@ describe.skipIf(!uri)('content routes', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it('reports the dataset version and level sizes once seeded', async () => {

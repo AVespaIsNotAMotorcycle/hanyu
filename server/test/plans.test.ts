@@ -20,6 +20,7 @@ import {
   TranslationGradingModel,
   UserModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 // Integration tests: set MONGODB_TEST_URI (e.g. mongodb://localhost:27017) to run.
 const uri = process.env.MONGODB_TEST_URI;
@@ -34,8 +35,7 @@ describe.skipIf(!uri)('plans', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

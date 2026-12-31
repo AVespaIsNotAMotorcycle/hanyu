@@ -17,6 +17,7 @@ import {
   UserModel,
   WordModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('POST /api/reviews without a session', () => {
   it('requires a session', async () => {
@@ -72,8 +73,7 @@ describe.skipIf(!uri)('POST /api/reviews', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   async function signUp(email: string) {

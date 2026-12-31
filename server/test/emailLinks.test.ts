@@ -21,6 +21,7 @@ import {
   SessionModel,
   UserModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 const credentials = { email: 'links@example.com', password: 'hunter2hunter2' };
 
@@ -112,8 +113,7 @@ describe.skipIf(!uri)('verification and password reset', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

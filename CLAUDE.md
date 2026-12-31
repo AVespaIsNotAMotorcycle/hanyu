@@ -33,7 +33,7 @@ npm run db:pull-prod # copy prod user data into local MongoDB (needs PROD_MONGOD
 npm run data:fetch && npm run data:build   # rebuild data/seed from sources
 ```
 
-Before finishing a change, run `npm run typecheck` and `npm test`. Database integration tests (`server/test/seed.test.ts`, the auth flow in `server/test/auth.test.ts`) run only with `MONGODB_TEST_URI` set, e.g. `MONGODB_TEST_URI=mongodb://localhost:27017 npm test -w server -- --no-file-parallelism`. Run them serially: every test file creates its own database, and creating that many at once has crashed the local MongoDB (a WiredTiger fatal assertion).
+Before finishing a change, run `npm run typecheck` and `npm test`. Database integration tests (`server/test/seed.test.ts`, the auth flow in `server/test/auth.test.ts`) run only with `MONGODB_TEST_URI` set, e.g. `MONGODB_TEST_URI=mongodb://localhost:27017 npm test -w server -- --no-file-parallelism`. Run them serially: every test file creates its own database, and creating that many at once has crashed the local MongoDB (a WiredTiger fatal assertion). End each with `dropTestDatabase()` (`server/test/testDatabase.ts`), which waits for Mongoose's background index builds so no empty database is left behind.
 
 ## Conventions
 

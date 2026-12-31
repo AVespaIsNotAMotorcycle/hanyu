@@ -14,6 +14,7 @@ import {
   TranslationGradingModel,
   UserModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 const credentials = {
   email: 'leaving@example.com',
@@ -41,8 +42,7 @@ describe.skipIf(!uri)('account deletion', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

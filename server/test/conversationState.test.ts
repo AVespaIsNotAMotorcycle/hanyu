@@ -21,6 +21,7 @@ import {
   UserModel,
   WordModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 // Integration tests: set MONGODB_TEST_URI (e.g. mongodb://localhost:27017) to run.
 const uri = process.env.MONGODB_TEST_URI;
@@ -63,8 +64,7 @@ describe.skipIf(!uri)('conversation state', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it('loads the content index with each form’s lowest level', async () => {

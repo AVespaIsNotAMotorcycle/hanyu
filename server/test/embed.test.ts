@@ -27,6 +27,7 @@ import {
 } from '../src/models/index.js';
 import { grammar, scenario as base, words } from './conversationFixtures.js';
 import { fakeChatLlm, type ScriptedReply } from './fakeChatLlm.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('createVisitorCounter', () => {
   it('counts each visitor apart, over a rolling window', () => {
@@ -182,8 +183,7 @@ describe.skipIf(!uri)('embed routes', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

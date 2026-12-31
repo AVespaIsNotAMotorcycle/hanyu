@@ -9,6 +9,7 @@ import {
   QuestionAnswerModel,
   TranslationGradingModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('GET /api/activity without a session', () => {
   it('requires a session', async () => {
@@ -93,8 +94,7 @@ describe.skipIf(!uri)('GET /api/activity', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it("returns only the user's answers and graded translations", async () => {

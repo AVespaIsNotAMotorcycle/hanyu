@@ -8,6 +8,7 @@ import {
   TranslationGradingModel,
   WordModel,
 } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('translation routes without a session', () => {
   it.each([
@@ -124,8 +125,7 @@ describe.skipIf(!uri)('translation grading', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

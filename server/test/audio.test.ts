@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { seedAudio } from '../src/audio.js';
 import { AudioClipModel } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('audio route without a session', () => {
   it('requires a session', async () => {
@@ -55,8 +56,7 @@ describe.skipIf(!uri)('audio', () => {
 
   afterAll(async () => {
     await rm(dir, { recursive: true, force: true });
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   it('skips seeding when nothing is recorded', async () => {

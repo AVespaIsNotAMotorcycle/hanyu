@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { SESSION_COOKIE } from '../src/auth/session.js';
 import { SessionModel, UserModel } from '../src/models/index.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 const credentials = {
   email: 'Learner@Example.com',
@@ -50,8 +51,7 @@ describe.skipIf(!uri)('auth flow', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

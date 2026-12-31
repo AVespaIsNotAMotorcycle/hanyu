@@ -8,6 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { ListeningExerciseModel } from '../src/models/index.js';
 import { seedListening } from '../src/passages.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('listening routes without a session', () => {
   it.each([
@@ -105,8 +106,7 @@ describe.skipIf(!uri)('listening', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

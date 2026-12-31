@@ -26,6 +26,7 @@ import {
   WordModel,
 } from '../src/models/index.js';
 import { fakeChatLlm, type ScriptedReply } from './fakeChatLlm.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 describe('conversation routes without a session', () => {
   it.each([
@@ -140,8 +141,7 @@ describe.skipIf(!uri)('conversations', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   beforeEach(async () => {

@@ -12,6 +12,7 @@ import {
   WordModel,
 } from '../src/models/index.js';
 import { seedDatabase } from '../src/seed.js';
+import { dropTestDatabase } from './testDatabase.js';
 
 // Integration tests: set MONGODB_TEST_URI (e.g. mongodb://localhost:27017) to run.
 const uri = process.env.MONGODB_TEST_URI;
@@ -132,8 +133,7 @@ describe.skipIf(!uri)('seedDatabase', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
     await rm(seedDir, { recursive: true, force: true });
   });
 
@@ -215,8 +215,7 @@ describe.skipIf(!uri)('ReviewLogModel', () => {
   });
 
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    await dropTestDatabase();
   });
 
   const log = () => ({
