@@ -37,7 +37,11 @@ import { cedictHeader, parseCedict, type CedictEntry } from './parse/cedict.js';
 import { readEnglish, withEnglish } from './grammar/english.js';
 import { GRAMMAR_LEVELS, readGrammar } from './parse/grammar.js';
 import { parseCharacterList, parseHskWords, parseLevel } from './parse/hsk.js';
-import { parseMmahDictionary, parseMmahGraphics } from './parse/mmah.js';
+import {
+  parseMmahDictionary,
+  parseMmahGraphics,
+  parseMmahStrokeCounts,
+} from './parse/mmah.js';
 import { parseWordfreq } from './parse/wordfreq.js';
 import { dataDir, rawDir, seedDir } from './paths.js';
 import { createSegmenter } from '@hanyu/shared/segmenter';
@@ -344,8 +348,13 @@ for (const note of characters.values()) {
 }
 
 const wanted = new Set(characters.keys());
-const details = parseMmahDictionary(await readText('mmah-dictionary'), wanted);
-const strokes = parseMmahGraphics(await readText('mmah-graphics'), wanted);
+const graphics = await readText('mmah-graphics');
+const details = parseMmahDictionary(
+  await readText('mmah-dictionary'),
+  wanted,
+  parseMmahStrokeCounts(graphics),
+);
+const strokes = parseMmahGraphics(graphics, wanted);
 const listedOnly = unique([...readLevels.keys(), ...writeLevels.keys()]).filter(
   (c) => !characters.has(c),
 );

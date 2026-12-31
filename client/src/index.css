@@ -1185,6 +1185,18 @@ button.danger {
   column-gap: 0.5rem;
 }
 
+/* A part's own parts, on lines of their own under it. */
+.breakdown li > ul {
+  flex-basis: 100%;
+  margin-left: 0.625rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.breakdown li > ul .breakdown-part {
+  font-size: 1rem;
+}
+
 .breakdown-char {
   font-size: 1.5rem;
 }

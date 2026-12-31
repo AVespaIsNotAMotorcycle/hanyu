@@ -33,6 +33,10 @@ const componentSchema = new Schema<CharacterComponent>(
   },
   { _id: false },
 );
+// A part's own parts, nested as deep as they go; absent on basic ones.
+componentSchema.add({
+  parts: { type: [componentSchema], default: undefined },
+});
 
 // Merged from data/seed/characters.json, character-details.json (Make Me a
 // Hanzi, LGPL), and strokes.json (Make Me a Hanzi, Arphic PL). _id is the

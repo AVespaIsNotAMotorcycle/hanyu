@@ -82,6 +82,11 @@ export interface CharacterComponent {
    * traditional or older form (舉 for 举).
    */
   outside?: true;
+  /**
+   * What the part is itself made of (旦 is 日 and 一), down to basic parts;
+   * missing on those. Without roles.
+   */
+  parts?: CharacterComponent[];
 }
 
 /** Make Me a Hanzi dictionary.txt fields (LGPL-3.0-or-later). */

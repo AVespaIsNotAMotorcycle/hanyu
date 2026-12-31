@@ -82,7 +82,20 @@ async function writeDataset(
         etymology: null,
         components: [
           { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
-          { char: '友', pinyin: 'yǒu', definition: 'friend', role: 'sound' },
+          {
+            char: '友',
+            pinyin: 'yǒu',
+            definition: 'friend',
+            role: 'sound',
+            parts: [
+              {
+                char: '又',
+                pinyin: 'yòu',
+                definition: 'again',
+                parts: [{ char: '一', pinyin: 'yī', definition: 'one' }],
+              },
+            ],
+          },
         ],
         strokeParts: [1],
       },
@@ -142,11 +155,16 @@ describe.skipIf(!uri)('seedDatabase', () => {
       radical: '爫',
       components: [
         { char: '爫', pinyin: 'zhǎo', definition: 'claw' },
-        { char: '友', role: 'sound' },
+        {
+          char: '友',
+          role: 'sound',
+          parts: [{ char: '又', parts: [{ char: '一' }] }],
+        },
       ],
       strokeParts: [1],
       strokes: ['M 1 2 L 3 4'],
     });
+    expect(ai!.components[0]).not.toHaveProperty('parts');
   });
 
   it('is idempotent', async () => {

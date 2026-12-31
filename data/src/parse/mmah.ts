@@ -44,6 +44,18 @@ const COMPONENT_FIXES: Record<
   乛: { pinyin: null, definition: null },
 };
 
+/**
+ * Radicals that are still easiest to learn as smaller ones. Any other radical
+ * is a basic part, not split further (the dictionary has 日 as 口 and 一).
+ */
+const COMPOUND_RADICALS = new Set('音香麻青谷食老骨赤走舌辛支鱼比黍髟');
+
+/**
+ * Parts kept whole although the dictionary splits them: the pieces are only
+ * lookalikes (真 as 直 and 几), or harder to remember than the part.
+ */
+const WHOLE_PARTS = new Set('真且丑冉史甫廿三上下六丈');
+
 /** Ideographic description characters (⿰, ⿱, …), which give the layout. */
 const LAYOUT = /[\u2ff0-\u2fff]/;
 
@@ -54,6 +66,7 @@ const LAYOUT = /[\u2ff0-\u2fff]/;
 export function characterComponents(
   entry: Pick<RawDictionaryEntry, 'character' | 'decomposition' | 'etymology'>,
   dictionary: ReadonlyMap<string, RawDictionaryEntry>,
+  strokeCounts: ReadonlyMap<string, number>,
 ): CharacterComponent[] {
   const counts = new Map<string, number>();
   for (const char of entry.decomposition ?? '') {
@@ -76,6 +89,7 @@ export function characterComponents(
         : char === phonetic
           ? 'sound'
           : undefined;
+    const parts = subParts(char, dictionary, strokeCounts);
     return {
       char,
       pinyin: known?.pinyin?.[0] ?? null,
@@ -84,8 +98,41 @@ export function characterComponents(
       ...(role && { role }),
       ...(count && count > 1 && { count }),
       ...(!count && { outside: true as const }),
+      ...(parts && { parts }),
     };
   });
+}
+
+/**
+ * What a part is made of, or undefined for a basic one. Only splits that are
+ * complete and made of recognizable pieces count: every piece named, none a
+ * bare stroke (except 一), and together as many strokes as the part.
+ */
+function subParts(
+  char: string,
+  dictionary: ReadonlyMap<string, RawDictionaryEntry>,
+  strokeCounts: ReadonlyMap<string, number>,
+): CharacterComponent[] | undefined {
+  const entry = dictionary.get(char);
+  if (!entry?.decomposition || WHOLE_PARTS.has(char)) return undefined;
+  if (entry.radical === char && !COMPOUND_RADICALS.has(char)) return undefined;
+  const pieces = [...entry.decomposition].filter((c) => !LAYOUT.test(c));
+  if (pieces.length < 2 || pieces.includes(char)) return undefined;
+  const strokes = pieces.map((c) =>
+    c === UNKNOWN_COMPONENT ? undefined : strokeCounts.get(c),
+  );
+  let total = 0;
+  for (const [i, count] of strokes.entries()) {
+    if (!count || (count === 1 && pieces[i] !== '一')) return undefined;
+    total += count;
+  }
+  if (total !== strokeCounts.get(char)) return undefined;
+  const { decomposition } = entry;
+  return characterComponents(
+    { character: char, decomposition },
+    dictionary,
+    strokeCounts,
+  );
 }
 
 type Layout = string | Layout[];
@@ -128,10 +175,14 @@ function trimEtymology(
   ) as unknown as CharacterDetails['etymology'];
 }
 
-/** Parses Make Me a Hanzi dictionary.txt for the requested characters. */
+/**
+ * Parses Make Me a Hanzi dictionary.txt for the requested characters.
+ * `strokeCounts` (every character's, from graphics.txt) checks how parts split.
+ */
 export function parseMmahDictionary(
   text: string,
   wanted: Set<string>,
+  strokeCounts: ReadonlyMap<string, number>,
 ): Map<string, CharacterDetails> {
   const result = new Map<string, CharacterDetails>();
   // Components are often not HSK characters themselves (扌, 隹), so their
@@ -142,7 +193,11 @@ export function parseMmahDictionary(
   for (const e of dictionary.values()) {
     if (!wanted.has(e.character)) continue;
     const etymology = trimEtymology(e.etymology);
-    const components = characterComponents({ ...e, etymology }, dictionary);
+    const components = characterComponents(
+      { ...e, etymology },
+      dictionary,
+      strokeCounts,
+    );
     result.set(e.character, {
       _id: e.character,
       definition: e.definition ?? null,
@@ -157,6 +212,16 @@ export function parseMmahDictionary(
     });
   }
   return result;
+}
+
+/** How many strokes each character in graphics.txt has. */
+export function parseMmahStrokeCounts(text: string): Map<string, number> {
+  return new Map(
+    [...jsonLines<RawGraphicsEntry>(text)].map((e) => [
+      e.character,
+      e.strokes.length,
+    ]),
+  );
 }
 
 /** Parses Make Me a Hanzi graphics.txt for the requested characters. */

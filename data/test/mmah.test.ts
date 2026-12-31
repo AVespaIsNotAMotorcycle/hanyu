@@ -25,10 +25,55 @@ const entries = [
     etymology: { type: 'pictophonetic', semantic: '木', phonetic: '票' },
   },
 ];
+// Some of these splits are made up, to cover each rule.
+const nested = [
+  { character: '亻', pinyin: ['rén'], definition: 'man', decomposition: '？' },
+  {
+    character: '日',
+    pinyin: ['rì'],
+    definition: 'sun',
+    radical: '日',
+    decomposition: '⿴口一',
+  },
+  { character: '一', pinyin: ['yī'], definition: 'one', decomposition: '？' },
+  {
+    character: '旦',
+    pinyin: ['dàn'],
+    definition: 'dawn',
+    radical: '日',
+    decomposition: '⿱日一',
+    etymology: { type: 'pictophonetic', semantic: '日', phonetic: '一' },
+  },
+  { character: '但', decomposition: '⿰亻旦' },
+  { character: '夕', decomposition: '⿻勹丶' },
+  { character: '多', decomposition: '⿱夕夕' },
+  { character: '某', decomposition: '⿱多夕' },
+  { character: '甲', decomposition: '⿱日旦' },
+  { character: '乙', decomposition: '⿱甲？' },
+  { character: '丙', decomposition: '⿰亻乙' },
+  { character: '丁', decomposition: '⿰亻甲' },
+];
+const STROKES = new Map(
+  Object.entries({
+    亻: 2,
+    日: 4,
+    一: 1,
+    旦: 5,
+    口: 3,
+    夕: 3,
+    勹: 2,
+    丶: 1,
+    多: 6,
+    乙: 9,
+    // Its parts have nine.
+    甲: 8,
+  }),
+);
 const parse = (char: string) =>
   parseMmahDictionary(
-    entries.map((e) => JSON.stringify(e)).join('\n'),
+    [...entries, ...nested].map((e) => JSON.stringify(e)).join('\n'),
     new Set([char]),
+    STROKES,
   ).get(char)!;
 
 describe('character components', () => {
@@ -66,6 +111,34 @@ describe('character components', () => {
       },
     ]);
     expect(parse('木').components).toEqual([]);
+  });
+
+  it('splits parts into smaller ones, down to basic parts', () => {
+    expect(parse('但').components).toEqual([
+      { char: '亻', pinyin: 'rén', definition: 'man' },
+      {
+        char: '旦',
+        pinyin: 'dàn',
+        definition: 'dawn',
+        // 日 is a radical, so it stays whole.
+        parts: [
+          { char: '日', pinyin: 'rì', definition: 'sun' },
+          { char: '一', pinyin: 'yī', definition: 'one' },
+        ],
+      },
+    ]);
+    // 多 is two 夕, but 夕 has a bare stroke in it.
+    expect(parse('某').components[0]).toMatchObject({
+      char: '多',
+      parts: [{ char: '夕', count: 2 }],
+    });
+    expect(parse('某').components[1]).not.toHaveProperty('parts');
+  });
+
+  it('keeps a part whole when its split is incomplete or doesn’t add up', () => {
+    // 乙 has an unnamed part; 甲's parts have more strokes than it does.
+    expect(parse('丙').components[1]).not.toHaveProperty('parts');
+    expect(parse('丁').components[1]).not.toHaveProperty('parts');
   });
 
   it('says which part each stroke belongs to', () => {

@@ -20,7 +20,7 @@ const ROLES: Record<ComponentRole, string> = {
 const gloss = (definition: string | null) => definition?.split(';')[0];
 
 /**
- * What each character is made of: its parts, which of them hint at the
+ * What each character is made of: its parts (and theirs), which of them hint at the
  * meaning or the sound, and how they fit together. Closed until asked for
  * unless `defaultOpen`, and loaded (then cached on the device) when first
  * opened.
@@ -190,14 +190,15 @@ function Character({
   );
 }
 
+/** A part with its gloss, and under it the smaller parts it's made of. */
 function Part({
   part,
   color,
-  radical,
+  radical = false,
 }: {
   part: CharacterComponent;
   color?: string;
-  radical: boolean;
+  radical?: boolean;
 }) {
   return (
     <li>
@@ -209,6 +210,14 @@ function Part({
       {part.definition && <span>{gloss(part.definition)}</span>}
       {part.role && <span className="badge">{ROLES[part.role]}</span>}
       {radical && <span className="badge">radical</span>}
+      {part.parts && (
+        // In the part's own color: they're the same strokes.
+        <ul aria-label={`Parts of ${part.char}`}>
+          {part.parts.map((sub) => (
+            <Part key={sub.char} part={sub} color={color} />
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
