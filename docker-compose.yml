@@ -1,6 +1,12 @@
 services:
   mongo:
     image: mongo:8.2 # the current mongo:8 image refuses to start on Linux 6.19+ (SERVER-121912)
+    # MongoDB keeps files open for every collection and index, and crashes when
+    # it runs out: the default limit (1024) is too low for the database tests.
+    ulimits:
+      nofile:
+        soft: 64000
+        hard: 64000
     ports:
       - '27017:27017'
     volumes:
